@@ -43,9 +43,13 @@ export function NotesSidebar({ videoId, currentTime, onSeekToTimestamp }: NotesS
     }
   }, [videoId])
 
-  // Save notes to localStorage whenever they change
+  // Save notes to localStorage whenever they change — including the empty
+  // array, otherwise deleting the last note never persists and it reappears
+  // on the next load.
   useEffect(() => {
-    if (notes.length > 0) {
+    if (notes.length === 0) {
+      localStorage.removeItem(`notes-${videoId}`)
+    } else {
       localStorage.setItem(`notes-${videoId}`, JSON.stringify(notes))
     }
   }, [notes, videoId])

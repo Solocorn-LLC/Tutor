@@ -27,6 +27,15 @@ export function PWAInstallPrompt() {
   useEffect(() => {
     if (typeof window === 'undefined') return
 
+    // Re-check for a new SW when the tab regains focus, so a long-lived tab
+    // picks up a deploy without waiting for the next navigation. Defined
+    // outside the registration block so the cleanup below can remove it.
+    const checkForUpdate = () => {
+      if (document.visibilityState === 'visible') {
+        navigator.serviceWorker.getRegistration().then(reg => reg?.update().catch(() => {}))
+      }
+    }
+
     // Register service worker
     if ('serviceWorker' in navigator) {
       // Show a one-time "new version" prompt when a fresh SW installs while an
@@ -66,13 +75,6 @@ export function PWAInstallPrompt() {
           // Service worker registration failed - PWA features unavailable
         })
 
-      // Re-check for a new SW when the tab regains focus, so a long-lived tab
-      // picks up a deploy without waiting for the next navigation.
-      const checkForUpdate = () => {
-        if (document.visibilityState === 'visible') {
-          navigator.serviceWorker.getRegistration().then(reg => reg?.update().catch(() => {}))
-        }
-      }
       document.addEventListener('visibilitychange', checkForUpdate)
     }
 
@@ -89,21 +91,29 @@ export function PWAInstallPrompt() {
       window.matchMedia('(display-mode: standalone)').matches ||
       (window.navigator as { standalone?: boolean }).standalone === true
 
-    if (isStandalone) {
-      return () => window.removeEventListener('online', handleOnline)
-    }
-
     // Check dismissal with cooldown
+    let dismissed = false
     try {
       const stored = localStorage.getItem(DISMISS_KEY)
       if (stored) {
         const { timestamp } = JSON.parse(stored)
         if (Date.now() - timestamp < DISMISS_COOLDOWN_MS) {
-          return
+          dismissed = true
         }
       }
     } catch {
       /* ignore */
+    }
+
+    const removeSwAndOnlineListeners = () => {
+      window.removeEventListener('online', handleOnline)
+      if ('serviceWorker' in navigator) {
+        document.removeEventListener('visibilitychange', checkForUpdate)
+      }
+    }
+
+    if (isStandalone || dismissed) {
+      return removeSwAndOnlineListeners
     }
 
     const handleBeforeInstallPrompt = (e: Event) => {
@@ -128,7 +138,7 @@ export function PWAInstallPrompt() {
     window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
 
     return () => {
-      window.removeEventListener('online', handleOnline)
+      removeSwAndOnlineListeners()
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
     }
   }, [])

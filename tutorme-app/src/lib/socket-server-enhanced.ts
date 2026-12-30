@@ -1105,6 +1105,11 @@ export async function initEnhancedSocketServer(server: NetServer) {
       const room = activeRooms.get(targetRoomId)
       if (!room) return
 
+      // Only a socket that actually joined the room may post into it — an
+      // arbitrary authenticated user must not be able to inject (and persist)
+      // messages into any session.
+      if (!socket.rooms.has(targetRoomId)) return
+
       // Tutors cannot send messages into a session that has already ended.
       if (socket.data.role === 'tutor' && (await isSessionEnded(targetRoomId))) return
 
@@ -1460,6 +1465,10 @@ export async function initEnhancedSocketServer(server: NetServer) {
 
       if (effectiveRole === 'student') {
         if (!(await authorizeSessionStudent(userId, roomId))) {
+          // Leave the room joined above — otherwise a rejected socket keeps
+          // receiving every broadcast for this session.
+          socket.leave(roomId)
+          socket.data.roomId = undefined
           socket.emit('error', { message: 'You are not enrolled in this course' })
           return
         }
@@ -2860,6 +2869,7 @@ export async function initEnhancedSocketServer(server: NetServer) {
         if (socket.data.role !== 'tutor') return
         const { roomId, board } = data || ({} as any)
         if (!roomId || !board) return
+        if (!socket.rooms.has(roomId)) return
 
         let room = activeRooms.get(roomId)
         if (!room) {
@@ -2901,6 +2911,9 @@ export async function initEnhancedSocketServer(server: NetServer) {
         if (!roomId || !target) return
         const room = activeRooms.get(roomId)
         if (!room) return
+        // Snapshot reads (especially target 'all', which includes every
+        // student's private board) are only for sockets inside the room.
+        if (!socket.rooms.has(roomId)) return
 
         const wb = (room.whiteboardData || {}) as Record<string, any>
         const payload: Record<string, unknown> = { roomId, target }
@@ -2937,6 +2950,7 @@ export async function initEnhancedSocketServer(server: NetServer) {
         if (socket.data.role !== 'student') return
         const { roomId, board } = data || ({} as any)
         if (!roomId || !board) return
+        if (!socket.rooms.has(roomId)) return
 
         let room = activeRooms.get(roomId)
         if (!room) {
@@ -3076,6 +3090,7 @@ export async function initEnhancedSocketServer(server: NetServer) {
       if (socket.data.role !== 'tutor' && socket.data.role !== 'student') return
       const { roomId, cursor } = data || ({} as any)
       if (!roomId || !cursor) return
+      if (!socket.rooms.has(roomId)) return
 
       const room = activeRooms.get(roomId)
       if (!room) return
@@ -3393,6 +3408,7 @@ export async function initEnhancedSocketServer(server: NetServer) {
       if (socket.data.role !== 'student') return
       const { roomId, payload } = data
       if (!roomId) return
+      if (!socket.rooms.has(roomId)) return
       // Broadcast this student's state to tutors in the room
       io.to(roomId).emit('student:state_update', {
         studentId: socket.data.userId,

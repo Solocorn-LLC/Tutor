@@ -45,8 +45,30 @@ export async function expireOverdueOneOnOneBookings(
 
   if (overdue.length === 0) return 0
 
-  // Free each held slot: cancel its calendar event and end the linked session.
-  for (const b of overdue) {
+  // Flip them all to EXPIRED — but only rows that are STILL unpaid ACCEPTED
+  // holds. A student can complete payment between our SELECT and this UPDATE
+  // (the webhook flips the row to PAID); the status/paidAt re-check in the
+  // WHERE lets the payment win instead of being clobbered back to EXPIRED.
+  const flipped = await drizzleDb
+    .update(oneOnOneBookingRequest)
+    .set({ status: 'EXPIRED', updatedAt: now })
+    .where(
+      and(
+        inArray(
+          oneOnOneBookingRequest.requestId,
+          overdue.map(b => b.requestId)
+        ),
+        eq(oneOnOneBookingRequest.status, 'ACCEPTED'),
+        isNull(oneOnOneBookingRequest.paidAt)
+      )
+    )
+    .returning({ requestId: oneOnOneBookingRequest.requestId })
+  const flippedIds = new Set(flipped.map(f => f.requestId))
+  const expired = overdue.filter(b => flippedIds.has(b.requestId))
+
+  // Free each expired hold's slot: cancel its calendar event and end the
+  // linked session. Skipped entirely for rows a concurrent payment claimed.
+  for (const b of expired) {
     if (!b.calendarEventId) continue
     const [ev] = await drizzleDb
       .update(calendarEvent)
@@ -61,20 +83,9 @@ export async function expireOverdueOneOnOneBookings(
     }
   }
 
-  // Flip them all to EXPIRED.
-  await drizzleDb
-    .update(oneOnOneBookingRequest)
-    .set({ status: 'EXPIRED', updatedAt: now })
-    .where(
-      inArray(
-        oneOnOneBookingRequest.requestId,
-        overdue.map(b => b.requestId)
-      )
-    )
-
   // Notify once per booking group (a series is one booking).
-  const groups = new Map<string, typeof overdue>()
-  for (const b of overdue) {
+  const groups = new Map<string, typeof expired>()
+  for (const b of expired) {
     const key = b.seriesId ?? b.requestId
     const arr = groups.get(key)
     if (arr) arr.push(b)
@@ -102,9 +113,9 @@ export async function expireOverdueOneOnOneBookings(
   }
 
   // Let each affected tutor's waitlist know a slot opened (deduped).
-  for (const tutorId of new Set(overdue.map(b => b.tutorId))) {
+  for (const tutorId of new Set(expired.map(b => b.tutorId))) {
     void notifyWaitlistOfOpening(tutorId)
   }
 
-  return overdue.length
+  return expired.length
 }
