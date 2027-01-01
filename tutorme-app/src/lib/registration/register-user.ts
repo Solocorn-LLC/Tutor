@@ -397,7 +397,7 @@ export async function performRegistration(
       }
       assertValidHandle(normalizedHandle)
       if (await checkHandle(normalizedHandle)) {
-        throw new ValidationError('Handle already taken')
+        throw new ValidationError('Username already taken')
       }
       desiredHandle = normalizedHandle
     }

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { SocialLoginButtons } from '@/components/auth/SocialLoginButtons'
 import { BackButton } from '@/components/navigation'
@@ -12,6 +12,15 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { Textarea } from '@/components/ui/textarea'
 import { toast } from 'sonner'
 import { HANDLE_REGEX, isReservedHandle } from '@/lib/mentions/handles'
+import { getCallingCode } from '@/lib/data/calling-codes'
+import {
+  TUTOR_EDUCATION_LEVELS,
+  TUTOR_EXPERIENCE_RANGES,
+  accountEmailSchema,
+  accountPasswordSchema,
+  nationalPhoneNumberSchema,
+  phoneCountryCodeSchema,
+} from '@/lib/validation/user-registration'
 import { GraduationCap, ShieldCheck, UserRound, Eye, EyeOff, Loader2, X } from 'lucide-react'
 import {
   Select,
@@ -300,6 +309,8 @@ Object.entries(REGION_COUNTRY_MAP).forEach(([region, countries]) => {
   countries.forEach(country => COUNTRY_TO_REGION.set(country, region))
 })
 
+type UsernameCheck = 'available' | 'taken' | 'invalid' | 'error'
+
 const resolveRegionForCountry = (country: string) => COUNTRY_TO_REGION.get(country) ?? 'Other'
 
 export default function TutorRegistrationPage() {
@@ -333,10 +344,13 @@ export default function TutorRegistrationPage() {
     middleName: '',
     lastName: '',
     legalName: '',
-    nationality: '',
     countryOfResidence: '',
+    phoneCountryCode: '',
+    phoneNumber: '',
     educationLevel: '',
     tutoringExperienceRange: '',
+    hasTeachingCertificate: false,
+    certificateName: '',
     globalExams: {
       standardizedEnglish: [],
       undergradAdmissions: [],
@@ -372,11 +386,6 @@ export default function TutorRegistrationPage() {
     return REGIONS.find(r => r.id === region)?.countries ?? []
   }, [region])
 
-  const selectedCountryName = useMemo(() => {
-    if (!countryCode) return ''
-    return availableCountries.find(c => c.code === countryCode)?.name ?? ''
-  }, [countryCode, availableCountries])
-
   // Auto-detect timezone on mount (fallback to IP-based detection if browser API unavailable)
   useEffect(() => {
     if (typeof Intl !== 'undefined' && Intl.DateTimeFormat().resolvedOptions().timeZone) {
@@ -408,8 +417,6 @@ export default function TutorRegistrationPage() {
       .replace(/^@+/, '')
       .toLowerCase()
       .replace(/[^a-z0-9_]/g, '')
-      .replace(/_+/g, '_')
-      .replace(/^_+|_+$/g, '')
       .slice(0, 30)
 
   // Generate username suggestion from first and last name
@@ -426,24 +433,32 @@ export default function TutorRegistrationPage() {
     return ''
   }
 
-  const checkUsernameAvailability = async (value: string): Promise<boolean> => {
+  // Only the newest check may update the status, so a slow reply for an earlier
+  // spelling can't mark the current one as available.
+  const latestUsernameCheck = useRef(0)
+
+  const checkUsernameAvailability = async (value: string): Promise<UsernameCheck> => {
+    const checkId = ++latestUsernameCheck.current
+    const setStatus = (next: typeof usernameStatus) => {
+      if (checkId === latestUsernameCheck.current) setUsernameStatus(next)
+    }
     const normalized = normalizeUsernameInput(value)
     if (!normalized.trim()) {
-      setUsernameStatus({ status: 'idle' })
-      return false
+      setStatus({ status: 'idle' })
+      return 'invalid'
     }
     if (!HANDLE_REGEX.test(normalized)) {
-      setUsernameStatus({
+      setStatus({
         status: 'invalid',
         message: 'Username must be 3-30 characters (letters, numbers, underscores)',
       })
-      return false
+      return 'invalid'
     }
     if (isReservedHandle(normalized)) {
-      setUsernameStatus({ status: 'invalid', message: 'This username is reserved' })
-      return false
+      setStatus({ status: 'invalid', message: 'This username is reserved' })
+      return 'invalid'
     }
-    setUsernameStatus({ status: 'checking' })
+    setStatus({ status: 'checking' })
     try {
       // Add timeout to prevent hanging
       const controller = new AbortController()
@@ -456,29 +471,29 @@ export default function TutorRegistrationPage() {
       clearTimeout(timeoutId)
 
       if (!res.ok) {
-        setUsernameStatus({ status: 'idle' })
-        return false
+        setStatus({ status: 'idle' })
+        return 'error'
       }
       const data = await res.json()
       if (data.available) {
-        setUsernameStatus({ status: 'available', message: 'Username is available' })
-        return true
+        setStatus({ status: 'available', message: 'Username is available' })
+        return 'available'
       } else {
-        setUsernameStatus({
+        setStatus({
           status: 'taken',
           message: 'Username is taken',
           suggestion: data.suggestion,
         })
-        return false
+        return 'taken'
       }
     } catch (err) {
       // Handle timeout or network errors gracefully
       if (err instanceof Error && err.name === 'AbortError') {
-        setUsernameStatus({ status: 'idle', message: 'Check timed out, please try again' })
+        setStatus({ status: 'idle', message: 'Check timed out, please try again' })
       } else {
-        setUsernameStatus({ status: 'idle' })
+        setStatus({ status: 'idle' })
       }
-      return false
+      return 'error'
     }
   }
 
@@ -531,11 +546,16 @@ export default function TutorRegistrationPage() {
     const next: Record<string, string> = {}
     if (!formData.firstName?.trim()) next.firstName = 'Please enter your first name'
     if (!formData.lastName?.trim()) next.lastName = 'Please enter your last name'
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-    if (!formData.email) next.email = 'Email is required'
-    else if (!emailPattern.test(formData.email)) next.email = 'Enter a valid email address'
+    if (!formData.email.trim()) next.email = 'Email is required'
+    else if (!accountEmailSchema.safeParse(formData.email.trim()).success)
+      next.email = 'Enter a valid email address'
     if (!formData.password) next.password = 'Password is required'
-    if (passwordMismatch) next.confirmPassword = 'Passwords do not match'
+    else {
+      const result = accountPasswordSchema.safeParse(formData.password)
+      if (!result.success) next.password = result.error.issues[0].message
+    }
+    if (!formData.confirmPassword) next.confirmPassword = 'Please confirm your password'
+    else if (passwordMismatch) next.confirmPassword = 'Passwords do not match'
     if (!region) next.region = 'Region is required'
     if (!countryCode) next.countryCode = 'Country is required'
     setErrors(next)
@@ -543,6 +563,19 @@ export default function TutorRegistrationPage() {
   }
 
   const validateStepTwo = async () => {
+    const next: Record<string, string> = {}
+    const callingCode = phoneCountryCodeSchema.safeParse(formData.phoneCountryCode)
+    const phoneNumber = nationalPhoneNumberSchema.safeParse(formData.phoneNumber)
+    if (!callingCode.success) next.phone = callingCode.error.issues[0].message
+    else if (!phoneNumber.success) next.phone = phoneNumber.error.issues[0].message
+    if (!formData.educationLevel) next.educationLevel = 'Please select your education level'
+    if (!formData.tutoringExperienceRange)
+      next.tutoringExperienceRange = 'Please select your tutoring experience'
+    if (formData.hasTeachingCertificate && !formData.certificateName.trim())
+      next.certificateName = 'Please enter the name of your certificate'
+    setErrors(next)
+    if (Object.keys(next).length > 0) return false
+
     if (!formData.username) {
       toast.error('Username is required')
       return false
@@ -570,19 +603,19 @@ export default function TutorRegistrationPage() {
     setShowUsernameCheckModal(true)
 
     // Check availability and get result directly
-    const isAvailable = await checkUsernameAvailability(normalized)
+    const result = await checkUsernameAvailability(normalized)
 
     setShowUsernameCheckModal(false)
 
-    if (isAvailable) {
+    if (result === 'available') {
       return true
     }
 
-    // Check failed or username is taken
-    if (usernameStatus.status === 'taken') {
+    if (result === 'taken') {
       toast.error('Username is already taken')
       return false
     }
+    if (result === 'invalid') return false
 
     // Timeout or error - allow proceeding with server-side verification
     toast.info('We will verify your username during signup')
@@ -634,14 +667,13 @@ export default function TutorRegistrationPage() {
 
       const payload = {
         role: 'TUTOR',
-        email: formData.email,
+        email: formData.email.trim(),
         password: formData.password,
         name: `${formData.firstName} ${formData.lastName}`.trim(),
         tosAccepted: formData.agreeToTerms,
         profileData: {
           timezone: formData.timezone,
           preferredLanguage: formData.preferredLanguage,
-          nationality: formData.nationality || selectedCountryName,
           tutorNationalities: selectedRegions.includes('global')
             ? ['Global']
             : tutoringCountryNames,
@@ -652,12 +684,15 @@ export default function TutorRegistrationPage() {
           middleName: formData.middleName,
           lastName: formData.lastName,
           legalName: formData.legalName,
-          nationality: formData.nationality || selectedCountryName,
-          phoneCountryCode: '+1',
-          phoneNumber: '0000000000',
-          educationLevel: 'Bachelor',
-          hasTeachingCertificate: false,
-          tutoringExperienceRange: '0-2',
+          countryOfResidence: formData.countryOfResidence,
+          phoneCountryCode: formData.phoneCountryCode.trim(),
+          phoneNumber: formData.phoneNumber.trim(),
+          educationLevel: formData.educationLevel,
+          hasTeachingCertificate: formData.hasTeachingCertificate,
+          ...(formData.hasTeachingCertificate
+            ? { certificateName: formData.certificateName.trim() }
+            : {}),
+          tutoringExperienceRange: formData.tutoringExperienceRange,
           globalExams: formData.globalExams,
           tutoringCountries: tutoringCountryNames,
           countrySubjectSelections: formData.countrySubjectSelections,
@@ -680,7 +715,16 @@ export default function TutorRegistrationPage() {
         toast.success('Tutor account created successfully!')
         router.push('/login?registered=1')
       } else {
-        toast.error(data.error || 'Failed to create account')
+        const message: string = data.error || 'Failed to create account'
+        toast.error(message)
+        // Take the tutor back to the field that needs changing.
+        if (/email already registered/i.test(message)) {
+          setErrors({ email: 'This email is already registered' })
+          setStep(1)
+        } else if (/username already taken/i.test(message)) {
+          setStep(2)
+          void checkUsernameAvailability(formData.username)
+        }
       }
     } catch {
       toast.error('An error occurred. Please try again.')
@@ -696,6 +740,11 @@ export default function TutorRegistrationPage() {
     { number: 3, title: 'Review' },
     { number: 4, title: 'Terms' },
   ]
+
+  const fieldClass =
+    'h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400 focus-visible:ring-[#2563EB]/40'
+  const selectTriggerClass =
+    'h-8 w-full rounded-md border border-white/10 bg-white px-3 py-2 text-sm text-[#1F2933] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]/40'
 
   const primaryBtnClass =
     'flex-1 bg-white text-sm font-semibold text-[#1F2933] shadow-[0_4px_14px_rgba(0,0,0,0.15)] transition-all duration-200 hover:bg-[#F97316] hover:text-white hover:shadow-[0_6px_20px_rgba(0,0,0,0.2)] hover:!translate-y-0 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 active:scale-[0.98]'
@@ -750,18 +799,29 @@ export default function TutorRegistrationPage() {
           <div className="space-y-5 px-5 py-5">
             {step === 1 && (
               <>
-                <form autoComplete="off" onSubmit={e => e.preventDefault()}>
+                {/* method="post" keeps the password out of the URL if the form is submitted
+                    before React has loaded and can intercept it. */}
+                <form
+                  method="post"
+                  noValidate
+                  autoComplete="off"
+                  onSubmit={e => e.preventDefault()}
+                >
                   <div className="space-y-5">
                     {/* Name row */}
                     <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
                       <div className="space-y-1">
-                        <Label className="text-xs text-white/70">First Name</Label>
+                        <Label htmlFor="firstName" className="text-xs text-white/70">
+                          First Name
+                        </Label>
                         <Input
                           className={cn(
                             'h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400 focus-visible:ring-[#2563EB]/40',
                             errors.firstName && 'border-red-500 focus-visible:ring-red-500/30'
                           )}
                           aria-invalid={!!errors.firstName}
+                          id="firstName"
+                          maxLength={50}
                           value={formData.firstName}
                           onChange={e => {
                             setFormData({ ...formData, firstName: e.target.value })
@@ -770,28 +830,36 @@ export default function TutorRegistrationPage() {
                           autoComplete="off"
                         />
                         {errors.firstName && (
-                          <p className="text-xs text-red-400" role="alert">
+                          <p className="text-xs font-semibold text-white" role="alert">
                             {errors.firstName}
                           </p>
                         )}
                       </div>
                       <div className="space-y-1">
-                        <Label className="text-xs text-white/70">Middle Name</Label>
+                        <Label htmlFor="middleName" className="text-xs text-white/70">
+                          Middle Name
+                        </Label>
                         <Input
                           className="h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400 focus-visible:ring-[#2563EB]/40"
+                          id="middleName"
+                          maxLength={50}
                           value={formData.middleName}
                           onChange={e => setFormData({ ...formData, middleName: e.target.value })}
                           autoComplete="off"
                         />
                       </div>
                       <div className="space-y-1">
-                        <Label className="text-xs text-white/70">Last Name</Label>
+                        <Label htmlFor="lastName" className="text-xs text-white/70">
+                          Last Name
+                        </Label>
                         <Input
                           className={cn(
                             'h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400 focus-visible:ring-[#2563EB]/40',
                             errors.lastName && 'border-red-500 focus-visible:ring-red-500/30'
                           )}
                           aria-invalid={!!errors.lastName}
+                          id="lastName"
+                          maxLength={50}
                           value={formData.lastName}
                           onChange={e => {
                             setFormData({ ...formData, lastName: e.target.value })
@@ -800,7 +868,7 @@ export default function TutorRegistrationPage() {
                           autoComplete="off"
                         />
                         {errors.lastName && (
-                          <p className="text-xs text-red-400" role="alert">
+                          <p className="text-xs font-semibold text-white" role="alert">
                             {errors.lastName}
                           </p>
                         )}
@@ -809,7 +877,9 @@ export default function TutorRegistrationPage() {
 
                     {/* Email row */}
                     <div className="space-y-1">
-                      <Label className="text-xs text-white/70">Email</Label>
+                      <Label htmlFor="email" className="text-xs text-white/70">
+                        Email
+                      </Label>
                       <Input
                         className={cn(
                           'h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400 focus-visible:ring-[#2563EB]/40',
@@ -819,6 +889,7 @@ export default function TutorRegistrationPage() {
                         type="email"
                         name="tutor_registration_email"
                         autoComplete="off"
+                        id="email"
                         value={formData.email}
                         onChange={e => {
                           setFormData({ ...formData, email: e.target.value })
@@ -826,7 +897,7 @@ export default function TutorRegistrationPage() {
                         }}
                       />
                       {errors.email && (
-                        <p className="text-xs text-red-400" role="alert">
+                        <p className="text-xs font-semibold text-white" role="alert">
                           {errors.email}
                         </p>
                       )}
@@ -835,7 +906,9 @@ export default function TutorRegistrationPage() {
                     {/* Password row */}
                     <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                       <div className="space-y-1">
-                        <Label className="text-xs text-white/70">Password</Label>
+                        <Label htmlFor="password" className="text-xs text-white/70">
+                          Password
+                        </Label>
                         <div className="relative">
                           <Input
                             className={cn(
@@ -846,6 +919,7 @@ export default function TutorRegistrationPage() {
                             type={showPassword ? 'text' : 'password'}
                             name="tutor_registration_password"
                             autoComplete="new-password"
+                            id="password"
                             value={formData.password}
                             onChange={e => {
                               setFormData({ ...formData, password: e.target.value })
@@ -866,14 +940,21 @@ export default function TutorRegistrationPage() {
                             )}
                           </button>
                         </div>
-                        {errors.password && (
-                          <p className="text-xs text-red-400" role="alert">
+                        {errors.password ? (
+                          <p className="text-xs font-semibold text-white" role="alert">
                             {errors.password}
+                          </p>
+                        ) : (
+                          <p className="text-xs text-white/70">
+                            At least 8 characters, with an uppercase letter, a lowercase letter and
+                            a number.
                           </p>
                         )}
                       </div>
                       <div className="space-y-1">
-                        <Label className="text-xs text-white/70">Confirm Password</Label>
+                        <Label htmlFor="confirmPassword" className="text-xs text-white/70">
+                          Confirm Password
+                        </Label>
                         <div className="relative">
                           <Input
                             className={cn(
@@ -885,6 +966,7 @@ export default function TutorRegistrationPage() {
                             type={showConfirmPassword ? 'text' : 'password'}
                             name="tutor_registration_confirm_password"
                             autoComplete="new-password"
+                            id="confirmPassword"
                             value={formData.confirmPassword}
                             onChange={e => {
                               setFormData({ ...formData, confirmPassword: e.target.value })
@@ -905,7 +987,7 @@ export default function TutorRegistrationPage() {
                             )}
                           </button>
                         </div>
-                        <p className="min-h-[18px] text-xs text-red-400">
+                        <p className="min-h-[18px] text-xs font-semibold text-white">
                           {errors.confirmPassword ||
                             (passwordMismatch ? 'Passwords do not match.' : '\u00A0')}
                         </p>
@@ -923,12 +1005,7 @@ export default function TutorRegistrationPage() {
                             onValueChange={v => {
                               setRegion(v)
                               setCountryCode('')
-                              // Country (and the nationality derived from it) resets with the region.
-                              setFormData(prev => ({
-                                ...prev,
-                                nationality: '',
-                                countryOfResidence: '',
-                              }))
+                              setFormData(prev => ({ ...prev, countryOfResidence: '' }))
                               clearError('region')
                             }}
                           >
@@ -954,7 +1031,7 @@ export default function TutorRegistrationPage() {
                             </SelectContent>
                           </Select>
                           {errors.region && (
-                            <p className="mt-1 text-xs text-red-400" role="alert">
+                            <p className="mt-1 text-xs font-semibold text-white" role="alert">
                               {errors.region}
                             </p>
                           )}
@@ -967,14 +1044,13 @@ export default function TutorRegistrationPage() {
                             onValueChange={v => {
                               setCountryCode(v)
                               clearError('countryCode')
-                              // Derive nationality/residence from the chosen country — the schema
-                              // requires nationality and there is no separate input for it.
                               const countryName =
                                 availableCountries.find(c => c.code === v)?.name ?? ''
                               setFormData(prev => ({
                                 ...prev,
-                                nationality: countryName,
                                 countryOfResidence: countryName,
+                                // A starting point; it stays editable for foreign numbers.
+                                phoneCountryCode: getCallingCode(v),
                               }))
                             }}
                             disabled={!region}
@@ -1008,7 +1084,7 @@ export default function TutorRegistrationPage() {
                             </SelectContent>
                           </Select>
                           {errors.countryCode && (
-                            <p className="mt-1 text-xs text-red-400" role="alert">
+                            <p className="mt-1 text-xs font-semibold text-white" role="alert">
                               {errors.countryCode}
                             </p>
                           )}
@@ -1041,12 +1117,15 @@ export default function TutorRegistrationPage() {
             {step === 2 && (
               <>
                 <div className="space-y-1">
-                  <Label className="text-xs text-white/70">Solocorn Username</Label>
+                  <Label htmlFor="username" className="text-xs text-white/70">
+                    Solocorn Username
+                  </Label>
                   <div className="flex items-center gap-2">
                     <div className="flex h-8 w-full items-center gap-2 rounded-md border border-white/10 bg-white px-3">
                       <span className="text-sm text-gray-500">@</span>
                       <Input
                         className="h-8 border-0 bg-transparent p-0 text-sm text-[#1F2933] placeholder:text-gray-400 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
+                        id="username"
                         value={formData.username}
                         onChange={e => {
                           setFormData({
@@ -1054,6 +1133,7 @@ export default function TutorRegistrationPage() {
                             username: normalizeUsernameInput(e.target.value),
                           })
                           setUsernameTouched(true)
+                          latestUsernameCheck.current++
                           setUsernameStatus({ status: 'idle' })
                         }}
                         placeholder="your_username"
@@ -1067,35 +1147,184 @@ export default function TutorRegistrationPage() {
                         <p className="text-xs text-white/50">Checking availability...</p>
                       )}
                       {usernameStatus.status === 'available' && (
-                        <p className="text-xs text-green-400">{usernameStatus.message}</p>
+                        <p className="text-xs font-semibold text-white">{usernameStatus.message}</p>
                       )}
                       {usernameStatus.status === 'taken' && (
-                        <div className="text-xs text-red-400">
+                        <div className="text-xs font-semibold text-white">
                           <p>{usernameStatus.message}</p>
                           {usernameStatus.suggestion && (
-                            <button
-                              className="text-blue-400 underline"
-                              type="button"
-                              onClick={applySuggestion}
-                            >
+                            <button className="underline" type="button" onClick={applySuggestion}>
                               Use {usernameStatus.suggestion}
                             </button>
                           )}
                         </div>
                       )}
                       {usernameStatus.status === 'invalid' && (
-                        <p className="text-xs text-red-400">{usernameStatus.message}</p>
+                        <p className="text-xs font-semibold text-white">{usernameStatus.message}</p>
                       )}
-                      {usernameStatus.status === 'idle' && <p className="text-xs">\u00A0</p>}
+                      {usernameStatus.status === 'idle' && <p className="text-xs">{'\u00A0'}</p>}
                     </div>
                     <p className="text-xs text-white/50">
-                      3-15 characters. Letters, numbers, underscores only.
+                      3-30 characters. Letters, numbers, underscores only.
                     </p>
                   </div>
                 </div>
 
+                <div className="space-y-1">
+                  <Label htmlFor="phoneNumber" className="text-xs text-white/70">
+                    Phone Number
+                  </Label>
+                  <div className="grid grid-cols-[5rem_1fr] gap-2">
+                    <Input
+                      aria-label="Country code"
+                      className={fieldClass}
+                      aria-invalid={!!errors.phone}
+                      value={formData.phoneCountryCode}
+                      onChange={e => {
+                        setFormData({ ...formData, phoneCountryCode: e.target.value })
+                        clearError('phone')
+                      }}
+                      placeholder="+44"
+                      maxLength={5}
+                      autoComplete="tel-country-code"
+                    />
+                    <Input
+                      id="phoneNumber"
+                      type="tel"
+                      className={fieldClass}
+                      aria-invalid={!!errors.phone}
+                      value={formData.phoneNumber}
+                      onChange={e => {
+                        setFormData({ ...formData, phoneNumber: e.target.value })
+                        clearError('phone')
+                      }}
+                      maxLength={25}
+                      autoComplete="tel-national"
+                    />
+                  </div>
+                  {errors.phone && (
+                    <p className="text-xs font-semibold text-white" role="alert">
+                      {errors.phone}
+                    </p>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                  <div className="space-y-1">
+                    <Label className="text-xs text-white/70">Highest Education</Label>
+                    <Select
+                      value={formData.educationLevel}
+                      onValueChange={value => {
+                        setFormData(prev => ({ ...prev, educationLevel: value }))
+                        clearError('educationLevel')
+                      }}
+                    >
+                      <SelectTrigger
+                        aria-label="Highest Education"
+                        aria-invalid={!!errors.educationLevel}
+                        className={selectTriggerClass}
+                      >
+                        <SelectValue placeholder="Select..." />
+                      </SelectTrigger>
+                      <SelectContent className="w-[var(--radix-select-trigger-width)] rounded-md border border-white/10 p-1.5 shadow-lg">
+                        {TUTOR_EDUCATION_LEVELS.map(level => (
+                          <SelectItem
+                            key={level}
+                            value={level}
+                            className="rounded-md text-[13px] text-white/[0.94] hover:bg-white/15"
+                          >
+                            {level}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    {errors.educationLevel ? (
+                      <p className="text-xs font-semibold text-white" role="alert">
+                        {errors.educationLevel}
+                      </p>
+                    ) : (
+                      <p className="text-xs text-white/70">Shown on your public profile.</p>
+                    )}
+                  </div>
+                  <div className="space-y-1">
+                    <Label className="text-xs text-white/70">Tutoring Experience</Label>
+                    <Select
+                      value={formData.tutoringExperienceRange}
+                      onValueChange={value => {
+                        setFormData(prev => ({ ...prev, tutoringExperienceRange: value }))
+                        clearError('tutoringExperienceRange')
+                      }}
+                    >
+                      <SelectTrigger
+                        aria-label="Tutoring Experience"
+                        aria-invalid={!!errors.tutoringExperienceRange}
+                        className={selectTriggerClass}
+                      >
+                        <SelectValue placeholder="Select..." />
+                      </SelectTrigger>
+                      <SelectContent className="w-[var(--radix-select-trigger-width)] rounded-md border border-white/10 p-1.5 shadow-lg">
+                        {TUTOR_EXPERIENCE_RANGES.map(range => (
+                          <SelectItem
+                            key={range}
+                            value={range}
+                            className="rounded-md text-[13px] text-white/[0.94] hover:bg-white/15"
+                          >
+                            {range} years
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    {errors.tutoringExperienceRange && (
+                      <p className="text-xs font-semibold text-white" role="alert">
+                        {errors.tutoringExperienceRange}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
                 <div className="space-y-2">
-                  <Label className="text-xs text-white/70">Social Media Accounts</Label>
+                  <div className="flex items-center space-x-3">
+                    <Checkbox
+                      id="hasTeachingCertificate"
+                      checked={formData.hasTeachingCertificate}
+                      onCheckedChange={checked => {
+                        setFormData(prev => ({ ...prev, hasTeachingCertificate: checked === true }))
+                        clearError('certificateName')
+                      }}
+                      className="border-white/40 data-[state=checked]:border-[#F17623] data-[state=checked]:bg-[#F17623] data-[state=checked]:text-white"
+                    />
+                    <Label htmlFor="hasTeachingCertificate" className="text-sm text-white/80">
+                      I have a teaching certificate
+                    </Label>
+                  </div>
+                  {formData.hasTeachingCertificate && (
+                    <div className="space-y-1">
+                      <Label htmlFor="certificateName" className="text-xs text-white/70">
+                        Certificate Name (shown on your public profile)
+                      </Label>
+                      <Input
+                        id="certificateName"
+                        className={fieldClass}
+                        aria-invalid={!!errors.certificateName}
+                        value={formData.certificateName}
+                        onChange={e => {
+                          setFormData({ ...formData, certificateName: e.target.value })
+                          clearError('certificateName')
+                        }}
+                        maxLength={200}
+                        autoComplete="off"
+                      />
+                      {errors.certificateName && (
+                        <p className="text-xs font-semibold text-white" role="alert">
+                          {errors.certificateName}
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                <div className="space-y-2">
+                  <Label className="text-xs text-white/70">Social Media Accounts (optional)</Label>
                   <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
                     <Input
                       className="h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400 focus-visible:ring-[#2563EB]/40"
@@ -1107,6 +1336,8 @@ export default function TutorRegistrationPage() {
                         })
                       }
                       placeholder="Instagram"
+                      aria-label="Instagram"
+                      maxLength={100}
                       autoComplete="off"
                     />
                     <Input
@@ -1119,6 +1350,8 @@ export default function TutorRegistrationPage() {
                         })
                       }
                       placeholder="TikTok"
+                      aria-label="TikTok"
+                      maxLength={100}
                       autoComplete="off"
                     />
                     <Input
@@ -1131,6 +1364,8 @@ export default function TutorRegistrationPage() {
                         })
                       }
                       placeholder="YouTube"
+                      aria-label="YouTube"
+                      maxLength={100}
                       autoComplete="off"
                     />
                     <Input
@@ -1143,6 +1378,8 @@ export default function TutorRegistrationPage() {
                         })
                       }
                       placeholder="Facebook"
+                      aria-label="Facebook"
+                      maxLength={100}
                       autoComplete="off"
                     />
                   </div>
@@ -1180,10 +1417,26 @@ export default function TutorRegistrationPage() {
                     <p className="text-sm text-[#1F2933]/80">
                       <span className="text-[#1F2933]/50">Username:</span> {formData.username}
                     </p>
-                    {formData.nationality && (
+                    <p className="text-sm text-[#1F2933]/80">
+                      <span className="text-[#1F2933]/50">Country:</span>{' '}
+                      {formData.countryOfResidence}
+                    </p>
+                    <p className="text-sm text-[#1F2933]/80">
+                      <span className="text-[#1F2933]/50">Phone:</span> {formData.phoneCountryCode}{' '}
+                      {formData.phoneNumber}
+                    </p>
+                    <p className="text-sm text-[#1F2933]/80">
+                      <span className="text-[#1F2933]/50">Education:</span>{' '}
+                      {formData.educationLevel}
+                    </p>
+                    <p className="text-sm text-[#1F2933]/80">
+                      <span className="text-[#1F2933]/50">Experience:</span>{' '}
+                      {formData.tutoringExperienceRange} years
+                    </p>
+                    {formData.hasTeachingCertificate && (
                       <p className="text-sm text-[#1F2933]/80">
-                        <span className="text-[#1F2933]/50">Nationality:</span>{' '}
-                        {formData.nationality}
+                        <span className="text-[#1F2933]/50">Certificate:</span>{' '}
+                        {formData.certificateName}
                       </p>
                     )}
                   </div>

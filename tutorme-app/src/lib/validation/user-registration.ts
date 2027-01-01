@@ -47,7 +47,23 @@ export const studentProfileDataSchema = z.object({
 // Tutor Registration Schemas
 // ============================================
 
-const phoneRegex = /^\+?[\d\s\-\(\)]{10,}$/
+export const TUTOR_EDUCATION_LEVELS = ['High School Diploma', 'Bachelor', 'Masters', 'PhD'] as const
+export const TUTOR_EXPERIENCE_RANGES = ['0-2', '3-5', '6-10', '10+'] as const
+
+export const phoneCountryCodeSchema = z
+  .string()
+  .trim()
+  .regex(/^\+\d{1,4}$/, 'Enter a country code such as +44')
+
+/** National part of a phone number. Some countries use only 8 digits. */
+export const nationalPhoneNumberSchema = z
+  .string()
+  .trim()
+  .regex(/^[\d\s\-()]+$/, 'Enter a valid phone number')
+  .refine(value => {
+    const digits = value.replace(/\D/g, '')
+    return digits.length >= 6 && digits.length <= 14 && /[1-9]/.test(digits)
+  }, 'Enter a valid phone number')
 
 // Helper to preprocess null values for optional fields
 const nullToUndefined = <T extends z.ZodTypeAny>(schema: T) =>
@@ -67,13 +83,13 @@ export const tutorAdditionalDataSchema = z
     legalName: nullToUndefined(z.string().max(120).optional()),
     nationality: nullToUndefined(z.string().min(2, 'Nationality is required').max(100).optional()),
     countryOfResidence: nullToUndefined(z.string().max(100).optional().or(z.literal(''))),
-    phoneCountryCode: z.string().min(1, 'Phone country code is required').max(10),
-    phoneNumber: z.string().regex(phoneRegex, 'Valid phone number required'),
-    educationLevel: z.enum(['High School Diploma', 'Bachelor', 'Masters', 'PhD']),
+    phoneCountryCode: phoneCountryCodeSchema,
+    phoneNumber: nationalPhoneNumberSchema,
+    educationLevel: z.enum(TUTOR_EDUCATION_LEVELS),
     hasTeachingCertificate: z.boolean(),
     certificateName: nullToUndefined(z.string().max(200).optional()),
     certificateSubjects: nullToUndefined(z.string().max(500).optional()),
-    tutoringExperienceRange: z.enum(['0-2', '3-5', '6-10', '10+']),
+    tutoringExperienceRange: z.enum(TUTOR_EXPERIENCE_RANGES),
     globalExams: nullToEmptyObject(
       z
         .object({

@@ -5,7 +5,12 @@ import { RegisterUserSchema } from '@/lib/validation/schemas'
 
 export async function POST(request: NextRequest) {
   try {
-    const formData = await request.formData()
+    let formData: FormData
+    try {
+      formData = await request.formData()
+    } catch {
+      throw new ValidationError('Registration must be submitted as form data')
+    }
     const payloadRaw = formData.get('payload')
 
     if (typeof payloadRaw !== 'string') {
@@ -46,7 +51,7 @@ export async function POST(request: NextRequest) {
       pgError?.code
     if (errorCode === '23505') {
       const detail = pgError?.detail || ''
-      if (detail.includes('username')) {
+      if (detail.includes('username') || detail.includes('handle')) {
         return NextResponse.json({ error: 'Username already taken' }, { status: 400 })
       }
       if (detail.includes('userId')) {
