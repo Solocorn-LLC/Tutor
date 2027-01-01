@@ -156,6 +156,16 @@ export default function ParentRegistrationPage() {
       return
     }
 
+    // Blank optional inputs are sent as undefined; an empty string would fail
+    // validation as if the parent had typed an invalid value.
+    const students = formData.students.map(s => ({
+      childEmail: s.childEmail.trim() || undefined,
+      childUniqueId: s.childUniqueId.trim(),
+      name: s.name.trim() || undefined,
+      grade: s.grade || undefined,
+      subjects: s.subjects,
+    }))
+
     const validationPayload = {
       email: formData.email,
       password: formData.password,
@@ -164,7 +174,7 @@ export default function ParentRegistrationPage() {
       relationship: formData.relationship,
       timezone: formData.timezone,
       preferredLanguage: formData.preferredLanguage,
-      students: formData.students,
+      students,
       emergencyContacts: formData.emergencyContacts.filter(
         c => c.name && c.relationship && c.phone
       ),
@@ -197,13 +207,7 @@ export default function ParentRegistrationPage() {
             preferredLanguage: formData.preferredLanguage,
           },
           additionalData: {
-            students: formData.students.map(s => ({
-              childEmail: s.childEmail?.trim() || undefined,
-              childUniqueId: s.childUniqueId?.trim() || undefined,
-              name: s.name,
-              grade: s.grade,
-              subjects: s.subjects,
-            })),
+            students,
             emergencyContacts: formData.emergencyContacts.filter(
               c => c.name && c.relationship && c.phone
             ),
@@ -264,8 +268,8 @@ export default function ParentRegistrationPage() {
         toast.error('Please complete the student details or remove the empty entry')
         return false
       }
-      if (!student.childEmail && !student.childUniqueId) {
-        toast.error('Provide a child email or unique ID for each student')
+      if (!student.childUniqueId.trim()) {
+        toast.error("Enter each child's Student ID")
         return false
       }
       if (student.childEmail) {
@@ -275,8 +279,8 @@ export default function ParentRegistrationPage() {
           return false
         }
       }
-      if (student.childUniqueId && student.childUniqueId.trim().length < 8) {
-        toast.error('Child unique ID must be at least 8 characters')
+      if (student.childUniqueId.trim().length < 8) {
+        toast.error('Student ID must be at least 8 characters')
         return false
       }
     }
@@ -651,7 +655,7 @@ export default function ParentRegistrationPage() {
 
                       <div className="space-y-1">
                         <Label className="text-xs text-white/70">
-                          Child&apos;s Email (Required - child must register first)
+                          Child&apos;s Email (optional)
                         </Label>
                         <Input
                           className="h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400 focus-visible:ring-emerald-500/40"
@@ -662,13 +666,13 @@ export default function ParentRegistrationPage() {
                           autoComplete="off"
                         />
                         <p className="text-xs text-white/50">
-                          Or use Student ID below if child has one
+                          If entered, it must match the child&apos;s account
                         </p>
                       </div>
 
                       <div className="space-y-1">
                         <Label className="text-xs text-white/70">
-                          Student Unique ID (Alternative to email)
+                          Student ID (required - child must register first)
                         </Label>
                         <Input
                           className="h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400 focus-visible:ring-emerald-500/40"

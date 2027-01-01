@@ -124,6 +124,45 @@ describe('POST /api/auth/register', () => {
     expect(data.error).toContain('Password')
   })
 
+  it('never creates an admin account through public sign-up', async () => {
+    const req = new Request('http://localhost/api/auth/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: 'attacker@example.com',
+        password: 'Password123',
+        name: 'Not An Admin',
+        role: 'ADMIN',
+        tosAccepted: true,
+      }),
+    })
+
+    const res = await POST(req as NextRequest)
+    expect(res.status).toBe(400)
+    expect(mocks.transaction).not.toHaveBeenCalled()
+  })
+
+  it('rejects a parent linking a child by email alone', async () => {
+    const req = new Request('http://localhost/api/auth/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: 'stranger@example.com',
+        password: 'Password123',
+        name: 'Stranger',
+        role: 'PARENT',
+        tosAccepted: true,
+        profileData: {},
+        additionalData: { students: [{ childEmail: 'child@example.com' }] },
+      }),
+    })
+
+    const res = await POST(req as NextRequest)
+    expect(res.status).toBe(400)
+    expect((await res.json()).error).toContain('Student ID is required')
+    expect(mocks.transaction).not.toHaveBeenCalled()
+  })
+
   it('returns 400 when email is already registered', async () => {
     mocks.selectQueue = [[{ id: 'existing-user' }]]
 

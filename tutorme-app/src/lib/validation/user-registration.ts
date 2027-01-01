@@ -107,7 +107,7 @@ export const studentSchema = z.object({
   subjects: z.array(z.string()).optional(),
 })
 
-// Security-enforced student linking for parent registration (requires childEmail or childUniqueId)
+// Security-enforced student linking for parent registration (requires childUniqueId)
 export const parentStudentLinkingSchema = studentLinkingSchema
 
 export const emergencyContactSchema = z.object({

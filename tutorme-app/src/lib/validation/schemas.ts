@@ -27,7 +27,9 @@ const baseRegisterSchema = z.object({
       'Password must contain at least one uppercase letter, one lowercase letter, and one number'
     ),
   name: z.string().min(2, 'Name must be at least 2 characters').max(100),
-  role: z.enum(['STUDENT', 'TUTOR', 'ADMIN', 'PARENT']),
+  // ADMIN is deliberately absent: admin accounts are only created through the
+  // gated /api/auth/register/admin endpoint, never through public sign-up.
+  role: z.enum(['STUDENT', 'TUTOR', 'PARENT']),
   tosAccepted: z.boolean().optional().default(true),
   profileData: z.record(z.string(), z.unknown()).optional(),
   additionalData: z.record(z.string(), z.unknown()).optional(),

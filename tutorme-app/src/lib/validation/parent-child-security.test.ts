@@ -3,10 +3,18 @@ import { studentLinkingSchema, parentRegistrationSecuritySchema } from './parent
 
 describe('parent-child-security', () => {
   describe('studentLinkingSchema', () => {
-    it('accepts childEmail only', () => {
+    it('rejects childEmail only: an email is not proof of a relationship', () => {
       const result = studentLinkingSchema.safeParse({
         childEmail: 'child@example.com',
         name: 'Child',
+      })
+      expect(result.success).toBe(false)
+    })
+
+    it('accepts childUniqueId together with childEmail', () => {
+      const result = studentLinkingSchema.safeParse({
+        childEmail: 'child@example.com',
+        childUniqueId: 'STU-12345678',
       })
       expect(result.success).toBe(true)
     })
@@ -26,7 +34,7 @@ describe('parent-child-security', () => {
       })
       expect(result.success).toBe(false)
       if (!result.success) {
-        expect(result.error.issues[0].message).toContain('child email or unique ID')
+        expect(result.error.issues[0].message).toContain('Student ID is required')
       }
     })
 
@@ -41,7 +49,7 @@ describe('parent-child-security', () => {
   describe('parentRegistrationSecuritySchema', () => {
     it('accepts valid parent registration with children', () => {
       const result = parentRegistrationSecuritySchema.safeParse({
-        children: [{ childEmail: 'child@example.com' }],
+        children: [{ childUniqueId: 'STU-12345678' }],
         parentEmail: 'parent@example.com',
         tosAccepted: true,
       })
@@ -59,7 +67,7 @@ describe('parent-child-security', () => {
 
     it('rejects when tosAccepted is false', () => {
       const result = parentRegistrationSecuritySchema.safeParse({
-        children: [{ childEmail: 'child@example.com' }],
+        children: [{ childUniqueId: 'STU-12345678' }],
         parentEmail: 'parent@example.com',
         tosAccepted: false,
       })
