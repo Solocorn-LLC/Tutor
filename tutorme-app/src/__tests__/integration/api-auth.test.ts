@@ -34,6 +34,13 @@ describe('API Auth integration', () => {
         email: testEmail,
         password: testPassword,
         role: 'STUDENT',
+        tosAccepted: true,
+        profileData: {
+          isSixteen: true,
+          country: 'France',
+          timezone: 'Europe/Paris',
+          preferredLanguage: 'fr',
+        },
       }),
       headers: { 'Content-Type': 'application/json' },
     })
@@ -67,6 +74,9 @@ describe('API Auth integration', () => {
     expect(user?.email).toBe(testEmail)
     expect(profile).toBeDefined()
     expect(profile?.name).toBe(testName)
+    expect(profile?.countryOfResidence).toBe('France')
+    expect(profile?.timezone).toBe('Europe/Paris')
+    expect(profile?.preferredLanguages).toEqual(['fr'])
   })
 
   it('returns 400 when registering same email again', async () => {
@@ -77,6 +87,13 @@ describe('API Auth integration', () => {
         email: testEmail,
         password: testPassword,
         role: 'STUDENT',
+        tosAccepted: true,
+        profileData: {
+          isSixteen: true,
+          country: 'France',
+          timezone: 'Europe/Paris',
+          preferredLanguage: 'fr',
+        },
       }),
       headers: { 'Content-Type': 'application/json' },
     })

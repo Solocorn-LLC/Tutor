@@ -7,7 +7,10 @@ import { z } from 'zod'
 import { NextRequest } from 'next/server'
 import { ValidationError } from '@/lib/api/middleware'
 import {
+  accountEmailSchema,
+  accountPasswordSchema,
   parentAdditionalDataSchema,
+  studentProfileDataSchema,
   tutorAdditionalDataSchema,
   tutorProfileDataSchema,
 } from '@/lib/validation/user-registration'
@@ -17,25 +20,41 @@ import {
 // ============================================
 
 const baseRegisterSchema = z.object({
-  email: z.string().email('Invalid email address'),
-  password: z
-    .string()
-    .min(8, 'Password must be at least 8 characters')
-    .max(128, 'Password too long')
-    .regex(
-      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/,
-      'Password must contain at least one uppercase letter, one lowercase letter, and one number'
-    ),
+  email: accountEmailSchema,
+  password: accountPasswordSchema,
   name: z.string().min(2, 'Name must be at least 2 characters').max(100),
   // ADMIN is deliberately absent: admin accounts are only created through the
   // gated /api/auth/register/admin endpoint, never through public sign-up.
   role: z.enum(['STUDENT', 'TUTOR', 'PARENT']),
-  tosAccepted: z.boolean().optional().default(true),
+  // No default: leaving this out must never count as accepting the Terms.
+  tosAccepted: z.boolean().optional(),
   profileData: z.record(z.string(), z.unknown()).optional(),
   additionalData: z.record(z.string(), z.unknown()).optional(),
 })
 
 export const RegisterUserSchema = baseRegisterSchema.superRefine((data, ctx) => {
+  // Students must confirm they are 16+ and accept the Terms. Enforced here because
+  // the form's own checks can be skipped by calling the API directly.
+  if (data.role === 'STUDENT') {
+    if (data.tosAccepted !== true) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'You must accept the Terms of Service',
+        path: ['tosAccepted'],
+      })
+    }
+    const result = studentProfileDataSchema.safeParse(data.profileData ?? {})
+    if (!result.success) {
+      result.error.issues.forEach(issue => {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: issue.message,
+          path: issue.path,
+        })
+      })
+    }
+  }
+
   // Validate tutor-specific fields for TUTOR role
   if (data.role === 'TUTOR') {
     if (data.tosAccepted !== true) {

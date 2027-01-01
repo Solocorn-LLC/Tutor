@@ -8,6 +8,42 @@ import { studentLinkingSchema } from './parent-child-security'
 import { HANDLE_REGEX, isReservedHandle, normalizeHandle } from '@/lib/mentions/handles'
 
 // ============================================
+// Shared and Student Registration Schemas
+// ============================================
+
+/** Account rules shared by the server and the sign-up forms, so both reject the same input. */
+export const accountEmailSchema = z.string().email('Invalid email address')
+
+export const accountPasswordSchema = z
+  .string()
+  .min(8, 'Password must be at least 8 characters')
+  .max(128, 'Password too long')
+  .regex(
+    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/,
+    'Password must contain at least one uppercase letter, one lowercase letter, and one number'
+  )
+
+function isValidTimezone(value: string): boolean {
+  try {
+    new Intl.DateTimeFormat('en', { timeZone: value })
+    return true
+  } catch {
+    return false
+  }
+}
+
+export const studentProfileDataSchema = z.object({
+  isSixteen: z.literal(true, { message: 'You must be 16 or older to register' }),
+  country: z.string().trim().max(100).optional(),
+  // An unrecognised timezone falls back to UTC instead of blocking the sign-up.
+  timezone: z.string().refine(isValidTimezone).catch('UTC'),
+  preferredLanguage: z
+    .string()
+    .regex(/^[a-z]{2,3}(-[A-Z]{2})?$/, 'Invalid language')
+    .optional(),
+})
+
+// ============================================
 // Tutor Registration Schemas
 // ============================================
 

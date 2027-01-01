@@ -18,12 +18,14 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { toast } from 'sonner'
 import { Eye, EyeOff, Check } from 'lucide-react'
 import { REGIONS } from '@/lib/data/tutor-categories'
+import { getLanguageCode } from '@/lib/data/language-codes'
+import { accountEmailSchema, accountPasswordSchema } from '@/lib/validation/user-registration'
 import { BackButton } from '@/components/navigation'
 import { cn } from '@/lib/utils'
 
 const STEPS = [
   { number: 1, title: 'Account' },
-  { number: 2, title: 'Security' },
+  { number: 2, title: 'Age' },
   { number: 3, title: 'Profile' },
   { number: 4, title: 'Terms' },
 ]
@@ -103,7 +105,6 @@ export default function StudentRegistrationPage() {
     firstName: '',
     middleName: '',
     lastName: '',
-    age: '',
     region: '',
     countryCode: '',
     // Browser-detected so new accounts get their real timezone instead of the
@@ -113,11 +114,6 @@ export default function StudentRegistrationPage() {
     isSixteen: false,
     tosAccepted: false,
     avatarUrl: '',
-    parentEmail: '',
-    confirmParentEmail: '',
-    parentFirstName: '',
-    parentMiddleName: '',
-    parentLastName: '',
     preferredLanguage: '',
   })
 
@@ -134,10 +130,6 @@ export default function StudentRegistrationPage() {
     return selectedRegion?.countries || []
   }, [region])
 
-  const selectedRegionName = useMemo(
-    () => REGIONS.find(r => r.id === region)?.name || 'Global',
-    [region]
-  )
   const selectedCountryName = useMemo(
     () => availableCountries.find(c => c.code === countryCode)?.name || '',
     [availableCountries, countryCode]
@@ -153,8 +145,14 @@ export default function StudentRegistrationPage() {
     if (step === 1) {
       if (!formData.firstName.trim()) next.firstName = 'Please enter your first name'
       if (!formData.lastName.trim()) next.lastName = 'Please enter your last name'
-      if (!formData.email) next.email = 'Please enter your email address'
+      if (!formData.email.trim()) next.email = 'Please enter your email address'
+      else if (!accountEmailSchema.safeParse(formData.email.trim()).success)
+        next.email = 'Please enter a valid email address'
       if (!formData.password) next.password = 'Please enter a password'
+      else {
+        const result = accountPasswordSchema.safeParse(formData.password)
+        if (!result.success) next.password = result.error.issues[0].message
+      }
       if (!formData.confirmPassword) next.confirmPassword = 'Please confirm your password'
       if (
         formData.password &&
@@ -198,18 +196,15 @@ export default function StudentRegistrationPage() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          email: formData.email,
+          email: formData.email.trim(),
           password: formData.password,
           name: fullName,
-          tosAccepted: true,
+          tosAccepted: formData.tosAccepted,
           profileData: {
-            age: Number(formData.age),
-            region: selectedRegionName,
             country: selectedCountryName,
+            preferredLanguage: getLanguageCode(formData.preferredLanguage),
             timezone: formData.timezone,
             isSixteen: formData.isSixteen,
-            middleName: formData.middleName,
-            parentEmail: formData.parentEmail,
             ...(formData.avatarUrl ? { avatarUrl: formData.avatarUrl } : {}),
           },
         }),
@@ -219,7 +214,7 @@ export default function StudentRegistrationPage() {
 
       if (response.ok) {
         toast.success('Student account created successfully!')
-        router.push('/login')
+        router.push('/login?registered=1')
       } else {
         toast.error(data.error || 'Failed to create account')
       }
@@ -251,7 +246,9 @@ export default function StudentRegistrationPage() {
         <Card className="overflow-hidden rounded-[20px] border border-white/20 bg-gradient-to-br from-[#F97316] to-[#EA580C] shadow-[0_20px_50px_rgba(0,0,0,0.18),0_8px_20px_rgba(0,0,0,0.12)]">
           <CardContent className="space-y-5 px-5 py-5">
             {step === 1 && (
-              <form autoComplete="off" onSubmit={e => e.preventDefault()}>
+              // method="post" keeps the password out of the URL if the form is submitted
+              // before React has loaded and can intercept it.
+              <form method="post" noValidate autoComplete="off" onSubmit={e => e.preventDefault()}>
                 <div className="space-y-6">
                   <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
                     <div className="space-y-1">
@@ -273,7 +270,7 @@ export default function StudentRegistrationPage() {
                         )}
                       />
                       {errors.firstName && (
-                        <p className="text-xs text-red-400" role="alert">
+                        <p className="text-xs font-semibold text-white" role="alert">
                           {errors.firstName}
                         </p>
                       )}
@@ -309,7 +306,7 @@ export default function StudentRegistrationPage() {
                         )}
                       />
                       {errors.lastName && (
-                        <p className="text-xs text-red-400" role="alert">
+                        <p className="text-xs font-semibold text-white" role="alert">
                           {errors.lastName}
                         </p>
                       )}
@@ -336,7 +333,7 @@ export default function StudentRegistrationPage() {
                       )}
                     />
                     {errors.email && (
-                      <p className="text-xs text-red-400" role="alert">
+                      <p className="text-xs font-semibold text-white" role="alert">
                         {errors.email}
                       </p>
                     )}
@@ -379,9 +376,14 @@ export default function StudentRegistrationPage() {
                           )}
                         </button>
                       </div>
-                      {errors.password && (
-                        <p className="text-xs text-red-400" role="alert">
+                      {errors.password ? (
+                        <p className="text-xs font-semibold text-white" role="alert">
                           {errors.password}
+                        </p>
+                      ) : (
+                        <p className="text-xs text-white/70">
+                          At least 8 characters, with an uppercase letter, a lowercase letter and a
+                          number.
                         </p>
                       )}
                     </div>
@@ -421,7 +423,7 @@ export default function StudentRegistrationPage() {
                           )}
                         </button>
                       </div>
-                      <p className="min-h-[18px] text-xs text-red-400">
+                      <p className="min-h-[18px] text-xs font-semibold text-white">
                         {errors.confirmPassword ||
                           (passwordMismatch ? 'Passwords do not match.' : '\u00A0')}
                       </p>
@@ -436,7 +438,12 @@ export default function StudentRegistrationPage() {
                         <Select
                           value={formData.region}
                           onValueChange={v => {
-                            setFormData(prev => ({ ...prev, region: v, countryCode: '' }))
+                            setFormData(prev => ({
+                              ...prev,
+                              region: v,
+                              countryCode: '',
+                              preferredLanguage: '',
+                            }))
                             clearError('region')
                           }}
                         >
@@ -462,7 +469,7 @@ export default function StudentRegistrationPage() {
                           </SelectContent>
                         </Select>
                         {errors.region && (
-                          <p className="mt-1 text-xs text-red-400" role="alert">
+                          <p className="mt-1 text-xs font-semibold text-white" role="alert">
                             {errors.region}
                           </p>
                         )}
@@ -473,7 +480,11 @@ export default function StudentRegistrationPage() {
                         <Select
                           value={formData.countryCode}
                           onValueChange={v => {
-                            setFormData(prev => ({ ...prev, countryCode: v }))
+                            setFormData(prev => ({
+                              ...prev,
+                              countryCode: v,
+                              preferredLanguage: '',
+                            }))
                             clearError('countryCode')
                           }}
                           disabled={!formData.region}
@@ -507,7 +518,7 @@ export default function StudentRegistrationPage() {
                           </SelectContent>
                         </Select>
                         {errors.countryCode && (
-                          <p className="mt-1 text-xs text-red-400" role="alert">
+                          <p className="mt-1 text-xs font-semibold text-white" role="alert">
                             {errors.countryCode}
                           </p>
                         )}
@@ -551,78 +562,16 @@ export default function StudentRegistrationPage() {
                       I am 16 years of age or older
                     </Label>
                     {errors.isSixteen && (
-                      <p className="text-xs text-red-400" role="alert">
+                      <p className="text-xs font-semibold text-white" role="alert">
                         {errors.isSixteen}
                       </p>
                     )}
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-                  <div className="space-y-1">
-                    <Label htmlFor="parentFirstName" className="text-xs text-white/70">
-                      Parent/Guardian First Name
-                    </Label>
-                    <Input
-                      id="parentFirstName"
-                      autoComplete="given-name"
-                      value={formData.parentFirstName || ''}
-                      onChange={e => setFormData({ ...formData, parentFirstName: e.target.value })}
-                      className={inputClassName}
-                    />
-                  </div>
-                  <div className="space-y-1">
-                    <Label htmlFor="parentMiddleName" className="text-xs text-white/70">
-                      Middle Name
-                    </Label>
-                    <Input
-                      id="parentMiddleName"
-                      autoComplete="additional-name"
-                      value={formData.parentMiddleName || ''}
-                      onChange={e => setFormData({ ...formData, parentMiddleName: e.target.value })}
-                      className={inputClassName}
-                    />
-                  </div>
-                  <div className="space-y-1">
-                    <Label htmlFor="parentLastName" className="text-xs text-white/70">
-                      Last Name
-                    </Label>
-                    <Input
-                      id="parentLastName"
-                      autoComplete="family-name"
-                      value={formData.parentLastName || ''}
-                      onChange={e => setFormData({ ...formData, parentLastName: e.target.value })}
-                      className={inputClassName}
-                    />
-                  </div>
-                </div>
-                <div className="space-y-1">
-                  <Label htmlFor="parentEmail" className="text-xs text-white/70">
-                    Parent or Guardian Email
-                  </Label>
-                  <Input
-                    id="parentEmail"
-                    type="email"
-                    autoComplete="off"
-                    value={formData.parentEmail}
-                    onChange={e => setFormData({ ...formData, parentEmail: e.target.value })}
-                    className={inputClassName}
-                  />
-                </div>
-
-                <div className="space-y-1">
-                  <Label htmlFor="confirmParentEmail" className="text-xs text-white/70">
-                    Confirm Email
-                  </Label>
-                  <Input
-                    id="confirmParentEmail"
-                    type="email"
-                    autoComplete="off"
-                    value={formData.confirmParentEmail}
-                    onChange={e => setFormData({ ...formData, confirmParentEmail: e.target.value })}
-                    className={inputClassName}
-                  />
-                </div>
+                <p className="text-center text-xs text-white/70">
+                  Solocorn student accounts are for students aged 16 or older.
+                </p>
 
                 <div className="flex gap-3">
                   <Button className={secondaryBtnClass} onClick={goBack} disabled={isLoading}>
@@ -797,7 +746,7 @@ export default function StudentRegistrationPage() {
                       is accurate.
                     </Label>
                     {errors.tosAccepted && (
-                      <p className="text-xs text-red-400" role="alert">
+                      <p className="text-xs font-semibold text-white" role="alert">
                         {errors.tosAccepted}
                       </p>
                     )}
