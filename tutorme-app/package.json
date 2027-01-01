@@ -50,6 +50,7 @@
     "backfill:group-course": "tsx scripts/backfill-group-session-course.ts",
     "backfill:published-course-categories": "tsx scripts/backfill-published-course-categories.ts",
     "audit:orphaned-courses": "tsx scripts/audit-orphaned-courses.ts",
+    "audit:placeholder-tutors": "tsx scripts/audit-placeholder-tutors.ts",
     "cleanup:orphaned-courses": "tsx scripts/cleanup-orphaned-courses.ts",
     "cleanup:rolling-materialization-sessions": "tsx src/scripts/cleanup-rolling-materialization-sessions.ts",
     "cleanup:rolling-materialization-sessions:apply": "APPLY=1 tsx src/scripts/cleanup-rolling-materialization-sessions.ts",
