@@ -372,7 +372,9 @@ export default function ParentRegistrationPage() {
           <div className="space-y-5 px-5 py-5">
             {step === 1 && (
               <>
-                <form autoComplete="off" onSubmit={e => e.preventDefault()}>
+                {/* method="post" keeps the password out of the URL if the form is submitted
+                    before React has loaded and can intercept it. */}
+                <form method="post" autoComplete="off" onSubmit={e => e.preventDefault()}>
                   <div className="space-y-5">
                     {/* Name row */}
                     <div className="grid grid-cols-1 gap-3 md:grid-cols-2">

@@ -13,6 +13,7 @@ import {
 } from '@/lib/db/schema'
 import { RegisterUserSchema, type RegisterUserInput } from '@/lib/validation/schemas'
 import {
+  studentProfileDataSchema,
   tutorAdditionalDataSchema,
   tutorProfileDataSchema,
 } from '@/lib/validation/user-registration'
@@ -416,6 +417,9 @@ export async function performRegistration(
 
     const profileData =
       role === 'TUTOR' ? tutorProfileDataSchema.parse(data.profileData) : undefined
+    const studentData =
+      role === 'STUDENT' ? studentProfileDataSchema.parse(data.profileData) : undefined
+    const preferredLanguage = profileData?.preferredLanguage ?? studentData?.preferredLanguage
 
     // Optional preset avatar chosen during registration (gallery). Accept only a
     // "/avatars/<file>" preset path (no traversal / external URLs); anything else
@@ -437,15 +441,15 @@ export async function performRegistration(
       bio: null,
       avatarUrl: presetAvatarUrl,
       dateOfBirth: null,
-      timezone: profileData?.timezone ?? 'Asia/Shanghai',
+      timezone: profileData?.timezone ?? studentData?.timezone ?? 'Asia/Shanghai',
       emailNotifications: true,
       smsNotifications: false,
       studentUniqueId: role === 'STUDENT' ? `STU-${nanoid(12)}` : null,
       subjectsOfInterest: [],
-      preferredLanguages: profileData?.preferredLanguage ? [profileData.preferredLanguage] : [],
+      preferredLanguages: preferredLanguage ? [preferredLanguage] : [],
       learningGoals: [],
       tosAccepted: data.tosAccepted === true,
-      tosAcceptedAt: new Date(),
+      tosAcceptedAt: data.tosAccepted === true ? now : null,
       organizationName: null,
       isOnboarded: role !== 'TUTOR',
       hourlyRate: null,
@@ -456,7 +460,7 @@ export async function performRegistration(
       paymentGatewayPreference: null,
       currency: null,
       nationality: profileData?.nationality ?? null,
-      countryOfResidence: null,
+      countryOfResidence: studentData?.country || null,
       createdAt: now,
       updatedAt: now,
     }

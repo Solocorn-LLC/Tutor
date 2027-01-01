@@ -124,6 +124,34 @@ describe('POST /api/auth/register', () => {
     expect(data.error).toContain('Password')
   })
 
+  it.each([
+    ['the Terms are missing', { profileData: { isSixteen: true } }, 'Terms of Service'],
+    [
+      'the Terms are refused',
+      { tosAccepted: false, profileData: { isSixteen: true } },
+      'Terms of Service',
+    ],
+    ['the 16+ confirmation is missing', { tosAccepted: true }, '16 or older'],
+    ['under 16', { tosAccepted: true, profileData: { isSixteen: false } }, '16 or older'],
+  ])('rejects a student when %s', async (_case, fields, message) => {
+    const req = new Request('http://localhost/api/auth/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: 'student@example.com',
+        password: 'Password123',
+        name: 'Student User',
+        role: 'STUDENT',
+        ...fields,
+      }),
+    })
+
+    const res = await POST(req as NextRequest)
+    expect(res.status).toBe(400)
+    expect((await res.json()).error).toContain(message)
+    expect(mocks.transaction).not.toHaveBeenCalled()
+  })
+
   it('never creates an admin account through public sign-up', async () => {
     const req = new Request('http://localhost/api/auth/register', {
       method: 'POST',
@@ -175,6 +203,7 @@ describe('POST /api/auth/register', () => {
         name: 'Student User',
         role: 'STUDENT',
         tosAccepted: true,
+        profileData: { isSixteen: true },
       }),
     })
 
@@ -195,6 +224,7 @@ describe('POST /api/auth/register', () => {
         name: 'Student User',
         role: 'STUDENT',
         tosAccepted: true,
+        profileData: { isSixteen: true },
       }),
     })
 
