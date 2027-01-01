@@ -164,7 +164,16 @@ export class AirwallexGateway implements PaymentGateway {
     const { rawBody, timestamp } = parsed
     const policy = `${timestamp}${rawBody}`
     const expected = crypto.createHmac('sha256', secret).update(policy).digest('hex')
-    return crypto.timingSafeEqual(Buffer.from(expected, 'hex'), Buffer.from(signature, 'hex'))
+    // Malformed (non-hex / wrong-length) signatures must be denied, not crash:
+    // timingSafeEqual throws when buffer lengths differ.
+    if (!/^[a-f0-9]+$/i.test(signature) || expected.length !== signature.length) {
+      return false
+    }
+    try {
+      return crypto.timingSafeEqual(Buffer.from(expected, 'hex'), Buffer.from(signature, 'hex'))
+    } catch {
+      return false
+    }
   }
 
   async processWebhook(payload: unknown): Promise<WebhookResult> {

@@ -204,7 +204,7 @@ jobs:
   # — promote it to required once it has a stable green history.
   e2e-insights:
     name: E2E insights (advisory)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Playwright 1.58 does not support the 26.04 image
     continue-on-error: true
     services:
       postgres:

@@ -54,6 +54,7 @@ export function useDirectMessageSocket(
 ) {
   const socketRef = useRef<Socket | null>(null)
   const callbacksRef = useRef(callbacks)
+  const activeConversationRef = useRef(activeConversationId)
   const joinedRef = useRef<string | null>(null)
   const typingTimeoutRef = useRef<NodeJS.Timeout | null>(null)
   const [isConnected, setIsConnected] = useState(false)
@@ -62,6 +63,11 @@ export function useDirectMessageSocket(
   useEffect(() => {
     callbacksRef.current = callbacks
   }, [callbacks])
+
+  // Keep the active conversation fresh for the connect handler below.
+  useEffect(() => {
+    activeConversationRef.current = activeConversationId
+  }, [activeConversationId])
 
   useEffect(() => {
     let cancelled = false
@@ -90,10 +96,12 @@ export function useDirectMessageSocket(
 
       socket.on('connect', () => {
         setIsConnected(true)
-        // Re-join the active conversation after reconnect.
-        if (activeConversationId) {
-          socket.emit('dm:join', { conversationId: activeConversationId })
-          joinedRef.current = activeConversationId
+        // Re-join the active conversation after (re)connect. Read the ref —
+        // the mount-time closure would join a stale conversation.
+        const current = activeConversationRef.current
+        if (current) {
+          socket.emit('dm:join', { conversationId: current })
+          joinedRef.current = current
         }
       })
 

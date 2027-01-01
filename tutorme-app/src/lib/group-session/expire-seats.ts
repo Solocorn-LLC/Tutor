@@ -43,19 +43,30 @@ export async function expireStaleGroupSeats(
 
   if (stale.length === 0) return 0
 
-  await drizzleDb
+  // Cancel — but only seats that are STILL RESERVED and unpaid. The payment
+  // webhook flips a seat to PAID between our SELECT and this UPDATE; the
+  // status/paidAt re-check in the WHERE lets the payment win instead of the
+  // student's paid seat being clobbered back to CANCELLED.
+  const cancelled = await drizzleDb
     .update(groupSessionParticipant)
     .set({ status: 'CANCELLED', updatedAt: new Date() })
     .where(
-      inArray(
-        groupSessionParticipant.participantId,
-        stale.map(s => s.participantId)
+      and(
+        inArray(
+          groupSessionParticipant.participantId,
+          stale.map(s => s.participantId)
+        ),
+        eq(groupSessionParticipant.status, 'RESERVED'),
+        isNull(groupSessionParticipant.paidAt)
       )
     )
+    .returning({ participantId: groupSessionParticipant.participantId })
+  const cancelledIds = new Set(cancelled.map(c => c.participantId))
+  const released = stale.filter(s => cancelledIds.has(s.participantId))
 
   // Re-open any session that was FULL, and let its waitlist know a seat opened.
   const liveSessionByGs = new Map<string, string | null>()
-  for (const gsId of new Set(stale.map(s => s.groupSessionId))) {
+  for (const gsId of new Set(released.map(s => s.groupSessionId))) {
     const [gs] = await drizzleDb
       .select({
         status: groupSession.status,
@@ -78,10 +89,10 @@ export async function expireStaleGroupSeats(
 
   // A released seat drops the student from the reschedule roster — re-evaluate
   // any pending proposal so their unanswered vote can't stall it.
-  for (const seat of stale) {
+  for (const seat of released) {
     const liveSessionId = liveSessionByGs.get(seat.groupSessionId)
     if (liveSessionId) await reconcileProposalsForSession(seat.studentId, liveSessionId)
   }
 
-  return stale.length
+  return released.length
 }

@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
+import { useShallow } from 'zustand/react/shallow'
 
 // ============================================
 // TYPES (matching component types)
@@ -807,44 +808,50 @@ export const useQuickReplies = () => useCommunicationStore(state => state.quickR
 export const useLabels = () => useCommunicationStore(state => state.labels)
 
 // Filtered messages selector (memoized computation)
+// useShallow: the selector returns a fresh array each call — zustand v5 feeds
+// it to useSyncExternalStore, which requires a cached getSnapshot reference.
 export const useFilteredMessages = () =>
-  useCommunicationStore(state => {
-    const { messages, searchQuery, filter } = state
-    return messages.filter(msg => {
-      const matchesSearch =
-        msg.studentName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        msg.subject.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        msg.content.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        msg.labels?.some(l => l.toLowerCase().includes(searchQuery.toLowerCase()))
+  useCommunicationStore(
+    useShallow(state => {
+      const { messages, searchQuery, filter } = state
+      return messages.filter(msg => {
+        const matchesSearch =
+          msg.studentName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          msg.subject.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          msg.content.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          msg.labels?.some(l => l.toLowerCase().includes(searchQuery.toLowerCase()))
 
-      const matchesFilter =
-        filter === 'all' ||
-        (filter === 'unread' && !msg.isRead) ||
-        (filter === 'starred' && msg.isStarred) ||
-        (filter === 'high' && msg.priority === 'high') ||
-        (filter === 'scheduled' && msg.isScheduled)
+        const matchesFilter =
+          filter === 'all' ||
+          (filter === 'unread' && !msg.isRead) ||
+          (filter === 'starred' && msg.isStarred) ||
+          (filter === 'high' && msg.priority === 'high') ||
+          (filter === 'scheduled' && msg.isScheduled)
 
-      return matchesSearch && matchesFilter
+        return matchesSearch && matchesFilter
+      })
     })
-  })
+  )
 
 // Statistics selectors (computed values)
 export const useMessageStats = () =>
-  useCommunicationStore(state => {
-    const { messages } = state
-    return {
-      total: messages.length,
-      unread: messages.filter(m => !m.isRead).length,
-      unreadHighPriority: messages.filter(m => m.priority === 'high' && !m.isRead).length,
-      starred: messages.filter(m => m.isStarred).length,
-      withAttachments: messages.filter(m => m.attachments && m.attachments.length > 0).length,
-      scheduled: messages.filter(m => m.isScheduled).length,
-      responseTime: '2.5 hours', // Mock average response time
-      todayMessages: messages.filter(
-        m => new Date(m.timestamp).toDateString() === new Date().toDateString()
-      ).length,
-    }
-  })
+  useCommunicationStore(
+    useShallow(state => {
+      const { messages } = state
+      return {
+        total: messages.length,
+        unread: messages.filter(m => !m.isRead).length,
+        unreadHighPriority: messages.filter(m => m.priority === 'high' && !m.isRead).length,
+        starred: messages.filter(m => m.isStarred).length,
+        withAttachments: messages.filter(m => m.attachments && m.attachments.length > 0).length,
+        scheduled: messages.filter(m => m.isScheduled).length,
+        responseTime: '2.5 hours', // Mock average response time
+        todayMessages: messages.filter(
+          m => new Date(m.timestamp).toDateString() === new Date().toDateString()
+        ).length,
+      }
+    })
+  )
 
 // UI state selectors
 export const useSearchQuery = () => useCommunicationStore(state => state.searchQuery)
@@ -896,83 +903,87 @@ export const useSelectedLabels = () => useCommunicationStore(state => state.sele
 export const useComposePriority = () => useCommunicationStore(state => state.composePriority)
 
 // Action selectors (grouped for convenience)
+// useShallow: every entry is a stable store function; shallow equality keeps
+// the snapshot reference stable across renders (zustand v5 requirement).
 export const useCommunicationActions = () =>
-  useCommunicationStore(state => ({
-    // Core data
-    setMessages: state.setMessages,
-    addMessage: state.addMessage,
-    updateMessage: state.updateMessage,
-    deleteMessage: state.deleteMessage,
-    setTemplates: state.setTemplates,
-    setQuickReplies: state.setQuickReplies,
+  useCommunicationStore(
+    useShallow(state => ({
+      // Core data
+      setMessages: state.setMessages,
+      addMessage: state.addMessage,
+      updateMessage: state.updateMessage,
+      deleteMessage: state.deleteMessage,
+      setTemplates: state.setTemplates,
+      setQuickReplies: state.setQuickReplies,
 
-    // UI
-    setSearchQuery: state.setSearchQuery,
-    setFilter: state.setFilter,
-    setSelectedMessage: state.setSelectedMessage,
-    toggleMessageSelection: state.toggleMessageSelection,
-    setSelectedMessages: state.setSelectedMessages,
-    setShowMultiSelect: state.setShowMultiSelect,
+      // UI
+      setSearchQuery: state.setSearchQuery,
+      setFilter: state.setFilter,
+      setSelectedMessage: state.setSelectedMessage,
+      toggleMessageSelection: state.toggleMessageSelection,
+      setSelectedMessages: state.setSelectedMessages,
+      setShowMultiSelect: state.setShowMultiSelect,
 
-    // Dialogs
-    setShowCompose: state.setShowCompose,
-    setShowTemplates: state.setShowTemplates,
-    setShowAnnouncement: state.setShowAnnouncement,
-    setShowQuickRepliesManager: state.setShowQuickRepliesManager,
-    setShowAnalytics: state.setShowAnalytics,
-    setShowFilters: state.setShowFilters,
+      // Dialogs
+      setShowCompose: state.setShowCompose,
+      setShowTemplates: state.setShowTemplates,
+      setShowAnnouncement: state.setShowAnnouncement,
+      setShowQuickRepliesManager: state.setShowQuickRepliesManager,
+      setShowAnalytics: state.setShowAnalytics,
+      setShowFilters: state.setShowFilters,
 
-    // Reply
-    setReplyText: state.setReplyText,
-    setShowAIReplies: state.setShowAIReplies,
-    setAiReplies: state.setAiReplies,
-    setIsRecordingVoice: state.setIsRecordingVoice,
-    setVoiceRecordingDuration: state.setVoiceRecordingDuration,
-    incrementVoiceDuration: state.incrementVoiceDuration,
+      // Reply
+      setReplyText: state.setReplyText,
+      setShowAIReplies: state.setShowAIReplies,
+      setAiReplies: state.setAiReplies,
+      setIsRecordingVoice: state.setIsRecordingVoice,
+      setVoiceRecordingDuration: state.setVoiceRecordingDuration,
+      incrementVoiceDuration: state.incrementVoiceDuration,
 
-    // Scheduling
-    setIsScheduling: state.setIsScheduling,
-    setScheduledDate: state.setScheduledDate,
-    setScheduledTime: state.setScheduledTime,
+      // Scheduling
+      setIsScheduling: state.setIsScheduling,
+      setScheduledDate: state.setScheduledDate,
+      setScheduledTime: state.setScheduledTime,
 
-    // Thread
-    setShowThread: state.setShowThread,
-    setThreadMessages: state.setThreadMessages,
+      // Thread
+      setShowThread: state.setShowThread,
+      setThreadMessages: state.setThreadMessages,
 
-    // Real-time
-    addTypingIndicator: state.addTypingIndicator,
-    removeTypingIndicator: state.removeTypingIndicator,
-    clearExpiredTypingIndicators: state.clearExpiredTypingIndicators,
-    setPresenceStatus: state.setPresenceStatus,
-    updatePresenceStatus: state.updatePresenceStatus,
-    setIsWebSocketConnected: state.setIsWebSocketConnected,
+      // Real-time
+      addTypingIndicator: state.addTypingIndicator,
+      removeTypingIndicator: state.removeTypingIndicator,
+      clearExpiredTypingIndicators: state.clearExpiredTypingIndicators,
+      setPresenceStatus: state.setPresenceStatus,
+      updatePresenceStatus: state.updatePresenceStatus,
+      setIsWebSocketConnected: state.setIsWebSocketConnected,
 
-    // Compose form
-    setComposeTo: state.setComposeTo,
-    setComposeSubject: state.setComposeSubject,
-    setComposeMessage: state.setComposeMessage,
-    addComposeAttachment: state.addComposeAttachment,
-    removeComposeAttachment: state.removeComposeAttachment,
-    clearComposeAttachments: state.clearComposeAttachments,
-    toggleSelectedLabel: state.toggleSelectedLabel,
-    setSelectedLabels: state.setSelectedLabels,
-    setComposePriority: state.setComposePriority,
-    resetComposeForm: state.resetComposeForm,
+      // Compose form
+      setComposeTo: state.setComposeTo,
+      setComposeSubject: state.setComposeSubject,
+      setComposeMessage: state.setComposeMessage,
+      addComposeAttachment: state.addComposeAttachment,
+      removeComposeAttachment: state.removeComposeAttachment,
+      clearComposeAttachments: state.clearComposeAttachments,
+      toggleSelectedLabel: state.toggleSelectedLabel,
+      setSelectedLabels: state.setSelectedLabels,
+      setComposePriority: state.setComposePriority,
+      resetComposeForm: state.resetComposeForm,
 
-    // Bulk actions
-    bulkMarkAsRead: state.bulkMarkAsRead,
-    bulkMarkAsUnread: state.bulkMarkAsUnread,
-    bulkToggleStar: state.bulkToggleStar,
-    bulkDelete: state.bulkDelete,
-    bulkArchive: state.bulkArchive,
+      // Bulk actions
+      bulkMarkAsRead: state.bulkMarkAsRead,
+      bulkMarkAsUnread: state.bulkMarkAsUnread,
+      bulkToggleStar: state.bulkToggleStar,
+      bulkDelete: state.bulkDelete,
+      bulkArchive: state.bulkArchive,
 
-    // Message actions
-    toggleMessageStar: state.toggleMessageStar,
-    markMessageAsRead: state.markMessageAsRead,
-    addLabelToMessage: state.addLabelToMessage,
-    removeLabelFromMessage: state.removeLabelFromMessage,
-    translateMessage: state.translateMessage,
+      // Message actions
+      toggleMessageStar: state.toggleMessageStar,
+      markMessageAsRead: state.markMessageAsRead,
+      addLabelToMessage: state.addLabelToMessage,
+      removeLabelFromMessage: state.removeLabelFromMessage,
+      translateMessage: state.translateMessage,
 
-    // Utility
-    reset: state.reset,
-  }))
+      // Utility
+      reset: state.reset,
+    }))
+  )

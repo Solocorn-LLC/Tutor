@@ -261,11 +261,16 @@ export function initFeedbackHandlers(io: SocketIOServer, socket: Socket) {
     (data: { questionId: string; studentId: string; answer: string; taskId?: string }) => {
       if (socket.data.role !== 'student') return
 
+      // Attribute to the authenticated socket, never the client-supplied id —
+      // poll_response above was fixed for exactly this spoofing vector.
+      const studentId = socket.data.userId
+      if (!studentId) return
+
       const question = feedbackQuestions.get(data.questionId)
       if (!question) return
 
       // Store answer
-      question.answers.set(data.studentId, {
+      question.answers.set(studentId, {
         answer: data.answer,
         answeredAt: new Date().toISOString(),
       })
@@ -273,7 +278,7 @@ export function initFeedbackHandlers(io: SocketIOServer, socket: Socket) {
       // Notify tutor
       io.to(`insights:tutor:${question.tutorId}`).emit('question_answer_received', {
         questionId: data.questionId,
-        studentId: data.studentId,
+        studentId,
         answer: data.answer,
         answeredAt: new Date().toISOString(),
       })
@@ -284,9 +289,12 @@ export function initFeedbackHandlers(io: SocketIOServer, socket: Socket) {
   socket.on(
     'feedback_chat_message',
     (data: { studentId: string; message: string; taskId?: string; timestamp: string }) => {
+      if (socket.data.role !== 'student') return
+      const studentId = socket.data.userId
+      if (!studentId || !data.message) return
       // Broadcast to tutor
       io.emit('feedback_chat_received', {
-        studentId: data.studentId,
+        studentId,
         message: data.message,
         taskId: data.taskId,
         timestamp: data.timestamp,
