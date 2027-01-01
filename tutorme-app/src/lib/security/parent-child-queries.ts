@@ -17,61 +17,38 @@ export interface VerifiedStudent {
 }
 
 /**
- * Verify student exists by email or unique ID.
- * Returns the student User if found, null otherwise.
- * Optimized for <200ms response time.
+ * Verify a student by their unique ID. The ID is mandatory: an email alone never identifies a
+ * child, because it is not a secret. When an email is also supplied it must belong to the same
+ * student. Returns null when nothing matches.
  */
 export async function verifyStudentExists(
   input: StudentLinkingInput
 ): Promise<VerifiedStudent | null> {
-  if (input.childEmail) {
-    const normalized = input.childEmail.toLowerCase()
-    const rows = await drizzleDb
-      .select({
-        userId: user.userId,
-        email: user.email,
-        name: profile.name,
-        studentUniqueId: profile.studentUniqueId,
-      })
-      .from(user)
-      .innerJoin(profile, eq(profile.userId, user.userId))
-      .where(and(eq(user.email, normalized), eq(user.role, 'STUDENT')))
-      .limit(1)
-    const row = rows[0]
-    if (row) {
-      return {
-        userId: row.userId,
-        email: row.email,
-        name: row.name ?? null,
-        studentUniqueId: row.studentUniqueId ?? null,
-      }
-    }
-  }
+  const uniqueId = input.childUniqueId?.trim()
+  if (!uniqueId || uniqueId.length < 8) return null
 
-  if (input.childUniqueId && input.childUniqueId.length >= 8) {
-    const rows = await drizzleDb
-      .select({
-        userId: profile.userId,
-        email: user.email,
-        name: profile.name,
-        studentUniqueId: profile.studentUniqueId,
-      })
-      .from(profile)
-      .innerJoin(user, eq(user.userId, profile.userId))
-      .where(and(eq(profile.studentUniqueId, input.childUniqueId), eq(user.role, 'STUDENT')))
-      .limit(1)
-    const row = rows[0]
-    if (row) {
-      return {
-        userId: row.userId,
-        email: row.email,
-        name: row.name ?? null,
-        studentUniqueId: row.studentUniqueId ?? null,
-      }
-    }
-  }
+  const [row] = await drizzleDb
+    .select({
+      userId: profile.userId,
+      email: user.email,
+      name: profile.name,
+      studentUniqueId: profile.studentUniqueId,
+    })
+    .from(profile)
+    .innerJoin(user, eq(user.userId, profile.userId))
+    .where(and(eq(profile.studentUniqueId, uniqueId), eq(user.role, 'STUDENT')))
+    .limit(1)
+  if (!row) return null
 
-  return null
+  const email = input.childEmail?.trim().toLowerCase()
+  if (email && email !== row.email.toLowerCase()) return null
+
+  return {
+    userId: row.userId,
+    email: row.email,
+    name: row.name ?? null,
+    studentUniqueId: row.studentUniqueId ?? null,
+  }
 }
 
 /**
@@ -91,11 +68,10 @@ export async function verifyAllChildren(children: StudentLinkingInput[]): Promis
     if (result) {
       verified.set(index, result)
     } else {
-      const child = children[index]
-      const identifier = child.childEmail || child.childUniqueId || 'provided'
       errors.push({
         index,
-        message: `Child verification failed: No student found with ${identifier}. The child must register first at /register/student.`,
+        message:
+          'No student matches those details. Check the Student ID (and email, if entered). The child must register first and can copy the ID from Settings.',
       })
     }
   })

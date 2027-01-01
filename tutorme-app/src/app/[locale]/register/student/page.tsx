@@ -167,11 +167,12 @@ export default function StudentRegistrationPage() {
       if (!formData.countryCode) next.countryCode = 'Please select your country'
     }
     if (step === 2) {
-      // Preserves the original behaviour (the parent-email checks below it were
-      // unreachable dead code): step 2 requires the 16+ confirmation and the ToS.
       if (!formData.isSixteen) {
         next.isSixteen = 'Please confirm if you are 16 years of age or older'
       }
+    }
+    if (step === 4) {
+      // The Terms checkbox is rendered on step 4, so it can only be required here.
       if (!formData.tosAccepted) {
         next.tosAccepted = 'You must accept the Terms of Service'
       }
@@ -186,8 +187,8 @@ export default function StudentRegistrationPage() {
   }
 
   const handleSubmit = async () => {
-    // validateStep (step 2) already flags the 16+ confirmation and the ToS
-    // inline in red, so no duplicate toasts here.
+    // validateStep flags a missing ToS acceptance inline in red, so no
+    // duplicate toast here.
     if (!validateStep()) return
 
     const fullName = `${formData.firstName} ${formData.lastName}`.trim()
