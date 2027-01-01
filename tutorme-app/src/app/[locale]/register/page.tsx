@@ -168,7 +168,7 @@ function RoleCard({ role, localePrefix }: { role: RoleConfig; localePrefix: stri
             <motion.button
               key="register-button"
               type="button"
-              className={`mt-5 h-10 w-full border-0 text-sm font-semibold text-white ${role.color} shadow-md transition-colors duration-200 hover:bg-white ${role.hoverText}`}
+              className={`mt-5 h-10 w-full rounded-xl border-0 text-sm font-semibold text-white ${role.color} shadow-md transition-colors duration-200 hover:bg-white ${role.hoverText}`}
               whileTap={{ scale: 0.97 }}
               initial={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8, scale: 0.96 }}
