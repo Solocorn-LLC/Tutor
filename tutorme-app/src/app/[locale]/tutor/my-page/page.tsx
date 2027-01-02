@@ -146,8 +146,11 @@ const KakaoTalkBrandIcon = (props: SVGProps<SVGSVGElement>) => (
   </svg>
 )
 
+// Facebook and KakaoTalk fields already show "https://", so drop a pasted one.
+const LINK_PREFIX_RE = /^(@+|https?:\/\/)/i
+
 const charcoalHeaderClass =
-  'flex h-14 items-center gap-3 bg-[linear-gradient(135deg,#1F2933_0%,#374151_35%,#111827_100%)] -mx-6 -mt-6 px-6 rounded-t-[18px] text-white'
+  'flex h-14 items-center gap-3 bg-[linear-gradient(135deg,#1F2933_0%,#374151_35%,#111827_100%)] px-6 rounded-t-[17px] text-white'
 
 // My Courses Section Component
 interface Course {
@@ -514,7 +517,10 @@ function MyCoursesSection() {
 
   return (
     <div ref={coursesScrollRef}>
-      <Card className="border-border relative border bg-white shadow-[0_14px_45px_rgba(0,0,0,0.12)]">
+      <Card
+        padding="none"
+        className="border-border relative rounded-[18px] border bg-white shadow-[0_14px_45px_rgba(0,0,0,0.12)]"
+      >
         <button
           type="button"
           onClick={() => setIsExpanded(prev => !prev)}
@@ -534,7 +540,7 @@ function MyCoursesSection() {
             <ChevronDown className="h-5 w-5 text-white/70" />
           )}
         </button>
-        <CardContent spacing="none" className="space-y-4 px-5 pb-5">
+        <CardContent spacing="none" className="space-y-4 px-6 pb-5">
           {/* Tabs */}
           <div className="border-border flex gap-2 border-b bg-white">
             {(['active', 'enrolling', 'catalogued', 'demoClasses'] as const).map(tab => (
@@ -1299,14 +1305,18 @@ export default function TutorMyPage() {
         </div>
 
         <div ref={profileScrollRef}>
-          <Card className="border-border border bg-white shadow-[0_14px_45px_rgba(0,0,0,0.12)]">
+          <Card
+            padding="none"
+            className="border-border rounded-[18px] border bg-white shadow-[0_14px_45px_rgba(0,0,0,0.12)]"
+          >
             <button
               type="button"
               onClick={() => setProfileSettingsOpen(prev => !prev)}
               aria-expanded={profileSettingsOpen}
               className={cn(
                 charcoalHeaderClass,
-                'panel-header-hover w-full cursor-pointer select-none justify-between text-left'
+                'panel-header-hover w-full cursor-pointer select-none justify-between text-left',
+                !profileSettingsOpen && 'rounded-b-[17px]'
               )}
             >
               <div className="flex items-center gap-3">
@@ -1328,24 +1338,27 @@ export default function TutorMyPage() {
                   transition={{ duration: 0.35, ease: [0.25, 0.1, 0.25, 1] }}
                   className="overflow-hidden"
                 >
-                  <CardContent spacing="none" className="space-y-4 bg-white px-6 py-4">
+                  <CardContent
+                    spacing="none"
+                    className="space-y-4 rounded-b-[17px] bg-white px-6 py-5"
+                  >
                     <div className="flex flex-col gap-2">
                       <Label className="text-foreground text-sm">Public username</Label>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="inline-flex items-center text-slate-500">@</span>
+                      <div className="border-border bg-background flex max-w-xs overflow-hidden rounded-lg border">
+                        <span className="inline-flex items-center pl-3 text-slate-500">@</span>
                         <Input
                           placeholder="yourname"
                           value={username}
                           onChange={e => setUsername(e.target.value.replace(/^@+/, ''))}
                           disabled={loading || saving}
                           maxLength={30}
-                          className="border-border focus-visible:ring-primary-400 max-w-xs"
+                          className="border-0 pl-0 !outline-none !ring-0 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
                         />
-                        <span className="text-muted-foreground text-xs">
-                          Letters, numbers, dots and underscores (3+ characters). Saved with the
-                          Save button below.
-                        </span>
                       </div>
+                      <span className="text-muted-foreground text-xs">
+                        Letters, numbers, dots and underscores (3+ characters). Use Save Public Page
+                        at the top of this page to save.
+                      </span>
                     </div>
                     <div className="grid gap-3 lg:grid-cols-2 lg:items-stretch">
                       <div className="flex min-h-[380px] flex-col gap-2 lg:min-h-0">
@@ -1379,7 +1392,7 @@ export default function TutorMyPage() {
                         <div className="grid gap-2.5 md:grid-cols-2">
                           <div className="flex items-center gap-2">
                             <TikTokIcon className="h-9 w-9 shrink-0 text-slate-500" />
-                            <div className="border-border flex flex-1 rounded-md border focus-within:outline-none focus-within:ring-0">
+                            <div className="border-border bg-background flex flex-1 overflow-hidden rounded-lg border focus-within:outline-none focus-within:ring-0">
                               <span className="inline-flex items-center pl-3 text-slate-500">
                                 @
                               </span>
@@ -1400,7 +1413,7 @@ export default function TutorMyPage() {
 
                           <div className="flex items-center gap-2">
                             <Youtube className="h-9 w-9 shrink-0 text-slate-500" />
-                            <div className="border-border flex flex-1 rounded-md border focus-within:outline-none focus-within:ring-0">
+                            <div className="border-border bg-background flex flex-1 overflow-hidden rounded-lg border focus-within:outline-none focus-within:ring-0">
                               <span className="inline-flex items-center pl-3 text-slate-500">
                                 @
                               </span>
@@ -1421,7 +1434,7 @@ export default function TutorMyPage() {
 
                           <div className="flex items-center gap-2">
                             <Instagram className="h-9 w-9 shrink-0 text-slate-500" />
-                            <div className="border-border flex flex-1 rounded-md border focus-within:outline-none focus-within:ring-0">
+                            <div className="border-border bg-background flex flex-1 overflow-hidden rounded-lg border focus-within:outline-none focus-within:ring-0">
                               <span className="inline-flex items-center pl-3 text-slate-500">
                                 @
                               </span>
@@ -1442,17 +1455,17 @@ export default function TutorMyPage() {
 
                           <div className="flex items-center gap-2">
                             <Facebook className="h-9 w-9 shrink-0 text-slate-500" />
-                            <div className="border-border flex flex-1 rounded-md border focus-within:outline-none focus-within:ring-0">
+                            <div className="border-border bg-background flex flex-1 overflow-hidden rounded-lg border focus-within:outline-none focus-within:ring-0">
                               <span className="inline-flex items-center pl-3 text-xs text-slate-500">
                                 https://
                               </span>
                               <Input
-                                placeholder="username"
-                                value={socialAccounts.facebook.replace(/^@+/, '')}
+                                placeholder="facebook.com/yourpage"
+                                value={socialAccounts.facebook.replace(LINK_PREFIX_RE, '')}
                                 onChange={e =>
                                   setSocialAccounts(prev => ({
                                     ...prev,
-                                    facebook: e.target.value.replace(/^@+/, ''),
+                                    facebook: e.target.value.replace(LINK_PREFIX_RE, ''),
                                   }))
                                 }
                                 disabled={loading || saving}
@@ -1463,7 +1476,7 @@ export default function TutorMyPage() {
 
                           <div className="flex items-center gap-2">
                             <XBrandIcon className="h-9 w-9 shrink-0 text-slate-500" />
-                            <div className="border-border flex flex-1 rounded-md border focus-within:outline-none focus-within:ring-0">
+                            <div className="border-border bg-background flex flex-1 overflow-hidden rounded-lg border focus-within:outline-none focus-within:ring-0">
                               <span className="inline-flex items-center pl-3 text-slate-500">
                                 @
                               </span>
@@ -1484,16 +1497,17 @@ export default function TutorMyPage() {
 
                           <div className="flex items-center gap-2">
                             <KakaoTalkIcon className="h-9 w-9 shrink-0 text-slate-500" />
-                            <div className="border-border flex flex-1 rounded-md border focus-within:outline-none focus-within:ring-0">
+                            <div className="border-border bg-background flex flex-1 overflow-hidden rounded-lg border focus-within:outline-none focus-within:ring-0">
                               <span className="inline-flex items-center pl-3 text-xs text-slate-500">
                                 https://
                               </span>
                               <Input
-                                value={socialAccounts.kakaoTalk.replace(/^@+/, '')}
+                                placeholder="open.kakao.com/o/yourlink"
+                                value={socialAccounts.kakaoTalk.replace(LINK_PREFIX_RE, '')}
                                 onChange={e =>
                                   setSocialAccounts(prev => ({
                                     ...prev,
-                                    kakaoTalk: e.target.value.replace(/^@+/, ''),
+                                    kakaoTalk: e.target.value.replace(LINK_PREFIX_RE, ''),
                                   }))
                                 }
                                 disabled={loading || saving}
