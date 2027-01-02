@@ -11,7 +11,12 @@
 import { generateWithKimi } from '@/lib/ai/kimi'
 import { runTaskGuardrails } from '@/lib/ai/guardrails'
 import { resolveMarkingBasis } from '@/lib/grading/marking-basis'
-import { normalizePciSpec, pciSpecToText, type PciSpec } from '@/lib/assessment/pci-spec'
+import {
+  clampPciText,
+  normalizePciSpec,
+  pciSpecToText,
+  type PciSpec,
+} from '@/lib/assessment/pci-spec'
 
 // PciSpec fields that bear on GRADING (how a response is judged). The rest of the
 // spec (trigger event, retry policy, tone, no-response/explanation rules) governs
@@ -33,7 +38,7 @@ export function renderGradingSpec(pciSpec: unknown): string {
       if (typeof v === 'string' && v.trim()) gradingSpec[k] = v
     }
   }
-  return pciSpecToText(gradingSpec).slice(0, 2000)
+  return clampPciText(pciSpecToText(gradingSpec))
 }
 
 export const GRADER_SYSTEM_PROMPT = `You grade ONE student answer against the tutor's marking basis.
@@ -80,7 +85,7 @@ export async function gradeAnswerAgainstBasis(input: GradeBasisInput): Promise<G
     rubric: input.rubric,
     modelAnswer: input.modelAnswer,
   })
-  const specText = (input.specText ?? '').trim().slice(0, 2000)
+  const specText = clampPciText(input.specText)
 
   const empty: GradeResult = {
     hasBasis: false,
@@ -95,7 +100,7 @@ export async function gradeAnswerAgainstBasis(input: GradeBasisInput): Promise<G
   // judge against — refuse rather than fabricate a score.
   if (!basis.hasBasis && !specText) return empty
 
-  const pci = basis.pci.slice(0, 2000)
+  const pci = clampPciText(basis.pci)
   const rubric = basis.rubric
   const modelAnswer = basis.modelAnswer
   const questionText = input.questionText ?? ''

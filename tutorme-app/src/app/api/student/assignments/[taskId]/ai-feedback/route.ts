@@ -18,7 +18,12 @@ import { getParamAsync } from '@/lib/api/params'
 import { handleApiError, requireCsrf, withRateLimitPreset } from '@/lib/api/middleware'
 import { drizzleDb } from '@/lib/db/drizzle'
 import { builderTask, builderTaskDmi, taskSubmission } from '@/lib/db/schema'
-import { normalizePciSpec, pciSpecToText, type PciSpec } from '@/lib/assessment/pci-spec'
+import {
+  clampPciText,
+  normalizePciSpec,
+  pciSpecToText,
+  type PciSpec,
+} from '@/lib/assessment/pci-spec'
 import {
   generatePerQuestionFeedback,
   type AiFeedbackPayload,
@@ -145,7 +150,7 @@ export async function POST(
         if (typeof v === 'string' && v.trim()) gradingSpec[k] = v
       }
     }
-    const specText = pciSpecToText(gradingSpec).slice(0, 2000)
+    const specText = clampPciText(pciSpecToText(gradingSpec))
 
     const payload = await generatePerQuestionFeedback({
       pci: task?.pci ?? '',

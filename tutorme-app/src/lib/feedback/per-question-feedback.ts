@@ -14,6 +14,7 @@
 
 import { generateWithKimi } from '@/lib/ai/kimi'
 import { runTaskGuardrails } from '@/lib/ai/guardrails'
+import { clampPciText } from '@/lib/assessment/pci-spec'
 
 export interface AiQuestionFeedbackItem {
   questionId: string
@@ -62,8 +63,8 @@ export async function generatePerQuestionFeedback(
   input: PerQuestionFeedbackInput,
   now: Date = new Date()
 ): Promise<AiFeedbackPayload | null> {
-  const pci = input.pci.trim()
-  const specText = input.specText.trim()
+  const pci = clampPciText(input.pci)
+  const specText = clampPciText(input.specText)
   const hasSharedBasis = Boolean(pci || specText)
 
   // A question is explainable if it (or the shared PCI/spec) gives a basis.
@@ -72,10 +73,8 @@ export async function generatePerQuestionFeedback(
     .slice(0, MAX_QUESTIONS)
   if (gradable.length === 0) return null
 
-  const pciBlock = pci ? `Tutor's marking policy (PCI):\n${pci.slice(0, 2000)}\n\n` : ''
-  const specBlock = specText
-    ? `Structured marking guidance (PCI):\n${specText.slice(0, 2000)}\n\n`
-    : ''
+  const pciBlock = pci ? `Tutor's marking policy (PCI):\n${pci}\n\n` : ''
+  const specBlock = specText ? `Structured marking guidance (PCI):\n${specText}\n\n` : ''
   const qBlocks = gradable
     .map(q => {
       const rubric = q.rubric?.trim() ? `Marking rubric: ${q.rubric.trim().slice(0, 600)}\n` : ''

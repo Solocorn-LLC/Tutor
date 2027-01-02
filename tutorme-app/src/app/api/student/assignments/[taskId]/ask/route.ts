@@ -21,7 +21,12 @@ import { builderTask, builderTaskDmi, taskSubmission } from '@/lib/db/schema'
 import { generateWithKimi } from '@/lib/ai/kimi'
 import { runTaskGuardrails } from '@/lib/ai/guardrails'
 import { resolveMarkingBasis } from '@/lib/grading/marking-basis'
-import { normalizePciSpec, pciSpecToText, type PciSpec } from '@/lib/assessment/pci-spec'
+import {
+  clampPciText,
+  normalizePciSpec,
+  pciSpecToText,
+  type PciSpec,
+} from '@/lib/assessment/pci-spec'
 
 const GRADING_SPEC_KEYS: (keyof PciSpec)[] = [
   'evaluationLogic',
@@ -129,7 +134,7 @@ export async function POST(
         if (typeof v === 'string' && v.trim()) gradingSpec[k] = v
       }
     }
-    const specText = pciSpecToText(gradingSpec).slice(0, 2000)
+    const specText = clampPciText(pciSpecToText(gradingSpec))
 
     // No basis → refuse rather than free-tutor beyond the tutor's policy.
     if (!basis.hasBasis && !specText) {
@@ -144,7 +149,7 @@ export async function POST(
     const questionText = String(item.questionText ?? item.question ?? '')
 
     const pciBlock = basis.pci
-      ? `Tutor's marking policy (PCI):\n${basis.pci.slice(0, 2000)}\n\n`
+      ? `Tutor's marking policy (PCI):\n${clampPciText(basis.pci)}\n\n`
       : ''
     const specBlock = specText ? `Structured marking guidance (PCI):\n${specText}\n\n` : ''
     const rubricBlock = basis.rubric ? `Marking rubric:\n${basis.rubric.slice(0, 800)}\n\n` : ''
