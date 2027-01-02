@@ -258,7 +258,7 @@ export function QuestionEditor({
                     {q.options.map((opt, i) => (
                       <div
                         key={i}
-                        className="flex items-center gap-2 rounded-lg border p-2 text-sm hover:bg-gray-50"
+                        className="hover:bg-background flex items-center gap-2 rounded-lg border p-2 text-sm"
                       >
                         <span className="text-muted-foreground w-5 font-medium">
                           {String.fromCharCode(65 + i)}.
@@ -280,7 +280,7 @@ export function QuestionEditor({
                 {(q.type === 'shortanswer' || q.type === 'essay') && (
                   <div
                     className={cn(
-                      'text-muted-foreground rounded-lg border bg-gray-50 p-2 text-sm',
+                      'text-muted-foreground bg-background rounded-lg border p-2 text-sm',
                       q.type === 'essay' ? 'h-24' : 'h-10'
                     )}
                   >
@@ -328,7 +328,7 @@ export function QuestionEditor({
 
       {/* AI Import Panel */}
       {showAiImport && (
-        <Card className="border-blue-200 bg-blue-50/50">
+        <Card className="border-primary-200 bg-primary-50/50">
           <CardContent className="pb-4 pt-4">
             <Label className="mb-1 block text-xs font-medium">Generate questions about:</Label>
             <div className="flex gap-2">
@@ -361,7 +361,7 @@ export function QuestionEditor({
             {/* Question Header */}
             <div className="flex items-center gap-2">
               <button
-                className="text-muted-foreground cursor-grab hover:text-gray-600"
+                className="text-muted-foreground hover:text-foreground cursor-grab"
                 title="Drag to reorder"
                 onMouseDown={() => {}}
               >
@@ -389,7 +389,7 @@ export function QuestionEditor({
                 {idx > 0 && (
                   <button
                     onClick={() => moveQuestion(idx, idx - 1)}
-                    className="text-muted-foreground p-1 text-xs hover:text-gray-600"
+                    className="text-muted-foreground hover:text-foreground p-1 text-xs"
                     title="Move up"
                   >
                     ↑
@@ -398,7 +398,7 @@ export function QuestionEditor({
                 {idx < questions.length - 1 && (
                   <button
                     onClick={() => moveQuestion(idx, idx + 1)}
-                    className="text-muted-foreground p-1 text-xs hover:text-gray-600"
+                    className="text-muted-foreground hover:text-foreground p-1 text-xs"
                     title="Move down"
                   >
                     ↓
@@ -406,7 +406,7 @@ export function QuestionEditor({
                 )}
                 <button
                   onClick={() => duplicateQuestion(q.id)}
-                  className="text-muted-foreground p-1 hover:text-blue-600"
+                  className="text-muted-foreground hover:text-primary-500 p-1"
                   title="Duplicate"
                 >
                   <Copy className="h-3 w-3" />
@@ -498,8 +498,8 @@ export function QuestionEditor({
                             className={cn(
                               'flex h-6 w-6 items-center justify-center rounded-full border transition-all',
                               q.correctAnswer === opt
-                                ? 'border-green-500 bg-green-500 text-white'
-                                : 'border-gray-300 hover:border-green-400'
+                                ? 'border-green-500 bg-green-700 text-white'
+                                : 'border-input hover:border-green-400'
                             )}
                           >
                             {q.correctAnswer === opt ? (
@@ -560,7 +560,7 @@ export function QuestionEditor({
                             'flex-1 rounded-lg border p-2 text-sm font-medium transition-all',
                             q.correctAnswer === opt
                               ? 'border-green-500 bg-green-50 text-green-700'
-                              : 'hover:bg-gray-50'
+                              : 'hover:bg-background'
                           )}
                         >
                           {opt}

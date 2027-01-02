@@ -90,21 +90,21 @@ export function ChatMessageBubble({
       >
         <div className="flex items-center gap-3">
           {isPdf && loadable ? (
-            <div className="shrink-0 overflow-hidden rounded-md border border-gray-200 bg-white shadow-sm">
+            <div className="border-border shrink-0 overflow-hidden rounded-md border bg-white shadow-sm">
               <PDFThumbnail fileUrl={docUrl} fileKey={document.fileKey ?? undefined} width={100} />
             </div>
           ) : isImage ? (
-            <div className="flex h-[70px] w-[100px] shrink-0 items-center justify-center rounded-md border border-gray-200 bg-gray-100">
-              <ImageIcon className="h-5 w-5 text-gray-400" />
+            <div className="border-border bg-muted flex h-[70px] w-[100px] shrink-0 items-center justify-center rounded-md border">
+              <ImageIcon className="text-muted-foreground h-5 w-5" />
             </div>
           ) : (
-            <div className="flex h-[70px] w-[100px] shrink-0 items-center justify-center rounded-md border border-gray-200 bg-gray-100">
-              <FileText className="h-5 w-5 text-gray-400" />
+            <div className="border-border bg-muted flex h-[70px] w-[100px] shrink-0 items-center justify-center rounded-md border">
+              <FileText className="text-muted-foreground h-5 w-5" />
             </div>
           )}
           <div className="min-w-0">
-            <p className="truncate text-sm font-medium text-gray-800">{docName}</p>
-            <p className="text-xs text-gray-500">
+            <p className="text-foreground truncate text-sm font-medium">{docName}</p>
+            <p className="text-muted-foreground text-xs">
               {loadable ? 'Click to view document' : 'This document is unavailable. Re-upload it.'}
             </p>
           </div>
@@ -131,7 +131,7 @@ export function ChatMessageBubble({
               className={cn(
                 'text-xs font-medium',
                 isStudent
-                  ? 'border border-slate-200 bg-white text-slate-600'
+                  ? 'border-border text-muted-foreground border bg-white'
                   : sender === 'ai'
                     ? isClassroom
                       ? 'bg-orange-100 text-orange-700'
@@ -144,7 +144,9 @@ export function ChatMessageBubble({
               {sender === 'ai' ? <Bot className="h-5 w-5" /> : initial}
             </AvatarFallback>
           </Avatar>
-          {sender === 'ai' && <span className="text-[9px] font-medium text-gray-400">{name}</span>}
+          {sender === 'ai' && (
+            <span className="text-muted-foreground text-[9px] font-medium">{name}</span>
+          )}
         </div>
       )}
 
@@ -153,7 +155,7 @@ export function ChatMessageBubble({
         {/* Name label */}
         <span
           className={cn(
-            'mb-0.5 text-[10px] font-medium text-gray-400',
+            'text-muted-foreground mb-0.5 text-[10px] font-medium',
             isRight ? 'text-right' : 'text-left'
           )}
         >
@@ -162,7 +164,7 @@ export function ChatMessageBubble({
 
         {/* Re: reference */}
         {re && (
-          <span className="mb-0.5 max-w-full truncate rounded-md bg-gray-100 px-2 py-0.5 text-[11px] text-gray-500">
+          <span className="bg-muted text-muted-foreground mb-0.5 max-w-full truncate rounded-md px-2 py-0.5 text-[11px]">
             Re: {re}
           </span>
         )}
@@ -175,9 +177,9 @@ export function ChatMessageBubble({
             className={cn(
               'whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed',
               isStudent
-                ? 'rounded-tl-sm border border-slate-200 bg-white text-slate-800 shadow-sm'
+                ? 'border-border text-foreground rounded-tl-sm border bg-white shadow-sm'
                 : isClassroom
-                  ? 'rounded-br-sm bg-[#F17623] text-white'
+                  ? 'bg-role-student rounded-br-sm text-white'
                   : 'rounded-br-sm bg-violet-600 text-white'
             )}
           >
@@ -187,7 +189,7 @@ export function ChatMessageBubble({
 
         {/* Timestamp */}
         {timestamp && (
-          <span className="mt-0.5 text-[10px] text-gray-400">
+          <span className="text-muted-foreground mt-0.5 text-[10px]">
             {typeof timestamp === 'string'
               ? timestamp
               : timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}

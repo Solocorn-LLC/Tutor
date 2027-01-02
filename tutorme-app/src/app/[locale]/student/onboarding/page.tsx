@@ -127,13 +127,13 @@ export default function OnboardingPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-50 p-4">
+    <div className="from-primary-50 flex min-h-screen flex-col items-center justify-center bg-gradient-to-br to-indigo-50 p-4">
       <div className="mb-8 w-full max-w-2xl">
         {/* Progress Steps */}
         <div className="relative flex justify-between">
           <div className="absolute left-0 top-1/2 -z-0 h-1 w-full -translate-y-1/2 rounded bg-gray-200" />
           <div
-            className="absolute left-0 top-1/2 -z-0 h-1 -translate-y-1/2 rounded bg-blue-600 transition-all duration-300"
+            className="bg-primary-500 absolute left-0 top-1/2 -z-0 h-1 -translate-y-1/2 rounded transition-all duration-300"
             style={{ width: `${(step / (STEPS.length - 1)) * 100}%` }}
           />
 
@@ -151,8 +151,8 @@ export default function OnboardingPage() {
                   className={cn(
                     'flex h-10 w-10 items-center justify-center rounded-full border-2 transition-all duration-300',
                     isActive
-                      ? 'scale-110 border-blue-600 bg-blue-600 text-white shadow-md'
-                      : 'border-gray-300 bg-white text-gray-400'
+                      ? 'border-primary-500 bg-primary-500 scale-110 text-white shadow-md'
+                      : 'border-input text-muted-foreground bg-white'
                   )}
                 >
                   <Icon className="h-5 w-5" />
@@ -160,7 +160,7 @@ export default function OnboardingPage() {
                 <span
                   className={cn(
                     'absolute top-12 whitespace-nowrap text-xs font-medium transition-colors duration-300',
-                    isCurrent ? 'text-blue-700' : 'text-gray-500'
+                    isCurrent ? 'text-primary-600' : 'text-muted-foreground'
                   )}
                 >
                   {s.title}
@@ -174,14 +174,14 @@ export default function OnboardingPage() {
       <Card className="w-full max-w-2xl border-t-4 border-t-blue-600 shadow-xl">
         <CardContent className="flex min-h-[400px] flex-col p-8">
           <div className="mb-8">
-            <h1 className="mb-2 text-3xl font-bold text-gray-900">{currentStep.title}</h1>
-            <p className="text-lg text-gray-600">{currentStep.description}</p>
+            <h1 className="text-foreground mb-2 text-3xl font-bold">{currentStep.title}</h1>
+            <p className="text-muted-foreground text-lg">{currentStep.description}</p>
           </div>
 
           <div className="flex-1">
             {step === 0 && (
               <div className="animate-in fade-in slide-in-from-right-4 space-y-4 duration-300">
-                <p className="mb-4 block text-sm font-medium text-gray-700">
+                <p className="text-foreground mb-4 block text-sm font-medium">
                   Select all that apply:
                 </p>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -192,15 +192,15 @@ export default function OnboardingPage() {
                       className={cn(
                         'flex cursor-pointer items-center gap-3 rounded-xl border-2 p-4 transition-all hover:shadow-sm',
                         formData.goals.includes(goal)
-                          ? 'border-blue-600 bg-blue-50 text-blue-800'
-                          : 'border-gray-100 bg-gray-50 text-gray-600 hover:border-blue-200'
+                          ? 'border-primary-500 bg-primary-50 text-primary-700'
+                          : 'border-border bg-background text-muted-foreground hover:border-primary-200'
                       )}
                     >
                       <div
                         className={cn(
                           'flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border',
                           formData.goals.includes(goal)
-                            ? 'border-blue-600 bg-blue-600'
+                            ? 'border-primary-500 bg-primary-500'
                             : 'border-gray-400 bg-white'
                         )}
                       >
@@ -221,7 +221,7 @@ export default function OnboardingPage() {
                   <Label className="mb-3 block text-base">Preferred Language</Label>
                   <Label className="mb-3 block text-base">Preferred Language</Label>
                   <select
-                    className="w-full rounded-lg border bg-gray-50 p-3"
+                    className="bg-background w-full rounded-lg border p-3"
                     value={formData.preferredLanguage}
                     onChange={e => setFormData({ ...formData, preferredLanguage: e.target.value })}
                   >
@@ -236,7 +236,7 @@ export default function OnboardingPage() {
 
             {step === 2 && (
               <div className="animate-in fade-in slide-in-from-right-4 space-y-4 duration-300">
-                <p className="mb-4 block text-sm font-medium text-gray-700">
+                <p className="text-foreground mb-4 block text-sm font-medium">
                   Pick at least 3 subjects you're interested in:
                 </p>
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -248,8 +248,8 @@ export default function OnboardingPage() {
                       className={cn(
                         'flex flex-col gap-2 rounded-xl border-2 p-4 text-left transition-all hover:shadow-sm',
                         formData.subjectsOfInterest.includes(subject.id)
-                          ? 'border-blue-500 bg-blue-50 text-blue-900'
-                          : 'border-gray-100 bg-gray-50 text-gray-600 hover:border-blue-200'
+                          ? 'border-primary-400 bg-primary-50 text-primary-800'
+                          : 'border-border bg-background text-muted-foreground hover:border-primary-200'
                       )}
                     >
                       <span className="text-2xl">{subject.icon}</span>
@@ -273,7 +273,7 @@ export default function OnboardingPage() {
             <Button
               onClick={handleNext}
               disabled={loading}
-              className="min-w-[120px] bg-blue-600 text-white hover:bg-blue-700"
+              className="bg-primary-500 hover:bg-primary-600 min-w-[120px] text-white"
             >
               {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               {step === STEPS.length - 1 ? 'Finish' : 'Next'}

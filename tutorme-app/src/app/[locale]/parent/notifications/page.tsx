@@ -45,11 +45,11 @@ const getIcon = (type: string) => {
     case 'urgent':
       return <AlertTriangle className="h-5 w-5 text-red-600" />
     case 'success':
-      return <CheckCircle className="h-5 w-5 text-green-600" />
+      return <CheckCircle className="h-5 w-5 text-green-700" />
     case 'message':
-      return <MessageCircle className="h-5 w-5 text-blue-600" />
+      return <MessageCircle className="text-primary-500 h-5 w-5" />
     default:
-      return <Info className="h-5 w-5 text-blue-600" />
+      return <Info className="text-primary-500 h-5 w-5" />
   }
 }
 
@@ -58,8 +58,10 @@ export default function ParentNotificationsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Notifications</h1>
-          <p className="mt-1 text-gray-500">Stay updated on your children&apos;s activities</p>
+          <h1 className="text-foreground text-3xl font-bold">Notifications</h1>
+          <p className="text-muted-foreground mt-1">
+            Stay updated on your children&apos;s activities
+          </p>
         </div>
         <Button variant="outline">
           <CheckCircle className="mr-2 h-4 w-4" />
@@ -77,7 +79,7 @@ export default function ParentNotificationsPage() {
               <div
                 key={notification.id}
                 className={`flex items-start gap-4 rounded-lg p-4 ${
-                  notification.read ? 'bg-gray-50' : 'border border-blue-100 bg-blue-50'
+                  notification.read ? 'bg-background' : 'border-primary-100 bg-primary-50 border'
                 }`}
               >
                 <div className="rounded-full bg-white p-2 shadow-sm">
@@ -92,8 +94,8 @@ export default function ParentNotificationsPage() {
                       </Badge>
                     )}
                   </div>
-                  <p className="mt-1 text-gray-600">{notification.message}</p>
-                  <p className="mt-2 text-xs text-gray-400">{notification.time}</p>
+                  <p className="text-muted-foreground mt-1">{notification.message}</p>
+                  <p className="text-muted-foreground mt-2 text-xs">{notification.time}</p>
                 </div>
               </div>
             ))}

@@ -179,31 +179,31 @@ export function SwipeReviewCards({ cards, onComplete }: SwipeReviewCardsProps) {
     const skipped = Object.values(results).filter(r => r === 'skipped').length
 
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50 p-6">
+      <div className="bg-background flex min-h-screen items-center justify-center p-6">
         <Card className="w-full max-w-md text-center">
           <CardContent className="pb-8 pt-8">
             <div className="mx-auto mb-4 w-fit rounded-full bg-green-50 p-4">
-              <Check className="h-12 w-12 text-green-600" />
+              <Check className="h-12 w-12 text-green-700" />
             </div>
             <h2 className="mb-2 text-2xl font-bold">Review Complete!</h2>
-            <p className="mb-6 text-gray-500">You reviewed {cards.length} items</p>
+            <p className="text-muted-foreground mb-6">You reviewed {cards.length} items</p>
 
             <div className="mb-6 grid grid-cols-4 gap-3">
               <div className="rounded-lg bg-green-50 p-3">
-                <p className="text-xl font-bold text-green-600">{easy}</p>
-                <p className="text-xs text-gray-500">Easy</p>
+                <p className="text-xl font-bold text-green-700">{easy}</p>
+                <p className="text-muted-foreground text-xs">Easy</p>
               </div>
               <div className="rounded-lg bg-yellow-50 p-3">
-                <p className="text-xl font-bold text-yellow-600">{medium}</p>
-                <p className="text-xs text-gray-500">Medium</p>
+                <p className="text-xl font-bold text-yellow-700">{medium}</p>
+                <p className="text-muted-foreground text-xs">Medium</p>
               </div>
               <div className="rounded-lg bg-red-50 p-3">
                 <p className="text-xl font-bold text-red-600">{hard}</p>
-                <p className="text-xs text-gray-500">Hard</p>
+                <p className="text-muted-foreground text-xs">Hard</p>
               </div>
-              <div className="rounded-lg bg-gray-50 p-3">
-                <p className="text-xl font-bold text-gray-600">{skipped}</p>
-                <p className="text-xs text-gray-500">Skipped</p>
+              <div className="bg-background rounded-lg p-3">
+                <p className="text-muted-foreground text-xl font-bold">{skipped}</p>
+                <p className="text-muted-foreground text-xs">Skipped</p>
               </div>
             </div>
 
@@ -226,14 +226,14 @@ export function SwipeReviewCards({ cards, onComplete }: SwipeReviewCardsProps) {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4">
+    <div className="bg-background min-h-screen p-4">
       {/* Header */}
       <div className="mb-4 flex items-center justify-between">
         <Button variant="ghost" onClick={() => router.push('/student/dashboard')}>
           <X className="h-5 w-5" />
         </Button>
         <div className="flex items-center gap-2">
-          <span className="text-sm text-gray-500">
+          <span className="text-muted-foreground text-sm">
             {currentIndex + 1} / {cards.length}
           </span>
         </div>
@@ -251,7 +251,7 @@ export function SwipeReviewCards({ cards, onComplete }: SwipeReviewCardsProps) {
         {currentIndex < cards.length - 1 && (
           <Card className="absolute inset-0 translate-y-4 scale-95 opacity-50">
             <CardContent className="flex h-full items-center justify-center">
-              <p className="text-gray-400">Next review...</p>
+              <p className="text-muted-foreground">Next review...</p>
             </CardContent>
           </Card>
         )}
@@ -339,8 +339,8 @@ export function SwipeReviewCards({ cards, onComplete }: SwipeReviewCardsProps) {
                 </Button>
               ) : (
                 <div className="w-full space-y-4">
-                  <div className="rounded-lg bg-blue-50 p-4">
-                    <p className="text-sm text-blue-800">How well did you remember this?</p>
+                  <div className="bg-primary-50 rounded-lg p-4">
+                    <p className="text-primary-700 text-sm">How well did you remember this?</p>
                   </div>
 
                   <div className="grid grid-cols-3 gap-2">
@@ -372,7 +372,7 @@ export function SwipeReviewCards({ cards, onComplete }: SwipeReviewCardsProps) {
 
             {/* Retention indicator */}
             <div className="mt-4">
-              <div className="mb-1 flex items-center justify-between text-xs text-gray-500">
+              <div className="text-muted-foreground mb-1 flex items-center justify-between text-xs">
                 <span>Current Retention</span>
                 <span>{currentCard.currentRetention}%</span>
               </div>
@@ -384,7 +384,7 @@ export function SwipeReviewCards({ cards, onComplete }: SwipeReviewCardsProps) {
 
       {/* Instructions */}
       <div className="mx-auto mt-8 max-w-md">
-        <p className="mb-4 text-center text-sm text-gray-500">
+        <p className="text-muted-foreground mb-4 text-center text-sm">
           Swipe to rate, or use buttons below
         </p>
 
@@ -427,7 +427,7 @@ export function SwipeReviewCards({ cards, onComplete }: SwipeReviewCardsProps) {
           </Button>
         </div>
 
-        <p className="mt-4 text-center text-xs text-gray-400">
+        <p className="text-muted-foreground mt-4 text-center text-xs">
           Keyboard: ← Hard • ↓ Skip • ↑ Medium → Easy • Space Show Answer
         </p>
       </div>

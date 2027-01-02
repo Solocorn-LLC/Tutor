@@ -16,11 +16,11 @@ export default function SubjectSignupPage() {
   const aiChatUrl = `/student/subjects/${encodeURIComponent(subjectCode)}/chat`
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="bg-background min-h-screen">
       <div className="mx-auto max-w-2xl p-4 sm:p-6">
         <Link
           href="/student/dashboard"
-          className="mb-6 inline-flex items-center text-sm text-gray-600 hover:text-gray-900"
+          className="text-muted-foreground hover:text-foreground mb-6 inline-flex items-center text-sm"
         >
           <ArrowLeft className="mr-2 h-4 w-4" />
           Back to dashboard

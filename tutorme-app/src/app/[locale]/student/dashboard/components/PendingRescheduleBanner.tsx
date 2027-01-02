@@ -100,7 +100,7 @@ export function PendingRescheduleBanner() {
           className="flex flex-col gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="flex items-start gap-2">
-            <CalendarClock className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" aria-hidden />
+            <CalendarClock className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" aria-hidden />
             <div className="text-sm text-amber-900">
               <span className="font-semibold">{p.tutorName}</span> proposed moving{' '}
               <span className="font-semibold">“{p.title}”</span> to{' '}

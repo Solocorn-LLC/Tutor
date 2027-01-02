@@ -379,16 +379,16 @@ export function VideoPlayer({
       {showQuizPrompt && (
         <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/80 p-4">
           <div className="w-full max-w-md rounded-lg bg-white p-6 text-center">
-            <MessageSquare className="mx-auto mb-4 h-12 w-12 text-blue-500" />
+            <MessageSquare className="text-primary-500 mx-auto mb-4 h-12 w-12" />
             <h3 className="mb-2 text-xl font-bold">{labels.quickCheck}</h3>
-            <p className="mb-4 text-gray-600">
+            <p className="text-muted-foreground mb-4">
               {locale === 'zh'
                 ? '来检验一下刚才的内容吧。'
                 : "Let's test your understanding of what you just watched."}
             </p>
             {onQuizSkip && (
               <div className="mb-4">
-                <label className="mb-1 block text-left text-sm text-gray-600">
+                <label className="text-muted-foreground mb-1 block text-left text-sm">
                   {locale === 'zh' ? '跳过备注（可选）' : 'Skip note (optional)'}
                 </label>
                 <textarea
@@ -445,7 +445,7 @@ export function VideoPlayer({
             max="100"
             value={progress}
             onChange={e => handleSeek(Number(e.target.value))}
-            className="h-2 w-full cursor-pointer touch-manipulation appearance-none rounded-lg bg-gray-600 py-2 accent-blue-500 sm:h-1 sm:py-0 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:w-5 sm:[&::-webkit-slider-thumb]:h-3 sm:[&::-webkit-slider-thumb]:w-3"
+            className="accent-primary-400 h-2 w-full cursor-pointer touch-manipulation appearance-none rounded-lg bg-gray-600 py-2 sm:h-1 sm:py-0 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:w-5 sm:[&::-webkit-slider-thumb]:h-3 sm:[&::-webkit-slider-thumb]:w-3"
           />
           <div className="mt-1 flex justify-between text-xs text-white">
             <span>{formatTime(currentTime)}</span>
@@ -527,7 +527,7 @@ export function VideoPlayer({
                       onClick={() => changePlaybackRate(rate)}
                       className={`block flex min-h-[44px] w-full items-center rounded px-3 py-2 text-left text-sm sm:min-h-0 sm:py-1 ${
                         playbackRate === rate
-                          ? 'bg-blue-500 text-white'
+                          ? 'bg-primary-500 text-white'
                           : 'text-white hover:bg-white/20'
                       }`}
                     >
@@ -589,7 +589,7 @@ export function VideoPlayer({
                     setShowQualityMenu(false)
                   }}
                   className={`block w-full rounded px-2 py-1 text-left text-sm text-white ${
-                    currentQuality === q ? 'bg-blue-500' : 'hover:bg-white/20'
+                    currentQuality === q ? 'bg-primary-500' : 'hover:bg-white/20'
                   }`}
                 >
                   {q === 'auto' ? labels.auto : q + 'p'}

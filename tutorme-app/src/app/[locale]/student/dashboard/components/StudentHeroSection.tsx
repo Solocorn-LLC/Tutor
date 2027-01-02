@@ -219,7 +219,7 @@ export function StudentHeroSection({
   }
 
   return (
-    <div className="relative flex flex-col overflow-hidden rounded-[18px] border border-white/10 bg-gradient-to-br from-[#F4A9A0] to-[#E08B80] p-5 shadow-[0_12px_32px_rgba(0,0,0,0.12)]">
+    <div className="from-role-student to-role-student-strong relative flex flex-col overflow-hidden rounded-[18px] border border-white/10 bg-gradient-to-br p-5 shadow-[0_12px_32px_rgba(0,0,0,0.12)]">
       <div className="relative z-10 flex flex-1 flex-col">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
           <div>
@@ -339,14 +339,14 @@ export function StudentHeroSection({
               {selectedDay?.events.map(event => (
                 <div
                   key={event.id}
-                  className="flex items-center gap-3 rounded-[14px] border border-[rgba(226,232,240,0.9)] bg-white p-4 text-[#1F2933]"
+                  className="text-foreground flex items-center gap-3 rounded-[14px] border border-[rgba(226,232,240,0.9)] bg-white p-4"
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50">
-                    <BookOpen className="h-5 w-5 text-indigo-600" />
+                  <div className="bg-primary-50 flex h-10 w-10 items-center justify-center rounded-lg">
+                    <BookOpen className="text-primary-500 h-5 w-5" />
                   </div>
                   <div className="flex-1">
                     <p className="font-semibold">{event.title}</p>
-                    <p className="text-sm text-slate-600">
+                    <p className="text-muted-foreground text-sm">
                       {event.timeLabel} • {event.duration} min
                     </p>
                   </div>
@@ -354,7 +354,7 @@ export function StudentHeroSection({
               ))}
 
               {(!selectedDay || selectedDay.events.length === 0) && (
-                <div className="rounded-[14px] border border-[rgba(226,232,240,0.9)] bg-white px-6 py-10 text-center text-slate-600 shadow-[0_10px_24px_rgba(15,23,42,0.10)]">
+                <div className="text-muted-foreground rounded-[14px] border border-[rgba(226,232,240,0.9)] bg-white px-6 py-10 text-center shadow-[0_10px_24px_rgba(15,23,42,0.10)]">
                   <Calendar className="mx-auto mb-3 h-12 w-12 text-slate-300" />
                   <p className="font-medium">No sessions scheduled for this day</p>
                 </div>

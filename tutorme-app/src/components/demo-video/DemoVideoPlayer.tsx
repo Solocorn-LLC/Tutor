@@ -32,13 +32,13 @@ export function DemoVideoPrompt({ video, onPlay, onSkip }: DemoVideoPromptProps)
     <Dialog open onOpenChange={() => {}}>
       <DialogContent className="max-w-md" showCloseButton={false} theme="default">
         <DialogHeader className="text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-blue-100">
-            <Film className="h-6 w-6 text-blue-600" />
+          <div className="bg-primary-100 mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full">
+            <Film className="text-primary-500 h-6 w-6" />
           </div>
           <DialogTitle>Play class video?</DialogTitle>
           <DialogDescription>
             This demo class includes a video:{' '}
-            <span className="font-medium text-slate-900">{title}</span>
+            <span className="text-foreground font-medium">{title}</span>
             {video.duration && video.duration > 0 && (
               <span> ({Math.ceil(video.duration / 60)} min)</span>
             )}
@@ -48,7 +48,7 @@ export function DemoVideoPrompt({ video, onPlay, onSkip }: DemoVideoPromptProps)
         <div className="flex flex-col gap-2 pt-2">
           <Button
             onClick={onPlay}
-            className="w-full gap-2 bg-blue-600 text-white hover:bg-blue-700"
+            className="bg-primary-500 hover:bg-primary-600 w-full gap-2 text-white"
           >
             <Play className="h-4 w-4" />
             Play class video
@@ -106,7 +106,7 @@ export function DemoVideoPlayer({ video, onComplete, onSkip }: DemoVideoPlayerPr
                 const videoEl = document.querySelector('video')
                 videoEl?.play()
               }}
-              className="gap-2 bg-blue-600 text-white hover:bg-blue-700"
+              className="bg-primary-500 hover:bg-primary-600 gap-2 text-white"
             >
               <Play className="h-4 w-4" />
               Play

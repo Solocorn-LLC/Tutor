@@ -434,7 +434,7 @@ export const TestTaskChat = forwardRef<TestTaskChatRef, TestTaskChatProps>(funct
           })}
 
         {busy && (
-          <div className="flex items-center gap-1.5 text-xs text-gray-400">
+          <div className="text-muted-foreground flex items-center gap-1.5 text-xs">
             <Loader2 className="h-3.5 w-3.5 animate-spin" />
             {completed ? 'Thinking…' : 'Checking the answers…'}
           </div>
@@ -476,7 +476,7 @@ export const TestTaskChat = forwardRef<TestTaskChatRef, TestTaskChatProps>(funct
               <button
                 type="button"
                 onClick={() => setPdfPopupOpen(false)}
-                className="grid h-8 w-8 place-items-center rounded-lg text-gray-600 transition-colors hover:bg-gray-100"
+                className="text-muted-foreground hover:bg-muted grid h-8 w-8 place-items-center rounded-lg transition-colors"
                 aria-label="Close document"
               >
                 <X className="h-5 w-5" />
@@ -500,7 +500,7 @@ export const TestTaskChat = forwardRef<TestTaskChatRef, TestTaskChatProps>(funct
 
       {/* Input area — chat composer for both classroom and student tabs.
           The send button sits inside the bottom-right corner of the rounded textarea/pill. */}
-      <div className="border-t border-gray-100 px-2 pb-0 pt-2">
+      <div className="border-border border-t px-2 pb-0 pt-2">
         <div className="relative">
           <textarea
             value={draft}
@@ -525,10 +525,10 @@ export const TestTaskChat = forwardRef<TestTaskChatRef, TestTaskChatProps>(funct
                   : 'Type a sample answer…'
             }
             className={cn(
-              'max-h-28 min-h-[72px] w-full resize-none rounded-xl border bg-white py-2.5 pl-3 pr-11 text-sm text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-1',
+              'text-foreground placeholder:text-muted-foreground max-h-28 min-h-[72px] w-full resize-none rounded-xl border bg-white py-2.5 pl-3 pr-11 text-sm focus:outline-none focus:ring-1',
               accent === 'violet'
                 ? 'border-[#8B5CF6] focus:ring-[#8B5CF6]'
-                : 'border-[#F4A9A0] focus:ring-[#F4A9A0]'
+                : 'border-role-student focus:ring-role-student'
             )}
           />
           <button
@@ -536,7 +536,7 @@ export const TestTaskChat = forwardRef<TestTaskChatRef, TestTaskChatProps>(funct
             onClick={isClassroom ? sendTutorMessage : onSend}
             disabled={busy || !draft.trim()}
             title={isClassroom ? 'Send' : completed ? 'Send' : 'Add answer'}
-            className="absolute bottom-3 right-3 grid h-8 w-8 place-items-center rounded-lg bg-blue-500 text-white transition-colors hover:bg-blue-600 disabled:opacity-40"
+            className="bg-primary-500 hover:bg-primary-600 absolute bottom-3 right-3 grid h-8 w-8 place-items-center rounded-lg text-white transition-colors disabled:opacity-40"
           >
             <Send className="h-4 w-4" />
           </button>

@@ -176,14 +176,14 @@ export function PWAInstallPrompt() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 20 }}
           transition={{ duration: 0.3, ease: 'easeOut' }}
-          className="fixed bottom-4 right-4 z-50 max-w-sm rounded-lg border border-gray-200 bg-white p-4 shadow-lg dark:border-gray-700 dark:bg-gray-800"
+          className="border-border fixed bottom-4 right-4 z-50 max-w-sm rounded-lg border bg-white p-4 shadow-lg dark:border-gray-700 dark:bg-gray-800"
           role="dialog"
           aria-labelledby="pwa-install-title"
           aria-describedby="pwa-install-desc"
         >
           <div className="flex items-start gap-3">
             <div className="flex-shrink-0">
-              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-purple-600">
+              <div className="from-primary-400 flex h-12 w-12 items-center justify-center rounded-lg bg-gradient-to-br to-purple-600">
                 <svg
                   className="h-6 w-6 text-white"
                   fill="none"
@@ -204,7 +204,7 @@ export function PWAInstallPrompt() {
             <div className="min-w-0 flex-1">
               <h3
                 id="pwa-install-title"
-                className="text-sm font-semibold text-gray-900 dark:text-white"
+                className="text-foreground text-sm font-semibold dark:text-white"
               >
                 {t('install_title')}
               </h3>
@@ -218,7 +218,7 @@ export function PWAInstallPrompt() {
                   <Button
                     size="sm"
                     onClick={handleInstall}
-                    className="bg-blue-600 hover:bg-blue-700"
+                    className="bg-primary-500 hover:bg-primary-600"
                   >
                     {t('install_button')}
                   </Button>
@@ -236,10 +236,10 @@ export function PWAInstallPrompt() {
                       }
                     }}
                   >
-                    <summary className="cursor-pointer text-sm font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300">
+                    <summary className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-300 cursor-pointer text-sm font-medium dark:text-blue-400">
                       {t('ios_how_to_install')}
                     </summary>
-                    <div className="mt-2 space-y-1 text-sm text-gray-600 dark:text-gray-400">
+                    <div className="text-muted-foreground mt-2 space-y-1 text-sm dark:text-gray-400">
                       <p>1. {t('ios_step_1')}</p>
                       <p>2. {t('ios_step_2')}</p>
                       <p>3. {t('ios_step_3')}</p>

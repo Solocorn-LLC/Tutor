@@ -99,7 +99,7 @@ export default function StudentHelpPage() {
   return (
     <SupportPage
       subtitle="Find answers and get support"
-      heroGradient="bg-gradient-to-br from-[#F4A9A0] to-[#E08B80]"
+      heroGradient="bg-gradient-to-br from-role-student to-role-student-strong"
       topics={topics}
       role="student"
     />

@@ -206,7 +206,7 @@ export default function CategoriesPage() {
               variant="ghost"
               size="sm"
               onClick={() => clearAllInCategory(category.exams)}
-              className="h-7 text-xs text-gray-500 hover:text-gray-700"
+              className="hover:text-foreground h-7 text-xs text-gray-500"
             >
               Clear
             </Button>
@@ -221,7 +221,7 @@ export default function CategoriesPage() {
                 'flex cursor-pointer items-center gap-2 rounded-md p-2 transition-colors',
                 selectedCategories.includes(exam)
                   ? 'border bg-[rgba(0,0,0,0.04)]'
-                  : 'border border-transparent hover:bg-gray-50'
+                  : 'hover:bg-background border border-transparent'
               )}
               style={
                 selectedCategories.includes(exam)
@@ -236,7 +236,9 @@ export default function CategoriesPage() {
               <span
                 className={cn(
                   'text-sm',
-                  selectedCategories.includes(exam) ? 'font-medium text-[#1F2933]' : 'text-gray-700'
+                  selectedCategories.includes(exam)
+                    ? 'text-foreground font-medium'
+                    : 'text-foreground'
                 )}
               >
                 {exam}
@@ -249,9 +251,9 @@ export default function CategoriesPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="bg-background min-h-screen">
       {/* Header - Full Width */}
-      <header className="bg-[#1F2933] py-6 text-white">
+      <header className="bg-foreground py-6 text-white">
         <div className="mx-auto max-w-full px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
@@ -263,8 +265,8 @@ export default function CategoriesPage() {
               </Link>
             </div>
             <div className="flex items-center gap-2">
-              <BookOpen className="h-6 w-6 text-[#1D4ED8]" />
-              <span className="text-xl font-bold text-[#1F2933]">
+              <BookOpen className="text-primary h-6 w-6" />
+              <span className="text-foreground text-xl font-bold">
                 Select your region and exam categories
               </span>
             </div>
@@ -277,7 +279,7 @@ export default function CategoriesPage() {
       <main className="mx-auto max-w-full px-4 py-8 sm:px-6 lg:px-8">
         {/* Introduction */}
         <div className="mb-8 text-center">
-          <p className="mx-auto max-w-2xl text-gray-600">
+          <p className="text-muted-foreground mx-auto max-w-2xl">
             Select your region and country to see relevant exams. All categories will be assigned to
             your selected country.
           </p>
@@ -293,7 +295,7 @@ export default function CategoriesPage() {
                   {/* Region Dropdown */}
                   <div className="space-y-2">
                     <Label className="flex items-center gap-2 text-sm font-medium">
-                      <Globe className="h-4 w-4 text-[#1D4ED8]" />
+                      <Globe className="text-primary h-4 w-4" />
                       Region
                     </Label>
                     <Select
@@ -319,7 +321,7 @@ export default function CategoriesPage() {
                   {/* Country Dropdown */}
                   <div className="space-y-2">
                     <Label className="flex items-center gap-2 text-sm font-medium">
-                      <MapPin className="h-4 w-4 text-[#F17623]" />
+                      <MapPin className="text-role-student h-4 w-4" />
                       Country
                     </Label>
                     <Select
@@ -347,7 +349,7 @@ export default function CategoriesPage() {
                 {selectedCategories.length > 0 && (
                   <div className="mt-4 flex items-center gap-2 border-t pt-4">
                     <Check className="h-4 w-4 text-green-500" />
-                    <span className="text-sm text-gray-600">
+                    <span className="text-muted-foreground text-sm">
                       {selectedCategories.length} categor
                       {selectedCategories.length === 1 ? 'y' : 'ies'} selected
                     </span>
@@ -505,7 +507,7 @@ export default function CategoriesPage() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-lg">
-                  <Plus className="h-5 w-5 text-[#1D4ED8]" />
+                  <Plus className="text-primary h-5 w-5" />
                   Your Own Category
                 </CardTitle>
                 <CardDescription>
@@ -539,7 +541,7 @@ export default function CategoriesPage() {
             <Card className="flex h-[300px] flex-col">
               <CardHeader className="pb-2">
                 <CardTitle className="flex items-center gap-2 text-lg">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#1D4ED8] text-xs text-white">
+                  <span className="bg-primary flex h-6 w-6 items-center justify-center rounded-full text-xs text-white">
                     {selectedCategories.length}
                   </span>
                   Selected
@@ -557,7 +559,7 @@ export default function CategoriesPage() {
                       <Badge
                         key={cat}
                         variant="secondary"
-                        className="cursor-pointer bg-[#1D4ED8]/20 pr-1 text-[#1F2933] hover:bg-[#1D4ED8]/30"
+                        className="bg-primary/20 text-foreground hover:bg-primary/30 cursor-pointer pr-1"
                       >
                         {cat}
                         <button
@@ -586,13 +588,13 @@ export default function CategoriesPage() {
             </Card>
 
             {/* CTA - Now aligned with Your Own Category */}
-            <Card className="border-[#1D4ED8]/30 bg-gradient-to-br from-[#60A5FA]/10 to-[#1D4ED8]/10">
+            <Card className="border-primary/30 to-primary/10 bg-gradient-to-br from-[#60A5FA]/10">
               <CardContent className="pt-6">
-                <p className="mb-4 text-sm text-gray-600">
+                <p className="text-muted-foreground mb-4 text-sm">
                   Create an account and start sharing your expertise.
                 </p>
                 <Button
-                  className="w-full bg-[#F17623] hover:bg-[#e06613]"
+                  className="bg-role-student hover:bg-role-student w-full"
                   onClick={() => setTutorModalOpen(true)}
                 >
                   Become a Tutor
@@ -669,7 +671,7 @@ const TutorComingSoonModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: (
           >
             <button
               onClick={onClose}
-              className="absolute right-4 top-4 p-2 text-zinc-600 transition-colors hover:text-black"
+              className="text-muted-foreground absolute right-4 top-4 p-2 transition-colors hover:text-black"
             >
               <X className="h-5 w-5" />
             </button>
@@ -681,8 +683,10 @@ const TutorComingSoonModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: (
                     <Sparkles className="h-3 w-3" />
                     Coming Soon
                   </div>
-                  <h3 className="mb-2 text-xl font-bold text-zinc-900">Apply to Become a Tutor</h3>
-                  <p className="text-sm text-zinc-600">
+                  <h3 className="text-foreground mb-2 text-xl font-bold">
+                    Apply to Become a Tutor
+                  </h3>
+                  <p className="text-muted-foreground text-sm">
                     We&apos;re preparing an amazing platform for tutors. Pre-register now and
                     we&apos;ll notify you when we launch!
                   </p>
@@ -695,7 +699,7 @@ const TutorComingSoonModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: (
                     value={formData.name}
                     onChange={e => setFormData({ ...formData, name: e.target.value })}
                     required
-                    className="w-full border border-black/10 bg-black/5 text-zinc-900 placeholder:text-zinc-500"
+                    className="text-foreground w-full border border-black/10 bg-black/5 placeholder:text-zinc-500"
                   />
                   <Input
                     type="email"
@@ -703,7 +707,7 @@ const TutorComingSoonModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: (
                     value={formData.email}
                     onChange={e => setFormData({ ...formData, email: e.target.value })}
                     required
-                    className="w-full border border-black/10 bg-black/5 text-zinc-900 placeholder:text-zinc-500"
+                    className="text-foreground w-full border border-black/10 bg-black/5 placeholder:text-zinc-500"
                   />
                   <textarea
                     placeholder="Tell us about your tutoring experience (500 characters max)"
@@ -713,20 +717,20 @@ const TutorComingSoonModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: (
                     }
                     required
                     rows={3}
-                    className="w-full resize-none rounded-lg border border-black/10 bg-black/5 px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-500"
+                    className="text-foreground w-full resize-none rounded-lg border border-black/10 bg-black/5 px-3 py-2 text-sm placeholder:text-zinc-500"
                   />
                   <Input
                     type="text"
                     placeholder="Social media (optional)"
                     value={formData.socialMedia}
                     onChange={e => setFormData({ ...formData, socialMedia: e.target.value })}
-                    className="w-full border border-black/10 bg-black/5 text-zinc-900 placeholder:text-zinc-500"
+                    className="text-foreground w-full border border-black/10 bg-black/5 placeholder:text-zinc-500"
                   />
                   {error && <p className="text-center text-sm text-red-500">{error}</p>}
                   <Button
                     type="submit"
                     disabled={loading}
-                    className="w-full rounded-xl bg-emerald-500 py-3 font-semibold text-white hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="w-full rounded-xl bg-emerald-700 py-3 font-semibold text-white hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {loading ? 'Submitting...' : 'Confirm'}
                   </Button>
@@ -735,15 +739,15 @@ const TutorComingSoonModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: (
             ) : (
               <div className="py-8 text-center">
                 <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100">
-                  <CheckCircle className="h-8 w-8 text-emerald-600" />
+                  <CheckCircle className="h-8 w-8 text-emerald-700" />
                 </div>
-                <h3 className="mb-2 text-xl font-bold text-zinc-900">Thank You!</h3>
-                <p className="text-zinc-600">
+                <h3 className="text-foreground mb-2 text-xl font-bold">Thank You!</h3>
+                <p className="text-muted-foreground">
                   We&apos;ve received your application. We&apos;ll be in touch soon!
                 </p>
                 <Button
                   onClick={onClose}
-                  className="mt-6 bg-black/10 text-zinc-900 hover:bg-black/20"
+                  className="text-foreground mt-6 bg-black/10 hover:bg-black/20"
                 >
                   Close
                 </Button>

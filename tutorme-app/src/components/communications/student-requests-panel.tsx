@@ -85,14 +85,14 @@ export default function StudentRequestsPanel() {
   if (loading) {
     return (
       <div className="flex justify-center py-10">
-        <Loader2 className="h-5 w-5 animate-spin text-slate-400" />
+        <Loader2 className="text-muted-foreground h-5 w-5 animate-spin" />
       </div>
     )
   }
 
   if (requests.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-slate-200 py-10 text-center text-sm text-slate-500">
+      <div className="border-border text-muted-foreground rounded-xl border border-dashed py-10 text-center text-sm">
         <CalendarClock className="mx-auto mb-2 h-8 w-8 text-slate-300" />
         You haven&apos;t requested any 1-on-1 sessions yet.
       </div>

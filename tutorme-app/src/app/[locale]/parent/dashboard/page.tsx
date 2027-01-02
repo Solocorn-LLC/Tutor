@@ -26,7 +26,7 @@ export default function ParentDashboardPage() {
   if (isLoading) {
     return (
       <div className="flex h-64 items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-blue-600 border-t-transparent" />
+        <div className="border-primary-500 h-8 w-8 animate-spin rounded-full border-4 border-t-transparent" />
       </div>
     )
   }
@@ -45,7 +45,7 @@ export default function ParentDashboardPage() {
   if (!data) {
     return (
       <div className="flex h-64 items-center justify-center">
-        <p className="text-gray-500">No data available</p>
+        <p className="text-muted-foreground">No data available</p>
       </div>
     )
   }
@@ -76,8 +76,8 @@ export default function ParentDashboardPage() {
       {/* Welcome Section */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Welcome back, {data.parentName}!</h1>
-          <p className="mt-1 text-gray-500">
+          <h1 className="text-foreground text-3xl font-bold">Welcome back, {data.parentName}!</h1>
+          <p className="text-muted-foreground mt-1">
             You have {data.children.length} children enrolled. Here's what's happening today.
           </p>
         </div>
@@ -87,7 +87,7 @@ export default function ParentDashboardPage() {
               <Bell className="mr-2 h-4 w-4" />
               Notifications
               {unreadNotifications > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs text-white">
+                <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-600 text-xs text-white">
                   {unreadNotifications}
                 </span>
               )}
@@ -102,11 +102,11 @@ export default function ParentDashboardPage() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-500">Children</p>
+                <p className="text-muted-foreground text-sm font-medium">Children</p>
                 <p className="text-2xl font-bold">{data.children.length}</p>
               </div>
-              <div className="rounded-full bg-blue-100 p-3">
-                <Users className="h-5 w-5 text-blue-600" />
+              <div className="bg-primary-100 rounded-full p-3">
+                <Users className="text-primary-500 h-5 w-5" />
               </div>
             </div>
           </CardContent>
@@ -116,13 +116,13 @@ export default function ParentDashboardPage() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-500">Upcoming Classes</p>
+                <p className="text-muted-foreground text-sm font-medium">Upcoming Classes</p>
                 <p className="text-2xl font-bold">
                   {data.children.reduce((acc, child) => acc + child.upcomingClasses, 0)}
                 </p>
               </div>
               <div className="rounded-full bg-green-100 p-3">
-                <Calendar className="h-5 w-5 text-green-600" />
+                <Calendar className="h-5 w-5 text-green-700" />
               </div>
             </div>
           </CardContent>
@@ -132,13 +132,13 @@ export default function ParentDashboardPage() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-500">Assignments Due</p>
+                <p className="text-muted-foreground text-sm font-medium">Assignments Due</p>
                 <p className="text-2xl font-bold">
                   {data.children.reduce((acc, child) => acc + child.assignmentsDue, 0)}
                 </p>
               </div>
               <div className="rounded-full bg-yellow-100 p-3">
-                <BookOpen className="h-5 w-5 text-yellow-600" />
+                <BookOpen className="h-5 w-5 text-yellow-700" />
               </div>
             </div>
           </CardContent>
@@ -148,7 +148,7 @@ export default function ParentDashboardPage() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-500">Monthly Spending</p>
+                <p className="text-muted-foreground text-sm font-medium">Monthly Spending</p>
                 <p className="text-2xl font-bold">¥{data.financialSummary.spentThisMonth}</p>
               </div>
               <div className="rounded-full bg-purple-100 p-3">
@@ -161,15 +161,17 @@ export default function ParentDashboardPage() {
 
       {/* Parent Intelligence Strip */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <Card className="border-blue-200 bg-blue-50/50">
+        <Card className="border-primary-200 bg-primary-50/50">
           <CardContent className="p-5">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-blue-700">Learning Health</p>
-                <p className="text-2xl font-bold text-blue-900">{averageProgress}%</p>
-                <p className="mt-1 text-xs text-blue-700">Average progress across all children</p>
+                <p className="text-primary-600 text-sm font-medium">Learning Health</p>
+                <p className="text-primary-800 text-2xl font-bold">{averageProgress}%</p>
+                <p className="text-primary-600 mt-1 text-xs">
+                  Average progress across all children
+                </p>
               </div>
-              <Sparkles className="h-5 w-5 text-blue-700" />
+              <Sparkles className="text-primary-600 h-5 w-5" />
             </div>
             <Progress value={averageProgress} className="mt-3 h-2" />
           </CardContent>
@@ -224,35 +226,35 @@ export default function ParentDashboardPage() {
               <Card key={child.id} className="transition-shadow hover:shadow-md">
                 <CardContent className="p-6">
                   <div className="flex items-start gap-4">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-600 font-bold text-white">
+                    <div className="bg-primary-500 flex h-12 w-12 items-center justify-center rounded-full font-bold text-white">
                       {child.avatar}
                     </div>
                     <div className="flex-1">
                       <h3 className="text-lg font-semibold">{child.name}</h3>
-                      <p className="text-sm text-gray-500">{child.grade}</p>
+                      <p className="text-muted-foreground text-sm">{child.grade}</p>
 
                       <div className="mt-4 space-y-3">
                         <div>
                           <div className="mb-1 flex items-center justify-between text-sm">
-                            <span className="text-gray-500">Progress</span>
+                            <span className="text-muted-foreground">Progress</span>
                             <span className="font-medium">{child.progress}%</span>
                           </div>
                           <Progress value={child.progress} className="h-2" />
                         </div>
 
                         <div className="flex items-center gap-4 text-sm">
-                          <div className="flex items-center gap-1 text-gray-500">
+                          <div className="text-muted-foreground flex items-center gap-1">
                             <Calendar className="h-4 w-4" />
                             {child.upcomingClasses} classes
                           </div>
-                          <div className="flex items-center gap-1 text-gray-500">
+                          <div className="text-muted-foreground flex items-center gap-1">
                             <BookOpen className="h-4 w-4" />
                             {child.assignmentsDue} assignments
                           </div>
                         </div>
 
                         {child.recentAchievement && (
-                          <div className="flex items-center gap-2 rounded bg-green-50 p-2 text-sm text-green-600">
+                          <div className="flex items-center gap-2 rounded bg-green-50 p-2 text-sm text-green-700">
                             <Award className="h-4 w-4" />
                             {child.recentAchievement}
                           </div>
@@ -291,7 +293,7 @@ export default function ParentDashboardPage() {
                     className="flex items-start gap-3 border-b pb-4 last:border-0 last:pb-0"
                   >
                     <div
-                      className={`rounded-full p-2 ${activity.type === 'class_completed' ? 'bg-green-100 text-green-600' : ''} ${activity.type === 'assignment_submitted' ? 'bg-blue-100 text-blue-600' : ''} ${activity.type === 'achievement_earned' ? 'bg-yellow-100 text-yellow-600' : ''} ${activity.type === 'message' ? 'bg-purple-100 text-purple-600' : ''} ${activity.type === 'activity' ? 'bg-gray-100 text-gray-600' : ''} ${!['class_completed', 'assignment_submitted', 'achievement_earned', 'message', 'activity'].includes(activity.type) ? 'bg-gray-100 text-gray-600' : ''} `}
+                      className={`rounded-full p-2 ${activity.type === 'class_completed' ? 'bg-green-100 text-green-700' : ''} ${activity.type === 'assignment_submitted' ? 'bg-primary-100 text-primary-500' : ''} ${activity.type === 'achievement_earned' ? 'bg-yellow-100 text-yellow-700' : ''} ${activity.type === 'message' ? 'bg-purple-100 text-purple-600' : ''} ${activity.type === 'activity' ? 'bg-muted text-muted-foreground' : ''} ${!['class_completed', 'assignment_submitted', 'achievement_earned', 'message', 'activity'].includes(activity.type) ? 'bg-muted text-muted-foreground' : ''} `}
                     >
                       {activity.type === 'class_completed' && <Calendar className="h-4 w-4" />}
                       {activity.type === 'assignment_submitted' && <BookOpen className="h-4 w-4" />}
@@ -307,7 +309,7 @@ export default function ParentDashboardPage() {
                     </div>
                     <div className="flex-1">
                       <p className="text-sm">{activity.description}</p>
-                      <p className="mt-1 text-xs text-gray-500">{activity.time}</p>
+                      <p className="text-muted-foreground mt-1 text-xs">{activity.time}</p>
                     </div>
                   </div>
                 ))}
@@ -325,7 +327,7 @@ export default function ParentDashboardPage() {
             </CardHeader>
             <CardContent className="space-y-3">
               {childrenNeedingAttention.length === 0 ? (
-                <p className="text-sm text-gray-500">No urgent items right now.</p>
+                <p className="text-muted-foreground text-sm">No urgent items right now.</p>
               ) : (
                 childrenNeedingAttention.map(child => (
                   <div
@@ -369,7 +371,7 @@ export default function ParentDashboardPage() {
                   <div key={payment.id} className="flex items-center justify-between">
                     <div>
                       <p className="text-sm font-medium">{payment.description}</p>
-                      <p className="text-xs text-gray-500">Due {payment.dueDate}</p>
+                      <p className="text-muted-foreground text-xs">Due {payment.dueDate}</p>
                     </div>
                     <span className="font-semibold">¥{payment.amount}</span>
                   </div>
@@ -399,7 +401,7 @@ export default function ParentDashboardPage() {
               <div className="space-y-4">
                 <div>
                   <div className="mb-2 flex items-center justify-between text-sm">
-                    <span className="text-gray-500">Spent</span>
+                    <span className="text-muted-foreground">Spent</span>
                     <span className="font-medium">
                       ¥{data.financialSummary.spentThisMonth} / ¥
                       {data.financialSummary.monthlyBudget}
@@ -414,14 +416,14 @@ export default function ParentDashboardPage() {
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-4 text-center">
-                  <div className="rounded-lg bg-gray-50 p-3">
-                    <p className="text-xs text-gray-500">Remaining</p>
-                    <p className="font-semibold text-green-600">
+                  <div className="bg-background rounded-lg p-3">
+                    <p className="text-muted-foreground text-xs">Remaining</p>
+                    <p className="font-semibold text-green-700">
                       ¥{data.financialSummary.monthlyBudget - data.financialSummary.spentThisMonth}
                     </p>
                   </div>
-                  <div className="rounded-lg bg-gray-50 p-3">
-                    <p className="text-xs text-gray-500">Budget</p>
+                  <div className="bg-background rounded-lg p-3">
+                    <p className="text-muted-foreground text-xs">Budget</p>
                     <p className="font-semibold">¥{data.financialSummary.monthlyBudget}</p>
                   </div>
                 </div>

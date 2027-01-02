@@ -294,7 +294,7 @@ export default function TutorReports() {
       case 'struggling':
         return 'bg-red-100 text-red-700 hover:bg-red-100'
       default:
-        return 'bg-gray-100 text-gray-700 hover:bg-gray-100'
+        return 'bg-muted text-foreground hover:bg-border'
     }
   }
 
@@ -313,8 +313,8 @@ export default function TutorReports() {
 
   if (isLoading && availableClasses.length === 0 && loadingGlobals) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50">
-        <Loader2 className="h-8 w-8 animate-spin text-blue-500" />
+      <div className="bg-background flex min-h-screen items-center justify-center">
+        <Loader2 className="text-primary-500 h-8 w-8 animate-spin" />
       </div>
     )
   }
@@ -345,7 +345,7 @@ export default function TutorReports() {
   return (
     <div className="flex h-full min-h-full flex-col bg-white px-3 pb-0 lg:px-4">
       {/* Hero */}
-      <section className="relative mb-4 flex-shrink-0 rounded-[20px] border border-white/10 bg-gradient-to-br from-[#3B82F6] to-[#3B82F6] p-5 shadow-[0_12px_40px_-4px_rgba(0,0,0,0.22)] ring-1 ring-white/20">
+      <section className="from-role-tutor to-role-tutor-strong relative mb-4 flex-shrink-0 rounded-[20px] border border-white/10 bg-gradient-to-br p-5 shadow-[0_12px_40px_-4px_rgba(0,0,0,0.22)] ring-1 ring-white/20">
         <div className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:items-center">
           <div className="flex flex-1 flex-col items-center justify-center text-center">
             <h1 className="text-xl font-bold text-white">Analytics</h1>
@@ -392,7 +392,7 @@ export default function TutorReports() {
           <TabsContent value="students" className="flex h-full flex-col gap-4 pb-4">
             <CollapsibleCard
               title="Student Roster"
-              icon={<Users className="h-5 w-5 text-slate-900" />}
+              icon={<Users className="text-foreground h-5 w-5" />}
               defaultOpen
               fillHeight
               className="flex-1"
@@ -401,8 +401,8 @@ export default function TutorReports() {
               <div className="space-y-6">
                 <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <h2 className="text-xl font-bold text-slate-800">Student Roster</h2>
-                    <p className="mt-1 text-sm text-slate-500">
+                    <h2 className="text-foreground text-xl font-bold">Student Roster</h2>
+                    <p className="text-muted-foreground mt-1 text-sm">
                       Manage and view all enrolled students
                     </p>
                   </div>
@@ -411,10 +411,10 @@ export default function TutorReports() {
                       placeholder="Search students..."
                       value={searchQuery}
                       onChange={e => setSearchQuery(e.target.value)}
-                      className="w-64 border-slate-200 bg-slate-50/50"
+                      className="border-border bg-background/50 w-64"
                     />
                     <Select value={selectedCluster} onValueChange={setSelectedCluster}>
-                      <SelectTrigger className="w-40 border-slate-200 bg-slate-50/50">
+                      <SelectTrigger className="border-border bg-background/50 w-40">
                         <SelectValue placeholder="Filter by cluster" />
                       </SelectTrigger>
                       <SelectContent>
@@ -428,14 +428,14 @@ export default function TutorReports() {
                 </div>
                 <div className="space-y-3">
                   {filteredStudents.length === 0 ? (
-                    <div className="rounded-xl border border-dashed border-slate-200 py-10 text-center text-sm text-slate-500">
+                    <div className="border-border text-muted-foreground rounded-xl border border-dashed py-10 text-center text-sm">
                       {searchQuery ? 'No students match your search.' : 'No students enrolled yet.'}
                     </div>
                   ) : (
                     filteredStudents.map(student => (
                       <div
                         key={student.id}
-                        className="flex items-center justify-between rounded-[12px] border border-[rgba(0,0,0,0.04)] bg-[#FFFFFF] p-4 shadow-[0_14px_45px_rgba(0,0,0,0.14)] transition-all duration-200 ease-in-out hover:bg-slate-50 hover:shadow-[0_18px_50px_rgba(0,0,0,0.18)]"
+                        className="bg-card hover:bg-background flex items-center justify-between rounded-[12px] border border-[rgba(0,0,0,0.04)] p-4 shadow-[0_14px_45px_rgba(0,0,0,0.14)] transition-all duration-200 ease-in-out hover:shadow-[0_18px_50px_rgba(0,0,0,0.18)]"
                       >
                         <div className="flex items-center gap-4">
                           <Avatar className="h-10 w-10">
@@ -444,24 +444,26 @@ export default function TutorReports() {
                             </AvatarFallback>
                           </Avatar>
                           <div>
-                            <p className="font-semibold text-slate-800">{student.name}</p>
-                            <p className="text-xs font-medium text-slate-500">{student.email}</p>
+                            <p className="text-foreground font-semibold">{student.name}</p>
+                            <p className="text-muted-foreground text-xs font-medium">
+                              {student.email}
+                            </p>
                           </div>
                         </div>
                         <div className="flex items-center gap-6">
                           <div className="text-right">
-                            <p className="mb-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                            <p className="text-muted-foreground mb-0.5 text-[10px] font-semibold uppercase tracking-wider">
                               Courses
                             </p>
-                            <p className="font-semibold text-slate-700">
+                            <p className="text-foreground font-semibold">
                               {student.courseCount ?? 0}
                             </p>
                           </div>
                           <div className="text-right">
-                            <p className="mb-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                            <p className="text-muted-foreground mb-0.5 text-[10px] font-semibold uppercase tracking-wider">
                               Classes
                             </p>
-                            <p className="font-semibold text-slate-700">
+                            <p className="text-foreground font-semibold">
                               {student.classCount ?? 0}
                             </p>
                           </div>
@@ -479,7 +481,7 @@ export default function TutorReports() {
                             <Button
                               variant="ghost"
                               size="icon"
-                              className="text-slate-400 hover:bg-slate-100 hover:text-slate-800"
+                              className="text-muted-foreground hover:bg-muted hover:text-foreground"
                             >
                               <ChevronRight className="h-4 w-4" />
                             </Button>
@@ -497,7 +499,7 @@ export default function TutorReports() {
           <TabsContent value="reports" className="flex h-full flex-col gap-4 pb-4">
             <CollapsibleCard
               title="Student Reports"
-              icon={<BarChart3 className="h-5 w-5 text-slate-900" />}
+              icon={<BarChart3 className="text-foreground h-5 w-5" />}
               defaultOpen
               fillHeight
               className="flex-1"
@@ -650,10 +652,10 @@ function ItemAIChat({
         <div className="flex-1 space-y-4 overflow-y-auto p-4">
           {messages.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center space-y-3 text-center">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-50">
-                <Bot className="h-6 w-6 text-blue-500" />
+              <div className="bg-primary-50 flex h-12 w-12 items-center justify-center rounded-full">
+                <Bot className="text-primary-500 h-6 w-6" />
               </div>
-              <p className="max-w-[280px] text-sm text-gray-500">
+              <p className="text-muted-foreground max-w-[280px] text-sm">
                 {isCourse
                   ? 'Ask me anything about student performance, engagement, or insights for this course.'
                   : isSession
@@ -672,16 +674,16 @@ function ItemAIChat({
                   )}
                 >
                   {msg.role === 'assistant' && (
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-100">
-                      <Bot className="h-4 w-4 text-blue-500" />
+                    <div className="bg-primary-100 flex h-8 w-8 shrink-0 items-center justify-center rounded-full">
+                      <Bot className="text-primary-500 h-4 w-4" />
                     </div>
                   )}
                   <div
                     className={cn(
                       'max-w-[85%] rounded-2xl px-4 py-2.5 text-sm shadow-sm',
                       msg.role === 'user'
-                        ? 'rounded-tr-sm bg-blue-500 text-white'
-                        : 'rounded-tl-sm border border-gray-100 bg-white text-gray-800'
+                        ? 'bg-primary-500 rounded-tr-sm text-white'
+                        : 'border-border text-foreground rounded-tl-sm border bg-white'
                     )}
                   >
                     <div className="whitespace-pre-line leading-relaxed">{msg.content}</div>
@@ -690,10 +692,10 @@ function ItemAIChat({
               ))}
               {isLoading && (
                 <div className="flex gap-3">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-100">
-                    <Bot className="h-4 w-4 text-blue-500" />
+                  <div className="bg-primary-100 flex h-8 w-8 shrink-0 items-center justify-center rounded-full">
+                    <Bot className="text-primary-500 h-4 w-4" />
                   </div>
-                  <div className="rounded-2xl rounded-tl-sm border border-gray-100 bg-white px-4 py-3 shadow-sm">
+                  <div className="border-border rounded-2xl rounded-tl-sm border bg-white px-4 py-3 shadow-sm">
                     <div className="flex gap-1.5">
                       <div className="h-1.5 w-1.5 animate-bounce rounded-full bg-blue-400" />
                       <div className="h-1.5 w-1.5 animate-bounce rounded-full bg-blue-400 delay-100" />
@@ -709,7 +711,7 @@ function ItemAIChat({
 
         {/* Input Area */}
         <div className="shrink-0 p-4">
-          <div className="relative flex items-end gap-2 rounded-2xl border border-gray-200 bg-white p-1 pl-3 shadow-sm transition-all focus-within:border-blue-300 focus-within:ring-1 focus-within:ring-blue-200">
+          <div className="border-border focus-within:border-primary-300 focus-within:ring-primary-200 relative flex items-end gap-2 rounded-2xl border bg-white p-1 pl-3 shadow-sm transition-all focus-within:ring-1">
             <MentionTextarea
               mentionItems={mentionItems}
               placeholder={
@@ -719,7 +721,7 @@ function ItemAIChat({
                     ? 'Ask about this session...'
                     : 'Ask a general question...'
               }
-              className="max-h-[120px] min-h-[44px] w-full resize-none border-0 bg-transparent py-3 text-sm shadow-none outline-none placeholder:text-gray-400 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
+              className="placeholder:text-muted-foreground max-h-[120px] min-h-[44px] w-full resize-none border-0 bg-transparent py-3 text-sm shadow-none outline-none focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
               value={input}
               onChange={e => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
@@ -730,7 +732,7 @@ function ItemAIChat({
               className={cn(
                 'mb-1 mr-1 h-9 w-9 shrink-0 rounded-xl transition-all',
                 input.trim()
-                  ? 'bg-blue-500 text-white shadow-md hover:bg-blue-600'
+                  ? 'bg-primary-500 hover:bg-primary-600 text-white shadow-md'
                   : 'bg-gray-200 text-white hover:bg-gray-200'
               )}
               onClick={handleSend}
@@ -917,7 +919,7 @@ function CoursesAndClassesTab() {
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="panel-header-icon">
-                <BookOpen className="h-5 w-5 text-slate-900" />
+                <BookOpen className="text-foreground h-5 w-5" />
               </div>
               <div>
                 <div className="panel-header-title">Courses & Classes</div>
@@ -946,18 +948,18 @@ function CoursesAndClassesTab() {
               <div className="grid h-[280px] shrink-0 grid-cols-1 gap-6 lg:grid-cols-2">
                 <div className="flex flex-col overflow-hidden">
                   <div className="shrink-0 pb-3">
-                    <h3 className="text-base font-bold text-slate-800">
+                    <h3 className="text-foreground text-base font-bold">
                       Courses & Classes ({courses.length})
                     </h3>
                   </div>
                   <div className="flex-1 space-y-3 overflow-y-auto pr-2">
                     {coursesLoading ? (
-                      <div className="flex h-full items-center justify-center py-10 text-sm text-slate-500">
+                      <div className="text-muted-foreground flex h-full items-center justify-center py-10 text-sm">
                         <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                         Loading courses...
                       </div>
                     ) : courses.length === 0 ? (
-                      <div className="flex h-full items-center justify-center py-10 text-center text-sm text-slate-500">
+                      <div className="text-muted-foreground flex h-full items-center justify-center py-10 text-center text-sm">
                         No published courses found.
                       </div>
                     ) : (
@@ -968,12 +970,12 @@ function CoursesAndClassesTab() {
                             'cursor-pointer rounded-[12px] border p-4 transition-colors',
                             selectedCourseId === course.id
                               ? 'border-indigo-400 bg-indigo-50 ring-1 ring-indigo-400/20'
-                              : 'border-[rgba(0,0,0,0.04)] bg-[#FFFFFF] hover:bg-slate-50'
+                              : 'bg-card hover:bg-background border-[rgba(0,0,0,0.04)]'
                           )}
                           onClick={() => handleCourseClick(course.id)}
                         >
                           <div className="flex items-start justify-between">
-                            <div className="text-sm font-semibold text-slate-800">
+                            <div className="text-foreground text-sm font-semibold">
                               {courseTitle(course)}
                             </div>
                             <Badge
@@ -983,7 +985,7 @@ function CoursesAndClassesTab() {
                               Course
                             </Badge>
                           </div>
-                          <div className="mt-1.5 truncate text-xs text-slate-500">
+                          <div className="text-muted-foreground mt-1.5 truncate text-xs">
                             {course.description || course.categories[0] || 'Untitled'}
                           </div>
                         </div>
@@ -994,10 +996,10 @@ function CoursesAndClassesTab() {
 
                 <div className="flex flex-col overflow-hidden">
                   <div className="shrink-0 pb-3">
-                    <h3 className="text-base font-bold text-slate-800">
+                    <h3 className="text-foreground text-base font-bold">
                       Sessions
                       {selectedCourse && (
-                        <span className="ml-2 text-xs font-normal text-slate-500">
+                        <span className="text-muted-foreground ml-2 text-xs font-normal">
                           ({displayedSessions.length} for {courseTitle(selectedCourse)})
                         </span>
                       )}
@@ -1005,12 +1007,12 @@ function CoursesAndClassesTab() {
                   </div>
                   <div className="flex-1 space-y-3 overflow-y-auto pr-2">
                     {sessionsLoading ? (
-                      <div className="flex h-full items-center justify-center py-10 text-sm text-slate-500">
+                      <div className="text-muted-foreground flex h-full items-center justify-center py-10 text-sm">
                         <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                         Loading sessions...
                       </div>
                     ) : displayedSessions.length === 0 ? (
-                      <div className="flex h-full items-center justify-center py-10 text-center text-sm text-slate-500">
+                      <div className="text-muted-foreground flex h-full items-center justify-center py-10 text-center text-sm">
                         {selectedCourse ? (
                           <>No sessions found for {courseTitle(selectedCourse)}.</>
                         ) : (
@@ -1030,16 +1032,16 @@ function CoursesAndClassesTab() {
                               'cursor-pointer rounded-[12px] border p-4 transition-colors',
                               selectedSessionId === sessionItem.id
                                 ? 'border-indigo-400 bg-indigo-50 ring-1 ring-indigo-400/20'
-                                : 'border-[rgba(0,0,0,0.04)] bg-[#FFFFFF] hover:bg-slate-50'
+                                : 'bg-card hover:bg-background border-[rgba(0,0,0,0.04)]'
                             )}
                             onClick={() => handleSessionClick(sessionItem.id)}
                           >
                             <div className="flex items-start justify-between gap-2">
                               <div className="min-w-0">
-                                <p className="truncate text-sm font-semibold text-slate-800">
+                                <p className="text-foreground truncate text-sm font-semibold">
                                   {sessionItem.title}
                                 </p>
-                                <p className="mt-1 truncate text-xs text-slate-500">
+                                <p className="text-muted-foreground mt-1 truncate text-xs">
                                   {sessionItem.subject}
                                 </p>
                               </div>
@@ -1048,10 +1050,10 @@ function CoursesAndClassesTab() {
                                 className={cn(
                                   'shrink-0 border-0 text-[10px]',
                                   isOngoing
-                                    ? 'bg-emerald-500 text-white'
+                                    ? 'bg-emerald-700 text-white'
                                     : isEnded
-                                      ? 'bg-slate-100 text-slate-500'
-                                      : 'bg-blue-100 text-blue-600'
+                                      ? 'bg-muted text-muted-foreground'
+                                      : 'bg-primary-100 text-primary-500'
                                 )}
                               >
                                 {statusLabel}
@@ -1070,159 +1072,159 @@ function CoursesAndClassesTab() {
       </div>
 
       {/* Panel 2 - Course Overview / Analytics Strip */}
-      <div className="rounded-[18px] border border-[rgba(0,0,0,0.05)] bg-[#FFFFFF] p-6 shadow-[0_14px_45px_rgba(0,0,0,0.14)]">
+      <div className="bg-card rounded-[18px] border border-[rgba(0,0,0,0.05)] p-6 shadow-[0_14px_45px_rgba(0,0,0,0.14)]">
         <div className="flex shrink-0 items-center gap-6 overflow-x-auto">
           {selectedCourse && selectedSession ? (
             <>
               {/* Course summary */}
-              <div className="flex shrink-0 items-center gap-2 border-r border-slate-100 pr-6 font-bold text-indigo-600">
+              <div className="border-border flex shrink-0 items-center gap-2 border-r pr-6 font-bold text-indigo-600">
                 <BarChart3 className="h-5 w-5" />
                 <span className="text-base">{courseTitle(selectedCourse)}</span>
               </div>
               <div className="flex items-center gap-8 text-sm">
                 <div className="flex flex-col">
-                  <span className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <span className="text-muted-foreground mb-0.5 text-[10px] font-bold uppercase tracking-wider">
                     Published
                   </span>
-                  <span className="font-semibold text-slate-800">
+                  <span className="text-foreground font-semibold">
                     {formatDate(selectedCourse.createdAt)}
                   </span>
                 </div>
                 <div className="flex flex-col">
-                  <span className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <span className="text-muted-foreground mb-0.5 text-[10px] font-bold uppercase tracking-wider">
                     Sessions
                   </span>
-                  <span className="font-semibold text-slate-800">{courseSessions.length}</span>
+                  <span className="text-foreground font-semibold">{courseSessions.length}</span>
                 </div>
                 <div className="flex flex-col">
-                  <span className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <span className="text-muted-foreground mb-0.5 text-[10px] font-bold uppercase tracking-wider">
                     Category
                   </span>
-                  <span className="font-semibold text-slate-800">
+                  <span className="text-foreground font-semibold">
                     {selectedCourse.categories[0] || 'N/A'}
                   </span>
                 </div>
                 <div className="flex flex-col">
-                  <span className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <span className="text-muted-foreground mb-0.5 text-[10px] font-bold uppercase tracking-wider">
                     Students
                   </span>
-                  <span className="font-semibold text-slate-800">{students.length}</span>
+                  <span className="text-foreground font-semibold">{students.length}</span>
                 </div>
               </div>
               {/* Divider */}
               <div className="h-8 w-px bg-slate-200" />
               {/* Session summary */}
-              <div className="flex shrink-0 items-center gap-2 border-r border-slate-100 pr-6 font-bold text-emerald-600">
+              <div className="border-border flex shrink-0 items-center gap-2 border-r pr-6 font-bold text-emerald-700">
                 <Calendar className="h-5 w-5" />
                 <span className="text-base">{selectedSession.title}</span>
               </div>
               <div className="flex items-center gap-8 text-sm">
                 <div className="flex flex-col">
-                  <span className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <span className="text-muted-foreground mb-0.5 text-[10px] font-bold uppercase tracking-wider">
                     Status
                   </span>
-                  <span className="font-semibold text-slate-800">{selectedSession.status}</span>
+                  <span className="text-foreground font-semibold">{selectedSession.status}</span>
                 </div>
                 <div className="flex flex-col">
-                  <span className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <span className="text-muted-foreground mb-0.5 text-[10px] font-bold uppercase tracking-wider">
                     Scheduled
                   </span>
-                  <span className="font-semibold text-slate-800">
+                  <span className="text-foreground font-semibold">
                     {formatDate(selectedSession.scheduledAt)}
                   </span>
                 </div>
                 <div className="flex flex-col">
-                  <span className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <span className="text-muted-foreground mb-0.5 text-[10px] font-bold uppercase tracking-wider">
                     Subject
                   </span>
-                  <span className="font-semibold text-slate-800">
+                  <span className="text-foreground font-semibold">
                     {selectedSession.subject || 'N/A'}
                   </span>
                 </div>
                 <div className="flex flex-col">
-                  <span className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <span className="text-muted-foreground mb-0.5 text-[10px] font-bold uppercase tracking-wider">
                     Students
                   </span>
-                  <span className="font-semibold text-slate-800">{students.length}</span>
+                  <span className="text-foreground font-semibold">{students.length}</span>
                 </div>
               </div>
             </>
           ) : selectedCourse ? (
             <>
-              <div className="flex shrink-0 items-center gap-2 border-r border-slate-100 pr-6 font-bold text-indigo-600">
+              <div className="border-border flex shrink-0 items-center gap-2 border-r pr-6 font-bold text-indigo-600">
                 <BarChart3 className="h-5 w-5" />
                 <span className="text-base">{courseTitle(selectedCourse)}</span>
               </div>
               <div className="flex items-center gap-8 text-sm">
                 <div className="flex flex-col">
-                  <span className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <span className="text-muted-foreground mb-0.5 text-[10px] font-bold uppercase tracking-wider">
                     Published
                   </span>
-                  <span className="font-semibold text-slate-800">
+                  <span className="text-foreground font-semibold">
                     {formatDate(selectedCourse.createdAt)}
                   </span>
                 </div>
                 <div className="flex flex-col">
-                  <span className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <span className="text-muted-foreground mb-0.5 text-[10px] font-bold uppercase tracking-wider">
                     Sessions
                   </span>
-                  <span className="font-semibold text-slate-800">{courseSessions.length}</span>
+                  <span className="text-foreground font-semibold">{courseSessions.length}</span>
                 </div>
                 <div className="flex flex-col">
-                  <span className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <span className="text-muted-foreground mb-0.5 text-[10px] font-bold uppercase tracking-wider">
                     Category
                   </span>
-                  <span className="font-semibold text-slate-800">
+                  <span className="text-foreground font-semibold">
                     {selectedCourse.categories[0] || 'N/A'}
                   </span>
                 </div>
                 <div className="flex flex-col">
-                  <span className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <span className="text-muted-foreground mb-0.5 text-[10px] font-bold uppercase tracking-wider">
                     Students
                   </span>
-                  <span className="font-semibold text-slate-800">{students.length}</span>
+                  <span className="text-foreground font-semibold">{students.length}</span>
                 </div>
               </div>
             </>
           ) : selectedSession ? (
             <>
-              <div className="flex shrink-0 items-center gap-2 border-r border-slate-100 pr-6 font-bold text-indigo-600">
+              <div className="border-border flex shrink-0 items-center gap-2 border-r pr-6 font-bold text-indigo-600">
                 <BarChart3 className="h-5 w-5" />
                 <span className="text-base">{selectedSession.title}</span>
               </div>
               <div className="flex items-center gap-8 text-sm">
                 <div className="flex flex-col">
-                  <span className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <span className="text-muted-foreground mb-0.5 text-[10px] font-bold uppercase tracking-wider">
                     Status
                   </span>
-                  <span className="font-semibold text-slate-800">{selectedSession.status}</span>
+                  <span className="text-foreground font-semibold">{selectedSession.status}</span>
                 </div>
                 <div className="flex flex-col">
-                  <span className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <span className="text-muted-foreground mb-0.5 text-[10px] font-bold uppercase tracking-wider">
                     Scheduled
                   </span>
-                  <span className="font-semibold text-slate-800">
+                  <span className="text-foreground font-semibold">
                     {formatDate(selectedSession.scheduledAt)}
                   </span>
                 </div>
                 <div className="flex flex-col">
-                  <span className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <span className="text-muted-foreground mb-0.5 text-[10px] font-bold uppercase tracking-wider">
                     Subject
                   </span>
-                  <span className="font-semibold text-slate-800">
+                  <span className="text-foreground font-semibold">
                     {selectedSession.subject || 'N/A'}
                   </span>
                 </div>
                 <div className="flex flex-col">
-                  <span className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <span className="text-muted-foreground mb-0.5 text-[10px] font-bold uppercase tracking-wider">
                     Students
                   </span>
-                  <span className="font-semibold text-slate-800">{students.length}</span>
+                  <span className="text-foreground font-semibold">{students.length}</span>
                 </div>
               </div>
             </>
           ) : (
-            <div className="flex w-full items-center justify-center gap-2 py-2 text-slate-500">
+            <div className="text-muted-foreground flex w-full items-center justify-center gap-2 py-2">
               <BarChart3 className="h-5 w-5" />
               <span className="text-sm font-semibold">
                 Select a course or class to view analytics
@@ -1242,7 +1244,7 @@ function CoursesAndClassesTab() {
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="panel-header-icon">
-                <Bot className="h-5 w-5 text-slate-900" />
+                <Bot className="text-foreground h-5 w-5" />
               </div>
               <div>
                 <div className="panel-header-title">Ask AI about your courses and students.</div>

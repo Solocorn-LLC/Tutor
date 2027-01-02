@@ -264,10 +264,10 @@ export function SubmissionsPanel({
     const map: Record<string, string> = {}
     for (const s of sorted) {
       const st = (s.status || '').toLowerCase()
-      if (ACTIVE.has(st)) map[s.id] = 'text-green-600'
+      if (ACTIVE.has(st)) map[s.id] = 'text-green-700'
       else if (st === 'ended') map[s.id] = 'text-red-600'
-      else if (s.id === highlightId) map[s.id] = 'text-yellow-600'
-      else map[s.id] = 'text-slate-900'
+      else if (s.id === highlightId) map[s.id] = 'text-yellow-700'
+      else map[s.id] = 'text-foreground'
     }
     return map
   }, [sessions])
@@ -432,18 +432,18 @@ export function SubmissionsPanel({
     <TooltipProvider>
       <div
         className={cn(
-          'flex h-full min-h-0 flex-col overflow-hidden rounded-[20px] border border-[rgba(0,0,0,0.04)] bg-[#FFFFFF]',
+          'bg-card flex h-full min-h-0 flex-col overflow-hidden rounded-[20px] border border-[rgba(0,0,0,0.04)]',
           hideHeader
             ? 'flex-1 shadow-none'
             : 'flex-1 shadow-[0_18px_45px_rgba(0,0,0,0.12),0_4px_12px_rgba(0,0,0,0.06)]'
         )}
       >
         {!hideHeader && (
-          <div className="sticky top-0 z-10 flex h-9 items-center justify-center gap-2 rounded-t-[20px] bg-gradient-to-br from-[#3B82F6] to-[#3B82F6] px-4 text-sm font-semibold text-white">
+          <div className="from-role-tutor to-role-tutor-strong sticky top-0 z-10 flex h-9 items-center justify-center gap-2 rounded-t-[20px] bg-gradient-to-br px-4 text-sm font-semibold text-white">
             Desk
             {newCounts.total > 0 && (
               <span
-                className="flex h-4 min-w-[16px] items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white"
+                className="flex h-4 min-w-[16px] items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white"
                 title={`${newCounts.total} new submission${newCounts.total === 1 ? '' : 's'}`}
               >
                 {newCounts.total}
@@ -455,7 +455,7 @@ export function SubmissionsPanel({
 
         <ScrollArea className={cn('min-h-0 flex-1', headerExtra ? 'p-4 pt-0' : 'p-4')}>
           {loading ? (
-            <div className="flex items-center gap-2 text-sm text-slate-600">
+            <div className="text-muted-foreground flex items-center gap-2 text-sm">
               <Loader2 className="h-4 w-4 animate-spin" />
               Loading…
             </div>
@@ -466,7 +466,7 @@ export function SubmissionsPanel({
               <FolderRow
                 isOpen={!!open.course}
                 onToggle={() => toggle('course')}
-                icon={<Folder className="h-4 w-4 text-slate-500" />}
+                icon={<Folder className="text-muted-foreground h-4 w-4" />}
                 title={data.course?.name || 'Course'}
               />
 
@@ -482,7 +482,7 @@ export function SubmissionsPanel({
                     <FolderRow
                       isOpen={!!open[`lesson_${lesson.id}`]}
                       onToggle={() => toggle(`lesson_${lesson.id}`)}
-                      icon={<Folder className="h-4 w-4 text-slate-500" />}
+                      icon={<Folder className="text-muted-foreground h-4 w-4" />}
                       title={lesson.title}
                       subtitle={`Lesson ${lesson.order + 1}`}
                       newCount={newCounts.byLesson[lesson.id] || 0}
@@ -503,7 +503,7 @@ export function SubmissionsPanel({
                             <FolderRow
                               isOpen={!!open[sessionKey]}
                               onToggle={() => toggle(sessionKey)}
-                              icon={<Folder className="h-4 w-4 text-slate-500" />}
+                              icon={<Folder className="text-muted-foreground h-4 w-4" />}
                               title={formatSessionTitle(session)}
                               titleClassName={sessionColorById[session.id]}
                               subtitle={session.status || `Session ${idx + 1}`}
@@ -520,7 +520,7 @@ export function SubmissionsPanel({
                                 <FolderRow
                                   isOpen={!!open[`${sessionKey}_enrolled`]}
                                   onToggle={() => toggle(`${sessionKey}_enrolled`)}
-                                  icon={<Folder className="h-4 w-4 text-slate-500" />}
+                                  icon={<Folder className="text-muted-foreground h-4 w-4" />}
                                   title="Enrolled"
                                   subtitle={`${enrolled.length}`}
                                 />
@@ -600,11 +600,11 @@ export function SubmissionsPanel({
 
               <ScrollArea className="min-h-0 flex-1 pr-1">
                 <div className="grid gap-4">
-                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                    <div className="text-xs font-semibold uppercase tracking-wide text-slate-600">
+                  <div className="border-border bg-background rounded-xl border p-4">
+                    <div className="text-muted-foreground text-xs font-semibold uppercase tracking-wide">
                       Submission
                     </div>
-                    <div className="mt-2 grid gap-1 text-sm text-slate-800">
+                    <div className="text-foreground mt-2 grid gap-1 text-sm">
                       <div>
                         <span className="font-semibold">Status:</span>{' '}
                         {selected.submission?.status || 'Not submitted'}
@@ -622,15 +622,15 @@ export function SubmissionsPanel({
                     </div>
                     {selected.submission?.answers &&
                       Object.keys(selected.submission.answers).length > 0 && (
-                        <div className="mt-3 border-t border-slate-200 pt-3">
-                          <div className="text-xs font-semibold uppercase tracking-wide text-slate-600">
+                        <div className="border-border mt-3 border-t pt-3">
+                          <div className="text-muted-foreground text-xs font-semibold uppercase tracking-wide">
                             Answers
                           </div>
                           <div className="mt-2 space-y-2">
                             {Object.entries(selected.submission.answers).map(([qid, ans]) => (
                               <div key={qid} className="text-sm">
-                                <span className="font-semibold text-slate-600">{qid}:</span>{' '}
-                                <span className="whitespace-pre-wrap text-slate-800">{ans}</span>
+                                <span className="text-muted-foreground font-semibold">{qid}:</span>{' '}
+                                <span className="text-foreground whitespace-pre-wrap">{ans}</span>
                               </div>
                             ))}
                           </div>
@@ -638,15 +638,15 @@ export function SubmissionsPanel({
                       )}
                   </div>
 
-                  <div className="rounded-xl border border-slate-200 bg-white p-4">
+                  <div className="border-border rounded-xl border bg-white p-4">
                     <div className="flex items-center gap-2">
-                      <FileText className="h-4 w-4 text-slate-600" />
-                      <div className="text-xs font-semibold uppercase tracking-wide text-slate-600">
+                      <FileText className="text-muted-foreground h-4 w-4" />
+                      <div className="text-muted-foreground text-xs font-semibold uppercase tracking-wide">
                         Report
                       </div>
                     </div>
                     {selected.report ? (
-                      <div className="mt-3 grid gap-2 text-sm text-slate-800">
+                      <div className="text-foreground mt-3 grid gap-2 text-sm">
                         <div>
                           <span className="font-semibold">Status:</span> {selected.report.status}
                         </div>
@@ -655,13 +655,13 @@ export function SubmissionsPanel({
                           {selected.report.score ?? '—'}
                         </div>
                         {selected.report.overallComments && (
-                          <div className="whitespace-pre-wrap rounded-lg bg-slate-50 p-3 text-sm text-slate-700">
+                          <div className="bg-background text-foreground whitespace-pre-wrap rounded-lg p-3 text-sm">
                             {selected.report.overallComments}
                           </div>
                         )}
                       </div>
                     ) : (
-                      <div className="mt-2 text-sm text-slate-600">No report yet</div>
+                      <div className="text-muted-foreground mt-2 text-sm">No report yet</div>
                     )}
                   </div>
                 </div>
@@ -697,17 +697,15 @@ function FolderRow({
     <button
       type="button"
       onClick={onToggle}
-      className="flex w-full items-center justify-between gap-2 rounded-xl px-2 py-2 text-left hover:bg-slate-50"
+      className="hover:bg-background flex w-full items-center justify-between gap-2 rounded-xl px-2 py-2 text-left"
     >
       <div className="flex min-w-0 items-center gap-2">
-        <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-slate-100">
-          {icon}
-        </span>
+        <span className="bg-muted flex h-6 w-6 items-center justify-center rounded-lg">{icon}</span>
         <div className="min-w-0">
           <Tooltip>
             <TooltipTrigger asChild>
               <div
-                className={`truncate text-sm font-semibold ${titleClassName || 'text-slate-800'}`}
+                className={`truncate text-sm font-semibold ${titleClassName || 'text-foreground'}`}
               >
                 {title}
               </div>
@@ -716,7 +714,7 @@ function FolderRow({
               <p className="text-xs">{title}</p>
             </TooltipContent>
           </Tooltip>
-          {subtitle && <div className="truncate text-xs text-slate-500">{subtitle}</div>}
+          {subtitle && <div className="text-muted-foreground truncate text-xs">{subtitle}</div>}
         </div>
       </div>
       <div className="flex shrink-0 items-center gap-1.5">
@@ -729,9 +727,9 @@ function FolderRow({
           </span>
         )}
         {isOpen ? (
-          <ChevronDown className="h-4 w-4 text-slate-500" />
+          <ChevronDown className="text-muted-foreground h-4 w-4" />
         ) : (
-          <ChevronRight className="h-4 w-4 text-slate-500" />
+          <ChevronRight className="text-muted-foreground h-4 w-4" />
         )}
       </div>
     </button>
@@ -792,7 +790,7 @@ function StudentNode({
       <FolderRow
         isOpen={!!open[studentKey]}
         onToggle={() => toggle(studentKey)}
-        icon={<Folder className="h-4 w-4 text-slate-500" />}
+        icon={<Folder className="text-muted-foreground h-4 w-4" />}
         title={student.name}
         newCount={newCount}
       />
@@ -808,7 +806,7 @@ function StudentNode({
             session={session}
             student={student}
             type="task"
-            icon={<ClipboardList className="h-4 w-4 text-slate-500" />}
+            icon={<ClipboardList className="text-muted-foreground h-4 w-4" />}
             title="Tasks"
             items={submittedTasks}
             open={open}
@@ -821,7 +819,7 @@ function StudentNode({
             session={session}
             student={student}
             type="assessment"
-            icon={<NotebookPen className="h-4 w-4 text-slate-500" />}
+            icon={<NotebookPen className="text-muted-foreground h-4 w-4" />}
             title="Assessments"
             items={submittedAssessments}
             open={open}
@@ -834,7 +832,7 @@ function StudentNode({
             session={session}
             student={student}
             type="homework"
-            icon={<GraduationCap className="h-4 w-4 text-slate-500" />}
+            icon={<GraduationCap className="text-muted-foreground h-4 w-4" />}
             title="Homework"
             items={submittedHomework}
             open={open}
@@ -880,7 +878,7 @@ function CategoryFolder({
       <FolderRow
         isOpen={!!open[key]}
         onToggle={() => toggle(key)}
-        icon={<span className="text-slate-700">{icon}</span>}
+        icon={<span className="text-foreground">{icon}</span>}
         title={title}
         subtitle={`${items.length}`}
       />
@@ -893,7 +891,7 @@ function CategoryFolder({
           className="pl-4"
         >
           {items.length === 0 ? (
-            <div className="px-2 py-2 text-xs text-slate-500">No submissions</div>
+            <div className="text-muted-foreground px-2 py-2 text-xs">No submissions</div>
           ) : (
             items.map(it => {
               const leafKey = `leaf_${session.id}_${student.studentId}_${type}_${it.itemId}`
@@ -903,18 +901,18 @@ function CategoryFolder({
                   <button
                     type="button"
                     onClick={() => toggle(leafKey)}
-                    className="flex w-full items-center justify-between gap-2 rounded-xl px-2 py-2 text-left hover:bg-slate-50"
+                    className="hover:bg-background flex w-full items-center justify-between gap-2 rounded-xl px-2 py-2 text-left"
                   >
                     <div className="min-w-0">
-                      <div className="truncate text-sm font-medium text-slate-800">{it.title}</div>
-                      <div className="mt-0.5 text-xs text-slate-500">
+                      <div className="text-foreground truncate text-sm font-medium">{it.title}</div>
+                      <div className="text-muted-foreground mt-0.5 text-xs">
                         {leaf.submission?.status || 'Submitted'}
                       </div>
                     </div>
                     {open[leafKey] ? (
-                      <ChevronDown className="h-4 w-4 text-slate-500" />
+                      <ChevronDown className="text-muted-foreground h-4 w-4" />
                     ) : (
-                      <ChevronRight className="h-4 w-4 text-slate-500" />
+                      <ChevronRight className="text-muted-foreground h-4 w-4" />
                     )}
                   </button>
 
@@ -929,8 +927,8 @@ function CategoryFolder({
                         type="button"
                         onClick={() => onSelect(leaf)}
                         className={cn(
-                          'flex w-full items-center gap-2 rounded-xl px-2 py-2 text-left hover:bg-slate-50',
-                          leaf.report ? 'text-slate-800' : 'text-slate-500'
+                          'hover:bg-background flex w-full items-center gap-2 rounded-xl px-2 py-2 text-left',
+                          leaf.report ? 'text-foreground' : 'text-muted-foreground'
                         )}
                       >
                         <FileText className="h-4 w-4" />

@@ -164,11 +164,11 @@ export default function StudentProgressPage() {
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="flex items-center gap-2 text-2xl font-bold text-gray-900">
+        <h1 className="text-foreground flex items-center gap-2 text-2xl font-bold">
           <BarChart3 className="h-6 w-6" />
           My Progress
         </h1>
-        <p className="mt-1 text-gray-600">Track your learning journey across all courses</p>
+        <p className="text-muted-foreground mt-1">Track your learning journey across all courses</p>
       </div>
 
       {/* Stats Overview */}
@@ -177,15 +177,15 @@ export default function StudentProgressPage() {
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-500">Lessons Completed</p>
+                <p className="text-muted-foreground text-sm">Lessons Completed</p>
                 <p className="text-2xl font-bold">
                   {overview?.lessonsCompleted ?? 0}
-                  <span className="text-sm font-normal text-gray-400">
+                  <span className="text-muted-foreground text-sm font-normal">
                     /{overview?.totalLessons ?? 0}
                   </span>
                 </p>
               </div>
-              <BookOpen className="h-8 w-8 text-blue-500" />
+              <BookOpen className="text-primary-500 h-8 w-8" />
             </div>
           </CardContent>
         </Card>
@@ -193,7 +193,7 @@ export default function StudentProgressPage() {
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-500">Study Hours</p>
+                <p className="text-muted-foreground text-sm">Study Hours</p>
                 <p className="text-2xl font-bold">{overview?.studyHours ?? 0}</p>
               </div>
               <Clock className="h-8 w-8 text-green-500" />
@@ -204,7 +204,7 @@ export default function StudentProgressPage() {
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-500">Average Score</p>
+                <p className="text-muted-foreground text-sm">Average Score</p>
                 <p className="text-2xl font-bold">
                   {overview?.averageScore != null ? `${overview.averageScore}%` : '—'}
                 </p>
@@ -217,7 +217,7 @@ export default function StudentProgressPage() {
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-500">Achievements</p>
+                <p className="text-muted-foreground text-sm">Achievements</p>
                 <p className="text-2xl font-bold">{overview?.achievementCount ?? 0}</p>
               </div>
               <Trophy className="h-8 w-8 text-amber-500" />
@@ -245,14 +245,14 @@ export default function StudentProgressPage() {
                       </Badge>
                     )}
                   </div>
-                  <span className="text-sm text-gray-500">
+                  <span className="text-muted-foreground text-sm">
                     {course.completedLessons}/{course.totalLessons} lessons
                   </span>
                 </div>
                 <Progress value={course.progress} className="h-3" />
                 <div className="mt-1 flex items-center justify-between">
-                  <span className="text-xs text-gray-500">{course.progress}% complete</span>
-                  <span className="text-xs text-gray-400">
+                  <span className="text-muted-foreground text-xs">{course.progress}% complete</span>
+                  <span className="text-muted-foreground text-xs">
                     {Math.round((course.studyMinutes / 60) * 10) / 10}h studied
                   </span>
                 </div>
@@ -268,7 +268,7 @@ export default function StudentProgressPage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <TrendingUp className="h-5 w-5 text-blue-500" />
+                <TrendingUp className="text-primary-500 h-5 w-5" />
                 Score Trend
               </CardTitle>
               <CardDescription>Your performance over time</CardDescription>
@@ -351,7 +351,7 @@ export default function StudentProgressPage() {
           </CardHeader>
           <CardContent>
             {strengths.length === 0 ? (
-              <p className="py-4 text-center text-sm text-gray-500">
+              <p className="text-muted-foreground py-4 text-center text-sm">
                 Complete more tasks to discover your strengths
               </p>
             ) : (
@@ -379,7 +379,7 @@ export default function StudentProgressPage() {
           </CardHeader>
           <CardContent>
             {weaknesses.length === 0 ? (
-              <p className="py-4 text-center text-sm text-gray-500">
+              <p className="text-muted-foreground py-4 text-center text-sm">
                 No weak areas identified yet — keep it up!
               </p>
             ) : (
@@ -408,9 +408,9 @@ export default function StudentProgressPage() {
         </CardHeader>
         <CardContent>
           {achievements.length === 0 ? (
-            <div className="py-8 text-center text-gray-500">
+            <div className="text-muted-foreground py-8 text-center">
               <Trophy className="mx-auto mb-3 h-12 w-12 text-gray-300" />
-              <p className="font-medium text-gray-700">No achievements yet</p>
+              <p className="text-foreground font-medium">No achievements yet</p>
               <p className="mt-1 text-sm">Complete tasks and quizzes to earn badges!</p>
             </div>
           ) : (
@@ -420,19 +420,21 @@ export default function StudentProgressPage() {
                 return (
                   <div
                     key={achievement.id}
-                    className="flex items-center gap-4 rounded-lg bg-gray-50 p-4"
+                    className="bg-background flex items-center gap-4 rounded-lg p-4"
                   >
                     <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-amber-100">
-                      <IconComponent className="h-6 w-6 text-amber-600" />
+                      <IconComponent className="h-6 w-6 text-amber-700" />
                     </div>
                     <div className="min-w-0">
                       <h4 className="truncate font-medium">{achievement.title}</h4>
-                      <p className="truncate text-sm text-gray-500">{achievement.description}</p>
+                      <p className="text-muted-foreground truncate text-sm">
+                        {achievement.description}
+                      </p>
                       <div className="mt-1 flex items-center gap-2">
                         <Badge variant="secondary" className="text-xs">
                           +{achievement.xpAwarded} XP
                         </Badge>
-                        <span className="text-xs text-gray-400">
+                        <span className="text-muted-foreground text-xs">
                           {new Date(achievement.unlockedAt).toLocaleDateString()}
                         </span>
                       </div>

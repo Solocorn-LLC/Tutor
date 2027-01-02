@@ -58,12 +58,12 @@ export function SocialLoginButtons({
     void signIn(id, { callbackUrl })
   }
 
-  const dividerText = variant === 'onLight' ? 'text-slate-400' : 'text-white/70'
+  const dividerText = variant === 'onLight' ? 'text-muted-foreground' : 'text-white/70'
   const dividerLine = variant === 'onLight' ? 'bg-slate-200' : 'bg-white/25'
   const button =
     variant === 'onLight'
-      ? 'border border-slate-300 bg-white text-slate-800 hover:bg-slate-50'
-      : 'bg-white text-slate-800 shadow-sm hover:bg-slate-100'
+      ? 'border border-input bg-white text-foreground hover:bg-background'
+      : 'bg-white text-foreground shadow-sm hover:bg-muted'
 
   return (
     <div className={`flex flex-col gap-2 ${className}`}>

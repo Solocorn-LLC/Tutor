@@ -241,7 +241,7 @@ export function ClassroomLobby({
   if (loading) {
     return (
       <div className="flex h-[60vh] items-center justify-center">
-        <Loader2 className="h-6 w-6 animate-spin text-indigo-600" />
+        <Loader2 className="text-primary-500 h-6 w-6 animate-spin" />
       </div>
     )
   }
@@ -250,8 +250,8 @@ export function ClassroomLobby({
     <div className="mx-auto max-w-3xl space-y-6 p-4 sm:p-6">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold text-slate-900">{courseName || 'Classroom'}</h1>
-          <p className="text-sm text-slate-500">
+          <h1 className="text-foreground text-xl font-semibold">{courseName || 'Classroom'}</h1>
+          <p className="text-muted-foreground text-sm">
             {role === 'tutor'
               ? 'Your session starts automatically when you stay here.'
               : "You'll be taken in automatically when the tutor starts."}
@@ -274,21 +274,23 @@ export function ClassroomLobby({
       </div>
 
       {/* Session selector hero */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-        <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Session</p>
+      <div className="border-border rounded-2xl border bg-white p-5 shadow-sm">
+        <p className="text-muted-foreground text-xs font-semibold uppercase tracking-wide">
+          Session
+        </p>
         {sessions.length === 0 ? (
-          <p className="mt-3 text-sm text-slate-500">No sessions scheduled.</p>
+          <p className="text-muted-foreground mt-3 text-sm">No sessions scheduled.</p>
         ) : (
           <>
             <div className="mt-3">
               <Select value={selectedSessionId ?? ''} onValueChange={setSelectedSessionId}>
-                <SelectTrigger className="w-full border-slate-200 bg-white text-slate-900">
+                <SelectTrigger className="border-border text-foreground w-full bg-white">
                   <SelectValue placeholder="Choose a session" />
                 </SelectTrigger>
                 <SelectContent
                   position="popper"
                   sideOffset={0}
-                  className="w-[var(--radix-select-trigger-width)] min-w-0 border-slate-200 !bg-white bg-none text-slate-900 shadow-lg"
+                  className="border-border text-foreground w-[var(--radix-select-trigger-width)] min-w-0 !bg-white bg-none shadow-lg"
                 >
                   {sessions.map(s => {
                     const ui = getSessionUiState(s, now)
@@ -296,14 +298,18 @@ export function ClassroomLobby({
                       <SelectItem
                         key={s.id}
                         value={s.id}
-                        className="text-xs text-slate-900 hover:bg-slate-100 focus-visible:bg-slate-100 data-[highlighted]:bg-slate-100"
+                        className="text-foreground hover:bg-muted focus-visible:bg-muted data-[highlighted]:bg-muted text-xs"
                       >
-                        <span className="truncate font-medium text-slate-900">{s.title}</span>
-                        <span className="ml-2 shrink-0 text-slate-500">· {fmt(s.scheduledAt)}</span>
+                        <span className="text-foreground truncate font-medium">{s.title}</span>
+                        <span className="text-muted-foreground ml-2 shrink-0">
+                          · {fmt(s.scheduledAt)}
+                        </span>
                         {ui.isUiLive ? (
                           <span className="ml-2 inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
                         ) : s.status === 'ended' ? (
-                          <span className="ml-2 shrink-0 text-[11px] text-slate-500">(ended)</span>
+                          <span className="text-muted-foreground ml-2 shrink-0 text-[11px]">
+                            (ended)
+                          </span>
                         ) : null}
                       </SelectItem>
                     )
@@ -314,7 +320,7 @@ export function ClassroomLobby({
 
             {selectedSession && (
               <>
-                <div className="mt-3 flex items-center gap-1.5 text-sm text-slate-500">
+                <div className="text-muted-foreground mt-3 flex items-center gap-1.5 text-sm">
                   <Calendar className="h-4 w-4" />
                   {fmt(selectedSession.scheduledAt)}
                 </div>
@@ -325,12 +331,12 @@ export function ClassroomLobby({
                       now
                     </span>
                   ) : isSelectedEnded ? (
-                    <span className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1 text-sm font-medium text-slate-600">
+                    <span className="bg-muted text-muted-foreground inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-medium">
                       <PlayCircle className="h-4 w-4" /> Ended
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-2 text-2xl font-bold tabular-nums text-slate-900">
-                      <Clock className="h-5 w-5 text-slate-400" />
+                    <span className="text-foreground inline-flex items-center gap-2 text-2xl font-bold tabular-nums">
+                      <Clock className="text-muted-foreground h-5 w-5" />
                       {msUntilSelected != null && msUntilSelected > 0
                         ? countdownLabel(msUntilSelected)
                         : '0m 0s'}
@@ -386,29 +392,29 @@ export function ClassroomLobby({
       </div>
 
       {/* Past sessions to review */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-        <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+      <div className="border-border rounded-2xl border bg-white p-5 shadow-sm">
+        <p className="text-muted-foreground text-xs font-semibold uppercase tracking-wide">
           Past sessions — review
         </p>
         {pastSessions.length === 0 ? (
-          <p className="mt-3 text-sm text-slate-500">No past sessions yet.</p>
+          <p className="text-muted-foreground mt-3 text-sm">No past sessions yet.</p>
         ) : (
           <div className="mt-3 space-y-2">
             {pastSessions.map(s => (
               <div
                 key={s.id}
-                className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 px-3 py-2 transition-colors hover:border-indigo-200 hover:bg-indigo-50/40"
+                className="border-border hover:border-primary-200 hover:bg-primary-50/40 flex items-center justify-between gap-2 rounded-lg border px-3 py-2 transition-colors"
               >
                 <button onClick={() => goToSession(s.id)} className="min-w-0 flex-1 text-left">
-                  <p className="truncate text-sm font-medium text-slate-800">{s.title}</p>
-                  <p className="text-xs text-slate-500">{fmt(s.scheduledAt)}</p>
+                  <p className="text-foreground truncate text-sm font-medium">{s.title}</p>
+                  <p className="text-muted-foreground text-xs">{fmt(s.scheduledAt)}</p>
                 </button>
                 {s.recordingUrl ? (
                   <a
                     href={s.recordingUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex shrink-0 items-center gap-1 rounded-md bg-indigo-50 px-2 py-1 text-xs font-medium text-indigo-700 hover:bg-indigo-100"
+                    className="bg-primary-50 text-primary-600 hover:bg-primary-100 inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs font-medium"
                   >
                     <PlayCircle className="h-3.5 w-3.5" /> Recording
                   </a>

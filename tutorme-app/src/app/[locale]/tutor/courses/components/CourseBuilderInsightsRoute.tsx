@@ -91,7 +91,7 @@ function WifiSignal({
   error: boolean
   size?: 'sm' | 'md' | 'lg'
 }) {
-  const color = error ? 'text-red-600' : connected ? 'text-emerald-600' : 'text-amber-500'
+  const color = error ? 'text-red-600' : connected ? 'text-emerald-700' : 'text-amber-500'
   const sizeClass = size === 'lg' ? 'h-6 w-6' : size === 'md' ? 'h-5 w-5' : 'h-4 w-4'
 
   return (
@@ -424,7 +424,7 @@ function TutorControlsPanel({
         onDragEnd={() => setTimeout(() => setIsDragging(false), 50)}
         style={{ x: panelX, y: panelY, opacity: panelOpacity }}
         className={cn(
-          'pointer-events-auto absolute left-0 top-0 z-10 flex h-10 w-96 cursor-default select-none items-center overflow-hidden border border-white/10 bg-[#1F2933]/60 shadow-2xl backdrop-blur-xl',
+          'bg-foreground/60 pointer-events-auto absolute left-0 top-0 z-10 flex h-10 w-96 cursor-default select-none items-center overflow-hidden border border-white/10 shadow-2xl backdrop-blur-xl',
           open ? 'rounded-t-2xl' : 'rounded-2xl'
         )}
       >
@@ -468,7 +468,7 @@ function TutorControlsPanel({
               transition: { duration: 0.28, ease: [0.4, 0, 1, 1] },
             }}
             style={{ x: panelX, y: bodyY }}
-            className="pointer-events-auto absolute left-0 top-0 w-96 origin-top overflow-hidden rounded-b-2xl border border-t-0 border-white/10 bg-[#1F2933]/60 shadow-2xl backdrop-blur-xl"
+            className="bg-foreground/60 pointer-events-auto absolute left-0 top-0 w-96 origin-top overflow-hidden rounded-b-2xl border border-t-0 border-white/10 shadow-2xl backdrop-blur-xl"
           >
             <motion.div
               initial={{ y: -12 }}
@@ -497,7 +497,7 @@ function TutorControlsPanel({
                       value="edit"
                       className={cn(
                         modeButtonBase,
-                        'relative z-10 text-slate-700',
+                        'text-foreground relative z-10',
                         'data-[state=active]:bg-transparent data-[state=active]:text-white data-[state=active]:shadow-none data-[state=active]:hover:text-white'
                       )}
                     >
@@ -508,7 +508,7 @@ function TutorControlsPanel({
                       value="test"
                       className={cn(
                         modeButtonBase,
-                        'relative z-10 text-slate-700',
+                        'text-foreground relative z-10',
                         'data-[state=active]:bg-transparent data-[state=active]:text-white data-[state=active]:shadow-none data-[state=active]:hover:text-white'
                       )}
                     >
@@ -519,7 +519,7 @@ function TutorControlsPanel({
                       value="classroom"
                       className={cn(
                         modeButtonBase,
-                        'relative z-10 text-slate-700',
+                        'text-foreground relative z-10',
                         'data-[state=active]:bg-transparent data-[state=active]:text-white data-[state=active]:shadow-none data-[state=active]:hover:text-white'
                       )}
                     >
@@ -530,9 +530,9 @@ function TutorControlsPanel({
                       <div
                         className={cn(
                           'absolute bottom-1 top-1 rounded-lg shadow-sm transition-all duration-300 ease-out',
-                          mode === 'edit' && 'bg-[#3B82F6]',
+                          mode === 'edit' && 'bg-primary-500',
                           mode === 'test' && 'bg-[#8B5CF6]',
-                          mode === 'classroom' && 'bg-[#F4A9A0]'
+                          mode === 'classroom' && 'bg-role-student'
                         )}
                         style={{
                           left: modePill.left,
@@ -552,7 +552,7 @@ function TutorControlsPanel({
                         label="Save"
                         disabled={panelDisabled}
                         onClick={onSave}
-                        className="bg-white text-gray-900"
+                        className="text-foreground bg-white"
                       />
 
                       <AnimatedControlButton
@@ -568,7 +568,7 @@ function TutorControlsPanel({
                         label="Edit Category"
                         disabled={panelDisabled || mode !== 'edit' || !onEditCourse}
                         onClick={onEditCourse}
-                        className="bg-white text-slate-700"
+                        className="text-foreground bg-white"
                       />
                     </div>
 
@@ -578,7 +578,7 @@ function TutorControlsPanel({
                         label="Create Class"
                         disabled={panelDisabled || mode !== 'edit' || !canGoLive}
                         onClick={onGoLive}
-                        className="bg-white text-emerald-600"
+                        className="bg-white text-emerald-700"
                       />
 
                       <AnimatedControlButton
@@ -586,7 +586,7 @@ function TutorControlsPanel({
                         label={isDemoSession ? 'Record Demo' : 'Video'}
                         disabled={panelDisabled || !hasSession}
                         onClick={isDemoSession ? onRecordDemo : onLaunchVideo}
-                        className="bg-white text-slate-700"
+                        className="text-foreground bg-white"
                       />
 
                       <AnimatedControlButton
@@ -594,7 +594,7 @@ function TutorControlsPanel({
                         label="New Course"
                         disabled={panelDisabled || mode !== 'edit'}
                         onClick={onCreateCourse}
-                        className="bg-white text-blue-500"
+                        className="text-primary-500 bg-white"
                       />
                     </div>
                   </div>
@@ -615,7 +615,7 @@ function TutorControlsPanel({
                       onClick={onLeaveSession}
                       className={cn(
                         actionButtonBase,
-                        'mt-2 w-full justify-center bg-white text-slate-700 hover:bg-slate-100 active:bg-slate-200'
+                        'text-foreground hover:bg-muted mt-2 w-full justify-center bg-white active:bg-slate-200'
                       )}
                     >
                       {leavingSession ? (
@@ -654,7 +654,7 @@ function TutorControlsPanel({
                             onClick={onCreateTemplate}
                             className={cn(
                               actionButtonBase,
-                              'mt-2 w-full bg-white text-[#3B82F6] hover:bg-blue-50 active:bg-blue-100'
+                              'text-primary-500 hover:bg-primary-50 active:bg-primary-100 mt-2 w-full bg-white'
                             )}
                           >
                             <Calendar className="h-4 w-4" />
@@ -673,7 +673,7 @@ function TutorControlsPanel({
                             onClick={onSchedule}
                             className={cn(
                               actionButtonBase,
-                              'mt-2 w-full bg-white text-[#3B82F6] hover:bg-blue-500 hover:text-white active:bg-blue-600'
+                              'text-primary-500 hover:bg-primary-600 active:bg-primary-500 mt-2 w-full bg-white hover:text-white'
                             )}
                           >
                             <Calendar className="h-4 w-4" />
@@ -1134,10 +1134,10 @@ function CourseBuilderInsightsRouteInner({
     },
     published: {
       label: 'Published',
-      dot: 'bg-blue-500',
-      bg: 'bg-blue-50',
-      text: 'text-blue-600',
-      border: 'border-blue-200',
+      dot: 'bg-primary-500',
+      bg: 'bg-primary-50',
+      text: 'text-primary-500',
+      border: 'border-primary-200',
     },
     creating: {
       label: 'Creating',
@@ -1209,13 +1209,13 @@ function CourseBuilderInsightsRouteInner({
     >
       <div className="sticky top-0 z-10 w-full bg-[#fafafc] px-3 pb-4 pt-4 sm:px-4">
         <div className="flex w-full flex-col gap-4">
-          <div className="flex min-h-[72px] w-full flex-col gap-4 rounded-2xl border border-[#E5E7EB] bg-white px-4 py-3 shadow-[0_8px_20px_rgba(0,0,0,0.08)] sm:flex-row sm:items-center sm:justify-between">
+          <div className="border-border flex min-h-[72px] w-full flex-col gap-4 rounded-2xl border bg-white px-4 py-3 shadow-[0_8px_20px_rgba(0,0,0,0.08)] sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-1 items-center gap-4">
               <Button
                 variant="ghost"
                 size="icon"
                 aria-label="Go back"
-                className="text-[#344054] hover:bg-slate-100 hover:text-slate-900"
+                className="text-foreground hover:bg-muted hover:text-foreground"
                 onClick={() => model.router.push('/tutor/dashboard')}
               >
                 <ArrowLeft className="h-5 w-5" />
@@ -1231,7 +1231,7 @@ function CourseBuilderInsightsRouteInner({
                       onClick={() => setCourseSelectorOpen(true)}
                       disabled={hasNoCourses}
                       className={cn(
-                        'h-9 min-w-[300px] max-w-[540px] justify-center border border-slate-300 bg-transparent px-3 text-sm font-semibold text-[#1F2933] shadow-none transition-colors hover:border-blue-500 hover:bg-blue-50/50 hover:text-blue-500 focus-visible:ring-0 focus-visible:ring-offset-0',
+                        'text-foreground hover:border-primary-400 hover:bg-primary-50/50 hover:text-primary-500 h-9 min-w-[300px] max-w-[540px] justify-center border border-slate-300 bg-transparent px-3 text-sm font-semibold shadow-none transition-colors focus-visible:ring-0 focus-visible:ring-offset-0',
                         hasNoCourses && 'cursor-not-allowed opacity-60'
                       )}
                     >
@@ -1263,7 +1263,7 @@ function CourseBuilderInsightsRouteInner({
               <div className="flex flex-1 flex-col justify-center">
                 <div className="flex items-center gap-2">
                   {activeMainTab === 'builder' && (
-                    <h1 className="pointer-events-none absolute left-0 right-0 mx-auto flex items-center justify-center gap-2 text-2xl font-bold tracking-tight text-[#1F2933]">
+                    <h1 className="text-foreground pointer-events-none absolute left-0 right-0 mx-auto flex items-center justify-center gap-2 text-2xl font-bold tracking-tight">
                       {currentCourse?.name && (
                         <span className="text-xl font-normal text-slate-500">
                           {currentCourse.name}
@@ -1278,7 +1278,7 @@ function CourseBuilderInsightsRouteInner({
                     // Centered across the full header via absolute positioning;
                     // pointer-events-none so the overlay never blocks the back
                     // button / header controls underneath it.
-                    <h1 className="pointer-events-none absolute left-0 right-0 mx-auto flex items-center justify-center gap-2 text-2xl font-bold tracking-tight text-[#1F2933]">
+                    <h1 className="text-foreground pointer-events-none absolute left-0 right-0 mx-auto flex items-center justify-center gap-2 text-2xl font-bold tracking-tight">
                       {scheduledDateStr && !isDemoSession && (
                         <span
                           className={cn(
@@ -1307,7 +1307,7 @@ function CourseBuilderInsightsRouteInner({
                     </h1>
                   )}
                   {activeMainTab === 'test-pci' && (
-                    <h1 className="pointer-events-none absolute left-0 right-0 mx-auto flex items-center justify-center gap-2 text-2xl font-bold tracking-tight text-[#1F2933]">
+                    <h1 className="text-foreground pointer-events-none absolute left-0 right-0 mx-auto flex items-center justify-center gap-2 text-2xl font-bold tracking-tight">
                       {(model.course?.name || currentCourse?.name) && (
                         <span className="text-xl font-normal text-slate-500">
                           {model.course?.name || currentCourse?.name}
@@ -1347,7 +1347,7 @@ function CourseBuilderInsightsRouteInner({
         </div>
       </div>
 
-      <div className="[&::-webkit-scrollbar-thumb]:bg-border flex w-full flex-1 flex-col overflow-hidden bg-gray-50/50 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar]:w-2">
+      <div className="[&::-webkit-scrollbar-thumb]:bg-border bg-background/50 flex w-full flex-1 flex-col overflow-hidden [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar]:w-2">
         {model.savedVariants.length > 0 && (
           <Card className="mb-8 w-full border border-emerald-200/50 bg-emerald-50/30 shadow-xl backdrop-blur-md">
             <CardHeader className="pb-2 pt-4">
@@ -1394,7 +1394,7 @@ function CourseBuilderInsightsRouteInner({
 
         {model.loading ? (
           <div className="flex flex-1 items-center justify-center py-12">
-            <Loader2 className="h-8 w-8 animate-spin text-blue-500" />
+            <Loader2 className="text-primary-500 h-8 w-8 animate-spin" />
           </div>
         ) : (
           <PanelErrorBoundary label="the course builder" resetKeys={[courseId, activeMainTab]}>
@@ -1509,8 +1509,8 @@ function CourseBuilderInsightsRouteInner({
         <DialogContent
           className={
             createStep === 'name'
-              ? 'max-w-md border border-slate-200 bg-[rgba(31,41,51,0.60)] shadow-2xl backdrop-blur-xl'
-              : 'max-h-[90vh] w-full max-w-5xl overflow-hidden border border-slate-200 bg-[rgba(31,41,51,0.60)] shadow-2xl backdrop-blur-xl'
+              ? 'border-border max-w-md border bg-[rgba(31,41,51,0.60)] shadow-2xl backdrop-blur-xl'
+              : 'border-border max-h-[90vh] w-full max-w-5xl overflow-hidden border bg-[rgba(31,41,51,0.60)] shadow-2xl backdrop-blur-xl'
           }
           aria-describedby={undefined}
         >
@@ -1537,7 +1537,7 @@ function CourseBuilderInsightsRouteInner({
                       placeholder="Course name"
                       maxLength={25}
                       autoFocus
-                      className="h-12 w-full rounded-lg border border-gray-200 bg-white px-4 text-sm text-gray-900 placeholder:text-gray-500 focus:border-blue-500 focus:outline-none"
+                      className="border-border text-foreground focus:border-primary-400 h-12 w-full rounded-lg border bg-white px-4 text-sm placeholder:text-gray-500 focus:outline-none"
                       onKeyDown={e => {
                         if (e.key === 'Enter' && newCourseName?.trim()) {
                           e.preventDefault()
@@ -1605,7 +1605,7 @@ function CourseBuilderInsightsRouteInner({
       {/* Edit Category Dialog */}
       <Dialog open={isEditCourseOpen} onOpenChange={setIsEditCourseOpen}>
         <DialogContent
-          className="max-h-[90vh] w-full max-w-5xl overflow-hidden border border-slate-200 bg-[rgba(31,41,51,0.60)] shadow-2xl backdrop-blur-xl"
+          className="border-border max-h-[90vh] w-full max-w-5xl overflow-hidden border bg-[rgba(31,41,51,0.60)] shadow-2xl backdrop-blur-xl"
           aria-describedby={undefined}
         >
           <div className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-br from-slate-900/5 via-slate-900/10 to-slate-900/20" />
@@ -1641,7 +1641,7 @@ function CourseBuilderInsightsRouteInner({
       {/* Record Demo Dialog */}
       <Dialog open={isRecordDemoOpen} onOpenChange={setIsRecordDemoOpen}>
         <DialogContent
-          className="max-h-[90vh] w-full max-w-5xl overflow-hidden border border-slate-200 bg-[rgba(31,41,51,0.60)] shadow-2xl backdrop-blur-xl"
+          className="border-border max-h-[90vh] w-full max-w-5xl overflow-hidden border bg-[rgba(31,41,51,0.60)] shadow-2xl backdrop-blur-xl"
           aria-describedby={undefined}
         >
           <div className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-br from-slate-900/5 via-slate-900/10 to-slate-900/20" />
@@ -1668,13 +1668,13 @@ function CourseBuilderInsightsRouteInner({
       {/* Category Required Dialog — shown when scheduling without a category */}
       <Dialog open={isCategoryRequiredOpen} onOpenChange={setIsCategoryRequiredOpen}>
         <DialogContent
-          className="max-w-md border border-slate-200 shadow-2xl"
+          className="border-border max-w-md border shadow-2xl"
           aria-describedby={undefined}
         >
           <DialogHeader className="text-center">
             <DialogTitle className="mx-auto text-center text-white">Category Required</DialogTitle>
           </DialogHeader>
-          <div className="px-6 py-4 text-center text-sm text-slate-600">
+          <div className="text-muted-foreground px-6 py-4 text-center text-sm">
             <p>Please select a category for your course.</p>
           </div>
           <DialogFooter className="gap-3">
@@ -1746,7 +1746,7 @@ function CourseBuilderInsightsRouteInner({
 
       {/* Delete Course Dialog */}
       <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
-        <DialogContent className="max-w-md border border-slate-200 shadow-2xl">
+        <DialogContent className="border-border max-w-md border shadow-2xl">
           <DialogHeader className="text-center">
             <DialogTitle className="mx-auto text-center text-white">Delete Course</DialogTitle>
             <DialogDescription className="text-white/80">

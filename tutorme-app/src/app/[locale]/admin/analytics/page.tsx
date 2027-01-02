@@ -42,8 +42,8 @@ export default function AnalyticsPage() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Analytics</h1>
-          <p className="text-slate-500">Platform performance and user insights</p>
+          <h1 className="text-foreground text-2xl font-bold">Analytics</h1>
+          <p className="text-muted-foreground">Platform performance and user insights</p>
         </div>
         <Tabs value={String(days)} onValueChange={v => setDays(Number(v))}>
           <TabsList>
@@ -97,7 +97,7 @@ export default function AnalyticsPage() {
                 <CardTitle>User Distribution</CardTitle>
                 <CardDescription>Users by role</CardDescription>
               </div>
-              <PieChart className="h-5 w-5 text-slate-400" />
+              <PieChart className="text-muted-foreground h-5 w-5" />
             </div>
           </CardHeader>
           <CardContent>
@@ -126,7 +126,7 @@ export default function AnalyticsPage() {
                       </div>
                       <div className="flex items-center gap-2">
                         <span className="text-sm font-bold">{item.count.toLocaleString()}</span>
-                        <span className="text-xs text-slate-500">
+                        <span className="text-muted-foreground text-xs">
                           ({Math.round((item.count / totalUsers) * 100)}%)
                         </span>
                       </div>
@@ -138,22 +138,22 @@ export default function AnalyticsPage() {
                 {/* Summary Stats */}
                 <div className="mt-6 grid grid-cols-3 gap-4 border-t pt-6">
                   <div className="text-center">
-                    <p className="text-2xl font-bold text-blue-600">
+                    <p className="text-primary-500 text-2xl font-bold">
                       {usersByRole.find((u: { role: string }) => u.role === 'ADMIN')?.count || 0}
                     </p>
-                    <p className="text-xs text-slate-500">Admins</p>
+                    <p className="text-muted-foreground text-xs">Admins</p>
                   </div>
                   <div className="text-center">
-                    <p className="text-2xl font-bold text-green-600">
+                    <p className="text-2xl font-bold text-green-700">
                       {usersByRole.find((u: { role: string }) => u.role === 'TUTOR')?.count || 0}
                     </p>
-                    <p className="text-xs text-slate-500">Tutors</p>
+                    <p className="text-muted-foreground text-xs">Tutors</p>
                   </div>
                   <div className="text-center">
-                    <p className="text-2xl font-bold text-amber-600">
+                    <p className="text-2xl font-bold text-amber-700">
                       {usersByRole.find((u: { role: string }) => u.role === 'STUDENT')?.count || 0}
                     </p>
-                    <p className="text-xs text-slate-500">Students</p>
+                    <p className="text-muted-foreground text-xs">Students</p>
                   </div>
                 </div>
               </div>
@@ -169,7 +169,7 @@ export default function AnalyticsPage() {
                 <CardTitle>Platform Overview</CardTitle>
                 <CardDescription>Key platform metrics</CardDescription>
               </div>
-              <BarChart3 className="h-5 w-5 text-slate-400" />
+              <BarChart3 className="text-muted-foreground h-5 w-5" />
             </div>
           </CardHeader>
           <CardContent>
@@ -201,7 +201,7 @@ export default function AnalyticsPage() {
 
                 <div className="border-t pt-4">
                   <div className="flex items-center justify-between text-sm">
-                    <span className="text-slate-500">Average engagement rate</span>
+                    <span className="text-muted-foreground">Average engagement rate</span>
                     <span className="font-medium">24.5%</span>
                   </div>
                   <Progress value={24.5} className="mt-2 h-2" />
@@ -224,21 +224,21 @@ export default function AnalyticsPage() {
             ) : (
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-slate-500">Day 1</span>
+                  <span className="text-muted-foreground text-sm">Day 1</span>
                   <div className="flex items-center gap-2">
                     <Progress value={85} className="h-2 w-24" />
                     <span className="text-sm font-medium">85%</span>
                   </div>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-slate-500">Day 7</span>
+                  <span className="text-muted-foreground text-sm">Day 7</span>
                   <div className="flex items-center gap-2">
                     <Progress value={62} className="h-2 w-24" />
                     <span className="text-sm font-medium">62%</span>
                   </div>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-slate-500">Day 30</span>
+                  <span className="text-muted-foreground text-sm">Day 30</span>
                   <div className="flex items-center gap-2">
                     <Progress value={45} className="h-2 w-24" />
                     <span className="text-sm font-medium">45%</span>
@@ -259,15 +259,15 @@ export default function AnalyticsPage() {
             ) : (
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-slate-500">Avg. Session Duration</span>
+                  <span className="text-muted-foreground text-sm">Avg. Session Duration</span>
                   <span className="font-medium">24 min</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-slate-500">Completion Rate</span>
+                  <span className="text-muted-foreground text-sm">Completion Rate</span>
                   <span className="font-medium">78%</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-slate-500">Student Satisfaction</span>
+                  <span className="text-muted-foreground text-sm">Student Satisfaction</span>
                   <Badge variant="default" className="text-xs">
                     4.6/5
                   </Badge>
@@ -287,15 +287,15 @@ export default function AnalyticsPage() {
             ) : (
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-slate-500">Daily AI Interactions</span>
+                  <span className="text-muted-foreground text-sm">Daily AI Interactions</span>
                   <span className="font-medium">1,247</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-slate-500">Avg. Response Time</span>
+                  <span className="text-muted-foreground text-sm">Avg. Response Time</span>
                   <span className="font-medium">1.2s</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-slate-500">Cost per 1K requests</span>
+                  <span className="text-muted-foreground text-sm">Cost per 1K requests</span>
                   <span className="font-medium">$0.12</span>
                 </div>
               </div>
@@ -328,7 +328,7 @@ function MetricCard({
       <CardContent className="p-6">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-sm text-slate-500">{title}</p>
+            <p className="text-muted-foreground text-sm">{title}</p>
             {isLoading ? (
               <Skeleton className="mt-2 h-8 w-24" />
             ) : (
@@ -336,7 +336,7 @@ function MetricCard({
             )}
             {change !== undefined && !isLoading && (
               <div
-                className={`mt-1 flex items-center gap-1 text-xs ${change >= 0 ? 'text-green-600' : 'text-red-600'}`}
+                className={`mt-1 flex items-center gap-1 text-xs ${change >= 0 ? 'text-green-700' : 'text-red-600'}`}
               >
                 {change >= 0 ? (
                   <ArrowUpRight className="h-3 w-3" />
@@ -346,10 +346,12 @@ function MetricCard({
                 {Math.abs(change).toFixed(1)}%
               </div>
             )}
-            {subtitle && !isLoading && <p className="mt-1 text-xs text-slate-500">{subtitle}</p>}
+            {subtitle && !isLoading && (
+              <p className="text-muted-foreground mt-1 text-xs">{subtitle}</p>
+            )}
           </div>
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100">
-            <Icon className="h-5 w-5 text-slate-600" />
+          <div className="bg-muted flex h-10 w-10 items-center justify-center rounded-lg">
+            <Icon className="text-muted-foreground h-5 w-5" />
           </div>
         </div>
       </CardContent>
@@ -371,11 +373,11 @@ function OverviewItem({
   return (
     <div className="flex items-center justify-between">
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100">
-          <Icon className="h-5 w-5 text-slate-600" />
+        <div className="bg-muted flex h-10 w-10 items-center justify-center rounded-lg">
+          <Icon className="text-muted-foreground h-5 w-5" />
         </div>
         <div>
-          <p className="text-sm text-slate-500">{label}</p>
+          <p className="text-muted-foreground text-sm">{label}</p>
           <p className="text-lg font-semibold">{value.toLocaleString()}</p>
         </div>
       </div>

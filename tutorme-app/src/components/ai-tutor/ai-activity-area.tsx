@@ -91,13 +91,13 @@ function AIActivityArea({
 
         <div className="flex flex-col items-center gap-2 py-2">
           <div className="flex h-8 w-8 items-center justify-center rounded-full bg-green-100">
-            <Zap className="h-4 w-4 text-green-600" />
+            <Zap className="h-4 w-4 text-green-700" />
           </div>
           <div className="flex h-8 w-8 items-center justify-center rounded-full bg-purple-100">
             <Gamepad2 className="h-4 w-4 text-purple-600" />
           </div>
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100">
-            <Presentation className="h-4 w-4 text-blue-600" />
+          <div className="bg-primary-100 flex h-8 w-8 items-center justify-center rounded-full">
+            <Presentation className="text-primary-500 h-4 w-4" />
           </div>
         </div>
       </Card>
@@ -109,37 +109,41 @@ function AIActivityArea({
     return (
       <div className="space-y-4">
         {/* Essay Structure Visualizer */}
-        <div className="rounded-lg bg-gradient-to-r from-blue-50 to-purple-50 p-4">
+        <div className="from-primary-50 rounded-lg bg-gradient-to-r to-purple-50 p-4">
           <h4 className="mb-3 flex items-center gap-2 text-sm font-medium">
-            <Presentation className="h-4 w-4 text-blue-500" />
+            <Presentation className="text-primary-500 h-4 w-4" />
             Essay Structure
           </h4>
           <div className="space-y-2">
             <div className="flex items-center gap-3">
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-500 text-sm font-bold text-white">
+              <div className="bg-primary-500 flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold text-white">
                 1
               </div>
-              <div className="flex-1 rounded border-l-4 border-blue-500 bg-white p-2">
+              <div className="border-primary-400 flex-1 rounded border-l-4 bg-white p-2">
                 <span className="text-sm font-medium">Introduction</span>
-                <p className="text-xs text-gray-500">Hook + Background + Thesis</p>
+                <p className="text-muted-foreground text-xs">Hook + Background + Thesis</p>
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-green-500 text-sm font-bold text-white">
+              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-green-700 text-sm font-bold text-white">
                 2
               </div>
               <div className="flex-1 rounded border-l-4 border-green-500 bg-white p-2">
                 <span className="text-sm font-medium">Body Paragraph 1</span>
-                <p className="text-xs text-gray-500">Topic sentence + Evidence + Analysis</p>
+                <p className="text-muted-foreground text-xs">
+                  Topic sentence + Evidence + Analysis
+                </p>
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-green-500 text-sm font-bold text-white">
+              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-green-700 text-sm font-bold text-white">
                 3
               </div>
               <div className="flex-1 rounded border-l-4 border-green-500 bg-white p-2">
                 <span className="text-sm font-medium">Body Paragraph 2</span>
-                <p className="text-xs text-gray-500">Topic sentence + Evidence + Analysis</p>
+                <p className="text-muted-foreground text-xs">
+                  Topic sentence + Evidence + Analysis
+                </p>
               </div>
             </div>
             <div className="flex items-center gap-3">
@@ -148,7 +152,9 @@ function AIActivityArea({
               </div>
               <div className="flex-1 rounded border-l-4 border-purple-500 bg-white p-2">
                 <span className="text-sm font-medium">Conclusion</span>
-                <p className="text-xs text-gray-500">Restate thesis + Summarize + Final thought</p>
+                <p className="text-muted-foreground text-xs">
+                  Restate thesis + Summarize + Final thought
+                </p>
               </div>
             </div>
           </div>
@@ -173,7 +179,7 @@ function AIActivityArea({
   const renderTranscriptions = () => {
     if (transcriptions.length === 0 && !isListening) {
       return (
-        <div className="flex h-48 flex-col items-center justify-center text-gray-400">
+        <div className="text-muted-foreground flex h-48 flex-col items-center justify-center">
           <Mic className="mb-3 h-12 w-12 opacity-50" />
           <p className="text-sm">Start speaking to see key words</p>
           <p className="mt-1 text-xs">Important vocabulary will appear here</p>
@@ -184,7 +190,7 @@ function AIActivityArea({
     return (
       <div className="space-y-3">
         {isListening && (
-          <div className="mb-4 flex items-center gap-2 text-blue-600">
+          <div className="text-primary-500 mb-4 flex items-center gap-2">
             <div className="h-2 w-2 animate-pulse rounded-full bg-red-500" />
             <span className="text-sm font-medium">Listening...</span>
           </div>
@@ -197,15 +203,17 @@ function AIActivityArea({
               className="rounded-lg border bg-white p-3 shadow-sm transition-shadow hover:shadow-md"
             >
               <div className="flex items-start justify-between">
-                <span className="text-lg font-medium text-gray-800">{item.word}</span>
+                <span className="text-foreground text-lg font-medium">{item.word}</span>
                 <Button variant="ghost" size="icon" className="h-6 w-6">
                   <Volume2 className="h-3 w-3" />
                 </Button>
               </div>
               {item.pronunciation && (
-                <p className="mt-1 text-xs text-gray-500">/{item.pronunciation}/</p>
+                <p className="text-muted-foreground mt-1 text-xs">/{item.pronunciation}/</p>
               )}
-              {item.definition && <p className="mt-1 text-xs text-gray-600">{item.definition}</p>}
+              {item.definition && (
+                <p className="text-muted-foreground mt-1 text-xs">{item.definition}</p>
+              )}
             </div>
           ))}
         </div>
@@ -229,10 +237,10 @@ function AIActivityArea({
             <button
               key={game.id}
               onClick={() => onStartGame?.(game.id)}
-              className="group rounded-lg border bg-gradient-to-br from-blue-50 to-purple-50 p-4 text-left transition-all hover:border-blue-300 hover:shadow-md"
+              className="from-primary-50 hover:border-primary-300 group rounded-lg border bg-gradient-to-br to-purple-50 p-4 text-left transition-all hover:shadow-md"
             >
               <div className="mb-2 text-2xl">{game.icon}</div>
-              <h4 className="text-sm font-medium group-hover:text-blue-600">{game.name}</h4>
+              <h4 className="group-hover:text-primary-500 text-sm font-medium">{game.name}</h4>
               <Badge variant="secondary" className="mt-1 text-xs">
                 {game.difficulty}
               </Badge>
@@ -244,7 +252,7 @@ function AIActivityArea({
         <div className="rounded-lg border bg-gradient-to-r from-yellow-50 to-orange-50 p-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Award className="h-5 w-5 text-yellow-600" />
+              <Award className="h-5 w-5 text-yellow-700" />
               <span className="font-medium">Your Score</span>
             </div>
             <span className="text-2xl font-bold text-yellow-700">{gameScore}</span>

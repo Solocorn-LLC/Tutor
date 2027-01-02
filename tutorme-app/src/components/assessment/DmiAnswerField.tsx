@@ -51,11 +51,11 @@ function AttachmentPreview({
   onRemove: () => void
 }) {
   return (
-    <div className="relative inline-block rounded-md border border-gray-200 bg-white p-2 align-top">
+    <div className="border-border relative inline-block rounded-md border bg-white p-2 align-top">
       <button
         type="button"
         onClick={onRemove}
-        className="absolute -right-1.5 -top-1.5 rounded-full border border-gray-200 bg-white p-1 text-gray-500 shadow-sm hover:text-gray-700"
+        className="border-border text-muted-foreground hover:text-foreground absolute -right-1.5 -top-1.5 rounded-full border bg-white p-1 shadow-sm"
         aria-label="Remove attachment"
       >
         <X className="h-3 w-3" />
@@ -225,7 +225,7 @@ function WrittenAnswer({
               ? 'text-red-500'
               : wordLimit && wordCount >= wordLimit * 0.9
                 ? 'text-amber-500'
-                : 'text-gray-400'
+                : 'text-muted-foreground'
           )}
         >
           {wordCount}
@@ -234,20 +234,20 @@ function WrittenAnswer({
       </div>
 
       {converted && (
-        <div className="rounded-md border border-gray-200 bg-gray-50 px-3 py-2">
+        <div className="border-border bg-background rounded-md border px-3 py-2">
           <div className="mb-1 flex items-center justify-between">
-            <span className="text-[10px] font-medium uppercase tracking-wide text-gray-400">
+            <span className="text-muted-foreground text-[10px] font-medium uppercase tracking-wide">
               Converted handwriting · preview
             </span>
             <button
               type="button"
               onClick={() => setValue({ converted: '' })}
-              className="text-[11px] font-medium text-gray-500 hover:text-gray-700"
+              className="text-muted-foreground hover:text-foreground text-[11px] font-medium"
             >
               Clear
             </button>
           </div>
-          <MathText text={converted} className="text-sm text-gray-900" />
+          <MathText text={converted} className="text-foreground text-sm" />
         </div>
       )}
 
@@ -279,7 +279,7 @@ function WrittenAnswer({
               type="button"
               onClick={convertHandwriting}
               disabled={converting}
-              className="inline-flex items-center gap-1 rounded-full border border-[#F17623] bg-[#FFF4EC] px-3 py-1 text-xs font-semibold text-[#9a4a12] transition-colors hover:bg-[#ffe9d8] disabled:opacity-60"
+              className="border-role-student bg-role-student-soft text-role-student-strong hover:bg-role-student/15 inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-semibold transition-colors disabled:opacity-60"
             >
               {converting ? <Loader2 className="h-3 w-3 animate-spin" /> : null}
               {converting ? 'Converting…' : 'Convert handwriting → text'}
@@ -290,7 +290,7 @@ function WrittenAnswer({
         <button
           type="button"
           onClick={() => setShowDraw(true)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#F17623] bg-[#FFF4EC] px-3 py-1 text-xs font-semibold text-[#9a4a12] transition-colors hover:bg-[#ffe9d8]"
+          className="border-role-student bg-role-student-soft text-role-student-strong hover:bg-role-student/15 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-colors"
         >
           <NotebookPen className="h-3.5 w-3.5" />
           Write or draw
@@ -319,7 +319,7 @@ export function DmiAnswerField({
         ? ['True', 'False']
         : []
   const baseField =
-    'w-full rounded-md border border-gray-200 bg-white p-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#F17623] focus:outline-none'
+    'w-full rounded-md border border-border bg-white p-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-role-student focus:outline-none'
   const [dragSelected, setDragSelected] = useState<string | null>(null)
 
   if (type === 'mcq' && options.length > 0) {
@@ -339,8 +339,8 @@ export function DmiAnswerField({
               className={cn(
                 'flex h-9 w-9 items-center justify-center rounded-full border text-sm font-semibold transition-colors',
                 selected
-                  ? 'border-[#F17623] bg-[#F17623] text-white'
-                  : 'border-gray-300 text-gray-700 hover:border-[#F17623] hover:text-[#F17623]'
+                  ? 'border-role-student bg-role-student text-white'
+                  : 'hover:border-role-student hover:text-role-student border-input text-foreground'
               )}
             >
               {letter}
@@ -355,7 +355,7 @@ export function DmiAnswerField({
     return (
       <div className="space-y-1.5">
         {options.map(opt => (
-          <label key={opt} className="flex items-center gap-2 text-sm text-gray-800">
+          <label key={opt} className="text-foreground flex items-center gap-2 text-sm">
             <input
               type="radio"
               name={`dmi-${item.id}`}
@@ -364,7 +364,7 @@ export function DmiAnswerField({
                 onInteract()
                 onValueChange(opt)
               }}
-              className="h-4 w-4 accent-[#F17623]"
+              className="accent-role-student h-4 w-4"
             />
             <span>{opt}</span>
           </label>
@@ -389,12 +389,12 @@ export function DmiAnswerField({
     return (
       <div className="space-y-1.5">
         {options.map(opt => (
-          <label key={opt} className="flex items-center gap-2 text-sm text-gray-800">
+          <label key={opt} className="text-foreground flex items-center gap-2 text-sm">
             <input
               type="checkbox"
               checked={selected.includes(opt)}
               onChange={() => toggle(opt)}
-              className="h-4 w-4 accent-[#F17623]"
+              className="accent-role-student h-4 w-4"
             />
             <span>{opt}</span>
           </label>
@@ -453,18 +453,18 @@ export function DmiAnswerField({
       }
       return (
         <div className="space-y-1">
-          <p className="text-xs text-gray-500">Click the correct spot on the image.</p>
+          <p className="text-muted-foreground text-xs">Click the correct spot on the image.</p>
           <div className="relative inline-block">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={imageUrl}
               alt="Hotspot"
               onClick={onPick}
-              className="max-h-[320px] max-w-full cursor-crosshair rounded-md border border-gray-200"
+              className="border-border max-h-[320px] max-w-full cursor-crosshair rounded-md border"
             />
             {point && (
               <span
-                className="pointer-events-none absolute z-10 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#F17623] shadow"
+                className="bg-role-student pointer-events-none absolute z-10 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow"
                 style={{ left: `${point.x * 100}%`, top: `${point.y * 100}%` }}
               />
             )}
@@ -506,10 +506,10 @@ export function DmiAnswerField({
             const it = e.dataTransfer.getData('text/plain')
             if (it) unplace(it)
           }}
-          className="flex min-h-[40px] flex-wrap gap-2 rounded-md border border-dashed border-gray-300 p-2"
+          className="border-input flex min-h-[40px] flex-wrap gap-2 rounded-md border border-dashed p-2"
         >
           {unplaced.length === 0 ? (
-            <span className="text-xs text-gray-400">All items placed</span>
+            <span className="text-muted-foreground text-xs">All items placed</span>
           ) : (
             unplaced.map(it => (
               <button
@@ -521,8 +521,8 @@ export function DmiAnswerField({
                 className={cn(
                   chip,
                   dragSelected === it
-                    ? 'border-[#F17623] bg-[#F17623]/10 text-[#9a4a12]'
-                    : 'border-gray-200 bg-gray-50 text-gray-700'
+                    ? 'border-role-student bg-role-student/10 text-role-student-strong'
+                    : 'border-border bg-background text-foreground'
                 )}
               >
                 {it}
@@ -545,11 +545,11 @@ export function DmiAnswerField({
               className={cn(
                 'min-h-[56px] rounded-md border p-2',
                 dragSelected
-                  ? 'cursor-pointer border-[#F17623]/50 bg-[#F17623]/5'
-                  : 'border-gray-200'
+                  ? 'border-role-student/50 bg-role-student/5 cursor-pointer'
+                  : 'border-border'
               )}
             >
-              <p className="mb-1 text-[11px] font-semibold text-gray-500">{t}</p>
+              <p className="text-muted-foreground mb-1 text-[11px] font-semibold">{t}</p>
               <div className="flex flex-wrap gap-1.5">
                 {dndItems
                   .filter(it => placement[it] === t)
@@ -563,7 +563,10 @@ export function DmiAnswerField({
                         e.stopPropagation()
                         unplace(it)
                       }}
-                      className={cn(chip, 'border-[#F17623]/40 bg-[#F17623]/10 text-[#9a4a12]')}
+                      className={cn(
+                        chip,
+                        'border-role-student/40 bg-role-student/10 text-role-student-strong'
+                      )}
                       title="Remove"
                     >
                       {it} ✕
@@ -595,7 +598,7 @@ export function DmiAnswerField({
       <div className="space-y-2">
         {prompts.map(left => (
           <div key={left} className="flex items-center gap-2 text-sm">
-            <span className="flex-1 text-gray-800">{left}</span>
+            <span className="text-foreground flex-1">{left}</span>
             <span className="shrink-0 text-gray-300">→</span>
             <select
               value={answerMap[left] ?? ''}
@@ -639,9 +642,9 @@ export function DmiAnswerField({
         {current.map((opt, i) => (
           <li
             key={opt}
-            className="flex items-center gap-2 rounded-md border border-gray-200 p-2 text-sm text-gray-800"
+            className="border-border text-foreground flex items-center gap-2 rounded-md border p-2 text-sm"
           >
-            <span className="w-5 shrink-0 text-center text-xs font-semibold text-gray-400">
+            <span className="text-muted-foreground w-5 shrink-0 text-center text-xs font-semibold">
               {i + 1}
             </span>
             <span className="flex-1">{opt}</span>
@@ -650,7 +653,7 @@ export function DmiAnswerField({
               aria-label="Move up"
               onClick={() => move(i, -1)}
               disabled={i === 0}
-              className="rounded p-1 text-gray-500 hover:bg-gray-100 disabled:opacity-30"
+              className="text-muted-foreground hover:bg-muted rounded p-1 disabled:opacity-30"
             >
               <ChevronUp className="h-4 w-4" />
             </button>
@@ -659,7 +662,7 @@ export function DmiAnswerField({
               aria-label="Move down"
               onClick={() => move(i, 1)}
               disabled={i === current.length - 1}
-              className="rounded p-1 text-gray-500 hover:bg-gray-100 disabled:opacity-30"
+              className="text-muted-foreground hover:bg-muted rounded p-1 disabled:opacity-30"
             >
               <ChevronDown className="h-4 w-4" />
             </button>
@@ -704,11 +707,11 @@ export function DmiAnswerField({
         <table className="w-full border-collapse text-sm">
           <thead>
             <tr>
-              <th className="border border-gray-200 bg-gray-50 p-2"></th>
+              <th className="border-border bg-background border p-2"></th>
               {columns.map((col, ci) => (
                 <th
                   key={ci}
-                  className="min-w-[80px] border border-gray-200 bg-gray-50 p-2 text-center font-medium text-gray-700"
+                  className="border-border bg-background text-foreground min-w-[80px] border p-2 text-center font-medium"
                 >
                   {col}
                 </th>
@@ -718,17 +721,17 @@ export function DmiAnswerField({
           <tbody>
             {rows.map((row, ri) => (
               <tr key={ri}>
-                <th className="border border-gray-200 bg-gray-50 p-2 text-left font-medium text-gray-700">
+                <th className="border-border bg-background text-foreground border p-2 text-left font-medium">
                   {row}
                 </th>
                 {columns.map((_, ci) => (
-                  <td key={ci} className="border border-gray-200 p-1">
+                  <td key={ci} className="border-border border p-1">
                     <input
                       type="text"
                       value={matrix[ri][ci]}
                       onChange={e => updateCell(ri, ci, e.target.value)}
                       onFocus={onInteract}
-                      className="w-full min-w-[80px] rounded border-0 bg-white p-2 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#F17623]"
+                      className="focus:ring-role-student text-foreground placeholder:text-muted-foreground w-full min-w-[80px] rounded border-0 bg-white p-2 text-sm focus:outline-none focus:ring-2 focus:ring-inset"
                       placeholder=""
                     />
                   </td>

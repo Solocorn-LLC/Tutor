@@ -200,13 +200,13 @@ export default function RevenuePage() {
         )
       case 'pending':
         return (
-          <Badge variant="outline" className="border-yellow-600 text-yellow-600">
+          <Badge variant="outline" className="border-yellow-600 text-yellow-700">
             Pending
           </Badge>
         )
       case 'processing':
         return (
-          <Badge variant="outline" className="border-blue-500 text-blue-500">
+          <Badge variant="outline" className="border-primary-400 text-primary-500">
             Processing
           </Badge>
         )
@@ -218,7 +218,7 @@ export default function RevenuePage() {
   const getTypeIcon = (type: string) => {
     switch (type) {
       case 'class':
-        return <Calendar className="h-4 w-4 text-blue-500" />
+        return <Calendar className="text-primary-500 h-4 w-4" />
       case 'course':
         return <BarChart3 className="h-4 w-4 text-purple-500" />
       case 'refund':
@@ -226,7 +226,7 @@ export default function RevenuePage() {
       case 'payout':
         return <Wallet className="h-4 w-4 text-orange-500" />
       default:
-        return <DollarSign className="h-4 w-4 text-gray-500" />
+        return <DollarSign className="text-muted-foreground h-4 w-4" />
     }
   }
 
@@ -241,14 +241,14 @@ export default function RevenuePage() {
         )
       case 'PROCESSING':
         return (
-          <Badge variant="outline" className="border-blue-500 text-blue-500">
+          <Badge variant="outline" className="border-primary-400 text-primary-500">
             <Hourglass className="mr-1 h-3 w-3" />
             Processing
           </Badge>
         )
       case 'PENDING':
         return (
-          <Badge variant="outline" className="border-yellow-600 text-yellow-600">
+          <Badge variant="outline" className="border-yellow-600 text-yellow-700">
             <Clock className="mr-1 h-3 w-3" />
             Pending
           </Badge>
@@ -362,8 +362,8 @@ export default function RevenuePage() {
     return (
       <div className="flex min-h-full items-center justify-center bg-white pb-0">
         <div className="text-center">
-          <Loader2 className="mx-auto mb-4 h-8 w-8 animate-spin text-blue-500" />
-          <p className="text-gray-600">Loading revenue data...</p>
+          <Loader2 className="text-primary-500 mx-auto mb-4 h-8 w-8 animate-spin" />
+          <p className="text-muted-foreground">Loading revenue data...</p>
         </div>
       </div>
     )
@@ -413,8 +413,8 @@ export default function RevenuePage() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-gray-500">Available Balance</p>
-                  <p className="text-2xl font-bold text-green-600">
+                  <p className="text-muted-foreground text-xs">Available Balance</p>
+                  <p className="text-2xl font-bold text-green-700">
                     {formatCurrency(summary.availableBalance)}
                   </p>
                 </div>
@@ -426,7 +426,7 @@ export default function RevenuePage() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-gray-500">This Period</p>
+                  <p className="text-muted-foreground text-xs">This Period</p>
                   <div className="flex items-center gap-2">
                     <p className="text-2xl font-bold">{formatCurrency(summary.periodEarnings)}</p>
                     {summary.periodChange !== 0 && (
@@ -440,7 +440,7 @@ export default function RevenuePage() {
                     )}
                   </div>
                 </div>
-                <TrendingUp className="h-8 w-8 text-blue-500" />
+                <TrendingUp className="text-primary-500 h-8 w-8" />
               </div>
             </CardContent>
           </Card>
@@ -448,7 +448,7 @@ export default function RevenuePage() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-gray-500">Total Bookings</p>
+                  <p className="text-muted-foreground text-xs">Total Bookings</p>
                   <p className="text-2xl font-bold">{summary.totalBookings}</p>
                 </div>
                 <Calendar className="h-8 w-8 text-purple-500" />
@@ -459,7 +459,7 @@ export default function RevenuePage() {
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-gray-500">Avg Booking Value</p>
+                  <p className="text-muted-foreground text-xs">Avg Booking Value</p>
                   <p className="text-2xl font-bold">{formatCurrency(summary.avgBookingValue)}</p>
                 </div>
                 <DollarSign className="h-8 w-8 text-orange-500" />
@@ -473,7 +473,7 @@ export default function RevenuePage() {
           <CardContent className="p-4">
             <div className="flex flex-wrap items-center gap-4">
               <div className="flex items-center gap-2">
-                <Calendar className="h-4 w-4 text-gray-500" />
+                <Calendar className="text-muted-foreground h-4 w-4" />
                 <span className="text-sm font-medium">Period:</span>
                 <select
                   className="rounded border px-2 py-1 text-sm"
@@ -487,9 +487,9 @@ export default function RevenuePage() {
                 </select>
               </div>
               <div className="flex items-center gap-2">
-                <CreditCard className="h-4 w-4 text-gray-500" />
+                <CreditCard className="text-muted-foreground h-4 w-4" />
                 <span className="text-sm font-medium">Currency:</span>
-                <span className="text-sm text-gray-700">{summary.currency}</span>
+                <span className="text-foreground text-sm">{summary.currency}</span>
               </div>
             </div>
           </CardContent>
@@ -514,21 +514,21 @@ export default function RevenuePage() {
                 <div className="space-y-6">
                   {/* Key Metrics */}
                   <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-                    <div className="rounded-lg bg-gray-50 p-4 text-center">
+                    <div className="bg-background rounded-lg p-4 text-center">
                       <p className="text-2xl font-bold">{summary.totalBookings}</p>
-                      <p className="text-xs text-gray-500">Total Bookings</p>
+                      <p className="text-muted-foreground text-xs">Total Bookings</p>
                     </div>
-                    <div className="rounded-lg bg-gray-50 p-4 text-center">
+                    <div className="bg-background rounded-lg p-4 text-center">
                       <p className="text-2xl font-bold">
                         {formatCurrency(summary.avgBookingValue)}
                       </p>
-                      <p className="text-xs text-gray-500">Avg Booking Value</p>
+                      <p className="text-muted-foreground text-xs">Avg Booking Value</p>
                     </div>
-                    <div className="rounded-lg bg-gray-50 p-4 text-center">
+                    <div className="bg-background rounded-lg p-4 text-center">
                       <p className="text-2xl font-bold">{courses.length}</p>
-                      <p className="text-xs text-gray-500">Active Courses</p>
+                      <p className="text-muted-foreground text-xs">Active Courses</p>
                     </div>
-                    <div className="rounded-lg bg-gray-50 p-4 text-center">
+                    <div className="bg-background rounded-lg p-4 text-center">
                       <p className="text-2xl font-bold">
                         {courses.length > 0
                           ? (
@@ -536,7 +536,7 @@ export default function RevenuePage() {
                             ).toFixed(1)
                           : '0.0'}
                       </p>
-                      <p className="text-xs text-gray-500">Avg Rating</p>
+                      <p className="text-muted-foreground text-xs">Avg Rating</p>
                     </div>
                   </div>
 
@@ -544,7 +544,7 @@ export default function RevenuePage() {
                   <div>
                     <h3 className="mb-4 text-lg font-medium">Recent Transactions</h3>
                     {transactions.length === 0 ? (
-                      <p className="py-8 text-center text-gray-500">
+                      <p className="text-muted-foreground py-8 text-center">
                         No transactions in this period
                       </p>
                     ) : (
@@ -552,13 +552,13 @@ export default function RevenuePage() {
                         {transactions.slice(0, 5).map(transaction => (
                           <div
                             key={transaction.id}
-                            className="flex items-center justify-between rounded-lg bg-gray-50 p-3"
+                            className="bg-background flex items-center justify-between rounded-lg p-3"
                           >
                             <div className="flex items-center gap-3">
                               {getTypeIcon(transaction.type)}
                               <div>
                                 <p className="font-medium">{transaction.description}</p>
-                                <p className="text-xs text-gray-500">
+                                <p className="text-muted-foreground text-xs">
                                   {formatDate(transaction.date)}
                                 </p>
                               </div>
@@ -567,7 +567,7 @@ export default function RevenuePage() {
                               <p
                                 className={cn(
                                   'font-bold',
-                                  transaction.amount < 0 ? 'text-red-600' : 'text-green-600'
+                                  transaction.amount < 0 ? 'text-red-600' : 'text-green-700'
                                 )}
                               >
                                 {transaction.amount < 0 ? '' : '+'}
@@ -590,7 +590,7 @@ export default function RevenuePage() {
                           {formatCurrency(summary.pendingAmount)} pending clearance
                         </span>
                       </p>
-                      <p className="mt-1 text-sm text-yellow-600">
+                      <p className="mt-1 text-sm text-yellow-700">
                         These funds will be available in your balance within 2-3 business days.
                       </p>
                     </div>
@@ -601,7 +601,9 @@ export default function RevenuePage() {
               {activeTab === 'earnings' && (
                 <div className="space-y-4">
                   {transactions.length === 0 ? (
-                    <p className="py-8 text-center text-gray-500">No transactions in this period</p>
+                    <p className="text-muted-foreground py-8 text-center">
+                      No transactions in this period
+                    </p>
                   ) : (
                     transactions.map(transaction => (
                       <div
@@ -610,17 +612,17 @@ export default function RevenuePage() {
                       >
                         <div className="flex items-start justify-between">
                           <div className="flex items-start gap-4">
-                            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gray-100">
+                            <div className="bg-muted flex h-12 w-12 items-center justify-center rounded-full">
                               {getTypeIcon(transaction.type)}
                             </div>
                             <div>
                               <p className="text-lg font-medium">{transaction.description}</p>
                               {transaction.studentName && (
-                                <p className="text-sm text-gray-500">
+                                <p className="text-muted-foreground text-sm">
                                   Student: {transaction.studentName}
                                 </p>
                               )}
-                              <p className="mt-1 text-xs text-gray-400">
+                              <p className="text-muted-foreground mt-1 text-xs">
                                 {formatDate(transaction.date)}
                               </p>
                             </div>
@@ -629,7 +631,7 @@ export default function RevenuePage() {
                             <p
                               className={cn(
                                 'text-xl font-bold',
-                                transaction.amount < 0 ? 'text-red-600' : 'text-green-600'
+                                transaction.amount < 0 ? 'text-red-600' : 'text-green-700'
                               )}
                             >
                               {transaction.amount < 0 ? '' : '+'}
@@ -647,7 +649,7 @@ export default function RevenuePage() {
               {activeTab === 'courses' && (
                 <div className="space-y-4">
                   {courses.length === 0 ? (
-                    <p className="py-8 text-center text-gray-500">
+                    <p className="text-muted-foreground py-8 text-center">
                       No courses with enrollments in this period
                     </p>
                   ) : (
@@ -663,7 +665,7 @@ export default function RevenuePage() {
                               <Badge variant="outline" className="text-xs">
                                 ⭐ {course.rating.toFixed(1)}
                               </Badge>
-                              <span className="text-sm text-gray-500">
+                              <span className="text-muted-foreground text-sm">
                                 {course.enrollments} students enrolled
                               </span>
                               {course.periodEnrollments > 0 && (
@@ -699,15 +701,17 @@ export default function RevenuePage() {
                           </div>
                         </div>
                         <div className="grid grid-cols-3 gap-4">
-                          <div className="rounded-lg bg-blue-50 p-3 text-center">
-                            <p className="text-xl font-bold text-blue-600">{course.enrollments}</p>
-                            <p className="text-xs text-blue-500">Students</p>
+                          <div className="bg-primary-50 rounded-lg p-3 text-center">
+                            <p className="text-primary-500 text-xl font-bold">
+                              {course.enrollments}
+                            </p>
+                            <p className="text-primary-500 text-xs">Students</p>
                           </div>
                           <div className="rounded-lg bg-green-50 p-3 text-center">
                             <p className="text-xl font-bold text-green-700">
                               {formatCurrency(course.estimatedRevenue, course.currency)}
                             </p>
-                            <p className="text-xs text-green-600">Revenue</p>
+                            <p className="text-xs text-green-700">Revenue</p>
                           </div>
                           <div className="rounded-lg bg-purple-50 p-3 text-center">
                             <p className="text-xl font-bold text-purple-700">
@@ -727,14 +731,14 @@ export default function RevenuePage() {
                   {/* Payout Summary */}
                   <div className="mb-6 grid grid-cols-3 gap-4">
                     <div className="rounded-lg bg-green-50 p-4">
-                      <p className="text-sm text-green-600">Available Balance</p>
+                      <p className="text-sm text-green-700">Available Balance</p>
                       <p className="text-2xl font-bold text-green-700">
                         {formatCurrency(data?.summary.availableBalance || 0)}
                       </p>
                     </div>
-                    <div className="rounded-lg bg-blue-50 p-4">
-                      <p className="text-sm text-blue-500">Total Payouts</p>
-                      <p className="text-2xl font-bold text-blue-600">
+                    <div className="bg-primary-50 rounded-lg p-4">
+                      <p className="text-primary-500 text-sm">Total Payouts</p>
+                      <p className="text-primary-500 text-2xl font-bold">
                         {formatCurrency(
                           payouts
                             .filter(p => p.status === 'COMPLETED')
@@ -743,7 +747,7 @@ export default function RevenuePage() {
                       </p>
                     </div>
                     <div className="rounded-lg bg-yellow-50 p-4">
-                      <p className="text-sm text-yellow-600">Pending</p>
+                      <p className="text-sm text-yellow-700">Pending</p>
                       <p className="text-2xl font-bold text-yellow-700">
                         {formatCurrency(
                           payouts
@@ -758,8 +762,8 @@ export default function RevenuePage() {
                   {payouts.length === 0 ? (
                     <div className="py-12 text-center">
                       <Building2 className="mx-auto mb-4 h-12 w-12 text-gray-300" />
-                      <p className="text-gray-500">No payouts yet</p>
-                      <p className="mt-1 text-sm text-gray-400">
+                      <p className="text-muted-foreground">No payouts yet</p>
+                      <p className="text-muted-foreground mt-1 text-sm">
                         Request your first payout when you have available balance
                       </p>
                     </div>
@@ -772,28 +776,28 @@ export default function RevenuePage() {
                         >
                           <div className="mb-4 flex items-start justify-between">
                             <div className="flex items-start gap-4">
-                              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gray-100">
-                                <Wallet className="h-6 w-6 text-gray-600" />
+                              <div className="bg-muted flex h-12 w-12 items-center justify-center rounded-full">
+                                <Wallet className="text-muted-foreground h-6 w-6" />
                               </div>
                               <div>
                                 <p className="text-lg font-medium">
                                   Payout #{payout.id.slice(-8).toUpperCase()}
                                 </p>
-                                <p className="text-sm text-gray-500">
+                                <p className="text-muted-foreground text-sm">
                                   {payout.paymentCount} payments • {payout.method.replace('_', ' ')}
                                 </p>
-                                <p className="mt-1 text-xs text-gray-400">
+                                <p className="text-muted-foreground mt-1 text-xs">
                                   Requested {formatDate(payout.requestedAt)}
                                 </p>
                               </div>
                             </div>
                             <div className="text-right">
-                              <p className="text-xl font-bold text-green-600">
+                              <p className="text-xl font-bold text-green-700">
                                 {formatCurrency(payout.amount, payout.currency)}
                               </p>
                               <div className="mt-2">{getPayoutStatusBadge(payout.status)}</div>
                               {payout.transactionReference && (
-                                <p className="mt-1 text-xs text-gray-400">
+                                <p className="text-muted-foreground mt-1 text-xs">
                                   Ref: {payout.transactionReference}
                                 </p>
                               )}
@@ -810,14 +814,16 @@ export default function RevenuePage() {
                                     key={payment.id}
                                     className="flex items-center justify-between text-sm"
                                   >
-                                    <span className="text-gray-600">{payment.description}</span>
+                                    <span className="text-muted-foreground">
+                                      {payment.description}
+                                    </span>
                                     <span className="font-medium">
                                       {formatCurrency(payment.amount)}
                                     </span>
                                   </div>
                                 ))}
                                 {payout.payments.length > 3 && (
-                                  <p className="text-xs text-gray-400">
+                                  <p className="text-muted-foreground text-xs">
                                     +{payout.payments.length - 3} more payments
                                   </p>
                                 )}
@@ -834,7 +840,7 @@ export default function RevenuePage() {
               {activeTab === 'analytics' && (
                 <div className="space-y-6">
                   {/* Monthly Revenue Trend */}
-                  <div className="rounded-lg bg-gray-50 p-4">
+                  <div className="bg-background rounded-lg p-4">
                     <h3 className="mb-4 text-lg font-medium">Monthly Revenue Trend</h3>
                     <div className="flex h-32 items-end gap-3">
                       {monthlyTrend.map((item, idx) => {
@@ -842,14 +848,14 @@ export default function RevenuePage() {
                         const height = maxRevenue > 0 ? (item.revenue / maxRevenue) * 100 : 0
                         return (
                           <div key={idx} className="flex flex-1 flex-col items-center gap-2">
-                            <div className="text-xs font-medium text-gray-600">
+                            <div className="text-muted-foreground text-xs font-medium">
                               {formatCurrency(item.revenue)}
                             </div>
                             <div
                               className="w-full rounded-t bg-gradient-to-t from-purple-500 to-purple-300"
                               style={{ height: `${Math.max(height, 5)}%` }}
                             />
-                            <span className="text-xs text-gray-500">{item.month}</span>
+                            <span className="text-muted-foreground text-xs">{item.month}</span>
                           </div>
                         )
                       })}
@@ -867,7 +873,7 @@ export default function RevenuePage() {
                         {timeSlots.map((slot, idx) => (
                           <div
                             key={idx}
-                            className="flex items-center gap-4 rounded-lg bg-gray-50 p-3"
+                            className="bg-background flex items-center gap-4 rounded-lg p-3"
                           >
                             <span className="w-40 text-sm font-medium">{slot.slot}</span>
                             <div className="h-3 flex-1 overflow-hidden rounded-full bg-gray-200">
@@ -881,7 +887,7 @@ export default function RevenuePage() {
                             <span className="w-12 text-right text-sm font-bold">
                               {slot.bookings}
                             </span>
-                            <span className="w-20 text-right text-xs text-gray-500">
+                            <span className="text-muted-foreground w-20 text-right text-xs">
                               {formatCurrency(slot.revenue)}
                             </span>
                           </div>
@@ -891,16 +897,16 @@ export default function RevenuePage() {
                   )}
 
                   {/* Conversion Funnel */}
-                  <div className="rounded-lg border border-blue-200 bg-gradient-to-br from-blue-50 to-purple-50 p-6">
-                    <h3 className="mb-6 flex items-center gap-2 font-medium text-blue-900">
+                  <div className="border-primary-200 from-primary-50 rounded-lg border bg-gradient-to-br to-purple-50 p-6">
+                    <h3 className="text-primary-800 mb-6 flex items-center gap-2 font-medium">
                       <TrendingUp className="h-5 w-5" />
                       Revenue Insights
                     </h3>
                     <div className="space-y-4">
-                      <p className="text-gray-700">
+                      <p className="text-foreground">
                         <strong>💡 Key Insights:</strong>
                       </p>
-                      <ul className="space-y-2 text-sm text-gray-600">
+                      <ul className="text-muted-foreground space-y-2 text-sm">
                         <li>
                           • Your average booking value is {formatCurrency(summary.avgBookingValue)}.
                           Consider offering package deals to increase this.
@@ -955,9 +961,9 @@ export default function RevenuePage() {
                 onKeyDown={e => e.key === 'Enter' && handleSendEmail()}
               />
             </div>
-            <div className="rounded-lg bg-gray-50 p-3 text-sm">
-              <p className="font-medium text-gray-700">Statement will include:</p>
-              <ul className="mt-2 space-y-1 text-gray-600">
+            <div className="bg-background rounded-lg p-3 text-sm">
+              <p className="text-foreground font-medium">Statement will include:</p>
+              <ul className="text-muted-foreground mt-2 space-y-1">
                 <li>• Transaction history</li>
                 <li>• Revenue summary</li>
                 <li>• Course performance metrics</li>
@@ -1001,7 +1007,7 @@ export default function RevenuePage() {
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div className="rounded-lg bg-green-50 p-3">
-              <p className="text-sm text-green-600">Available Balance</p>
+              <p className="text-sm text-green-700">Available Balance</p>
               <p className="text-2xl font-bold text-green-700">
                 {formatCurrency(data?.summary.availableBalance || 0)}
               </p>
@@ -1022,7 +1028,7 @@ export default function RevenuePage() {
                 min={1}
                 max={data?.summary.availableBalance}
               />
-              <p className="text-xs text-gray-500">Minimum payout: {formatCurrency(10)}</p>
+              <p className="text-muted-foreground text-xs">Minimum payout: {formatCurrency(10)}</p>
             </div>
 
             <div className="space-y-2">
@@ -1038,9 +1044,9 @@ export default function RevenuePage() {
               </select>
             </div>
 
-            <div className="rounded-lg bg-gray-50 p-3 text-sm">
-              <p className="font-medium text-gray-700">Payout Details:</p>
-              <ul className="mt-2 space-y-1 text-gray-600">
+            <div className="bg-background rounded-lg p-3 text-sm">
+              <p className="text-foreground font-medium">Payout Details:</p>
+              <ul className="text-muted-foreground mt-2 space-y-1">
                 <li>• Processing time: 2-3 business days</li>
                 <li>• No processing fees</li>
                 <li>• You'll receive a confirmation email</li>

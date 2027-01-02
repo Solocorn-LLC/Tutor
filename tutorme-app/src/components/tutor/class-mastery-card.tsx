@@ -65,26 +65,26 @@ export function ClassMasteryCard() {
           {topics.map(t => (
             <div key={t.topic}>
               <div className="mb-1 flex items-center justify-between gap-2 text-sm">
-                <span className="min-w-0 truncate font-medium text-gray-800">{t.topic}</span>
-                <span className="flex shrink-0 items-center gap-2 text-xs text-gray-500">
+                <span className="text-foreground min-w-0 truncate font-medium">{t.topic}</span>
+                <span className="text-muted-foreground flex shrink-0 items-center gap-2 text-xs">
                   {t.strugglingStudents > 0 && (
                     <span className="rounded-full bg-rose-100 px-2 py-0.5 font-medium text-rose-700">
                       {t.strugglingStudents}/{t.students} struggling
                     </span>
                   )}
-                  <span className="font-semibold tabular-nums text-gray-700">
+                  <span className="text-foreground font-semibold tabular-nums">
                     {t.averageScore}%
                   </span>
                 </span>
               </div>
-              <div className="h-2 overflow-hidden rounded-full bg-gray-100">
+              <div className="bg-muted h-2 overflow-hidden rounded-full">
                 <div
                   className={`h-full rounded-full ${barColor(t.averageScore)}`}
                   style={{ width: `${Math.max(2, t.averageScore)}%` }}
                 />
               </div>
               {t.misconceptions.length > 0 && (
-                <p className="mt-1 text-xs text-gray-500">
+                <p className="text-muted-foreground mt-1 text-xs">
                   Recurring slips: {t.misconceptions.map(m => m.label).join(', ')}
                 </p>
               )}

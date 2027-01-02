@@ -83,7 +83,7 @@ export default function ParentSettingsPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-12">
-        <Loader2 className="h-6 w-6 animate-spin text-gray-400" />
+        <Loader2 className="text-muted-foreground h-6 w-6 animate-spin" />
       </div>
     )
   }
@@ -91,8 +91,8 @@ export default function ParentSettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold text-gray-900">Settings</h1>
-        <p className="mt-1 text-gray-500">Manage your preferences and account settings</p>
+        <h1 className="text-foreground text-3xl font-bold">Settings</h1>
+        <p className="text-muted-foreground mt-1">Manage your preferences and account settings</p>
       </div>
 
       <div className="grid gap-6">
@@ -121,7 +121,7 @@ export default function ParentSettingsPage() {
                   <Label htmlFor={item.id} className="font-medium">
                     {item.label}
                   </Label>
-                  <p className="text-sm text-gray-500">{item.desc}</p>
+                  <p className="text-muted-foreground text-sm">{item.desc}</p>
                 </div>
                 <Switch id={item.id} defaultChecked />
               </div>
@@ -187,14 +187,14 @@ export default function ParentSettingsPage() {
             <div className="flex items-center justify-between">
               <div>
                 <Label className="font-medium">Two-Factor Authentication</Label>
-                <p className="text-sm text-gray-500">Add an extra layer of security</p>
+                <p className="text-muted-foreground text-sm">Add an extra layer of security</p>
               </div>
               <Button variant="outline">Enable</Button>
             </div>
             <div className="flex items-center justify-between">
               <div>
                 <Label className="font-medium">Change Password</Label>
-                <p className="text-sm text-gray-500">Update your password regularly</p>
+                <p className="text-muted-foreground text-sm">Update your password regularly</p>
               </div>
               <Button variant="outline">Change</Button>
             </div>
@@ -213,7 +213,7 @@ export default function ParentSettingsPage() {
             <div className="flex items-center justify-between">
               <div>
                 <Label className="font-medium">Dark Mode</Label>
-                <p className="text-sm text-gray-500">Toggle dark mode theme</p>
+                <p className="text-muted-foreground text-sm">Toggle dark mode theme</p>
               </div>
               <Switch />
             </div>

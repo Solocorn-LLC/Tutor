@@ -69,14 +69,14 @@ export function SupportPage({ subtitle, heroGradient, topics, role }: SupportPag
                   key={topic.value}
                   onClick={() => setActiveTopic(topic.value)}
                   className={cn(
-                    'flex cursor-pointer items-center gap-3 rounded-xl border border-[#E5E7EB] bg-white p-3 shadow-[0_2px_8px_rgba(0,0,0,0.04)] transition-all hover:-translate-y-0.5 hover:shadow-lg',
-                    isActive && 'ring-2 ring-[#2563EB]'
+                    'border-border flex cursor-pointer items-center gap-3 rounded-xl border bg-white p-3 shadow-[0_2px_8px_rgba(0,0,0,0.04)] transition-all hover:-translate-y-0.5 hover:shadow-lg',
+                    isActive && 'ring-primary-500 ring-2'
                   )}
                 >
-                  <Icon className="h-8 w-8 shrink-0 text-blue-500" />
+                  <Icon className="text-primary-500 h-8 w-8 shrink-0" />
                   <div className="min-w-0 flex-1">
-                    <h3 className="text-sm font-semibold text-gray-900">{topic.title}</h3>
-                    <p className="truncate text-xs text-gray-500">{topic.description}</p>
+                    <h3 className="text-foreground text-sm font-semibold">{topic.title}</h3>
+                    <p className="text-muted-foreground truncate text-xs">{topic.description}</p>
                   </div>
                 </Card>
               )
@@ -86,19 +86,19 @@ export function SupportPage({ subtitle, heroGradient, topics, role }: SupportPag
           {/* Content + Assistant */}
           <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-hidden p-5 sm:flex-row">
             {/* FAQ / Content panel */}
-            <Card className="shadow-elevation-2 flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white">
-              <div className="flex-shrink-0 border-b border-[#E5E7EB] p-4">
-                <h2 className="text-lg font-semibold text-slate-900">{activeTopicData.title}</h2>
-                <p className="text-sm text-slate-500">{activeTopicData.description}</p>
+            <Card className="shadow-elevation-2 border-border flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border bg-white">
+              <div className="border-border flex-shrink-0 border-b p-4">
+                <h2 className="text-foreground text-lg font-semibold">{activeTopicData.title}</h2>
+                <p className="text-muted-foreground text-sm">{activeTopicData.description}</p>
               </div>
               <div
                 ref={contentRef}
                 className="scrollbar-hide flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-5"
               >
                 {activeTopicData.items.map((item, idx) => (
-                  <div key={idx} className="rounded-xl border border-slate-100 bg-slate-50/50 p-5">
-                    <h4 className="font-medium text-gray-900">{item.title}</h4>
-                    <p className="mt-1 text-sm text-gray-600">{item.description}</p>
+                  <div key={idx} className="border-border bg-background/50 rounded-xl border p-5">
+                    <h4 className="text-foreground font-medium">{item.title}</h4>
+                    <p className="text-muted-foreground mt-1 text-sm">{item.description}</p>
                   </div>
                 ))}
               </div>
@@ -106,7 +106,7 @@ export function SupportPage({ subtitle, heroGradient, topics, role }: SupportPag
 
             {/* AI Assistant panel */}
             {showAssistant && (
-              <div className="shadow-elevation-2 flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white">
+              <div className="shadow-elevation-2 border-border flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border bg-white">
                 <SupportAiAssistant role={role} />
               </div>
             )}

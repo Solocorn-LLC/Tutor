@@ -132,9 +132,9 @@ function EmailStatementDialog({
               onKeyDown={e => e.key === 'Enter' && onSend()}
             />
           </div>
-          <div className="rounded-lg bg-gray-50 p-3 text-sm">
-            <p className="font-medium text-gray-700">Statement will include:</p>
-            <ul className="mt-2 space-y-1 text-gray-600">
+          <div className="bg-background rounded-lg p-3 text-sm">
+            <p className="text-foreground font-medium">Statement will include:</p>
+            <ul className="text-muted-foreground mt-2 space-y-1">
               <li>• Transaction history</li>
               <li>• Revenue summary</li>
               <li>• Course performance metrics</li>
@@ -256,13 +256,13 @@ export function RevenueDashboard({
         )
       case 'pending':
         return (
-          <Badge variant="outline" className="border-yellow-600 text-yellow-600">
+          <Badge variant="outline" className="border-yellow-600 text-yellow-700">
             Pending
           </Badge>
         )
       case 'processing':
         return (
-          <Badge variant="outline" className="border-blue-500 text-blue-500">
+          <Badge variant="outline" className="border-primary-400 text-primary-500">
             Processing
           </Badge>
         )
@@ -274,7 +274,7 @@ export function RevenueDashboard({
   const getTypeIcon = (type: string) => {
     switch (type) {
       case 'class':
-        return <Calendar className="h-4 w-4 text-blue-500" />
+        return <Calendar className="text-primary-500 h-4 w-4" />
       case 'course':
         return <BarChart3 className="h-4 w-4 text-purple-500" />
       case 'refund':
@@ -282,7 +282,7 @@ export function RevenueDashboard({
       case 'payout':
         return <Wallet className="h-4 w-4 text-orange-500" />
       default:
-        return <DollarSign className="h-4 w-4 text-gray-500" />
+        return <DollarSign className="text-muted-foreground h-4 w-4" />
     }
   }
 
@@ -326,7 +326,7 @@ export function RevenueDashboard({
                   <p className="text-muted-foreground text-xs">Available Balance</p>
                 </div>
                 <div className="text-right">
-                  <div className="flex items-center gap-1 text-green-600">
+                  <div className="flex items-center gap-1 text-green-700">
                     <TrendingUp className="h-4 w-4" />
                     <span className="text-sm font-medium">+{revenueChange.toFixed(1)}%</span>
                   </div>
@@ -416,7 +416,7 @@ export function RevenueDashboard({
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <div className="panel-header-icon">
-                    <DollarSign className="h-5 w-5 text-slate-900" />
+                    <DollarSign className="text-foreground h-5 w-5" />
                   </div>
                   <div>
                     <div className="panel-header-title">Revenue & Business</div>
@@ -438,7 +438,7 @@ export function RevenueDashboard({
           <>
             {/* Action buttons row */}
             {!embedded && (
-              <div className="flex items-center justify-end gap-1 border-b border-[#E5E7EB] px-4 py-2">
+              <div className="border-border flex items-center justify-end gap-1 border-b px-4 py-2">
                 {!controlledThemeId && (
                   <Select value={themeId} onValueChange={setThemeId}>
                     <SelectTrigger className="border-border bg-background text-foreground h-8 w-[140px] text-xs">
@@ -467,15 +467,15 @@ export function RevenueDashboard({
             {/* Summary Cards */}
             <div className="mt-3 grid grid-cols-2 gap-3 px-4">
               <div className="border-border rounded-xl border bg-green-50 p-3">
-                <p className="mb-1 text-xs text-green-600">Available Balance</p>
+                <p className="mb-1 text-xs text-green-700">Available Balance</p>
                 <p className="text-xl font-bold text-green-800">
                   {formatCurrency(availableBalance)}
                 </p>
               </div>
-              <div className="border-border rounded-xl border bg-blue-50 p-3">
-                <p className="mb-1 text-xs text-blue-500">This Month</p>
+              <div className="border-border bg-primary-50 rounded-xl border p-3">
+                <p className="text-primary-500 mb-1 text-xs">This Month</p>
                 <div className="flex items-center gap-2">
-                  <p className="text-xl font-bold text-blue-700">
+                  <p className="text-primary-600 text-xl font-bold">
                     {formatCurrency(thisMonthRevenue)}
                   </p>
                   <Badge
@@ -566,7 +566,7 @@ export function RevenueDashboard({
                                 <p
                                   className={cn(
                                     'text-sm font-medium',
-                                    earning.amount < 0 ? 'text-red-600' : 'text-green-600'
+                                    earning.amount < 0 ? 'text-red-600' : 'text-green-700'
                                   )}
                                 >
                                   {earning.amount < 0 ? '' : '+'}
@@ -617,7 +617,7 @@ export function RevenueDashboard({
                               <p
                                 className={cn(
                                   'font-bold',
-                                  earning.amount < 0 ? 'text-red-600' : 'text-green-600'
+                                  earning.amount < 0 ? 'text-red-600' : 'text-green-700'
                                 )}
                               >
                                 {earning.amount < 0 ? '' : '+'}
@@ -672,7 +672,7 @@ export function RevenueDashboard({
                   {activeTab === 'analytics' && (
                     <div className="space-y-4">
                       {/* Conversion Funnel - Moved to top for visibility */}
-                      <div className="border-border rounded-lg border bg-gradient-to-br from-blue-50/50 to-purple-50/50 p-4">
+                      <div className="border-border from-primary-50/50 rounded-lg border bg-gradient-to-br to-purple-50/50 p-4">
                         <h3 className="text-foreground mb-4 flex items-center gap-2 font-medium">
                           <TrendingUp className="h-5 w-5" />
                           Conversion Funnel
@@ -680,24 +680,24 @@ export function RevenueDashboard({
                         <div className="space-y-4">
                           <div>
                             <div className="mb-1 flex justify-between text-sm">
-                              <span className="font-medium text-gray-700">👀 Page Views</span>
+                              <span className="text-foreground font-medium">👀 Page Views</span>
                               <span className="font-bold">0</span>
                             </div>
-                            <div className="h-3 overflow-hidden rounded-full bg-blue-100">
+                            <div className="bg-primary-100 h-3 overflow-hidden rounded-full">
                               <div
-                                className="h-full rounded-full bg-blue-500"
+                                className="bg-primary-500 h-full rounded-full"
                                 style={{ width: '0%' }}
                               />
                             </div>
                           </div>
 
                           <div className="flex justify-center">
-                            <div className="text-xs text-gray-500">▼ 0% conversion</div>
+                            <div className="text-muted-foreground text-xs">▼ 0% conversion</div>
                           </div>
 
                           <div>
                             <div className="mb-1 flex justify-between text-sm">
-                              <span className="font-medium text-gray-700">📚 Course Views</span>
+                              <span className="text-foreground font-medium">📚 Course Views</span>
                               <span className="font-bold">0 (0%)</span>
                             </div>
                             <div className="h-3 overflow-hidden rounded-full bg-purple-100">
@@ -709,13 +709,13 @@ export function RevenueDashboard({
                           </div>
 
                           <div className="flex justify-center">
-                            <div className="text-xs text-gray-500">▼ 0% conversion</div>
+                            <div className="text-muted-foreground text-xs">▼ 0% conversion</div>
                           </div>
 
                           <div>
                             <div className="mb-1 flex justify-between text-sm">
-                              <span className="font-medium text-gray-700">✅ Enrollments</span>
-                              <span className="font-bold text-green-600">0 (0%)</span>
+                              <span className="text-foreground font-medium">✅ Enrollments</span>
+                              <span className="font-bold text-green-700">0 (0%)</span>
                             </div>
                             <div className="h-3 overflow-hidden rounded-full bg-green-100">
                               <div
@@ -727,7 +727,7 @@ export function RevenueDashboard({
                         </div>
 
                         <div className="mt-4 rounded bg-white/70 p-3 text-sm">
-                          <p className="text-gray-700">
+                          <p className="text-foreground">
                             <strong>💡 Insight:</strong> Your course pages are converting well!
                             Consider optimizing the landing page to increase views.
                           </p>
@@ -770,9 +770,9 @@ export function RevenueDashboard({
                             <span className="text-muted-foreground">Page Views</span>
                             <span className="text-foreground font-medium">0</span>
                           </div>
-                          <div className="h-2 overflow-hidden rounded-full bg-blue-100">
+                          <div className="bg-primary-100 h-2 overflow-hidden rounded-full">
                             <div
-                              className="h-full rounded-full bg-blue-500"
+                              className="bg-primary-500 h-full rounded-full"
                               style={{ width: '0%' }}
                             />
                           </div>
@@ -781,9 +781,9 @@ export function RevenueDashboard({
                             <span className="text-muted-foreground">Course Views</span>
                             <span className="text-foreground font-medium">0 (0%)</span>
                           </div>
-                          <div className="h-2 overflow-hidden rounded-full bg-blue-100">
+                          <div className="bg-primary-100 h-2 overflow-hidden rounded-full">
                             <div
-                              className="h-full rounded-full bg-blue-500"
+                              className="bg-primary-500 h-full rounded-full"
                               style={{ width: '0%' }}
                             />
                           </div>

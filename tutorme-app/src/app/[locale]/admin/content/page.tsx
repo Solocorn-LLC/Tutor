@@ -48,19 +48,19 @@ export default function ContentPage() {
       label: 'Total Courses',
       value: s?.totalCourses,
       icon: BookOpen,
-      color: 'bg-blue-100 text-blue-600',
+      color: 'bg-primary-100 text-primary-500',
     },
     {
       label: 'Published',
       value: s?.publishedCourses,
       icon: CheckCircle,
-      color: 'bg-emerald-100 text-emerald-600',
+      color: 'bg-emerald-100 text-emerald-700',
     },
     {
       label: 'Drafts',
       value: s?.draftCourses,
       icon: FileEdit,
-      color: 'bg-amber-100 text-amber-600',
+      color: 'bg-amber-100 text-amber-700',
     },
     {
       label: 'Lessons',
@@ -73,8 +73,8 @@ export default function ContentPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Content Management</h1>
-        <p className="text-slate-500">Courses and learning materials across the platform</p>
+        <h1 className="text-foreground text-2xl font-bold">Content Management</h1>
+        <p className="text-muted-foreground">Courses and learning materials across the platform</p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -88,7 +88,7 @@ export default function ContentPage() {
                   <stat.icon className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-sm text-slate-500">{stat.label}</p>
+                  <p className="text-muted-foreground text-sm">{stat.label}</p>
                   {loading ? (
                     <Skeleton className="mt-1 h-7 w-12" />
                   ) : (
@@ -113,14 +113,14 @@ export default function ContentPage() {
               ))}
             </div>
           ) : !data?.recentCourses?.length ? (
-            <p className="py-6 text-center text-slate-500">No courses yet</p>
+            <p className="text-muted-foreground py-6 text-center">No courses yet</p>
           ) : (
             <div className="divide-y">
               {data.recentCourses.map(c => (
                 <div key={c.id} className="flex items-center justify-between py-3">
                   <div className="min-w-0">
-                    <p className="truncate font-medium text-slate-900">{c.name}</p>
-                    <p className="text-sm text-slate-500">
+                    <p className="text-foreground truncate font-medium">{c.name}</p>
+                    <p className="text-muted-foreground text-sm">
                       {c.creatorName || 'Unknown'} · {new Date(c.createdAt).toLocaleDateString()}
                     </p>
                   </div>

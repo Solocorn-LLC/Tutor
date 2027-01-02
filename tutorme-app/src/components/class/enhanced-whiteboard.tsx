@@ -2234,14 +2234,14 @@ export function EnhancedWhiteboard({
               variant="ghost"
               size="sm"
               onClick={() => setScale(s => Math.max(0.1, s - 0.1))}
-              className="h-8 w-8 rounded-xl p-0 text-slate-700 hover:bg-slate-100"
+              className="text-foreground hover:bg-muted h-8 w-8 rounded-xl p-0"
               title="Zoom out"
               onMouseDown={e => e.stopPropagation()}
             >
               <Minus className="h-4 w-4" />
             </Button>
             <span
-              className="w-12 text-center text-xs font-medium text-slate-700"
+              className="text-foreground w-12 text-center text-xs font-medium"
               title="Current zoom level"
             >
               {Math.round(scale * 100)}%
@@ -2250,7 +2250,7 @@ export function EnhancedWhiteboard({
               variant="ghost"
               size="sm"
               onClick={() => setScale(s => Math.min(5, s + 0.1))}
-              className="h-8 w-8 rounded-xl p-0 text-slate-700 hover:bg-slate-100"
+              className="text-foreground hover:bg-muted h-8 w-8 rounded-xl p-0"
               title="Zoom in"
               onMouseDown={e => e.stopPropagation()}
             >
@@ -2261,7 +2261,7 @@ export function EnhancedWhiteboard({
               variant="ghost"
               size="sm"
               onClick={zoomToFit}
-              className="h-8 w-8 rounded-xl p-0 text-slate-700 hover:bg-slate-100"
+              className="text-foreground hover:bg-muted h-8 w-8 rounded-xl p-0"
               title="Zoom to fit (show everything)"
               onMouseDown={e => e.stopPropagation()}
             >
@@ -2275,8 +2275,8 @@ export function EnhancedWhiteboard({
                 setActiveLocalZoom(null)
               }}
               className={cn(
-                'h-8 w-8 rounded-xl p-0 text-slate-700 hover:bg-slate-100',
-                tool === 'marquee-zoom' && 'bg-blue-100 text-blue-600'
+                'text-foreground hover:bg-muted h-8 w-8 rounded-xl p-0',
+                tool === 'marquee-zoom' && 'bg-primary-100 text-primary-500'
               )}
               title="Zoom to area (drag a box over the region)"
               onMouseDown={e => e.stopPropagation()}
@@ -2292,8 +2292,8 @@ export function EnhancedWhiteboard({
               size="sm"
               onClick={resetView}
               className={cn(
-                'h-8 w-8 rounded-xl p-0 text-slate-700 hover:bg-slate-100',
-                Math.abs(scale - 1) < 0.001 && 'bg-blue-100 text-blue-600'
+                'text-foreground hover:bg-muted h-8 w-8 rounded-xl p-0',
+                Math.abs(scale - 1) < 0.001 && 'bg-primary-100 text-primary-500'
               )}
               title="Normal view (reset zoom + pan)"
               onMouseDown={e => e.stopPropagation()}
@@ -2308,8 +2308,8 @@ export function EnhancedWhiteboard({
                 setActiveLocalZoom(null)
               }}
               className={cn(
-                'h-8 w-8 rounded-xl p-0 text-slate-700 hover:bg-slate-100',
-                tool === 'hand' && 'bg-blue-100 text-blue-600'
+                'text-foreground hover:bg-muted h-8 w-8 rounded-xl p-0',
+                tool === 'hand' && 'bg-primary-100 text-primary-500'
               )}
               title="Pan (drag to move)"
               onMouseDown={e => e.stopPropagation()}
@@ -2321,7 +2321,7 @@ export function EnhancedWhiteboard({
               variant="ghost"
               size="sm"
               onClick={() => goToPage(currentPageIndex - 1)}
-              className="h-8 w-8 rounded-xl p-0 text-slate-700 hover:bg-slate-100"
+              className="text-foreground hover:bg-muted h-8 w-8 rounded-xl p-0"
               disabled={currentPageIndex <= 0}
               aria-label="Previous page"
               title="Previous page"
@@ -2330,7 +2330,7 @@ export function EnhancedWhiteboard({
               <ChevronLeft className="h-4 w-4" />
             </Button>
             <span
-              className="w-12 text-center text-[10px] font-medium text-slate-700"
+              className="text-foreground w-12 text-center text-[10px] font-medium"
               title="Current page / total pages"
             >
               {currentPageIndex + 1}/{Math.max(1, pages.length)}
@@ -2339,7 +2339,7 @@ export function EnhancedWhiteboard({
               variant="ghost"
               size="sm"
               onClick={() => goToPage(currentPageIndex + 1)}
-              className="h-8 w-8 rounded-xl p-0 text-slate-700 hover:bg-slate-100"
+              className="text-foreground hover:bg-muted h-8 w-8 rounded-xl p-0"
               disabled={currentPageIndex >= pages.length - 1}
               aria-label="Next page"
               title="Next page"
@@ -2371,7 +2371,7 @@ export function EnhancedWhiteboard({
           <motion.div
             drag
             dragMomentum={false}
-            className="absolute z-40 overflow-hidden rounded-xl border-4 border-blue-500 bg-white shadow-2xl"
+            className="border-primary-400 absolute z-40 overflow-hidden rounded-xl border-4 bg-white shadow-2xl"
             style={{
               left: activeLocalZoom.x,
               top: activeLocalZoom.y,
@@ -2404,18 +2404,18 @@ export function EnhancedWhiteboard({
         {showAssetSidebar && (
           <div className="w-80 overflow-hidden border-l border-gray-100 bg-white/50 backdrop-blur-sm">
             <div className="flex items-center justify-between border-b border-gray-100 bg-white px-4 py-3">
-              <h3 className="text-sm font-bold text-gray-900">Resource Library</h3>
+              <h3 className="text-foreground text-sm font-bold">Resource Library</h3>
               <Button
                 variant="ghost"
                 size="sm"
-                className="h-8 w-8 p-0 hover:bg-gray-100"
+                className="hover:bg-muted h-8 w-8 p-0"
                 onClick={() => setShowAssetSidebar(false)}
               >
                 <X className="h-4 w-4" />
               </Button>
             </div>
-            <div className="border-b border-gray-100 bg-gray-50/50 p-3">
-              <label className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-blue-500/20 transition-all hover:bg-blue-500 hover:shadow-xl active:scale-95">
+            <div className="bg-background/50 border-b border-gray-100 p-3">
+              <label className="bg-primary-500 hover:bg-primary-600 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-blue-500/20 transition-all hover:shadow-xl active:scale-95">
                 <Upload className="h-4 w-4" />
                 Upload Assets
                 <input
@@ -2431,7 +2431,7 @@ export function EnhancedWhiteboard({
               <div className="grid grid-cols-1 gap-2.5">
                 {assets.length === 0 && (
                   <div className="py-12 text-center">
-                    <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-gray-50 text-gray-300">
+                    <div className="bg-background mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl text-gray-300">
                       <FolderOpen className="h-6 w-6" />
                     </div>
                     <p className="px-4 text-xs font-medium text-gray-400">
@@ -2452,18 +2452,18 @@ export function EnhancedWhiteboard({
                         className="mb-2 h-32 w-full rounded-lg object-cover transition-transform group-hover:scale-105"
                       />
                     ) : (
-                      <div className="mb-2 flex h-32 w-full items-center justify-center rounded-lg bg-gray-50">
+                      <div className="bg-background mb-2 flex h-32 w-full items-center justify-center rounded-lg">
                         <FileText className="h-10 w-10 text-gray-300" />
                       </div>
                     )}
                     <div className="px-1">
-                      <p className="truncate text-xs font-bold text-gray-700">{asset.name}</p>
-                      <p className="mt-0.5 text-[10px] font-medium text-blue-500 opacity-0 transition-opacity group-hover:opacity-100">
+                      <p className="text-foreground truncate text-xs font-bold">{asset.name}</p>
+                      <p className="text-primary-500 mt-0.5 text-[10px] font-medium opacity-0 transition-opacity group-hover:opacity-100">
                         Apply to background
                       </p>
                     </div>
                     <button
-                      className="absolute right-3 top-3 flex h-6 w-6 items-center justify-center rounded-full bg-red-500 text-white opacity-0 shadow-lg transition-all hover:bg-red-600 group-hover:opacity-100"
+                      className="absolute right-3 top-3 flex h-6 w-6 items-center justify-center rounded-full bg-red-600 text-white opacity-0 shadow-lg transition-all hover:bg-red-700 group-hover:opacity-100"
                       onClick={e => {
                         e.stopPropagation()
                         setAssets(prev => prev.filter(a => a.id !== asset.id))
@@ -2481,7 +2481,7 @@ export function EnhancedWhiteboard({
         {/* Canvas Container */}
         <div
           ref={containerRef}
-          className="relative z-10 flex-1 overflow-hidden bg-gray-50/50"
+          className="bg-background/50 relative z-10 flex-1 overflow-hidden"
           onMouseDown={handleMouseDown}
           onMouseMove={handleMouseMove}
           onMouseUp={handleMouseUp}
@@ -2530,7 +2530,7 @@ export function EnhancedWhiteboard({
               }}
             >
               {selectedObject?.id === text.id && (
-                <div className="pointer-events-auto absolute inset-0 border-2 border-dashed border-blue-500">
+                <div className="border-primary-400 pointer-events-auto absolute inset-0 border-2 border-dashed">
                   <button
                     type="button"
                     onMouseDown={e => e.stopPropagation()}
@@ -2538,7 +2538,7 @@ export function EnhancedWhiteboard({
                       e.stopPropagation()
                       editTextElement(text.id)
                     }}
-                    className="absolute -right-6 -top-6 flex h-6 w-6 items-center justify-center rounded-full bg-blue-500 shadow-lg hover:bg-blue-600"
+                    className="bg-primary-500 hover:bg-primary-600 absolute -right-6 -top-6 flex h-6 w-6 items-center justify-center rounded-full shadow-lg"
                     title="Edit text"
                   >
                     <Edit3 className="h-3 w-3 text-white" />
@@ -2566,7 +2566,7 @@ export function EnhancedWhiteboard({
                 }
                 onKeyDown={handleInlineTextKeyDown}
                 placeholder="Type here..."
-                className="min-w-[150px] resize-none border-b-2 border-blue-500 bg-transparent px-1 py-0 text-black outline-none"
+                className="border-primary-400 min-w-[150px] resize-none border-b-2 bg-transparent px-1 py-0 text-black outline-none"
                 style={{
                   fontSize: `${inlineTextInput.fontSize * scale}px`,
                   fontWeight: inlineTextInput.format.bold ? 'bold' : 'normal',
@@ -2596,7 +2596,7 @@ export function EnhancedWhiteboard({
             >
               <div className="flex h-full w-full flex-col overflow-hidden rounded-lg border border-gray-300 bg-white shadow-2xl">
                 {/* Drag handle and header */}
-                <div className="flex shrink-0 cursor-move items-center justify-between border-b border-gray-200 bg-gray-100 px-2 py-1">
+                <div className="border-border bg-muted flex shrink-0 cursor-move items-center justify-between border-b px-2 py-1">
                   <div className="flex items-center gap-1">
                     <GripVertical className="h-4 w-4 text-slate-400" />
                     <span className="text-xs text-slate-500">Drag to move</span>
@@ -2608,7 +2608,7 @@ export function EnhancedWhiteboard({
                         e.stopPropagation()
                         speakText(overlay.text)
                       }}
-                      className="rounded p-1 text-slate-500 hover:bg-blue-100 hover:text-blue-600"
+                      className="hover:bg-primary-100 hover:text-primary-500 rounded p-1 text-slate-500"
                       title="Text to Speech"
                     >
                       <Volume2 className="h-4 w-4" />
@@ -2618,7 +2618,7 @@ export function EnhancedWhiteboard({
                         e.stopPropagation()
                         cancelTextOverlay(overlay.id)
                       }}
-                      className="p-1 text-slate-400 hover:text-slate-600"
+                      className="hover:text-muted-foreground p-1 text-slate-400"
                     >
                       <X className="h-4 w-4" />
                     </button>
@@ -2626,7 +2626,7 @@ export function EnhancedWhiteboard({
                 </div>
 
                 {/* Formatting toolbar */}
-                <div className="flex shrink-0 flex-wrap items-center gap-1 border-b border-gray-200 px-2 py-1">
+                <div className="border-border flex shrink-0 flex-wrap items-center gap-1 border-b px-2 py-1">
                   <Button
                     variant={overlay.format.bold ? 'default' : 'ghost'}
                     size="sm"
@@ -2700,7 +2700,7 @@ export function EnhancedWhiteboard({
                   value={overlay.text}
                   onChange={e => updateOverlayText(overlay.id, e.target.value)}
                   placeholder="Type your text here..."
-                  className="min-h-0 w-full flex-1 resize-none p-3 text-gray-800 outline-none"
+                  className="text-foreground min-h-0 w-full flex-1 resize-none p-3 outline-none"
                   style={{
                     fontSize: `${overlay.fontSize}px`,
                     fontWeight: overlay.format.bold ? 'bold' : 'normal',
@@ -2713,7 +2713,7 @@ export function EnhancedWhiteboard({
                 />
 
                 {/* Size and actions */}
-                <div className="flex shrink-0 items-center gap-2 border-t border-gray-200 bg-gray-50 px-3 py-2">
+                <div className="border-border bg-background flex shrink-0 items-center gap-2 border-t px-3 py-2">
                   <span className="text-xs text-slate-500">Size:</span>
                   <input
                     type="range"
@@ -2734,7 +2734,7 @@ export function EnhancedWhiteboard({
                   </span>
                 </div>
 
-                <div className="flex shrink-0 gap-2 border-t border-gray-200 bg-gray-50 p-2">
+                <div className="border-border bg-background flex shrink-0 gap-2 border-t p-2">
                   <Button
                     size="sm"
                     onClick={e => {
@@ -2860,7 +2860,7 @@ export function EnhancedWhiteboard({
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="h-6 w-6 bg-slate-800/50 p-0 hover:bg-[#1F2933] hover:text-white hover:outline hover:outline-1 hover:outline-white"
+                    className="hover:bg-foreground h-6 w-6 bg-slate-800/50 p-0 hover:text-white hover:outline hover:outline-1 hover:outline-white"
                     onClick={onToggleVideoFullscreen}
                   >
                     <Maximize className="h-3 w-3 text-white" />
@@ -2869,7 +2869,7 @@ export function EnhancedWhiteboard({
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="h-6 w-6 bg-slate-800/50 p-0 hover:bg-[#1F2933] hover:text-white hover:outline hover:outline-1 hover:outline-white"
+                  className="hover:bg-foreground h-6 w-6 bg-slate-800/50 p-0 hover:text-white hover:outline hover:outline-1 hover:outline-white"
                   onClick={() => setShowVideo(false)}
                 >
                   <X className="h-3 w-3 text-white" />
@@ -2932,7 +2932,7 @@ export function EnhancedWhiteboard({
                       onClick={() => updateBackground(c.value, currentPage.backgroundStyle)}
                       className={`flex h-12 flex-col items-center justify-center rounded border-2 transition-all ${
                         currentPage.backgroundColor === c.value
-                          ? 'border-blue-500 ring-2 ring-blue-500/50'
+                          ? 'border-primary-400 ring-primary-400/50 ring-2'
                           : 'border-slate-600 hover:border-gray-400'
                       }`}
                       style={{ backgroundColor: c.value }}
@@ -2940,7 +2940,7 @@ export function EnhancedWhiteboard({
                       <span
                         className={`text-xs font-medium ${
                           c.value === '#ffffff' || c.value === '#fef3c7'
-                            ? 'text-gray-800'
+                            ? 'text-foreground'
                             : 'text-white'
                         }`}
                       >
@@ -2961,7 +2961,7 @@ export function EnhancedWhiteboard({
                       onClick={() => updateBackground(currentPage.backgroundColor, style)}
                       className={`rounded border px-2 py-2 text-xs capitalize ${
                         currentPage.backgroundStyle === style
-                          ? 'border-blue-500 bg-blue-500/20 text-blue-300'
+                          ? 'border-primary-400 bg-primary-400/20 text-primary-300'
                           : 'border-slate-600 text-slate-300 hover:border-gray-400'
                       }`}
                     >
@@ -2978,7 +2978,7 @@ export function EnhancedWhiteboard({
                   onClick={() => setSnapToGrid(v => !v)}
                   className={`flex w-full items-center gap-2 rounded border px-3 py-2 text-sm ${
                     snapToGrid
-                      ? 'border-blue-500 bg-blue-500/20 text-blue-300'
+                      ? 'border-primary-400 bg-primary-400/20 text-primary-300'
                       : 'border-slate-600 text-slate-300 hover:border-gray-400'
                   }`}
                 >
@@ -3019,7 +3019,7 @@ export function EnhancedWhiteboard({
                 variant="ghost"
                 size="sm"
                 onClick={addPage}
-                className="h-8 gap-1 rounded-xl text-slate-700 hover:bg-slate-100"
+                className="text-foreground hover:bg-muted h-8 gap-1 rounded-xl"
               >
                 <Plus className="h-4 w-4" /> New Page
               </Button>
@@ -3031,7 +3031,7 @@ export function EnhancedWhiteboard({
             size="sm"
             onClick={() => setCurrentPageIndex(Math.max(0, currentPageIndex - 1))}
             disabled={currentPageIndex === 0}
-            className="h-8 w-8 rounded-xl p-0 text-slate-700 hover:bg-slate-100 disabled:opacity-30"
+            className="text-foreground hover:bg-muted h-8 w-8 rounded-xl p-0 disabled:opacity-30"
           >
             <ChevronLeft className="h-4 w-4" />
           </Button>
@@ -3043,8 +3043,8 @@ export function EnhancedWhiteboard({
                 className={cn(
                   'flex items-center gap-1 whitespace-nowrap rounded-xl px-3 py-1.5 text-sm transition-all',
                   index === currentPageIndex
-                    ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                    ? 'bg-primary-500 text-white shadow-md shadow-blue-500/20'
+                    : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                 )}
               >
                 <Grid3X3 className="h-3 w-3" />
@@ -3066,7 +3066,7 @@ export function EnhancedWhiteboard({
             size="sm"
             onClick={() => setCurrentPageIndex(Math.min(pages.length - 1, currentPageIndex + 1))}
             disabled={currentPageIndex === pages.length - 1}
-            className="h-8 w-8 rounded-xl p-0 text-slate-700 hover:bg-slate-100 disabled:opacity-30"
+            className="text-foreground hover:bg-muted h-8 w-8 rounded-xl p-0 disabled:opacity-30"
           >
             <ChevronRight className="h-4 w-4" />
           </Button>

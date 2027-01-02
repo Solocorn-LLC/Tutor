@@ -45,7 +45,7 @@ import { CountryFlag } from '@/components/country-flag'
 import { CollapsibleCard } from '@/components/collapsible-card'
 
 const SECTION_CARD_CLASS =
-  'min-h-full overflow-hidden rounded-[16px] border border-slate-200 bg-white shadow-[0_14px_45px_rgba(0,0,0,0.12)]'
+  'min-h-full overflow-hidden rounded-[16px] border border-border bg-white shadow-[0_14px_45px_rgba(0,0,0,0.12)]'
 
 interface TutorClass {
   id: string
@@ -487,41 +487,41 @@ export default function SessionLog() {
         key={cls.id}
         className={cn(
           'flex items-center justify-between rounded-lg border p-4 transition-colors',
-          isLive ? 'border-red-200 bg-red-50' : 'hover:bg-gray-50'
+          isLive ? 'border-red-200 bg-red-50' : 'hover:bg-background'
         )}
       >
         <div className="flex items-center gap-4">
           <div
             className={cn(
               'flex h-12 w-12 items-center justify-center rounded-lg',
-              isLive ? 'bg-red-100' : isUpcoming ? 'bg-yellow-100' : 'bg-blue-100'
+              isLive ? 'bg-red-100' : isUpcoming ? 'bg-yellow-100' : 'bg-primary-100'
             )}
           >
             {isLive ? (
               <Video className="h-6 w-6 text-red-600" />
             ) : (
               <BookOpen
-                className={cn('h-6 w-6', isUpcoming ? 'text-yellow-600' : 'text-blue-600')}
+                className={cn('h-6 w-6', isUpcoming ? 'text-yellow-700' : 'text-primary-500')}
               />
             )}
           </div>
           <div>
             <div className="flex items-center gap-2">
               <h3 className="font-medium">{cls.title}</h3>
-              {isLive && <Badge className="animate-pulse bg-red-500 text-white">🔴 LIVE</Badge>}
+              {isLive && <Badge className="animate-pulse bg-red-600 text-white">🔴 LIVE</Badge>}
               {isUpcoming && !isLive && (
-                <Badge variant="outline" className="border-yellow-500 text-yellow-600">
+                <Badge variant="outline" className="border-yellow-500 text-yellow-700">
                   ⏰ {timeRemaining}
                 </Badge>
               )}
             </div>
-            <p className="text-sm text-gray-500">
+            <p className="text-muted-foreground text-sm">
               {cls.subject} • {time.formatted}
               {time.relative && !isLive && !isUpcoming && (
-                <span className="font-medium text-blue-600"> • {time.relative}</span>
+                <span className="text-primary-500 font-medium"> • {time.relative}</span>
               )}
             </p>
-            <p className="text-xs text-gray-400">
+            <p className="text-muted-foreground text-xs">
               <Users className="mr-1 inline h-3 w-3" />
               {cls.enrolledStudents}/{cls.maxStudents} students
               {cls.duration > 0 && (
@@ -589,7 +589,7 @@ export default function SessionLog() {
         {/* Search & Filter */}
         <div className="flex flex-col gap-3 sm:flex-row">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+            <Search className="text-muted-foreground absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2" />
             <Input
               placeholder="Search sessions..."
               value={searchQuery}
@@ -645,9 +645,9 @@ export default function SessionLog() {
           <Card>
             <CardContent className="py-12">
               <div className="text-center">
-                <Calendar className="mx-auto mb-3 h-12 w-12 text-gray-400" />
-                <h3 className="mb-1 text-lg font-medium text-gray-900">No sessions yet</h3>
-                <p className="mb-4 text-sm text-gray-500">
+                <Calendar className="text-muted-foreground mx-auto mb-3 h-12 w-12" />
+                <h3 className="text-foreground mb-1 text-lg font-medium">No sessions yet</h3>
+                <p className="text-muted-foreground mb-4 text-sm">
                   Create your first session to get started
                 </p>
                 <div className="flex justify-center gap-2">
@@ -689,7 +689,7 @@ export default function SessionLog() {
                 <Card>
                   <CardHeader className="pb-3">
                     <CardTitle className="flex items-center gap-2">
-                      <Clock className="h-5 w-5 text-yellow-600" />⏰ Starting Soon (
+                      <Clock className="h-5 w-5 text-yellow-700" />⏰ Starting Soon (
                       {categorizedClasses.upcoming.length})
                     </CardTitle>
                   </CardHeader>
@@ -705,7 +705,7 @@ export default function SessionLog() {
                 <Card>
                   <CardHeader className="pb-3">
                     <CardTitle className="flex items-center gap-2">
-                      <Calendar className="h-5 w-5 text-blue-600" />
+                      <Calendar className="text-primary-500 h-5 w-5" />
                       📅 Scheduled ({categorizedClasses.scheduled.length})
                     </CardTitle>
                   </CardHeader>
@@ -720,7 +720,7 @@ export default function SessionLog() {
               categorizedClasses.past.length > 0 && (
                 <Card className="opacity-75">
                   <CardHeader className="pb-3">
-                    <CardTitle className="flex items-center gap-2 text-gray-500">
+                    <CardTitle className="text-muted-foreground flex items-center gap-2">
                       <Clock className="h-5 w-5" />
                       Completed ({categorizedClasses.past.length})
                     </CardTitle>
@@ -734,8 +734,8 @@ export default function SessionLog() {
             {/* Empty State for Filtered Results */}
             {filteredClasses.length === 0 && classes.length > 0 && (
               <div className="py-12 text-center">
-                <Filter className="mx-auto mb-3 h-12 w-12 text-gray-400" />
-                <p className="text-gray-600">
+                <Filter className="text-muted-foreground mx-auto mb-3 h-12 w-12" />
+                <p className="text-muted-foreground">
                   {filterStatus === 'completed'
                     ? 'No completed sessions yet'
                     : 'No sessions match your filter'}
@@ -780,7 +780,10 @@ export default function SessionLog() {
           <CardContent className="p-6">
             <div className="mb-2 grid grid-cols-7 gap-1">
               {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
-                <div key={day} className="py-2 text-center text-sm font-medium text-gray-500">
+                <div
+                  key={day}
+                  className="text-muted-foreground py-2 text-center text-sm font-medium"
+                >
                   {day}
                 </div>
               ))}
@@ -800,11 +803,11 @@ export default function SessionLog() {
                     key={day}
                     onClick={() => openScheduleModal(day)}
                     className={cn(
-                      'h-24 cursor-pointer overflow-hidden rounded-lg border p-2 transition-colors hover:bg-gray-50',
-                      isToday && 'border-blue-300 bg-blue-50'
+                      'hover:bg-background h-24 cursor-pointer overflow-hidden rounded-lg border p-2 transition-colors',
+                      isToday && 'border-primary-300 bg-primary-50'
                     )}
                   >
-                    <div className={cn('mb-1 text-sm font-medium', isToday && 'text-blue-600')}>
+                    <div className={cn('mb-1 text-sm font-medium', isToday && 'text-primary-500')}>
                       {day}
                     </div>
                     <div className="space-y-1">
@@ -812,7 +815,7 @@ export default function SessionLog() {
                         <Link
                           key={event.id}
                           href={`/tutor/classroom?sessionId=${event.id}`}
-                          className="block truncate rounded bg-blue-100 p-1 text-xs hover:bg-blue-200"
+                          className="bg-primary-100 hover:bg-primary-200 block truncate rounded p-1 text-xs"
                         >
                           {event.courseName && (
                             <span className="inline-flex items-center gap-1">
@@ -836,7 +839,9 @@ export default function SessionLog() {
                         </Link>
                       ))}
                       {dayEvents.length > 2 && (
-                        <div className="text-xs text-gray-500">+{dayEvents.length - 2} more</div>
+                        <div className="text-muted-foreground text-xs">
+                          +{dayEvents.length - 2} more
+                        </div>
                       )}
                     </div>
                   </div>
@@ -853,7 +858,9 @@ export default function SessionLog() {
           </CardHeader>
           <CardContent className="space-y-3">
             {calendarEvents.length === 0 ? (
-              <p className="py-4 text-center text-gray-500">No sessions scheduled this month</p>
+              <p className="text-muted-foreground py-4 text-center">
+                No sessions scheduled this month
+              </p>
             ) : (
               calendarEvents.slice(0, 5).map(event => (
                 <div
@@ -878,7 +885,7 @@ export default function SessionLog() {
                       )}
                       {event.title}
                     </p>
-                    <p className="text-sm text-gray-500">
+                    <p className="text-muted-foreground text-sm">
                       {new Date(event.scheduledAt).toLocaleDateString()} • {event.subject}
                     </p>
                   </div>

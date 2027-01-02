@@ -65,9 +65,9 @@ export function LearningPathCard() {
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
-            <div className="h-16 rounded bg-gray-100" />
-            <div className="h-12 rounded bg-gray-100" />
-            <div className="h-12 rounded bg-gray-100" />
+            <div className="bg-muted h-16 rounded" />
+            <div className="bg-muted h-12 rounded" />
+            <div className="bg-muted h-12 rounded" />
           </div>
         </CardContent>
       </Card>
@@ -78,7 +78,7 @@ export function LearningPathCard() {
 
   const statusIcon = (status: string) => {
     if (status === 'completed') return <CheckCircle2 className="h-4 w-4 text-green-500" />
-    if (status === 'in_progress') return <PlayCircle className="h-4 w-4 text-blue-500" />
+    if (status === 'in_progress') return <PlayCircle className="text-primary-500 h-4 w-4" />
     return <Circle className="h-4 w-4 text-gray-300" />
   }
 
@@ -90,7 +90,7 @@ export function LearningPathCard() {
             <Route className="h-5 w-5 text-indigo-500" />
             Your Learning Path
           </CardTitle>
-          <div className="flex items-center gap-2 text-sm text-gray-500">
+          <div className="text-muted-foreground flex items-center gap-2 text-sm">
             <span>
               {data.completedCount}/{data.totalCount} lessons
             </span>
@@ -105,23 +105,23 @@ export function LearningPathCard() {
         {/* Current lesson */}
         {data.currentLesson && (
           <div className="mb-4">
-            <p className="mb-2 text-xs font-medium uppercase tracking-wide text-gray-500">
+            <p className="text-muted-foreground mb-2 text-xs font-medium uppercase tracking-wide">
               {data.currentLesson.status === 'in_progress'
                 ? 'Continue where you left off'
                 : 'Start here'}
             </p>
             <Link href={`/student/learn/${data.currentLesson.lessonId}`}>
-              <div className="flex items-center gap-3 rounded-lg border-2 border-blue-200 bg-blue-50/50 p-3 transition-colors hover:bg-blue-50">
-                <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-blue-100">
-                  <PlayCircle className="h-5 w-5 text-blue-600" />
+              <div className="border-primary-200 bg-primary-50/50 hover:bg-primary-50 flex items-center gap-3 rounded-lg border-2 p-3 transition-colors">
+                <div className="bg-primary-100 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg">
+                  <PlayCircle className="text-primary-500 h-5 w-5" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <h4 className="truncate text-sm font-medium">{data.currentLesson.title}</h4>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-muted-foreground text-xs">
                     {data.currentLesson.courseName} · {data.currentLesson.moduleTitle}
                   </p>
                 </div>
-                <div className="flex items-center gap-1 text-xs text-gray-400">
+                <div className="text-muted-foreground flex items-center gap-1 text-xs">
                   <Clock className="h-3 w-3" />
                   {data.currentLesson.duration}m
                 </div>
@@ -134,24 +134,24 @@ export function LearningPathCard() {
         {/* Next lessons */}
         {data.nextLessons.length > 0 && (
           <div className="mb-4">
-            <p className="mb-2 text-xs font-medium uppercase tracking-wide text-gray-500">
+            <p className="text-muted-foreground mb-2 text-xs font-medium uppercase tracking-wide">
               Up next
             </p>
             <div className="space-y-1.5">
               {data.nextLessons.map((lesson, idx) => (
                 <div
                   key={lesson.lessonId}
-                  className="flex items-center gap-3 rounded-lg border p-2.5 transition-colors hover:bg-gray-50"
+                  className="hover:bg-background flex items-center gap-3 rounded-lg border p-2.5 transition-colors"
                 >
-                  <span className="w-5 text-center text-xs font-medium text-gray-400">
+                  <span className="text-muted-foreground w-5 text-center text-xs font-medium">
                     {idx + 1}
                   </span>
                   {statusIcon(lesson.status)}
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm">{lesson.title}</p>
-                    <p className="truncate text-xs text-gray-400">{lesson.courseName}</p>
+                    <p className="text-muted-foreground truncate text-xs">{lesson.courseName}</p>
                   </div>
-                  <div className="flex items-center gap-1 text-xs text-gray-400">
+                  <div className="text-muted-foreground flex items-center gap-1 text-xs">
                     <Clock className="h-3 w-3" />
                     {lesson.duration}m
                   </div>
@@ -164,7 +164,7 @@ export function LearningPathCard() {
         {/* Focus areas */}
         {data.focusAreas.length > 0 && (
           <div>
-            <p className="mb-2 text-xs font-medium uppercase tracking-wide text-gray-500">
+            <p className="text-muted-foreground mb-2 text-xs font-medium uppercase tracking-wide">
               Focus areas
             </p>
             <div className="flex flex-wrap gap-2">

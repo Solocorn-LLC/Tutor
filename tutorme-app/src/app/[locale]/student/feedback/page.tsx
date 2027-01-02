@@ -329,21 +329,21 @@ function ClassroomControlsPanel({
         }
         label={followTutor ? 'Following Tutor' : 'Follow Tutor'}
         onClick={() => setFollowTutor(!followTutor)}
-        className={cn('bg-white', followTutor ? 'text-emerald-600' : 'text-slate-700')}
+        className={cn('bg-white', followTutor ? 'text-emerald-700' : 'text-foreground')}
       />
       <AnimatedControlButton
         compact={isDocked}
         icon={<LogOut className="h-4 w-4" />}
         label="Leave session"
         onClick={() => router.push('/student/dashboard')}
-        className="bg-white text-slate-700"
+        className="text-foreground bg-white"
       />
       <div
         className={cn(
           actionButtonBase,
           isDocked && 'h-8 w-auto shrink-0 gap-1.5 px-2.5 text-[10px]',
           'bg-white',
-          isConnected ? 'text-emerald-600' : error ? 'text-red-600' : 'text-amber-600'
+          isConnected ? 'text-emerald-700' : error ? 'text-red-600' : 'text-amber-700'
         )}
       >
         <div
@@ -369,14 +369,14 @@ function ClassroomControlsPanel({
           if (!roomUrl) return
           openVideoOverlay({ roomUrl, token, autoRecord: false, twoWay })
         }}
-        className="bg-white text-slate-700"
+        className="text-foreground bg-white"
       />
       <AnimatedControlButton
         compact={isDocked}
         icon={<Folder className="h-4 w-4" />}
         label="Directory"
         onClick={() => setShowDirectoryPanel(true)}
-        className="bg-white text-slate-700"
+        className="text-foreground bg-white"
       />
     </>
   )
@@ -474,11 +474,11 @@ function AttachmentPreview({
   onRemove: () => void
 }) {
   return (
-    <div className="relative inline-block rounded-md border border-gray-200 bg-white p-2 align-top">
+    <div className="border-border relative inline-block rounded-md border bg-white p-2 align-top">
       <button
         type="button"
         onClick={onRemove}
-        className="absolute -right-1.5 -top-1.5 rounded-full border border-gray-200 bg-white p-1 text-gray-500 shadow-sm hover:text-gray-700"
+        className="border-border hover:text-foreground text-muted-foreground absolute -right-1.5 -top-1.5 rounded-full border bg-white p-1 shadow-sm"
         aria-label="Remove attachment"
       >
         <X className="h-3 w-3" />
@@ -634,20 +634,20 @@ function WrittenAnswer({
 
       {/* Preview — the converted handwriting, rendered (math via LaTeX). */}
       {converted && (
-        <div className="rounded-md border border-gray-200 bg-gray-50 px-3 py-2">
+        <div className="border-border bg-background rounded-md border px-3 py-2">
           <div className="mb-1 flex items-center justify-between">
-            <span className="text-[10px] font-medium uppercase tracking-wide text-gray-400">
+            <span className="text-muted-foreground text-[10px] font-medium uppercase tracking-wide">
               Converted handwriting · preview
             </span>
             <button
               type="button"
               onClick={() => setValue({ converted: '' })}
-              className="text-[11px] font-medium text-gray-500 hover:text-gray-700"
+              className="hover:text-foreground text-muted-foreground text-[11px] font-medium"
             >
               Clear
             </button>
           </div>
-          <MathText text={converted} className="text-sm text-gray-900" />
+          <MathText text={converted} className="text-foreground text-sm" />
         </div>
       )}
 
@@ -679,7 +679,7 @@ function WrittenAnswer({
               type="button"
               onClick={convertHandwriting}
               disabled={converting}
-              className="inline-flex items-center gap-1 rounded-full border border-[#F17623] bg-[#FFF4EC] px-3 py-1 text-xs font-semibold text-[#9a4a12] transition-colors hover:bg-[#ffe9d8] disabled:opacity-60"
+              className="border-role-student bg-role-student-soft text-role-student-strong hover:bg-role-student/15 inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-semibold transition-colors disabled:opacity-60"
             >
               {converting ? <Loader2 className="h-3 w-3 animate-spin" /> : null}
               {converting ? 'Converting…' : 'Convert handwriting → text'}
@@ -690,7 +690,7 @@ function WrittenAnswer({
         <button
           type="button"
           onClick={() => setShowDraw(true)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#F17623] bg-[#FFF4EC] px-3 py-1 text-xs font-semibold text-[#9a4a12] transition-colors hover:bg-[#ffe9d8]"
+          className="border-role-student bg-role-student-soft text-role-student-strong hover:bg-role-student/15 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-colors"
         >
           {/* Paper-and-pen icon signals this is for handwriting, not just drawing. */}
           <NotebookPen className="h-3.5 w-3.5" />
@@ -720,7 +720,7 @@ function DmiAnswerField({
         ? ['True', 'False']
         : []
   const baseField =
-    'w-full rounded-md border border-gray-200 bg-white p-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#F17623] focus:outline-none'
+    'w-full rounded-md border border-border bg-white p-2 text-sm text-foreground placeholder:text-gray-400 focus:border-role-student focus:outline-none'
   // Tap-to-place selection for drag_drop (touch fallback for native drag).
   const [dragSelected, setDragSelected] = useState<string | null>(null)
 
@@ -743,8 +743,8 @@ function DmiAnswerField({
               className={cn(
                 'flex h-9 w-9 items-center justify-center rounded-full border text-sm font-semibold transition-colors',
                 selected
-                  ? 'border-[#F17623] bg-[#F17623] text-white'
-                  : 'border-gray-300 text-gray-700 hover:border-[#F17623] hover:text-[#F17623]'
+                  ? 'border-role-student bg-role-student text-white'
+                  : 'hover:border-role-student hover:text-role-student text-foreground border-gray-300'
               )}
             >
               {letter}
@@ -760,7 +760,7 @@ function DmiAnswerField({
     return (
       <div className="space-y-1.5">
         {options.map(opt => (
-          <label key={opt} className="flex items-center gap-2 text-sm text-gray-800">
+          <label key={opt} className="text-foreground flex items-center gap-2 text-sm">
             <input
               type="radio"
               name={`dmi-${item.id}`}
@@ -769,7 +769,7 @@ function DmiAnswerField({
                 onInteract()
                 onValueChange(opt)
               }}
-              className="h-4 w-4 accent-[#F17623]"
+              className="accent-role-student h-4 w-4"
             />
             <span>{opt}</span>
           </label>
@@ -795,12 +795,12 @@ function DmiAnswerField({
     return (
       <div className="space-y-1.5">
         {options.map(opt => (
-          <label key={opt} className="flex items-center gap-2 text-sm text-gray-800">
+          <label key={opt} className="text-foreground flex items-center gap-2 text-sm">
             <input
               type="checkbox"
               checked={selected.includes(opt)}
               onChange={() => toggle(opt)}
-              className="h-4 w-4 accent-[#F17623]"
+              className="accent-role-student h-4 w-4"
             />
             <span>{opt}</span>
           </label>
@@ -866,18 +866,18 @@ function DmiAnswerField({
       }
       return (
         <div className="space-y-1">
-          <p className="text-xs text-gray-500">Click the correct spot on the image.</p>
+          <p className="text-muted-foreground text-xs">Click the correct spot on the image.</p>
           <div className="relative inline-block">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={imageUrl}
               alt="Hotspot"
               onClick={onPick}
-              className="max-h-[320px] max-w-full cursor-crosshair rounded-md border border-gray-200"
+              className="border-border max-h-[320px] max-w-full cursor-crosshair rounded-md border"
             />
             {point && (
               <span
-                className="pointer-events-none absolute z-10 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#F17623] shadow"
+                className="bg-role-student pointer-events-none absolute z-10 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow"
                 style={{ left: `${point.x * 100}%`, top: `${point.y * 100}%` }}
               />
             )}
@@ -927,7 +927,7 @@ function DmiAnswerField({
           className="flex min-h-[40px] flex-wrap gap-2 rounded-md border border-dashed border-gray-300 p-2"
         >
           {unplaced.length === 0 ? (
-            <span className="text-xs text-gray-400">All items placed</span>
+            <span className="text-muted-foreground text-xs">All items placed</span>
           ) : (
             unplaced.map(it => (
               <button
@@ -939,8 +939,8 @@ function DmiAnswerField({
                 className={cn(
                   chip,
                   dragSelected === it
-                    ? 'border-[#F17623] bg-[#F17623]/10 text-[#9a4a12]'
-                    : 'border-gray-200 bg-gray-50 text-gray-700'
+                    ? 'border-role-student bg-role-student/10 text-role-student-strong'
+                    : 'border-border bg-background text-foreground'
                 )}
               >
                 {it}
@@ -964,11 +964,11 @@ function DmiAnswerField({
               className={cn(
                 'min-h-[56px] rounded-md border p-2',
                 dragSelected
-                  ? 'cursor-pointer border-[#F17623]/50 bg-[#F17623]/5'
-                  : 'border-gray-200'
+                  ? 'border-role-student/50 bg-role-student/5 cursor-pointer'
+                  : 'border-border'
               )}
             >
-              <p className="mb-1 text-[11px] font-semibold text-gray-500">{t}</p>
+              <p className="text-muted-foreground mb-1 text-[11px] font-semibold">{t}</p>
               <div className="flex flex-wrap gap-1.5">
                 {dndItems
                   .filter(it => placement[it] === t)
@@ -982,7 +982,10 @@ function DmiAnswerField({
                         e.stopPropagation()
                         unplace(it)
                       }}
-                      className={cn(chip, 'border-[#F17623]/40 bg-[#F17623]/10 text-[#9a4a12]')}
+                      className={cn(
+                        chip,
+                        'border-role-student/40 bg-role-student/10 text-role-student-strong'
+                      )}
                       title="Remove"
                     >
                       {it} ✕
@@ -1016,7 +1019,7 @@ function DmiAnswerField({
       <div className="space-y-2">
         {prompts.map(left => (
           <div key={left} className="flex items-center gap-2 text-sm">
-            <span className="flex-1 text-gray-800">{left}</span>
+            <span className="text-foreground flex-1">{left}</span>
             <span className="shrink-0 text-gray-300">→</span>
             <select
               value={answerMap[left] ?? ''}
@@ -1064,9 +1067,9 @@ function DmiAnswerField({
         {current.map((opt, i) => (
           <li
             key={opt}
-            className="flex items-center gap-2 rounded-md border border-gray-200 p-2 text-sm text-gray-800"
+            className="border-border text-foreground flex items-center gap-2 rounded-md border p-2 text-sm"
           >
-            <span className="w-5 shrink-0 text-center text-xs font-semibold text-gray-400">
+            <span className="text-muted-foreground w-5 shrink-0 text-center text-xs font-semibold">
               {i + 1}
             </span>
             <span className="flex-1">{opt}</span>
@@ -1075,7 +1078,7 @@ function DmiAnswerField({
               aria-label="Move up"
               onClick={() => move(i, -1)}
               disabled={i === 0}
-              className="rounded p-1 text-gray-500 hover:bg-gray-100 disabled:opacity-30"
+              className="hover:bg-muted text-muted-foreground rounded p-1 disabled:opacity-30"
             >
               <ChevronUp className="h-4 w-4" />
             </button>
@@ -1084,7 +1087,7 @@ function DmiAnswerField({
               aria-label="Move down"
               onClick={() => move(i, 1)}
               disabled={i === current.length - 1}
-              className="rounded p-1 text-gray-500 hover:bg-gray-100 disabled:opacity-30"
+              className="hover:bg-muted text-muted-foreground rounded p-1 disabled:opacity-30"
             >
               <ChevronDown className="h-4 w-4" />
             </button>
@@ -1131,11 +1134,11 @@ function DmiAnswerField({
         <table className="w-full border-collapse text-sm">
           <thead>
             <tr>
-              <th className="border border-gray-200 bg-gray-50 p-2"></th>
+              <th className="border-border bg-background border p-2"></th>
               {columns.map((col, ci) => (
                 <th
                   key={ci}
-                  className="min-w-[80px] border border-gray-200 bg-gray-50 p-2 text-center font-medium text-gray-700"
+                  className="border-border bg-background text-foreground min-w-[80px] border p-2 text-center font-medium"
                 >
                   {col}
                 </th>
@@ -1145,17 +1148,17 @@ function DmiAnswerField({
           <tbody>
             {rows.map((row, ri) => (
               <tr key={ri}>
-                <th className="border border-gray-200 bg-gray-50 p-2 text-left font-medium text-gray-700">
+                <th className="border-border bg-background text-foreground border p-2 text-left font-medium">
                   {row}
                 </th>
                 {columns.map((_, ci) => (
-                  <td key={ci} className="border border-gray-200 p-1">
+                  <td key={ci} className="border-border border p-1">
                     <input
                       type="text"
                       value={matrix[ri][ci]}
                       onChange={e => updateCell(ri, ci, e.target.value)}
                       onFocus={onInteract}
-                      className="w-full min-w-[80px] rounded border-0 bg-white p-2 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#F17623]"
+                      className="focus:ring-role-student text-foreground w-full min-w-[80px] rounded border-0 bg-white p-2 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-inset"
                       placeholder=""
                     />
                   </td>
@@ -1186,8 +1189,8 @@ export default function StudentFeedbackPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex h-full items-center justify-center bg-gray-50">
-          <Loader2 className="h-8 w-8 animate-spin text-blue-600" />
+        <div className="bg-background flex h-full items-center justify-center">
+          <Loader2 className="text-primary-500 h-8 w-8 animate-spin" />
         </div>
       }
     >
@@ -2553,10 +2556,10 @@ function StudentFeedbackContent() {
   }
 
   return (
-    <div className="relative flex h-full w-full flex-col overflow-hidden bg-gray-50">
-      <div className="flex h-full w-full min-w-0 flex-1 flex-col bg-gray-50/50">
+    <div className="bg-background relative flex h-full w-full flex-col overflow-hidden">
+      <div className="bg-background/50 flex h-full w-full min-w-0 flex-1 flex-col">
         <div className="w-full px-4 pt-2" ref={heroHeaderRef}>
-          <div className="flex min-h-[72px] w-full flex-col gap-3 rounded-2xl border border-[#E5E7EB] bg-white px-4 py-3 shadow-[0_8px_20px_rgba(0,0,0,0.08)] sm:flex-row sm:items-center sm:justify-between">
+          <div className="border-border flex min-h-[72px] w-full flex-col gap-3 rounded-2xl border bg-white px-4 py-3 shadow-[0_8px_20px_rgba(0,0,0,0.08)] sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-1 items-center gap-4">
               <Button variant="ghost" size="icon" onClick={() => router.push('/student/dashboard')}>
                 <ArrowLeft className="h-5 w-5" />
@@ -2573,13 +2576,13 @@ function StudentFeedbackContent() {
                     }}
                     disabled={sessionsLoading}
                   >
-                    <SelectTrigger className="h-8 border-slate-200 bg-white text-xs text-slate-900">
+                    <SelectTrigger className="border-border text-foreground h-8 bg-white text-xs">
                       <SelectValue placeholder="Choose a session" />
                     </SelectTrigger>
                     <SelectContent
                       position="popper"
                       sideOffset={0}
-                      className="w-[var(--radix-select-trigger-width)] min-w-0 border-slate-200 !bg-white bg-none text-slate-900 shadow-lg"
+                      className="border-border text-foreground w-[var(--radix-select-trigger-width)] min-w-0 !bg-white bg-none shadow-lg"
                     >
                       {sessions.map(s => {
                         const ui = getSessionUiState(s)
@@ -2587,7 +2590,7 @@ function StudentFeedbackContent() {
                           <SelectItem
                             key={s.id}
                             value={s.id}
-                            className="text-xs text-slate-900 hover:bg-slate-100 focus-visible:bg-slate-100 data-[highlighted]:bg-slate-100"
+                            className="text-foreground hover:bg-muted focus-visible:bg-muted data-[highlighted]:bg-muted text-xs"
                           >
                             <div className="flex min-w-0 max-w-[320px] items-center gap-2">
                               <span className="truncate font-medium">{s.title}</span>
@@ -2621,7 +2624,7 @@ function StudentFeedbackContent() {
             <div className="flex flex-1 items-center justify-center gap-2">
               {sessionContext && (
                 <>
-                  <h1 className="truncate text-sm font-semibold text-[#1F2933]">
+                  <h1 className="text-foreground truncate text-sm font-semibold">
                     {sessionContext.courseName || sessionContext.courseCategory || 'Live Class'}
                   </h1>
                   {(sessionContext.courseCategory || sessionContext.variantName) && (
@@ -2674,7 +2677,7 @@ function StudentFeedbackContent() {
           </div>
 
           {sessionContext && (sessionContext.topic || sessionContext.objectives) && (
-            <div className="mt-4 rounded-xl border border-blue-100 bg-blue-50/60 px-4 py-2 text-sm text-blue-900">
+            <div className="border-primary-100 bg-primary-50/60 text-primary-800 mt-4 rounded-xl border px-4 py-2 text-sm">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                 {sessionContext.topic && (
                   <span>
@@ -2683,7 +2686,7 @@ function StudentFeedbackContent() {
                 )}
               </div>
               {sessionContext.objectives && sessionContext.objectives.length > 0 && (
-                <div className="mt-1 text-xs text-blue-800">
+                <div className="text-primary-700 mt-1 text-xs">
                   <span className="font-semibold">Objectives:</span>{' '}
                   {sessionContext.objectives.map((obj, idx) => (
                     <span key={idx}>
@@ -2765,14 +2768,14 @@ function StudentFeedbackContent() {
                 >
                   <TabsTrigger
                     value="task"
-                    className="flex items-center justify-center gap-2 rounded-full border-0 px-4 py-2.5 text-xs font-semibold shadow-[0_10px_24px_rgba(0,0,0,0.16)] transition-all data-[state=inactive]:bg-white data-[state=active]:bg-gradient-to-br data-[state=active]:from-[#F4A9A0] data-[state=active]:to-[#E08B80] data-[state=active]:text-white data-[state=inactive]:text-[#1F2933] data-[state=active]:shadow-[0_12px_26px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.14),inset_0_-1px_0_rgba(0,0,0,0.25)]"
+                    className="data-[state=active]:from-role-student data-[state=active]:to-role-student-strong data-[state=inactive]:text-foreground flex items-center justify-center gap-2 rounded-full border-0 px-4 py-2.5 text-xs font-semibold shadow-[0_10px_24px_rgba(0,0,0,0.16)] transition-all data-[state=inactive]:bg-white data-[state=active]:bg-gradient-to-br data-[state=active]:text-white data-[state=active]:shadow-[0_12px_26px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.14),inset_0_-1px_0_rgba(0,0,0,0.25)]"
                   >
                     <Presentation className="h-4 w-4" />
                     Classroom
                   </TabsTrigger>
                   <TabsTrigger
                     value="tutor-board"
-                    className="flex items-center justify-center gap-2 rounded-full border-0 px-4 py-2.5 text-xs font-semibold shadow-[0_10px_24px_rgba(0,0,0,0.16)] transition-all data-[state=inactive]:bg-white data-[state=active]:bg-gradient-to-br data-[state=active]:from-[#2563EB] data-[state=active]:to-[#1D4ED8] data-[state=active]:text-white data-[state=inactive]:text-[#1F2933] data-[state=active]:shadow-[0_12px_26px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.14),inset_0_-1px_0_rgba(0,0,0,0.25)]"
+                    className="data-[state=active]:from-role-tutor data-[state=active]:to-role-tutor-strong data-[state=inactive]:text-foreground flex items-center justify-center gap-2 rounded-full border-0 px-4 py-2.5 text-xs font-semibold shadow-[0_10px_24px_rgba(0,0,0,0.16)] transition-all data-[state=inactive]:bg-white data-[state=active]:bg-gradient-to-br data-[state=active]:text-white data-[state=active]:shadow-[0_12px_26px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.14),inset_0_-1px_0_rgba(0,0,0,0.25)]"
                   >
                     <Pencil className="h-4 w-4" />
                     Tutor Board
@@ -2801,7 +2804,7 @@ function StudentFeedbackContent() {
                       <span
                         className={cn(
                           'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold shadow-sm',
-                          taskTimer.isUp ? 'bg-red-50 text-red-600' : 'bg-orange-50 text-orange-600'
+                          taskTimer.isUp ? 'bg-red-50 text-red-600' : 'bg-orange-50 text-orange-700'
                         )}
                       >
                         <Clock className="h-3 w-3" />
@@ -2884,12 +2887,12 @@ function StudentFeedbackContent() {
                           </div>
                         </div>
                       ) : (
-                        <div className="flex h-full items-center justify-center text-sm text-gray-400">
+                        <div className="text-muted-foreground flex h-full items-center justify-center text-sm">
                           Select a task from the Lessons tab to open it.
                         </div>
                       )
                     ) : (
-                      <div className="flex h-full items-center justify-center text-sm text-gray-400">
+                      <div className="text-muted-foreground flex h-full items-center justify-center text-sm">
                         Select a task from the Lessons tab to open it.
                       </div>
                     )}
@@ -2901,7 +2904,7 @@ function StudentFeedbackContent() {
                     answers collected in the right-hand Assessment tab. */}
                 {activeTaskId && (
                   <Button
-                    className="mt-2 h-10 w-full shrink-0 rounded-lg bg-[#3B82F6] px-4 text-sm font-semibold text-white hover:bg-[#2563EB] disabled:bg-slate-300 disabled:text-slate-500"
+                    className="bg-primary-500 hover:bg-primary-600 mt-2 h-10 w-full shrink-0 rounded-lg px-4 text-sm font-semibold text-white disabled:bg-slate-300 disabled:text-slate-500"
                     disabled={
                       !activeTaskId ||
                       !socket ||
@@ -2958,9 +2961,9 @@ function StudentFeedbackContent() {
                 className="flex h-full min-h-0 flex-1 flex-col outline-none"
               >
                 {/* Tutor Board viewer */}
-                <div className="relative flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-2xl border-2 border-[#2563EB] bg-white shadow-[0_8px_20px_rgba(0,0,0,0.08)] transition-all duration-200 hover:shadow-[0_12px_32px_rgba(31,41,51,0.14)]">
+                <div className="border-primary-500 relative flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-2xl border-2 bg-white shadow-[0_8px_20px_rgba(0,0,0,0.08)] transition-all duration-200 hover:shadow-[0_12px_32px_rgba(31,41,51,0.14)]">
                   <div className="absolute left-0 right-0 top-0 z-10 flex items-center justify-center">
-                    <span className="rounded-b-md bg-[#2563EB] px-3 py-0.5 text-[11px] font-medium text-white">
+                    <span className="bg-primary-500 rounded-b-md px-3 py-0.5 text-[11px] font-medium text-white">
                       Tutor Board
                     </span>
                   </div>
@@ -2984,7 +2987,7 @@ function StudentFeedbackContent() {
           {/* Persistent Right Panel */}
           <div
             className={cn(
-              'relative mt-2 flex shrink-0 flex-col overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-[0_8px_20px_rgba(0,0,0,0.08)]',
+              'border-border relative mt-2 flex shrink-0 flex-col overflow-hidden rounded-2xl border bg-white shadow-[0_8px_20px_rgba(0,0,0,0.08)]',
               rightPanelResizing ? 'transition-none' : 'transition-all duration-500 ease-out'
             )}
             style={{
@@ -2999,7 +3002,7 @@ function StudentFeedbackContent() {
             {/* Resize handle — available on every tab so students can widen or
                 narrow the panel for convenience. */}
             <div
-              className="absolute bottom-0 left-0 top-0 z-10 flex w-3 cursor-col-resize items-center justify-center bg-slate-100/50 hover:bg-blue-500/30 active:bg-blue-500/50"
+              className="bg-muted/50 hover:bg-primary-400/30 active:bg-primary-400/50 absolute bottom-0 left-0 top-0 z-10 flex w-3 cursor-col-resize items-center justify-center"
               onMouseDown={e => {
                 setRightPanelResizing(true)
                 rightResizeStartX.current = e.clientX
@@ -3010,11 +3013,11 @@ function StudentFeedbackContent() {
               <div className="h-8 w-0.5 rounded-full bg-slate-300" />
             </div>
 
-            <div className="sticky top-0 z-10 flex h-9 items-center justify-center rounded-t-[20px] bg-gradient-to-br from-[#F4A9A0] to-[#E08B80] px-4 text-sm font-semibold text-white">
+            <div className="from-role-student to-role-student-strong sticky top-0 z-10 flex h-9 items-center justify-center rounded-t-[20px] bg-gradient-to-br px-4 text-sm font-semibold text-white">
               Desk
             </div>
-            <div className="flex items-center justify-between border-b border-gray-200 px-4 pb-3 pt-4">
-              <div className="flex w-full items-center gap-2 rounded-lg bg-gray-100 p-1">
+            <div className="border-border flex items-center justify-between border-b px-4 pb-3 pt-4">
+              <div className="bg-muted flex w-full items-center gap-2 rounded-lg p-1">
                 <Button
                   variant="ghost"
                   size="sm"
@@ -3023,12 +3026,12 @@ function StudentFeedbackContent() {
                     'relative h-8 min-w-0 flex-1 rounded-md px-3 text-xs font-medium transition-all',
                     rightPanelTab === 'lessons'
                       ? 'bg-gray-800 text-white'
-                      : 'text-gray-500 hover:bg-white hover:text-gray-900'
+                      : 'hover:text-foreground text-muted-foreground hover:bg-white'
                   )}
                 >
                   Lessons
                   {unseenTaskIds.length > 0 && (
-                    <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-blue-600 px-1 text-[9px] font-semibold text-white">
+                    <span className="bg-primary-500 absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-[9px] font-semibold text-white">
                       {unseenTaskIds.length}
                     </span>
                   )}
@@ -3041,13 +3044,13 @@ function StudentFeedbackContent() {
                     'relative h-8 min-w-0 flex-1 rounded-md px-3 text-xs font-medium transition-all',
                     rightPanelTab === 'interactions'
                       ? 'bg-gray-800 text-white'
-                      : 'text-gray-500 hover:bg-white hover:text-gray-900'
+                      : 'hover:text-foreground text-muted-foreground hover:bg-white'
                   )}
                 >
                   Interact
                   {unansweredInteractCount > 0 && (
                     <span
-                      className="absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-blue-600 px-1 text-[9px] font-semibold text-white"
+                      className="bg-primary-500 absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-[9px] font-semibold text-white"
                       title={`${unansweredInteractCount} unanswered`}
                     >
                       {unansweredInteractCount}
@@ -3064,7 +3067,7 @@ function StudentFeedbackContent() {
                     'h-8 min-w-0 flex-1 rounded-md px-3 text-xs font-medium transition-all',
                     rightPanelTab === 'dmi'
                       ? 'bg-gray-800 text-white'
-                      : 'text-gray-500 hover:bg-white hover:text-gray-900'
+                      : 'hover:text-foreground text-muted-foreground hover:bg-white'
                   )}
                 >
                   Assessment
@@ -3079,7 +3082,7 @@ function StudentFeedbackContent() {
                     'h-8 min-w-0 flex-1 rounded-md px-3 text-xs font-medium transition-all',
                     rightPanelTab === 'my-board'
                       ? 'bg-gray-800 text-white'
-                      : 'text-gray-500 hover:bg-white hover:text-gray-900'
+                      : 'hover:text-foreground text-muted-foreground hover:bg-white'
                   )}
                 >
                   My Board
@@ -3095,14 +3098,14 @@ function StudentFeedbackContent() {
                   // canvas; every other tab — including a long DMI/Assessment —
                   // must scroll.
                   rightPanelTab === 'my-board'
-                    ? 'overflow-hidden rounded-xl border border-gray-100 bg-gray-50'
-                    : 'no-scrollbar overflow-y-auto rounded-xl border border-gray-100 bg-gray-50 p-4'
+                    ? 'bg-background overflow-hidden rounded-xl border border-gray-100'
+                    : 'no-scrollbar bg-background overflow-y-auto rounded-xl border border-gray-100 p-4'
                 )}
               >
                 {rightPanelTab === 'lessons' ? (
                   <div className="space-y-4">
                     {tasks.length === 0 && liveHomework.length === 0 && (
-                      <p className="text-sm text-gray-500">No tasks deployed yet.</p>
+                      <p className="text-muted-foreground text-sm">No tasks deployed yet.</p>
                     )}
 
                     {(() => {
@@ -3136,18 +3139,18 @@ function StudentFeedbackContent() {
                                   className={cn(
                                     'flex w-full items-center gap-3 rounded-lg border px-3 py-2 text-left transition-colors',
                                     !isUnlocked
-                                      ? 'cursor-not-allowed border-gray-200 bg-gray-50 text-gray-400'
+                                      ? 'border-border bg-background text-muted-foreground cursor-not-allowed'
                                       : isActive
-                                        ? 'border-blue-200 bg-blue-50'
-                                        : 'border-gray-200 hover:border-blue-100 hover:bg-blue-50/40'
+                                        ? 'border-primary-200 bg-primary-50'
+                                        : 'border-border hover:border-primary-100 hover:bg-primary-50/40'
                                   )}
                                 >
                                   <span
                                     className={cn(
                                       'flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold',
                                       isUnlocked
-                                        ? 'bg-blue-100 text-blue-700'
-                                        : 'bg-gray-200 text-gray-500'
+                                        ? 'bg-primary-100 text-primary-600'
+                                        : 'text-muted-foreground bg-gray-200'
                                     )}
                                   >
                                     {idx + 1}
@@ -3156,23 +3159,23 @@ function StudentFeedbackContent() {
                                     <div className="flex items-center justify-between gap-2">
                                       <span className="text-sm font-medium">{task.title}</span>
                                       {!isUnlocked ? (
-                                        <Lock className="h-4 w-4 shrink-0 text-gray-400" />
+                                        <Lock className="text-muted-foreground h-4 w-4 shrink-0" />
                                       ) : (
                                         unseenTaskIds.includes(task.id) && (
-                                          <span className="rounded-full bg-blue-600 px-2 py-0.5 text-[10px] text-white">
+                                          <span className="bg-primary-500 rounded-full px-2 py-0.5 text-[10px] text-white">
                                             New
                                           </span>
                                         )
                                       )}
                                     </div>
-                                    <span className="text-xs text-gray-500">
+                                    <span className="text-muted-foreground text-xs">
                                       Deployed {new Date(task.deployedAt).toLocaleTimeString()}
                                     </span>
                                   </div>
                                 </button>
 
                                 {extensions.length > 0 && (
-                                  <div className="relative ml-6 space-y-1 border-l-2 border-blue-100 pl-3">
+                                  <div className="border-primary-100 relative ml-6 space-y-1 border-l-2 pl-3">
                                     {extensions.map(ext => {
                                       const extUnlocked = completedTaskIds.has(task.id)
                                       return (
@@ -3193,18 +3196,18 @@ function StudentFeedbackContent() {
                                           className={cn(
                                             'flex w-full items-center gap-2 rounded-lg border px-3 py-2 text-left transition-colors',
                                             !extUnlocked
-                                              ? 'cursor-not-allowed border-gray-200 bg-gray-50 text-gray-400'
+                                              ? 'border-border bg-background text-muted-foreground cursor-not-allowed'
                                               : activeTaskId === ext.id
-                                                ? 'border-blue-200 bg-blue-50'
-                                                : 'border-gray-200 hover:border-blue-100 hover:bg-blue-50/40'
+                                                ? 'border-primary-200 bg-primary-50'
+                                                : 'border-border hover:border-primary-100 hover:bg-primary-50/40'
                                           )}
                                         >
                                           <span className="text-sm font-medium">{ext.title}</span>
                                           {!extUnlocked ? (
-                                            <Lock className="ml-auto h-4 w-4 shrink-0 text-gray-400" />
+                                            <Lock className="text-muted-foreground ml-auto h-4 w-4 shrink-0" />
                                           ) : (
                                             unseenTaskIds.includes(ext.id) && (
-                                              <span className="ml-auto rounded-full bg-blue-600 px-2 py-0.5 text-[10px] text-white">
+                                              <span className="bg-primary-500 ml-auto rounded-full px-2 py-0.5 text-[10px] text-white">
                                                 New
                                               </span>
                                             )
@@ -3228,7 +3231,7 @@ function StudentFeedbackContent() {
                           onClick={() =>
                             setFoldersOpen(prev => ({ ...prev, homework: !prev.homework }))
                           }
-                          className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm font-semibold text-gray-700 hover:bg-slate-100"
+                          className="text-foreground hover:bg-muted flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm font-semibold"
                         >
                           {foldersOpen.homework ? (
                             <ChevronDown className="h-4 w-4 shrink-0 text-slate-500" />
@@ -3238,7 +3241,7 @@ function StudentFeedbackContent() {
                           <Folder className="h-4 w-4 shrink-0 text-blue-400" fill="currentColor" />
                           Homework
                           {unseenHomeworkIds.length > 0 && (
-                            <span className="ml-auto rounded-full bg-blue-600 px-1.5 py-0.5 text-[10px] text-white">
+                            <span className="bg-primary-500 ml-auto rounded-full px-1.5 py-0.5 text-[10px] text-white">
                               {unseenHomeworkIds.length}
                             </span>
                           )}
@@ -3262,15 +3265,15 @@ function StudentFeedbackContent() {
                                 className={cn(
                                   'flex w-full items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left transition-colors',
                                   activeTaskId === hw.id
-                                    ? 'border-blue-200 bg-blue-50'
-                                    : 'border-gray-200 hover:border-blue-100 hover:bg-blue-50/40'
+                                    ? 'border-primary-200 bg-primary-50'
+                                    : 'border-border hover:border-primary-100 hover:bg-primary-50/40'
                                 )}
                               >
-                                <span className="text-sm font-medium text-gray-900">
+                                <span className="text-foreground text-sm font-medium">
                                   {hw.title}
                                 </span>
                                 {unseenHomeworkIds.includes(hw.id) && (
-                                  <span className="rounded-full bg-blue-600 px-2 py-0.5 text-[10px] text-white">
+                                  <span className="bg-primary-500 rounded-full px-2 py-0.5 text-[10px] text-white">
                                     New
                                   </span>
                                 )}
@@ -3287,7 +3290,7 @@ function StudentFeedbackContent() {
                       <div
                         className={cn(
                           'flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold',
-                          taskTimer.isUp ? 'bg-red-50 text-red-600' : 'bg-orange-50 text-orange-600'
+                          taskTimer.isUp ? 'bg-red-50 text-red-600' : 'bg-orange-50 text-orange-700'
                         )}
                       >
                         <Clock className="h-4 w-4" />
@@ -3312,9 +3315,9 @@ function StudentFeedbackContent() {
                                   {item.section}
                                 </div>
                               )}
-                              <div className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+                              <div className="border-border rounded-lg border bg-white p-4 shadow-sm">
                                 <div className="mb-2 flex items-start justify-between gap-2">
-                                  <p className="text-sm font-medium text-gray-800">
+                                  <p className="text-foreground text-sm font-medium">
                                     {/* The label is usually self-numbered ("Question 1(a)"); only
                                     prepend the counter for older free-text questions. */}
                                     {/^\s*(?:question\b|\d)/i.test(item.questionText)
@@ -3328,7 +3331,7 @@ function StudentFeedbackContent() {
                                       </span>
                                     )}
                                     {qType !== 'long' && (
-                                      <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[10px] font-medium text-gray-500">
+                                      <span className="bg-muted text-muted-foreground rounded-full px-2 py-0.5 text-[10px] font-medium">
                                         {DMI_QUESTION_TYPE_LABELS[qType]}
                                       </span>
                                     )}
@@ -3351,7 +3354,7 @@ function StudentFeedbackContent() {
                         })}
                       </div>
                     ) : (
-                      <p className="text-sm text-gray-500">
+                      <p className="text-muted-foreground text-sm">
                         {activeTask ? 'This task has no questions to answer.' : ''}
                       </p>
                     )}
@@ -3360,7 +3363,7 @@ function StudentFeedbackContent() {
                       activeTask.dmiItems.length > 0 && (
                         <div className="flex justify-end pt-2">
                           <Button
-                            className="h-11 rounded-xl bg-[#F17623] px-5 text-sm font-semibold text-white hover:bg-[#d9651a]"
+                            className="bg-role-student hover:bg-role-student-strong h-11 rounded-xl px-5 text-sm font-semibold text-white"
                             disabled={!activeTaskId || !socket || !selectedSessionId}
                             onClick={() => {
                               if (!activeTaskId || !socket || !selectedSessionId) return
@@ -3415,10 +3418,10 @@ function StudentFeedbackContent() {
                 ) : (
                   <div className="space-y-6">
                     <div className="mb-2 border-b border-gray-100 pb-2">
-                      <h2 className="text-base font-bold text-gray-900">{interactionsTitle}</h2>
+                      <h2 className="text-foreground text-base font-bold">{interactionsTitle}</h2>
                     </div>
                     {tasks.length === 0 && (
-                      <p className="text-sm text-gray-500">
+                      <p className="text-muted-foreground text-sm">
                         Select a task to see feedback prompts.
                       </p>
                     )}
@@ -3436,7 +3439,7 @@ function StudentFeedbackContent() {
                               const locked = poll.status === 'closed' || answered
                               return (
                                 <div key={poll.id} className="rounded-lg border bg-white p-4">
-                                  <p className="text-sm font-medium text-gray-900">
+                                  <p className="text-foreground text-sm font-medium">
                                     {poll.question}
                                   </p>
                                   <div className="mt-3 flex flex-wrap gap-2">
@@ -3456,7 +3459,7 @@ function StudentFeedbackContent() {
                                     ))}
                                   </div>
                                   {locked && (
-                                    <p className="mt-2 text-xs text-gray-500">
+                                    <p className="text-muted-foreground mt-2 text-xs">
                                       {answered ? 'Answer submitted — locked' : 'Poll closed'}
                                     </p>
                                   )}
@@ -3476,21 +3479,23 @@ function StudentFeedbackContent() {
                               const closed = (question as { status?: string }).status === 'closed'
                               return (
                                 <div key={question.id} className="rounded-lg border bg-white p-4">
-                                  <p className="text-sm font-medium text-gray-900">
+                                  <p className="text-foreground text-sm font-medium">
                                     {question.prompt}
                                   </p>
                                   {answered ? (
                                     // Your answer is locked once submitted.
                                     <div className="mt-3">
-                                      <div className="rounded-md border bg-gray-50 p-2 text-sm text-gray-700">
+                                      <div className="bg-background text-foreground rounded-md border p-2 text-sm">
                                         {myAnswer}
                                       </div>
-                                      <p className="mt-1 text-xs text-gray-500">
+                                      <p className="text-muted-foreground mt-1 text-xs">
                                         Answer submitted — locked
                                       </p>
                                     </div>
                                   ) : closed ? (
-                                    <p className="mt-3 text-xs text-gray-500">Question closed</p>
+                                    <p className="text-muted-foreground mt-3 text-xs">
+                                      Question closed
+                                    </p>
                                   ) : (
                                     <div className="mt-3">
                                       <AutoTextarea
@@ -3522,7 +3527,7 @@ function StudentFeedbackContent() {
                         )}
 
                         {feedbackPolls.length === 0 && feedbackQuestions.length === 0 && (
-                          <p className="text-sm text-gray-500">
+                          <p className="text-muted-foreground text-sm">
                             Waiting for tutor insights to appear here.
                           </p>
                         )}
@@ -3575,7 +3580,7 @@ function StudentFeedbackContent() {
                         return (
                           <div key={tutorUsername}>
                             <button
-                              className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 hover:bg-slate-100"
+                              className="hover:bg-muted flex w-full items-center gap-2 rounded-md px-2 py-1.5"
                               onClick={() =>
                                 setFoldersOpen(prev => ({ ...prev, [tutorKey]: !prev[tutorKey] }))
                               }
@@ -3589,7 +3594,7 @@ function StudentFeedbackContent() {
                                 className="h-4 w-4 shrink-0 text-slate-400"
                                 fill="currentColor"
                               />
-                              <span className="truncate text-sm font-medium text-slate-700">
+                              <span className="text-foreground truncate text-sm font-medium">
                                 {tutorUsername}
                               </span>
                             </button>
@@ -3620,7 +3625,7 @@ function StudentFeedbackContent() {
                                           'flex w-full items-center gap-2 rounded-md px-2 py-1.5',
                                           courseLocked
                                             ? 'cursor-not-allowed opacity-40'
-                                            : 'hover:bg-slate-100'
+                                            : 'hover:bg-muted'
                                         )}
                                         onClick={() => {
                                           if (courseLocked) return
@@ -3639,7 +3644,7 @@ function StudentFeedbackContent() {
                                           className="h-4 w-4 shrink-0 text-indigo-400"
                                           fill="currentColor"
                                         />
-                                        <span className="truncate text-sm font-medium text-slate-700">
+                                        <span className="text-foreground truncate text-sm font-medium">
                                           {courseName}
                                         </span>
                                         {courseLocked && (
@@ -3652,7 +3657,7 @@ function StudentFeedbackContent() {
                                           {/* 1. Tasks */}
                                           <div>
                                             <button
-                                              className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 hover:bg-slate-100"
+                                              className="hover:bg-muted flex w-full items-center gap-2 rounded-md px-2 py-1.5"
                                               onClick={() =>
                                                 setFoldersOpen(prev => ({
                                                   ...prev,
@@ -3669,11 +3674,11 @@ function StudentFeedbackContent() {
                                                 className="h-4 w-4 shrink-0 text-blue-400"
                                                 fill="currentColor"
                                               />
-                                              <span className="text-sm font-medium text-slate-700">
+                                              <span className="text-foreground text-sm font-medium">
                                                 Tasks
                                               </span>
                                               {unseenTaskIds.length > 0 && (
-                                                <span className="ml-auto rounded-full bg-blue-600 px-1.5 py-0.5 text-[10px] text-white">
+                                                <span className="bg-primary-500 ml-auto rounded-full px-1.5 py-0.5 text-[10px] text-white">
                                                   {unseenTaskIds.length}
                                                 </span>
                                               )}
@@ -3704,8 +3709,8 @@ function StudentFeedbackContent() {
                                                             'group flex items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm transition-colors',
                                                             activeTaskId ===
                                                               (task.itemId || task.id)
-                                                              ? 'bg-blue-50 font-medium text-blue-700'
-                                                              : 'text-slate-600 hover:bg-white hover:text-slate-900 hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)]'
+                                                              ? 'bg-primary-50 text-primary-600 font-medium'
+                                                              : 'text-muted-foreground hover:text-foreground hover:bg-white hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)]'
                                                           )}
                                                         >
                                                           <FileText className="h-3.5 w-3.5 shrink-0" />
@@ -3715,7 +3720,7 @@ function StudentFeedbackContent() {
                                                           {unseenTaskIds.includes(
                                                             task.itemId || task.id
                                                           ) && (
-                                                            <div className="ml-auto h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500" />
+                                                            <div className="bg-primary-500 ml-auto h-1.5 w-1.5 shrink-0 rounded-full" />
                                                           )}
                                                         </button>
                                                         {extMap
@@ -3732,8 +3737,8 @@ function StudentFeedbackContent() {
                                                                 'group flex items-center gap-2 rounded-md py-1.5 pl-6 pr-2 text-left text-sm transition-colors',
                                                                 activeTaskId ===
                                                                   (ext.itemId || ext.id)
-                                                                  ? 'bg-blue-50 font-medium text-blue-700'
-                                                                  : 'text-slate-600 hover:bg-white hover:text-slate-900 hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)]'
+                                                                  ? 'bg-primary-50 text-primary-600 font-medium'
+                                                                  : 'text-muted-foreground hover:text-foreground hover:bg-white hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)]'
                                                               )}
                                                             >
                                                               <FileText className="h-3.5 w-3.5 shrink-0" />
@@ -3743,7 +3748,7 @@ function StudentFeedbackContent() {
                                                               {unseenTaskIds.includes(
                                                                 ext.itemId || ext.id
                                                               ) && (
-                                                                <div className="ml-auto h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500" />
+                                                                <div className="bg-primary-500 ml-auto h-1.5 w-1.5 shrink-0 rounded-full" />
                                                               )}
                                                             </button>
                                                           ))}
@@ -3757,7 +3762,7 @@ function StudentFeedbackContent() {
                                           {/* 2. Assessments */}
                                           <div>
                                             <button
-                                              className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 hover:bg-slate-100"
+                                              className="hover:bg-muted flex w-full items-center gap-2 rounded-md px-2 py-1.5"
                                               onClick={() =>
                                                 setFoldersOpen(prev => ({
                                                   ...prev,
@@ -3774,7 +3779,7 @@ function StudentFeedbackContent() {
                                                 className="h-4 w-4 shrink-0 text-purple-400"
                                                 fill="currentColor"
                                               />
-                                              <span className="text-sm font-medium text-slate-700">
+                                              <span className="text-foreground text-sm font-medium">
                                                 Assessments
                                               </span>
                                             </button>
@@ -3799,7 +3804,7 @@ function StudentFeedbackContent() {
                                                           'group flex items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm transition-colors',
                                                           activeTaskId === (task.itemId || task.id)
                                                             ? 'bg-purple-50 font-medium text-purple-700'
-                                                            : 'text-slate-600 hover:bg-white hover:text-slate-900 hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)]'
+                                                            : 'text-muted-foreground hover:text-foreground hover:bg-white hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)]'
                                                         )}
                                                       >
                                                         <FileText className="h-3.5 w-3.5 shrink-0 text-purple-400" />
@@ -3816,7 +3821,7 @@ function StudentFeedbackContent() {
                                               tutor deployed in a live session. */}
                                           <div>
                                             <button
-                                              className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 hover:bg-slate-100"
+                                              className="hover:bg-muted flex w-full items-center gap-2 rounded-md px-2 py-1.5"
                                               onClick={() =>
                                                 setFoldersOpen(prev => ({
                                                   ...prev,
@@ -3833,7 +3838,7 @@ function StudentFeedbackContent() {
                                                 className="h-4 w-4 shrink-0 text-amber-400"
                                                 fill="currentColor"
                                               />
-                                              <span className="text-sm font-medium text-slate-700">
+                                              <span className="text-foreground text-sm font-medium">
                                                 Materials
                                               </span>
                                             </button>
@@ -3856,7 +3861,7 @@ function StudentFeedbackContent() {
                                                         'group flex items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm transition-colors',
                                                         activeTaskId === (task.itemId || task.id)
                                                           ? 'bg-amber-50 font-medium text-amber-700'
-                                                          : 'text-slate-600 hover:bg-white hover:text-slate-900 hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)]'
+                                                          : 'text-muted-foreground hover:text-foreground hover:bg-white hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)]'
                                                       )}
                                                     >
                                                       <FileText className="h-3.5 w-3.5 shrink-0 text-amber-400" />
@@ -3870,7 +3875,7 @@ function StudentFeedbackContent() {
                                           {/* 3. Homework */}
                                           <div>
                                             <button
-                                              className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 hover:bg-slate-100"
+                                              className="hover:bg-muted flex w-full items-center gap-2 rounded-md px-2 py-1.5"
                                               onClick={() => {
                                                 setFoldersOpen(prev => ({
                                                   ...prev,
@@ -3896,11 +3901,11 @@ function StudentFeedbackContent() {
                                                 className="h-4 w-4 shrink-0 text-emerald-400"
                                                 fill="currentColor"
                                               />
-                                              <span className="text-sm font-medium text-slate-700">
+                                              <span className="text-foreground text-sm font-medium">
                                                 Homework
                                               </span>
                                               {unseenHomeworkIds.length > 0 && (
-                                                <span className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-emerald-500 px-1.5 text-[10px] font-bold text-white">
+                                                <span className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-emerald-700 px-1.5 text-[10px] font-bold text-white">
                                                   {unseenHomeworkIds.length}
                                                 </span>
                                               )}
@@ -3926,7 +3931,7 @@ function StudentFeedbackContent() {
                                                         'group flex items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm transition-colors',
                                                         activeTaskId === (task.itemId || task.id)
                                                           ? 'bg-emerald-50 font-medium text-emerald-700'
-                                                          : 'text-slate-600 hover:bg-white hover:text-slate-900 hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)]'
+                                                          : 'text-muted-foreground hover:text-foreground hover:bg-white hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)]'
                                                       )}
                                                     >
                                                       <FileText className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
@@ -3942,7 +3947,7 @@ function StudentFeedbackContent() {
                                                       'group flex items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm transition-colors',
                                                       activeTaskId === hw.id
                                                         ? 'bg-emerald-50 font-medium text-emerald-700'
-                                                        : 'text-slate-600 hover:bg-white hover:text-slate-900 hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)]'
+                                                        : 'text-muted-foreground hover:text-foreground hover:bg-white hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)]'
                                                     )}
                                                   >
                                                     <FileText className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
@@ -3959,7 +3964,7 @@ function StudentFeedbackContent() {
                                           {/* 4. Reports */}
                                           <div>
                                             <button
-                                              className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 hover:bg-slate-100"
+                                              className="hover:bg-muted flex w-full items-center gap-2 rounded-md px-2 py-1.5"
                                               onClick={() =>
                                                 setFoldersOpen(prev => ({
                                                   ...prev,
@@ -3976,7 +3981,7 @@ function StudentFeedbackContent() {
                                                 className="h-4 w-4 shrink-0 text-orange-400"
                                                 fill="currentColor"
                                               />
-                                              <span className="text-sm font-medium text-slate-700">
+                                              <span className="text-foreground text-sm font-medium">
                                                 Reports
                                               </span>
                                             </button>
@@ -4051,10 +4056,10 @@ function StudentFeedbackContent() {
                                                             setSelectedReport(report)
                                                             setReportModalOpen(true)
                                                           }}
-                                                          className="flex w-full items-center gap-2 rounded-md px-2 py-1 hover:bg-slate-100"
+                                                          className="hover:bg-muted flex w-full items-center gap-2 rounded-md px-2 py-1"
                                                         >
                                                           <FileText className="h-3.5 w-3.5 shrink-0 text-slate-400" />
-                                                          <span className="truncate text-xs font-medium text-slate-600">
+                                                          <span className="text-muted-foreground truncate text-xs font-medium">
                                                             {report.title}
                                                           </span>
                                                         </button>
@@ -4067,7 +4072,7 @@ function StudentFeedbackContent() {
                                           {/* 5. Recorded Sessions */}
                                           <div>
                                             <button
-                                              className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 hover:bg-slate-100"
+                                              className="hover:bg-muted flex w-full items-center gap-2 rounded-md px-2 py-1.5"
                                               onClick={() =>
                                                 setFoldersOpen(prev => ({
                                                   ...prev,
@@ -4084,7 +4089,7 @@ function StudentFeedbackContent() {
                                                 className="h-4 w-4 shrink-0 text-rose-400"
                                                 fill="currentColor"
                                               />
-                                              <span className="text-sm font-medium text-slate-700">
+                                              <span className="text-foreground text-sm font-medium">
                                                 Recorded sessions
                                               </span>
                                             </button>
@@ -4110,7 +4115,7 @@ function StudentFeedbackContent() {
                                                           activeTaskId ===
                                                             (session.itemId || session.id)
                                                             ? 'bg-rose-50 font-medium text-rose-700'
-                                                            : 'text-slate-600 hover:bg-white hover:text-slate-900 hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)]'
+                                                            : 'text-muted-foreground hover:text-foreground hover:bg-white hover:shadow-[0_2px_8px_rgba(0,0,0,0.06)]'
                                                         )}
                                                       >
                                                         <Video className="h-3.5 w-3.5 shrink-0 text-rose-400" />
@@ -4151,7 +4156,7 @@ function StudentFeedbackContent() {
                             href={asset.url}
                             target="_blank"
                             rel="noreferrer"
-                            className="flex items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
+                            className="text-muted-foreground hover:bg-muted hover:text-foreground flex items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm transition-colors"
                             title={asset.name}
                           >
                             <FileText className="h-3.5 w-3.5 shrink-0 text-slate-400" />
@@ -4188,7 +4193,7 @@ function StudentFeedbackContent() {
                       <h4 className="mb-2 text-sm font-semibold uppercase tracking-wider text-green-700">
                         Strengths
                       </h4>
-                      <ul className="list-disc space-y-1 pl-5 text-sm text-gray-700">
+                      <ul className="text-foreground list-disc space-y-1 pl-5 text-sm">
                         {selectedReport.content.strengths.map((s: string, i: number) => (
                           <li key={i}>{s}</li>
                         ))}
@@ -4202,7 +4207,7 @@ function StudentFeedbackContent() {
                       <h4 className="mb-2 text-sm font-semibold uppercase tracking-wider text-amber-700">
                         Areas for Improvement
                       </h4>
-                      <ul className="list-disc space-y-1 pl-5 text-sm text-gray-700">
+                      <ul className="text-foreground list-disc space-y-1 pl-5 text-sm">
                         {selectedReport.content.weaknesses.map((s: string, i: number) => (
                           <li key={i}>{s}</li>
                         ))}
@@ -4215,7 +4220,7 @@ function StudentFeedbackContent() {
                     <h4 className="mb-2 text-sm font-semibold uppercase tracking-wider text-indigo-700">
                       Tutor Comments
                     </h4>
-                    <div className="rounded-lg bg-indigo-50 p-4 text-sm text-gray-800">
+                    <div className="text-foreground rounded-lg bg-indigo-50 p-4 text-sm">
                       {selectedReport.content.overallComments}
                     </div>
                   </div>
@@ -4224,7 +4229,7 @@ function StudentFeedbackContent() {
                 {selectedReport?.content?.score !== undefined &&
                   selectedReport.content.score !== null && (
                     <div className="flex items-center justify-between border-t pt-4">
-                      <span className="font-semibold text-gray-700">Overall Score</span>
+                      <span className="text-foreground font-semibold">Overall Score</span>
                       <span className="text-xl font-bold text-indigo-600">
                         {selectedReport.content.score}%
                       </span>

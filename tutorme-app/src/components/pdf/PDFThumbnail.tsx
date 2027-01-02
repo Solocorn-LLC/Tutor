@@ -54,18 +54,18 @@ export function PDFThumbnail({
     <div className={`relative overflow-hidden rounded-lg bg-white ${className}`}>
       {loading && (
         <div
-          className="flex items-center justify-center bg-gray-100"
+          className="bg-muted flex items-center justify-center"
           style={{ width, height: width * 1.4 }}
         >
-          <div className="h-4 w-4 animate-spin rounded-full border-2 border-gray-200 border-t-blue-600" />
+          <div className="border-border h-4 w-4 animate-spin rounded-full border-2 border-t-blue-600" />
         </div>
       )}
       {error ? (
         <div
-          className="flex items-center justify-center bg-gray-100"
+          className="bg-muted flex items-center justify-center"
           style={{ width, height: width * 1.4 }}
         >
-          <span className="text-xs text-gray-400">PDF</span>
+          <span className="text-muted-foreground text-xs">PDF</span>
         </div>
       ) : (
         <Document

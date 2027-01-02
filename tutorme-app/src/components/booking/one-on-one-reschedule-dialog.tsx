@@ -140,11 +140,11 @@ export function OneOnOneRescheduleDialog({ requestId, open, onOpenChange, onChan
 
         {loading ? (
           <div className="flex justify-center py-6">
-            <Loader2 className="h-5 w-5 animate-spin text-gray-400" />
+            <Loader2 className="text-muted-foreground h-5 w-5 animate-spin" />
           </div>
         ) : incoming ? (
           <div className="space-y-3 py-2">
-            <p className="text-sm text-gray-700">
+            <p className="text-foreground text-sm">
               The other person proposed a new time:{' '}
               <span className="font-semibold">
                 {proposal!.date}, {proposal!.startTime}–{proposal!.endTime}
@@ -162,7 +162,7 @@ export function OneOnOneRescheduleDialog({ requestId, open, onOpenChange, onChan
             </div>
           </div>
         ) : mine ? (
-          <p className="py-4 text-sm text-gray-600">
+          <p className="text-muted-foreground py-4 text-sm">
             You proposed {proposal!.date}, {proposal!.startTime}–{proposal!.endTime}. Waiting for
             the other person to accept or decline.
           </p>

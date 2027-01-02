@@ -60,7 +60,7 @@ export default function TutorCourseEnrollmentsPage() {
     <div className="mx-auto w-full max-w-5xl space-y-6 p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-semibold text-slate-900">
+          <h1 className="text-foreground flex items-center gap-2 text-2xl font-semibold">
             <Users className="h-5 w-5" />
             Course Enrollments
           </h1>
@@ -80,7 +80,7 @@ export default function TutorCourseEnrollmentsPage() {
         <CardContent className="space-y-4">
           {loading ? (
             <div className="flex h-40 items-center justify-center">
-              <Loader2 className="h-6 w-6 animate-spin text-blue-500" />
+              <Loader2 className="text-primary-500 h-6 w-6 animate-spin" />
             </div>
           ) : enrollments.length === 0 ? (
             <div className="text-muted-foreground rounded-lg border border-dashed p-6 text-center text-sm">
@@ -93,7 +93,7 @@ export default function TutorCourseEnrollmentsPage() {
                 className="flex flex-wrap items-start justify-between gap-4 rounded-lg border bg-white p-4"
               >
                 <div className="min-w-0">
-                  <p className="font-semibold text-slate-900">{enrollment.studentName}</p>
+                  <p className="text-foreground font-semibold">{enrollment.studentName}</p>
                   <p className="text-muted-foreground text-xs">
                     {enrollment.studentEmail || 'No email on file'}
                   </p>

@@ -742,14 +742,14 @@ export default function TutorRegistrationPage() {
   ]
 
   const fieldClass =
-    'h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400 focus-visible:ring-[#2563EB]/40'
+    'h-8 border-white/10 bg-white text-sm text-foreground placeholder:text-gray-400 focus-visible:ring-primary-500/40'
   const selectTriggerClass =
-    'h-8 w-full rounded-md border border-white/10 bg-white px-3 py-2 text-sm text-[#1F2933] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]/40'
+    'h-8 w-full rounded-md border border-white/10 bg-white px-3 py-2 text-sm text-foreground shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500/40'
 
   const primaryBtnClass =
-    'flex-1 bg-white text-sm font-semibold text-[#1F2933] shadow-[0_4px_14px_rgba(0,0,0,0.15)] transition-all duration-200 hover:bg-[#F97316] hover:text-white hover:shadow-[0_6px_20px_rgba(0,0,0,0.2)] hover:!translate-y-0 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 active:scale-[0.98]'
+    'flex-1 bg-white text-sm font-semibold text-foreground shadow-[0_4px_14px_rgba(0,0,0,0.15)] transition-all duration-200 hover:bg-foreground hover:text-white hover:shadow-[0_6px_20px_rgba(0,0,0,0.2)] hover:!translate-y-0 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 active:scale-[0.98]'
   const secondaryBtnClass =
-    'flex-1 bg-white text-sm font-semibold text-[#1F2933] shadow-[0_4px_14px_rgba(0,0,0,0.15)] transition-all duration-200 hover:bg-[#1F2933] hover:text-white hover:shadow-[0_6px_20px_rgba(0,0,0,0.2)] hover:!translate-y-0 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 active:scale-[0.98]'
+    'flex-1 bg-white text-sm font-semibold text-foreground shadow-[0_4px_14px_rgba(0,0,0,0.15)] transition-all duration-200 hover:bg-foreground hover:text-white hover:shadow-[0_6px_20px_rgba(0,0,0,0.2)] hover:!translate-y-0 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 active:scale-[0.98]'
 
   return (
     <div className="flex min-h-screen flex-col items-center bg-white px-4 pt-[120px] sm:pt-[180px]">
@@ -762,19 +762,19 @@ export default function TutorRegistrationPage() {
             <div className="absolute left-0 right-0 top-[18px] h-[2px]">
               <div className="h-full w-full bg-gray-200" />
               <div
-                className="absolute left-0 top-0 h-full bg-[#2563EB] transition-all duration-300"
+                className="bg-primary-500 absolute left-0 top-0 h-full transition-all duration-300"
                 style={{ width: `${((step - 1) / (steps.length - 1)) * 100}%` }}
               />
             </div>
             {steps.map(s => (
               <div key={s.number} className="relative z-10 flex flex-col items-center">
                 <span
-                  className={`mb-2 text-[11px] font-medium ${step >= s.number ? 'text-[#2563EB]' : 'text-gray-400'}`}
+                  className={`mb-2 text-[11px] font-medium ${step >= s.number ? 'text-primary-500' : 'text-muted-foreground'}`}
                 >
                   {s.title}
                 </span>
                 <div
-                  className={`flex h-9 w-9 items-center justify-center rounded-full text-xs font-semibold text-white transition-all duration-200 ${step >= s.number ? 'bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] shadow-[0_0_16px_rgba(37,99,235,0.45)]' : 'bg-gray-200 text-gray-500'}`}
+                  className={`flex h-9 w-9 items-center justify-center rounded-full text-xs font-semibold text-white transition-all duration-200 ${step >= s.number ? 'from-role-tutor to-role-tutor-strong bg-gradient-to-r shadow-[0_0_16px_rgba(37,99,235,0.45)]' : 'bg-gray-200 text-gray-500'}`}
                 >
                   {s.number}
                 </div>
@@ -783,7 +783,7 @@ export default function TutorRegistrationPage() {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-[20px] bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] shadow-[0_20px_50px_rgba(0,0,0,0.18),0_8px_20px_rgba(0,0,0,0.12)]">
+        <div className="from-role-tutor to-role-tutor-strong overflow-hidden rounded-[20px] bg-gradient-to-br shadow-[0_20px_50px_rgba(0,0,0,0.18),0_8px_20px_rgba(0,0,0,0.12)]">
           {step >= 3 && (
             <div className="border-b border-white/10 px-5 pb-3 pt-5">
               <h2 className="text-lg font-semibold text-white/90">
@@ -816,7 +816,7 @@ export default function TutorRegistrationPage() {
                         </Label>
                         <Input
                           className={cn(
-                            'h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400 focus-visible:ring-[#2563EB]/40',
+                            'text-foreground focus-visible:ring-primary-500/40 h-8 border-white/10 bg-white text-sm placeholder:text-gray-400',
                             errors.firstName && 'border-red-500 focus-visible:ring-red-500/30'
                           )}
                           aria-invalid={!!errors.firstName}
@@ -840,7 +840,7 @@ export default function TutorRegistrationPage() {
                           Middle Name
                         </Label>
                         <Input
-                          className="h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400 focus-visible:ring-[#2563EB]/40"
+                          className="text-foreground focus-visible:ring-primary-500/40 h-8 border-white/10 bg-white text-sm placeholder:text-gray-400"
                           id="middleName"
                           maxLength={50}
                           value={formData.middleName}
@@ -854,7 +854,7 @@ export default function TutorRegistrationPage() {
                         </Label>
                         <Input
                           className={cn(
-                            'h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400 focus-visible:ring-[#2563EB]/40',
+                            'text-foreground focus-visible:ring-primary-500/40 h-8 border-white/10 bg-white text-sm placeholder:text-gray-400',
                             errors.lastName && 'border-red-500 focus-visible:ring-red-500/30'
                           )}
                           aria-invalid={!!errors.lastName}
@@ -882,7 +882,7 @@ export default function TutorRegistrationPage() {
                       </Label>
                       <Input
                         className={cn(
-                          'h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400 focus-visible:ring-[#2563EB]/40',
+                          'text-foreground focus-visible:ring-primary-500/40 h-8 border-white/10 bg-white text-sm placeholder:text-gray-400',
                           errors.email && 'border-red-500 focus-visible:ring-red-500/30'
                         )}
                         aria-invalid={!!errors.email}
@@ -912,7 +912,7 @@ export default function TutorRegistrationPage() {
                         <div className="relative">
                           <Input
                             className={cn(
-                              'h-8 border-white/10 bg-white pr-9 text-sm text-[#1F2933] placeholder:text-gray-400 focus-visible:ring-[#2563EB]/40',
+                              'text-foreground focus-visible:ring-primary-500/40 h-8 border-white/10 bg-white pr-9 text-sm placeholder:text-gray-400',
                               errors.password && 'border-red-500 focus-visible:ring-red-500/30'
                             )}
                             aria-invalid={!!errors.password}
@@ -930,7 +930,7 @@ export default function TutorRegistrationPage() {
                           <button
                             type="button"
                             onClick={() => setShowPassword(prev => !prev)}
-                            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                            className="hover:text-muted-foreground absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400"
                             aria-label={showPassword ? 'Hide password' : 'Show password'}
                           >
                             {showPassword ? (
@@ -958,7 +958,7 @@ export default function TutorRegistrationPage() {
                         <div className="relative">
                           <Input
                             className={cn(
-                              'h-8 border-white/10 bg-white pr-9 text-sm text-[#1F2933] placeholder:text-gray-400 focus-visible:ring-[#2563EB]/40',
+                              'text-foreground focus-visible:ring-primary-500/40 h-8 border-white/10 bg-white pr-9 text-sm placeholder:text-gray-400',
                               errors.confirmPassword &&
                                 'border-red-500 focus-visible:ring-red-500/30'
                             )}
@@ -977,7 +977,7 @@ export default function TutorRegistrationPage() {
                           <button
                             type="button"
                             onClick={() => setShowConfirmPassword(prev => !prev)}
-                            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                            className="hover:text-muted-foreground absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400"
                             aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
                           >
                             {showConfirmPassword ? (
@@ -1012,7 +1012,7 @@ export default function TutorRegistrationPage() {
                             <SelectTrigger
                               aria-invalid={!!errors.region}
                               className={cn(
-                                'h-8 w-full rounded-md border border-white/10 bg-white px-3 py-2 text-sm text-[#1F2933] shadow-sm transition-all duration-200 hover:border-slate-400/50 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#2563EB]/40',
+                                'text-foreground hover:bg-background focus:ring-primary-500/40 h-8 w-full rounded-md border border-white/10 bg-white px-3 py-2 text-sm shadow-sm transition-all duration-200 hover:border-slate-400/50 focus:outline-none focus:ring-2',
                                 errors.region && 'border-red-500 focus:ring-red-500/40'
                               )}
                             >
@@ -1058,8 +1058,8 @@ export default function TutorRegistrationPage() {
                             <SelectTrigger
                               aria-invalid={!!errors.countryCode}
                               className={cn(
-                                'h-8 w-full rounded-md border border-white/10 bg-white px-3 py-2 text-sm text-[#1F2933] shadow-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#2563EB]/40 disabled:text-white disabled:opacity-100',
-                                !region && 'border-slate-400/20 bg-slate-100/50',
+                                'text-foreground focus:ring-primary-500/40 h-8 w-full rounded-md border border-white/10 bg-white px-3 py-2 text-sm shadow-sm transition-all duration-200 focus:outline-none focus:ring-2 disabled:text-white disabled:opacity-100',
+                                !region && 'bg-muted/50 border-slate-400/20',
                                 errors.countryCode && 'border-red-500 focus:ring-red-500/40'
                               )}
                             >
@@ -1124,7 +1124,7 @@ export default function TutorRegistrationPage() {
                     <div className="flex h-8 w-full items-center gap-2 rounded-md border border-white/10 bg-white px-3">
                       <span className="text-sm text-gray-500">@</span>
                       <Input
-                        className="h-8 border-0 bg-transparent p-0 text-sm text-[#1F2933] placeholder:text-gray-400 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
+                        className="text-foreground h-8 border-0 bg-transparent p-0 text-sm placeholder:text-gray-400 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
                         id="username"
                         value={formData.username}
                         onChange={e => {
@@ -1291,7 +1291,7 @@ export default function TutorRegistrationPage() {
                         setFormData(prev => ({ ...prev, hasTeachingCertificate: checked === true }))
                         clearError('certificateName')
                       }}
-                      className="border-white/40 data-[state=checked]:border-[#F17623] data-[state=checked]:bg-[#F17623] data-[state=checked]:text-white"
+                      className="data-[state=checked]:text-role-tutor border-white/60 data-[state=checked]:border-white data-[state=checked]:bg-white"
                     />
                     <Label htmlFor="hasTeachingCertificate" className="text-sm text-white/80">
                       I have a teaching certificate
@@ -1327,7 +1327,7 @@ export default function TutorRegistrationPage() {
                   <Label className="text-xs text-white/70">Social Media Accounts (optional)</Label>
                   <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
                     <Input
-                      className="h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400 focus-visible:ring-[#2563EB]/40"
+                      className="text-foreground focus-visible:ring-primary-500/40 h-8 border-white/10 bg-white text-sm placeholder:text-gray-400"
                       value={formData.socialLinks.instagram}
                       onChange={e =>
                         setFormData({
@@ -1341,7 +1341,7 @@ export default function TutorRegistrationPage() {
                       autoComplete="off"
                     />
                     <Input
-                      className="h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400 focus-visible:ring-[#2563EB]/40"
+                      className="text-foreground focus-visible:ring-primary-500/40 h-8 border-white/10 bg-white text-sm placeholder:text-gray-400"
                       value={formData.socialLinks.tiktok}
                       onChange={e =>
                         setFormData({
@@ -1355,7 +1355,7 @@ export default function TutorRegistrationPage() {
                       autoComplete="off"
                     />
                     <Input
-                      className="h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400 focus-visible:ring-[#2563EB]/40"
+                      className="text-foreground focus-visible:ring-primary-500/40 h-8 border-white/10 bg-white text-sm placeholder:text-gray-400"
                       value={formData.socialLinks.youtube}
                       onChange={e =>
                         setFormData({
@@ -1369,7 +1369,7 @@ export default function TutorRegistrationPage() {
                       autoComplete="off"
                     />
                     <Input
-                      className="h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400 focus-visible:ring-[#2563EB]/40"
+                      className="text-foreground focus-visible:ring-primary-500/40 h-8 border-white/10 bg-white text-sm placeholder:text-gray-400"
                       value={formData.socialLinks.facebook}
                       onChange={e =>
                         setFormData({
@@ -1406,36 +1406,36 @@ export default function TutorRegistrationPage() {
               <>
                 <div className="space-y-4">
                   <div className="rounded-xl border border-white/20 bg-white p-4">
-                    <h4 className="mb-2 flex items-center gap-2 text-sm font-semibold text-[#1F2933]">
-                      <UserRound className="h-4 w-4 text-[#1F2933]/60" />
+                    <h4 className="text-foreground mb-2 flex items-center gap-2 text-sm font-semibold">
+                      <UserRound className="text-foreground/60 h-4 w-4" />
                       Profile Overview
                     </h4>
-                    <p className="text-sm text-[#1F2933]/80">
-                      <span className="text-[#1F2933]/50">Name:</span> {formData.firstName}{' '}
+                    <p className="text-foreground/80 text-sm">
+                      <span className="text-foreground/50">Name:</span> {formData.firstName}{' '}
                       {formData.lastName}
                     </p>
-                    <p className="text-sm text-[#1F2933]/80">
-                      <span className="text-[#1F2933]/50">Username:</span> {formData.username}
+                    <p className="text-foreground/80 text-sm">
+                      <span className="text-foreground/50">Username:</span> {formData.username}
                     </p>
-                    <p className="text-sm text-[#1F2933]/80">
-                      <span className="text-[#1F2933]/50">Country:</span>{' '}
+                    <p className="text-foreground/80 text-sm">
+                      <span className="text-foreground/50">Country:</span>{' '}
                       {formData.countryOfResidence}
                     </p>
-                    <p className="text-sm text-[#1F2933]/80">
-                      <span className="text-[#1F2933]/50">Phone:</span> {formData.phoneCountryCode}{' '}
+                    <p className="text-foreground/80 text-sm">
+                      <span className="text-foreground/50">Phone:</span> {formData.phoneCountryCode}{' '}
                       {formData.phoneNumber}
                     </p>
-                    <p className="text-sm text-[#1F2933]/80">
-                      <span className="text-[#1F2933]/50">Education:</span>{' '}
+                    <p className="text-foreground/80 text-sm">
+                      <span className="text-foreground/50">Education:</span>{' '}
                       {formData.educationLevel}
                     </p>
-                    <p className="text-sm text-[#1F2933]/80">
-                      <span className="text-[#1F2933]/50">Experience:</span>{' '}
+                    <p className="text-foreground/80 text-sm">
+                      <span className="text-foreground/50">Experience:</span>{' '}
                       {formData.tutoringExperienceRange} years
                     </p>
                     {formData.hasTeachingCertificate && (
-                      <p className="text-sm text-[#1F2933]/80">
-                        <span className="text-[#1F2933]/50">Certificate:</span>{' '}
+                      <p className="text-foreground/80 text-sm">
+                        <span className="text-foreground/50">Certificate:</span>{' '}
                         {formData.certificateName}
                       </p>
                     )}
@@ -1465,7 +1465,7 @@ export default function TutorRegistrationPage() {
                       onCheckedChange={checked =>
                         setFormData({ ...formData, agreeToTerms: checked as boolean })
                       }
-                      className="border-white/40 data-[state=checked]:border-[#F17623] data-[state=checked]:bg-[#F17623] data-[state=checked]:text-white"
+                      className="data-[state=checked]:text-role-tutor border-white/60 data-[state=checked]:border-white data-[state=checked]:bg-white"
                     />
                     <Label htmlFor="terms" className="text-sm text-white/80">
                       I agree to the Terms and Agreements and confirm that the information provided
@@ -1496,7 +1496,7 @@ export default function TutorRegistrationPage() {
           <DialogContent className="sm:max-w-md">
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
-                <Loader2 className="h-5 w-5 animate-spin text-[#F17623]" />
+                <Loader2 className="text-role-student h-5 w-5 animate-spin" />
                 Checking Username Availability
               </DialogTitle>
               <DialogDescription>
@@ -1505,8 +1505,8 @@ export default function TutorRegistrationPage() {
             </DialogHeader>
             <div className="space-y-4 p-6 pt-0">
               <DialogPanel className="py-8 text-center">
-                <Loader2 className="mx-auto h-8 w-8 animate-spin text-blue-500" />
-                <p className="mt-3 text-sm text-gray-600">Verifying username...</p>
+                <Loader2 className="text-primary-500 mx-auto h-8 w-8 animate-spin" />
+                <p className="text-muted-foreground mt-3 text-sm">Verifying username...</p>
               </DialogPanel>
             </div>
           </DialogContent>

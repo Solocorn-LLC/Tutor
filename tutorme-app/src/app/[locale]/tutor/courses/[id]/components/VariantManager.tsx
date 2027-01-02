@@ -583,7 +583,7 @@ export const VariantManager = forwardRef<VariantManagerHandle, VariantManagerPro
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <div className="panel-header-icon">
-                  <Calendar className="h-5 w-5 text-slate-900" />
+                  <Calendar className="text-foreground h-5 w-5" />
                 </div>
                 <div>
                   <div className="panel-header-title">Price and Schedule</div>
@@ -610,12 +610,12 @@ export const VariantManager = forwardRef<VariantManagerHandle, VariantManagerPro
           </button>
 
           {generatedVariantsOpen ? (
-            <CardContent spacing="default" className="bg-white text-slate-900">
+            <CardContent spacing="default" className="text-foreground bg-white">
               {/* Global defaults: set price/currency/language once, then apply to every variant */}
-              <div className="mb-6 rounded-xl border border-slate-200 bg-slate-50/50 p-5">
+              <div className="border-border bg-background/50 mb-6 rounded-xl border p-5">
                 <div className="mb-4 flex flex-wrap items-center gap-2">
                   <SlidersHorizontal className="h-4 w-4 text-slate-500" />
-                  <h3 className="text-sm font-semibold text-slate-700">
+                  <h3 className="text-foreground text-sm font-semibold">
                     Default price &amp; language
                   </h3>
                   <span className="text-xs text-slate-400">
@@ -624,9 +624,9 @@ export const VariantManager = forwardRef<VariantManagerHandle, VariantManagerPro
                 </div>
                 <div className="grid gap-6 sm:grid-cols-4">
                   <div className="form-group space-y-2">
-                    <Label className="form-label font-semibold text-slate-700">Free</Label>
+                    <Label className="form-label text-foreground font-semibold">Free</Label>
                     <div className="border-input flex h-10 items-center justify-between rounded-xl border bg-white px-4">
-                      <span className="text-sm font-medium text-slate-600">
+                      <span className="text-muted-foreground text-sm font-medium">
                         {globalIsFree ? 'Yes' : 'No'}
                       </span>
                       <Switch
@@ -639,7 +639,7 @@ export const VariantManager = forwardRef<VariantManagerHandle, VariantManagerPro
                     </div>
                   </div>
                   <div className="form-group space-y-2">
-                    <Label className="form-label font-semibold text-slate-700">Price</Label>
+                    <Label className="form-label text-foreground font-semibold">Price</Label>
                     <div className="flex items-center gap-2">
                       <DollarSign className="h-4 w-4 text-slate-400" />
                       <Input
@@ -654,7 +654,7 @@ export const VariantManager = forwardRef<VariantManagerHandle, VariantManagerPro
                     </div>
                   </div>
                   <div className="form-group space-y-2">
-                    <Label className="form-label font-semibold text-slate-700">Currency</Label>
+                    <Label className="form-label text-foreground font-semibold">Currency</Label>
                     <Select value={globalCurrency} onValueChange={setGlobalCurrency}>
                       <SelectTrigger className="bg-white">
                         <SelectValue />
@@ -669,7 +669,7 @@ export const VariantManager = forwardRef<VariantManagerHandle, VariantManagerPro
                     </Select>
                   </div>
                   <div className="form-group space-y-2">
-                    <Label className="form-label font-semibold text-slate-700">Language</Label>
+                    <Label className="form-label text-foreground font-semibold">Language</Label>
                     <div className="flex items-center gap-2">
                       <Languages className="h-4 w-4 text-slate-400" />
                       <Input
@@ -701,7 +701,7 @@ export const VariantManager = forwardRef<VariantManagerHandle, VariantManagerPro
               </div>
 
               {variants.length === 0 && (
-                <div className="rounded-xl border border-dashed border-slate-200 py-12 text-center text-sm text-slate-500">
+                <div className="border-border rounded-xl border border-dashed py-12 text-center text-sm text-slate-500">
                   This course has no category yet. Set one from the course builder (Edit Course) to
                   generate a schedulable variant.
                 </div>
@@ -711,13 +711,13 @@ export const VariantManager = forwardRef<VariantManagerHandle, VariantManagerPro
                 {variants.map((variant, index) => (
                   <div
                     key={`${variant.category}|${variant.nationality}`}
-                    className="overflow-hidden rounded-xl border border-slate-200 bg-white"
+                    className="border-border overflow-hidden rounded-xl border bg-white"
                   >
-                    <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/50 px-5 py-4">
+                    <div className="bg-background/50 flex items-center justify-between border-b border-slate-100 px-5 py-4">
                       <div className="flex items-center gap-3">
                         <Badge
                           variant="outline"
-                          className="whitespace-nowrap border-indigo-200 bg-indigo-50 text-indigo-700"
+                          className="border-primary-200 bg-primary-50 text-primary-600 whitespace-nowrap"
                         >
                           <span className="inline-flex items-center gap-1">
                             {variant.category} ·{' '}
@@ -725,13 +725,13 @@ export const VariantManager = forwardRef<VariantManagerHandle, VariantManagerPro
                           </span>
                         </Badge>
                         {variant.isPublished ? (
-                          <Badge className="border-0 bg-emerald-500 text-white hover:bg-emerald-600">
+                          <Badge className="border-0 bg-emerald-700 text-white hover:bg-emerald-800">
                             Publish
                           </Badge>
                         ) : (
                           <Badge
                             variant="secondary"
-                            className="border-0 bg-slate-100 text-slate-600"
+                            className="bg-muted text-muted-foreground border-0"
                           >
                             Draft
                           </Badge>
@@ -753,9 +753,9 @@ export const VariantManager = forwardRef<VariantManagerHandle, VariantManagerPro
                     <div className="p-5">
                       <div className="grid gap-6 sm:grid-cols-4">
                         <div className="form-group space-y-2">
-                          <Label className="form-label font-semibold text-slate-700">Free</Label>
+                          <Label className="form-label text-foreground font-semibold">Free</Label>
                           <div className="border-input flex h-10 items-center justify-between rounded-xl border bg-white px-4">
-                            <span className="text-sm font-medium text-slate-600">
+                            <span className="text-muted-foreground text-sm font-medium">
                               {variant.isFree ? 'Yes' : 'No'}
                             </span>
                             <Switch
@@ -772,7 +772,7 @@ export const VariantManager = forwardRef<VariantManagerHandle, VariantManagerPro
                           </div>
                         </div>
                         <div className="form-group space-y-2">
-                          <Label className="form-label font-semibold text-slate-700">Price</Label>
+                          <Label className="form-label text-foreground font-semibold">Price</Label>
                           <div className="flex items-center gap-2">
                             <DollarSign className="h-4 w-4 text-slate-400" />
                             <Input
@@ -788,12 +788,12 @@ export const VariantManager = forwardRef<VariantManagerHandle, VariantManagerPro
                               }}
                               placeholder="0.00"
                               disabled={variant.isFree || variant.isPublished}
-                              className="bg-white disabled:cursor-not-allowed disabled:bg-slate-100"
+                              className="disabled:bg-muted bg-white disabled:cursor-not-allowed"
                             />
                           </div>
                         </div>
                         <div className="form-group space-y-2">
-                          <Label className="form-label font-semibold text-slate-700">
+                          <Label className="form-label text-foreground font-semibold">
                             Currency
                           </Label>
                           <Select
@@ -803,7 +803,7 @@ export const VariantManager = forwardRef<VariantManagerHandle, VariantManagerPro
                             }
                             disabled={variant.isPublished}
                           >
-                            <SelectTrigger className="bg-white disabled:cursor-not-allowed disabled:bg-slate-100">
+                            <SelectTrigger className="disabled:bg-muted bg-white disabled:cursor-not-allowed">
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
@@ -818,7 +818,7 @@ export const VariantManager = forwardRef<VariantManagerHandle, VariantManagerPro
                           </Select>
                         </div>
                         <div className="form-group space-y-2">
-                          <Label className="form-label font-semibold text-slate-700">
+                          <Label className="form-label text-foreground font-semibold">
                             Language
                           </Label>
                           <div className="flex items-center gap-2">
@@ -833,7 +833,7 @@ export const VariantManager = forwardRef<VariantManagerHandle, VariantManagerPro
                               }
                               placeholder="e.g. English"
                               disabled={variant.isPublished}
-                              className="bg-white disabled:cursor-not-allowed disabled:bg-slate-100"
+                              className="disabled:bg-muted bg-white disabled:cursor-not-allowed"
                             />
                           </div>
                         </div>
@@ -844,10 +844,10 @@ export const VariantManager = forwardRef<VariantManagerHandle, VariantManagerPro
                         {variant.schedules.map((sch, schIdx) => (
                           <div
                             key={sch.scheduleIndex}
-                            className="flex items-center justify-between rounded-xl border border-slate-200 p-4 transition-all duration-300 hover:bg-slate-50/50"
+                            className="border-border hover:bg-background/50 flex items-center justify-between rounded-xl border p-4 transition-all duration-300"
                           >
                             <div className="flex items-center gap-3">
-                              <Calendar className="h-5 w-5 text-indigo-500" />
+                              <Calendar className="text-primary-500 h-5 w-5" />
                               <div>
                                 <input
                                   type="text"
@@ -865,7 +865,7 @@ export const VariantManager = forwardRef<VariantManagerHandle, VariantManagerPro
                                   }}
                                   placeholder={`Schedule ${sch.scheduleIndex}`}
                                   disabled={variant.isPublished}
-                                  className="w-full max-w-[200px] bg-transparent text-sm font-semibold text-slate-800 outline-none placeholder:text-slate-400 focus:border-b focus:border-indigo-300 disabled:cursor-not-allowed disabled:text-slate-500"
+                                  className="text-foreground focus:border-primary-300 w-full max-w-[200px] bg-transparent text-sm font-semibold outline-none placeholder:text-slate-400 focus:border-b disabled:cursor-not-allowed disabled:text-slate-500"
                                 />
                                 <p className="mt-0.5 text-xs text-slate-500">
                                   {Array.isArray(sch.schedule) && sch.schedule.length > 0
@@ -904,7 +904,7 @@ export const VariantManager = forwardRef<VariantManagerHandle, VariantManagerPro
                                 <Button
                                   type="button"
                                   variant="outline"
-                                  className="min-w-[140px] border-slate-200 bg-white hover:border-[#1F2933] hover:bg-[#1F2933] hover:text-white"
+                                  className="border-border hover:bg-foreground min-w-[140px] bg-white hover:border-[#1F2933] hover:text-white"
                                   onClick={() => openScheduleDialog(index, schIdx)}
                                 >
                                   {Array.isArray(sch.schedule) && sch.schedule.length > 0
@@ -920,7 +920,7 @@ export const VariantManager = forwardRef<VariantManagerHandle, VariantManagerPro
                           <Button
                             type="button"
                             variant="ghost"
-                            className="w-full text-sm text-indigo-600 hover:bg-indigo-50 hover:text-indigo-700"
+                            className="text-primary-500 hover:bg-primary-50 hover:text-primary-600 w-full text-sm"
                             onClick={() => {
                               updateVariant(index, v => {
                                 const nextIndex =
@@ -959,7 +959,7 @@ export const VariantManager = forwardRef<VariantManagerHandle, VariantManagerPro
                     type="button"
                     onClick={handleSave}
                     disabled={saving || variants.length === 0}
-                    className="rounded-full bg-indigo-600 px-6 text-white shadow-sm transition-all duration-300 hover:bg-indigo-700"
+                    className="bg-primary-500 hover:bg-primary-600 rounded-full px-6 text-white shadow-sm transition-all duration-300"
                   >
                     {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
                     {saving ? 'Saving…' : `Publish (${publishedCount})`}

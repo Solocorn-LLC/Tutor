@@ -64,9 +64,9 @@ export function LessonBuilderModal({
         </DialogHeader>
         <div className="space-y-4 py-4">
           {/* Difficulty Mode Section */}
-          <div className="space-y-3 rounded-lg border border-blue-400 bg-blue-50 p-4">
+          <div className="bg-primary-50 space-y-3 rounded-lg border border-blue-400 p-4">
             <Label className="flex items-center gap-2 text-sm font-medium">
-              <BarChart3 className="h-4 w-4 text-blue-500" />
+              <BarChart3 className="text-primary-500 h-4 w-4" />
               Difficulty Settings
             </Label>
 
@@ -97,11 +97,11 @@ export function LessonBuilderModal({
                         'flex-1 rounded-lg border px-3 py-2 text-sm font-medium transition-all',
                         data.fixedDifficulty === level
                           ? level === 'beginner'
-                            ? 'border-green-500 bg-green-500 text-white'
+                            ? 'border-green-500 bg-green-700 text-white'
                             : level === 'intermediate'
-                              ? 'border-blue-500 bg-blue-500 text-white'
+                              ? 'border-primary-400 bg-primary-500 text-white'
                               : 'border-purple-500 bg-purple-500 text-white'
-                          : 'bg-white text-gray-700 hover:bg-gray-50'
+                          : 'text-foreground hover:bg-background bg-white'
                       )}
                     >
                       {level === 'beginner' && <SignalLow className="mr-1 inline h-4 w-4" />}
@@ -129,9 +129,9 @@ export function LessonBuilderModal({
                           ? level === 'beginner'
                             ? 'border-green-300 bg-green-100 text-green-700'
                             : level === 'intermediate'
-                              ? 'border-blue-300 bg-blue-100 text-blue-600'
+                              ? 'border-primary-300 bg-primary-100 text-primary-500'
                               : 'border-purple-300 bg-purple-100 text-purple-700'
-                          : 'border-gray-400 bg-white text-gray-600'
+                          : 'text-muted-foreground border-gray-400 bg-white'
                       )}
                     >
                       {level.charAt(0).toUpperCase() + level.slice(1)}
@@ -149,7 +149,7 @@ export function LessonBuilderModal({
                         activeVariant === 'beginner'
                           ? 'text-green-700'
                           : activeVariant === 'intermediate'
-                            ? 'text-blue-600'
+                            ? 'text-primary-500'
                             : 'text-purple-700'
                       )}
                     >

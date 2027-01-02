@@ -81,9 +81,9 @@ export default function AuditLogPage() {
   const getActionBadgeColor = (action: string) => {
     if (action.includes('create')) return 'bg-green-100 text-green-800'
     if (action.includes('delete')) return 'bg-red-100 text-red-800'
-    if (action.includes('login')) return 'bg-blue-100 text-blue-800'
+    if (action.includes('login')) return 'bg-primary-100 text-primary-700'
     if (action.includes('update')) return 'bg-yellow-100 text-yellow-800'
-    return 'bg-slate-100 text-slate-800'
+    return 'bg-muted text-foreground'
   }
 
   const formatAction = (action: string) => {
@@ -98,8 +98,8 @@ export default function AuditLogPage() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Audit Log</h1>
-          <p className="text-slate-500">Complete history of administrative actions</p>
+          <h1 className="text-foreground text-2xl font-bold">Audit Log</h1>
+          <p className="text-muted-foreground">Complete history of administrative actions</p>
         </div>
         <Button variant="outline">
           <Calendar className="mr-2 h-4 w-4" />
@@ -112,7 +112,7 @@ export default function AuditLogPage() {
         <CardContent className="p-4">
           <div className="flex flex-col gap-4 sm:flex-row">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Search className="text-muted-foreground absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2" />
               <Input
                 placeholder="Search logs..."
                 className="pl-9"
@@ -204,8 +204,8 @@ export default function AuditLogPage() {
               ) : logs.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={5} className="h-32 text-center">
-                    <p className="text-slate-500">No audit logs found</p>
-                    <p className="text-sm text-slate-400">
+                    <p className="text-muted-foreground">No audit logs found</p>
+                    <p className="text-muted-foreground text-sm">
                       Logs will appear here when admin actions are performed
                     </p>
                   </TableCell>
@@ -232,7 +232,7 @@ export default function AuditLogPage() {
                             {((log.admin as Record<string, unknown>)?.name as string) ||
                               ((log.admin as Record<string, unknown>)?.email as string)}
                           </p>
-                          <p className="text-xs text-slate-500">
+                          <p className="text-muted-foreground text-xs">
                             {(log.admin as Record<string, unknown>)?.email as string}
                           </p>
                         </div>
@@ -244,20 +244,20 @@ export default function AuditLogPage() {
                               {String(log.resourceType).replace('_', ' ')}
                             </Badge>
                             {typeof log.resourceId === 'string' && log.resourceId.length > 0 && (
-                              <p className="mt-1 font-mono text-xs text-slate-500">
+                              <p className="text-muted-foreground mt-1 font-mono text-xs">
                                 {log.resourceId.slice(0, 8)}...
                               </p>
                             )}
                           </div>
                         ) : (
-                          <span className="text-slate-400">-</span>
+                          <span className="text-muted-foreground">-</span>
                         )}
                       </TableCell>
-                      <TableCell className="text-slate-500">
+                      <TableCell className="text-muted-foreground">
                         {new Date(log.createdAt as string).toLocaleString()}
                       </TableCell>
                       <TableCell>
-                        <code className="rounded bg-slate-100 px-2 py-1 text-xs">
+                        <code className="bg-muted rounded px-2 py-1 text-xs">
                           {log.ipAddress as string}
                         </code>
                       </TableCell>
@@ -271,7 +271,7 @@ export default function AuditLogPage() {
           {/* Pagination */}
           {pagination && pagination.totalPages > 1 && (
             <div className="mt-4 flex items-center justify-between">
-              <p className="text-sm text-slate-500">
+              <p className="text-muted-foreground text-sm">
                 Page {pagination.page} of {pagination.totalPages}
               </p>
               <div className="flex gap-2">

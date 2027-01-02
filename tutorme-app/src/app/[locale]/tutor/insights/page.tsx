@@ -1545,7 +1545,7 @@ function TutorInsightsPageInner() {
   if (loading) {
     return (
       <div className="flex h-full w-full flex-1 items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-slate-200 border-t-blue-500" />
+        <div className="border-border h-8 w-8 animate-spin rounded-full border-4 border-t-blue-500" />
       </div>
     )
   }
@@ -1557,17 +1557,17 @@ function TutorInsightsPageInner() {
     if (searchParams.get('sessionId') && !linkedCourseResolved) {
       return (
         <div className="flex h-full w-full flex-1 items-center justify-center">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-slate-200 border-t-blue-500" />
+          <div className="border-border h-8 w-8 animate-spin rounded-full border-4 border-t-blue-500" />
         </div>
       )
     }
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="bg-background min-h-screen">
         <div className="p-6">
           <div className="mx-auto max-w-2xl">
             <Card>
               <CardContent className="flex flex-col items-center justify-center gap-3 py-12 text-center">
-                <Wrench className="h-8 w-8 text-blue-500" />
+                <Wrench className="text-primary-500 h-8 w-8" />
                 <div>
                   <h1 className="text-lg font-semibold">
                     {activeCourses.length > 0 ? 'Select a course' : 'No courses yet'}
@@ -1592,12 +1592,12 @@ function TutorInsightsPageInner() {
                           setCourseId(course.id)
                           setDetachedCourseName(course.name)
                         }}
-                        className="flex w-full items-center justify-between rounded-lg border bg-white px-4 py-3 text-left transition-colors hover:border-blue-200 hover:bg-blue-50"
+                        className="hover:border-primary-200 hover:bg-primary-50 flex w-full items-center justify-between rounded-lg border bg-white px-4 py-3 text-left transition-colors"
                       >
                         <div>
-                          <p className="text-sm font-semibold text-gray-900">{course.name}</p>
+                          <p className="text-foreground text-sm font-semibold">{course.name}</p>
                           {course.nationality && course.nationality !== 'Global' && (
-                            <p className="inline-flex items-center gap-1 text-xs font-medium text-blue-500">
+                            <p className="text-primary-500 inline-flex items-center gap-1 text-xs font-medium">
                               {course.variantCategory || (course.categories || [])[0] || 'General'}{' '}
                               — <CountryFlag countryName={course.nationality} size="xs" showLabel />
                             </p>
@@ -1609,7 +1609,7 @@ function TutorInsightsPageInner() {
                               : 'Unavailable'}
                           </p>
                         </div>
-                        <span className="text-xs font-medium text-blue-500">Open</span>
+                        <span className="text-primary-500 text-xs font-medium">Open</span>
                       </button>
                     ))}
                   </div>
@@ -1628,7 +1628,7 @@ function TutorInsightsPageInner() {
   const dataMode = saveMode === 'draft' && !sessionId && !isDbCourse ? 'detached' : 'default'
 
   return (
-    <div className="flex h-screen w-full flex-col items-stretch bg-gray-50">
+    <div className="bg-background flex h-screen w-full flex-col items-stretch">
       <PanelErrorBoundary label="the insights builder" resetKeys={[courseId, saveMode]}>
         <CourseBuilderInsightsRoute
           courseId={courseId}
@@ -1732,7 +1732,7 @@ function TutorInsightsPageInner() {
 
       {/* Delete Course Dialog */}
       <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
-        <DialogContent className="max-w-md border border-slate-200 shadow-2xl">
+        <DialogContent className="border-border max-w-md border shadow-2xl">
           <DialogHeader className="text-center">
             <DialogTitle className="mx-auto text-center text-white">Delete Course</DialogTitle>
           </DialogHeader>

@@ -75,8 +75,8 @@ export function ParentCourseViewer({ course }: ParentCourseViewerProps) {
       <div className="flex items-start justify-between gap-4">
         <div>
           <BackButton href="/parent/dashboard" className="mb-4" />
-          <h1 className="text-2xl font-bold text-gray-900">{course.name}</h1>
-          <p className="mt-1 text-gray-500">{course.description ?? 'No description'}</p>
+          <h1 className="text-foreground text-2xl font-bold">{course.name}</h1>
+          <p className="text-muted-foreground mt-1">{course.description ?? 'No description'}</p>
         </div>
       </div>
 
@@ -84,11 +84,11 @@ export function ParentCourseViewer({ course }: ParentCourseViewerProps) {
         <Card>
           <CardContent className="pt-6">
             <div className="flex items-center gap-3">
-              <div className="rounded-lg bg-blue-100 p-2">
-                <User className="h-5 w-5 text-blue-600" />
+              <div className="bg-primary-100 rounded-lg p-2">
+                <User className="text-primary-500 h-5 w-5" />
               </div>
               <div>
-                <p className="text-sm text-gray-500">Shared by</p>
+                <p className="text-muted-foreground text-sm">Shared by</p>
                 <p className="font-medium">{course.tutorName}</p>
               </div>
             </div>
@@ -98,10 +98,10 @@ export function ParentCourseViewer({ course }: ParentCourseViewerProps) {
           <CardContent className="pt-6">
             <div className="flex items-center gap-3">
               <div className="rounded-lg bg-green-100 p-2">
-                <BookOpen className="h-5 w-5 text-green-600" />
+                <BookOpen className="h-5 w-5 text-green-700" />
               </div>
               <div>
-                <p className="text-sm text-gray-500">Subject</p>
+                <p className="text-muted-foreground text-sm">Subject</p>
                 <p className="font-medium capitalize">{course.subject}</p>
               </div>
             </div>
@@ -111,10 +111,10 @@ export function ParentCourseViewer({ course }: ParentCourseViewerProps) {
           <CardContent className="pt-6">
             <div className="flex items-center gap-3">
               <div className="rounded-lg bg-amber-100 p-2">
-                <Clock className="h-5 w-5 text-amber-600" />
+                <Clock className="h-5 w-5 text-amber-700" />
               </div>
               <div>
-                <p className="text-sm text-gray-500">Duration</p>
+                <p className="text-muted-foreground text-sm">Duration</p>
                 <p className="font-medium">
                   {course.estimatedHours}h - {totalLessons} lessons
                 </p>
@@ -130,7 +130,7 @@ export function ParentCourseViewer({ course }: ParentCourseViewerProps) {
                   <GraduationCap className="h-5 w-5 text-purple-600" />
                 </div>
                 <div>
-                  <p className="text-sm text-gray-500">Price</p>
+                  <p className="text-muted-foreground text-sm">Price</p>
                   <p className="font-medium">{formatCurrency(course.price, course.currency)}</p>
                 </div>
               </div>
@@ -140,13 +140,15 @@ export function ParentCourseViewer({ course }: ParentCourseViewerProps) {
       </div>
 
       {course.sharedMessage && (
-        <Card className="border-blue-100 bg-blue-50/50">
+        <Card className="border-primary-100 bg-primary-50/50">
           <CardContent className="pt-6">
-            <p className="text-sm text-gray-700">
+            <p className="text-foreground text-sm">
               <span className="font-medium">Message from {course.tutorName}:</span>{' '}
               {course.sharedMessage}
             </p>
-            <p className="mt-2 text-xs text-gray-500">Shared on {formatDate(course.sharedAt)}</p>
+            <p className="text-muted-foreground mt-2 text-xs">
+              Shared on {formatDate(course.sharedAt)}
+            </p>
           </CardContent>
         </Card>
       )}
@@ -167,7 +169,7 @@ export function ParentCourseViewer({ course }: ParentCourseViewerProps) {
                   <h3 className="font-semibold">{module.title}</h3>
                 </div>
                 {module.description && (
-                  <p className="mb-4 text-sm text-gray-500">{module.description}</p>
+                  <p className="text-muted-foreground mb-4 text-sm">{module.description}</p>
                 )}
                 <ul className="space-y-2">
                   {(module.lessons ?? []).map(lesson => (
@@ -175,17 +177,17 @@ export function ParentCourseViewer({ course }: ParentCourseViewerProps) {
                       key={lesson.id}
                       className="flex items-start gap-3 border-b py-2 last:border-0"
                     >
-                      <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-gray-400" />
+                      <ChevronRight className="text-muted-foreground mt-0.5 h-4 w-4 shrink-0" />
                       <div>
                         <p className="text-sm font-medium">{lesson.title}</p>
                         {lesson.learningObjectives?.length > 0 && (
-                          <ul className="mt-1 list-inside list-disc text-xs text-gray-500">
+                          <ul className="text-muted-foreground mt-1 list-inside list-disc text-xs">
                             {lesson.learningObjectives.slice(0, 2).map((obj, i) => (
                               <li key={i}>{obj}</li>
                             ))}
                           </ul>
                         )}
-                        <p className="mt-1 text-xs text-gray-400">{lesson.duration} min</p>
+                        <p className="text-muted-foreground mt-1 text-xs">{lesson.duration} min</p>
                       </div>
                     </li>
                   ))}

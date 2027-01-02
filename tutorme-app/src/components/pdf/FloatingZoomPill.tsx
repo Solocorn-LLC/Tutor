@@ -163,7 +163,7 @@ export function FloatingZoomPill({
     >
       {/* Zoom percentage with space above */}
       <div className="mt-1 flex flex-col items-center gap-1">
-        <span className="text-[10px] font-medium text-gray-700">{displayPercent}%</span>
+        <span className="text-foreground text-[10px] font-medium">{displayPercent}%</span>
         <div className="relative h-24 w-3.5">
           <input
             type="range"
@@ -184,7 +184,7 @@ export function FloatingZoomPill({
       {/* Reset zoom button */}
       <button
         onClick={handleReset}
-        className="flex h-7 w-7 items-center justify-center rounded-full border border-gray-300 bg-white text-gray-500 shadow-sm transition-colors hover:bg-gray-50 hover:text-gray-700"
+        className="border-input text-muted-foreground hover:bg-background hover:text-foreground flex h-7 w-7 items-center justify-center rounded-full border bg-white shadow-sm transition-colors"
         title={isFitMode ? 'Fit to Width' : 'Reset Zoom'}
       >
         <svg

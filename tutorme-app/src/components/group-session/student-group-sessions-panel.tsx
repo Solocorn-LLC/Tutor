@@ -115,7 +115,7 @@ export function StudentGroupSessionsPanel({ embedded = false }: StudentGroupSess
     >
       {/* Hero — only outside the dashboard tab (the dashboard has its own header). */}
       {!embedded && (
-        <section className="rounded-[20px] bg-gradient-to-br from-[#F97316] to-[#EA580C] p-5 shadow-[0_12px_40px_-4px_rgba(0,0,0,0.22)] ring-1 ring-white/20">
+        <section className="from-role-student to-role-student-strong rounded-[20px] bg-gradient-to-br p-5 shadow-[0_12px_40px_-4px_rgba(0,0,0,0.22)] ring-1 ring-white/20">
           <div className="flex items-center gap-3">
             <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-sm">
               <Users className="h-5 w-5 text-white" />
@@ -141,8 +141,8 @@ export function StudentGroupSessionsPanel({ embedded = false }: StudentGroupSess
                 className="flex flex-col gap-2 rounded-xl border border-emerald-200 bg-white p-3 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="min-w-0">
-                  <div className="truncate text-sm font-semibold text-slate-900">{s.title}</div>
-                  <div className="mt-0.5 flex flex-wrap items-center gap-x-3 text-xs text-slate-500">
+                  <div className="text-foreground truncate text-sm font-semibold">{s.title}</div>
+                  <div className="text-muted-foreground mt-0.5 flex flex-wrap items-center gap-x-3 text-xs">
                     <span className="inline-flex items-center gap-1">
                       <CalendarDays className="h-3.5 w-3.5" />
                       {formatDate(s.requestedDate)} · {s.startTime}–{s.endTime} ({s.timezone})
@@ -161,7 +161,7 @@ export function StudentGroupSessionsPanel({ embedded = false }: StudentGroupSess
                       // busy on failure so the button can be retried.
                       if (result !== 'redirecting') setBusyId(null)
                     }}
-                    className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-600 disabled:opacity-60"
+                    className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-amber-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-800 disabled:opacity-60"
                     title="Complete payment to confirm your seat"
                   >
                     {busyId === s.participantId ? (
@@ -181,8 +181,8 @@ export function StudentGroupSessionsPanel({ embedded = false }: StudentGroupSess
                     className={
                       'inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ' +
                       (s.joinable
-                        ? 'bg-emerald-600 text-white hover:bg-emerald-500'
-                        : 'cursor-not-allowed bg-slate-100 text-slate-400')
+                        ? 'bg-emerald-700 text-white hover:bg-emerald-800'
+                        : 'bg-muted text-muted-foreground cursor-not-allowed')
                     }
                     title={s.joinable ? 'Join the session' : 'Opens 20 minutes before it starts'}
                   >
@@ -198,10 +198,10 @@ export function StudentGroupSessionsPanel({ embedded = false }: StudentGroupSess
 
       {loading ? (
         <div className="flex justify-center py-16">
-          <Loader2 className="h-6 w-6 animate-spin text-slate-400" />
+          <Loader2 className="text-muted-foreground h-6 w-6 animate-spin" />
         </div>
       ) : sessions.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-200 py-16 text-center text-sm text-slate-500">
+        <div className="border-border text-muted-foreground rounded-2xl border border-dashed py-16 text-center text-sm">
           <CalendarDays className="mx-auto mb-2 h-8 w-8 text-slate-300" />
           No open group sessions right now. Check back soon.
         </div>
@@ -212,36 +212,36 @@ export function StudentGroupSessionsPanel({ embedded = false }: StudentGroupSess
             return (
               <li
                 key={gs.groupSessionId}
-                className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
+                className="border-border flex flex-col gap-3 rounded-2xl border bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="min-w-0">
-                  <div className="truncate font-semibold text-slate-900">{gs.title}</div>
-                  <div className="mt-1 text-xs text-slate-500">
+                  <div className="text-foreground truncate font-semibold">{gs.title}</div>
+                  <div className="text-muted-foreground mt-1 text-xs">
                     {gs.tutorUsername ? (
                       <Link
                         href={`/${locale}/u/${encodeURIComponent(gs.tutorUsername)}`}
-                        className="inline-flex items-center gap-0.5 font-medium text-blue-600 hover:underline"
+                        className="text-primary-500 inline-flex items-center gap-0.5 font-medium hover:underline"
                       >
                         {gs.tutorName || `@${gs.tutorUsername}`}
                         <ArrowUpRight className="h-3 w-3" />
                       </Link>
                     ) : (
-                      <span className="font-medium capitalize text-slate-600">
+                      <span className="text-muted-foreground font-medium capitalize">
                         {gs.tutorName || 'Tutor'}
                       </span>
                     )}
                   </div>
-                  <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600">
+                  <div className="text-muted-foreground mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
                     <span className="inline-flex items-center gap-1">
                       <CalendarDays className="h-3.5 w-3.5" />
                       {formatDate(gs.requestedDate)} · {gs.startTime}–{gs.endTime} ({gs.timezone})
                     </span>
-                    <span className="font-medium text-slate-900">
+                    <span className="text-foreground font-medium">
                       {gs.pricePerSeat > 0
                         ? `${formatEarnings(gs.pricePerSeat, gs.currency || 'USD')}/seat`
                         : 'Free'}
                     </span>
-                    <span className={full ? 'text-slate-400' : 'text-emerald-700'}>
+                    <span className={full ? 'text-muted-foreground' : 'text-emerald-700'}>
                       {full
                         ? 'Full'
                         : gs.capacity === 1
@@ -249,14 +249,16 @@ export function StudentGroupSessionsPanel({ embedded = false }: StudentGroupSess
                           : `${gs.seatsLeft} of ${gs.capacity} seats left`}
                     </span>
                     {gs.courseName ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700">
+                      <span className="bg-primary-50 text-primary-600 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium">
                         <BookOpen className="h-3 w-3" />
                         {gs.courseName}
                       </span>
                     ) : null}
                   </div>
                   {gs.description ? (
-                    <p className="mt-1 line-clamp-2 text-sm text-slate-500">{gs.description}</p>
+                    <p className="text-muted-foreground mt-1 line-clamp-2 text-sm">
+                      {gs.description}
+                    </p>
                   ) : null}
                 </div>
                 <Button

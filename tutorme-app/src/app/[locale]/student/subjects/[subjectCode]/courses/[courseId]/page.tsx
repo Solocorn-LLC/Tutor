@@ -234,11 +234,11 @@ function CourseEnrollPageInner() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="bg-background min-h-screen">
         <div className="mx-auto max-w-xl p-4 sm:p-6">
           <BackButton href={coursesUrl} className="mb-4" />
           <div className="flex items-center justify-center py-12">
-            <Loader2 className="h-8 w-8 animate-spin text-gray-400" />
+            <Loader2 className="text-muted-foreground h-8 w-8 animate-spin" />
           </div>
         </div>
       </div>
@@ -247,7 +247,7 @@ function CourseEnrollPageInner() {
 
   if (error || !course) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="bg-background min-h-screen">
         <div className="mx-auto max-w-xl p-4 sm:p-6">
           <BackButton href={coursesUrl} className="mb-4" />
           <Card className="border-destructive/50">
@@ -264,7 +264,7 @@ function CourseEnrollPageInner() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="bg-background min-h-screen">
       <div className="mx-auto max-w-xl p-4 sm:p-6">
         <BackButton href={coursesUrl} className="mb-4" />
 
@@ -336,7 +336,7 @@ function CourseEnrollPageInner() {
                               s.isFull
                                 ? 'cursor-not-allowed opacity-60'
                                 : selected
-                                  ? 'border-indigo-500 bg-indigo-50'
+                                  ? 'border-primary-400 bg-primary-50'
                                   : 'hover:bg-muted/50'
                             }`}
                           >

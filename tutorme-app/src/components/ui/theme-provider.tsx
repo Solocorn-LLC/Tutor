@@ -37,6 +37,14 @@ const ThemeContext = createContext<ThemeProviderState | undefined>(undefined)
 // THEME PROVIDER
 // ============================================
 
+/**
+ * Dark mode is off: most pages hardcode light surfaces, so switching only the
+ * theme tokens left pale text on white pages. Every visitor's saved preference
+ * is 'system', so the stored mode has to be ignored, not just the default.
+ * Turn this on once pages use the theme tokens throughout.
+ */
+const DARK_MODE_ENABLED = false
+
 export function ThemeProvider({
   children,
   defaultTheme = 'aura',
@@ -65,6 +73,10 @@ export function ThemeProvider({
 
   // Resolve system mode
   useEffect(() => {
+    if (!DARK_MODE_ENABLED) {
+      setResolvedMode('light')
+      return
+    }
     if (mode === 'system') {
       const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
       setResolvedMode(mediaQuery.matches ? 'dark' : 'light')

@@ -215,7 +215,7 @@ export const TaskSlideTextEditor = forwardRef<TaskSlideTextEditorRef, TaskSlideT
           contentEditable={!readOnly}
           suppressContentEditableWarning
           className={cn(
-            'h-full w-full resize-none overflow-hidden border-0 bg-transparent p-6 leading-relaxed text-[#1F2933] focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0',
+            'text-foreground h-full w-full resize-none overflow-hidden border-0 bg-transparent p-6 leading-relaxed focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0',
             readOnly && 'cursor-default'
           )}
           onPaste={handlePaste}
@@ -223,7 +223,7 @@ export const TaskSlideTextEditor = forwardRef<TaskSlideTextEditorRef, TaskSlideT
           onBlur={emitHtml}
         />
         {placeholder && isEmpty && !readOnly && (
-          <div className="pointer-events-none absolute inset-0 p-6 leading-relaxed text-slate-400">
+          <div className="text-muted-foreground pointer-events-none absolute inset-0 p-6 leading-relaxed">
             {placeholder}
           </div>
         )}

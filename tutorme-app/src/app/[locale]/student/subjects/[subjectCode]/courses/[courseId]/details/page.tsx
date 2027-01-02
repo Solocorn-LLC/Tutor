@@ -116,11 +116,11 @@ export default function CourseDetailsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="bg-background min-h-screen">
         <div className="mx-auto max-w-3xl p-4 sm:p-6">
           <BackButton href={backUrl} className="mb-4" />
           <div className="flex items-center justify-center py-12">
-            <Loader2 className="h-8 w-8 animate-spin text-gray-400" />
+            <Loader2 className="text-muted-foreground h-8 w-8 animate-spin" />
           </div>
         </div>
       </div>
@@ -129,11 +129,11 @@ export default function CourseDetailsPage() {
 
   if (error || !data) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="bg-background min-h-screen">
         <div className="mx-auto max-w-xl p-4 sm:p-6">
           <Link
             href={coursesUrl}
-            className="mb-6 inline-flex items-center text-sm text-gray-600 hover:text-gray-900"
+            className="text-muted-foreground hover:text-foreground mb-6 inline-flex items-center text-sm"
           >
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back to courses
@@ -154,11 +154,11 @@ export default function CourseDetailsPage() {
   const scheduleText = formatSchedule(data.schedule)
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="bg-background min-h-screen">
       <div className="mx-auto max-w-2xl p-4 sm:p-6">
         <Link
           href={coursesUrl}
-          className="mb-6 inline-flex items-center text-sm text-gray-600 hover:text-gray-900"
+          className="text-muted-foreground hover:text-foreground mb-6 inline-flex items-center text-sm"
         >
           <ArrowLeft className="mr-2 h-4 w-4" />
           Back to courses
@@ -188,7 +188,7 @@ export default function CourseDetailsPage() {
           <CardContent className="space-y-6">
             {data.description && (
               <div>
-                <h3 className="mb-1 text-sm font-medium text-gray-700">Description</h3>
+                <h3 className="text-foreground mb-1 text-sm font-medium">Description</h3>
                 <p className="text-muted-foreground whitespace-pre-wrap text-sm">
                   {data.description}
                 </p>
@@ -197,7 +197,7 @@ export default function CourseDetailsPage() {
 
             {data.creator && (
               <div>
-                <h3 className="mb-2 flex items-center gap-2 text-sm font-medium text-gray-700">
+                <h3 className="text-foreground mb-2 flex items-center gap-2 text-sm font-medium">
                   <User className="h-4 w-4" />
                   Tutor
                 </h3>
@@ -254,7 +254,7 @@ export default function CourseDetailsPage() {
 
             {scheduleText && (
               <div>
-                <h3 className="mb-1 flex items-center gap-2 text-sm font-medium text-gray-700">
+                <h3 className="text-foreground mb-1 flex items-center gap-2 text-sm font-medium">
                   <Calendar className="h-4 w-4" />
                   Schedule
                 </h3>

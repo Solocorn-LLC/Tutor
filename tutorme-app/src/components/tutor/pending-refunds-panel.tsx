@@ -100,7 +100,7 @@ export function PendingRefundsPanel({
       <CardContent className="space-y-3">
         {loading ? (
           <div className="flex h-24 items-center justify-center">
-            <Loader2 className="h-5 w-5 animate-spin text-amber-600" />
+            <Loader2 className="h-5 w-5 animate-spin text-amber-700" />
           </div>
         ) : refunds.length === 0 ? (
           <div className="text-muted-foreground rounded-lg border border-dashed p-6 text-center text-sm">
@@ -113,7 +113,7 @@ export function PendingRefundsPanel({
               className="flex flex-wrap items-start justify-between gap-4 rounded-lg border border-amber-200 bg-amber-50/50 p-4"
             >
               <div className="min-w-0">
-                <p className="font-semibold text-slate-900">
+                <p className="text-foreground font-semibold">
                   {r.currency} {Number(r.amount).toFixed(2)}
                   {showCourse && r.courseName ? (
                     <span className="text-muted-foreground font-normal"> · {r.courseName}</span>
@@ -132,7 +132,7 @@ export function PendingRefundsPanel({
                   variant="outline"
                   onClick={() => act(r.refundId, 'decline')}
                   disabled={busyId !== null}
-                  className="border-slate-300 text-slate-600 hover:bg-slate-50"
+                  className="border-input text-muted-foreground hover:bg-background"
                 >
                   Decline
                 </Button>
@@ -140,7 +140,7 @@ export function PendingRefundsPanel({
                   size="sm"
                   onClick={() => act(r.refundId, 'approve')}
                   disabled={busyId !== null}
-                  className="bg-amber-600 text-white hover:bg-amber-700"
+                  className="bg-amber-700 text-white hover:bg-amber-800"
                 >
                   {busyId === r.refundId ? (
                     <Loader2 className="mr-1 h-3.5 w-3.5 animate-spin" />

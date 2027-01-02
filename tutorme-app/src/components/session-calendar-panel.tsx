@@ -82,7 +82,11 @@ export function SessionCalendarPanel({
   const [pillStyle, setPillStyle] = useState({ left: 0, width: 0 })
   const _activeIndex = tabs.findIndex(tab => tab.value === value)
   const activeTextColor =
-    variant === 'apricot' ? '#E08B80' : variant === 'charcoal' ? '#1F2933' : '#3B82F6'
+    variant === 'apricot'
+      ? 'hsl(var(--role-student))'
+      : variant === 'charcoal'
+        ? 'hsl(var(--foreground))'
+        : 'hsl(var(--role-tutor))'
 
   const updatePillPosition = useCallback(() => {
     const list = listRef.current
@@ -129,7 +133,7 @@ export function SessionCalendarPanel({
     <Card
       hoverable={false}
       className={cn(
-        'shadow-hover-lift flex h-full flex-col rounded-2xl border border-[#E5E7EB] bg-white p-5 ring-1 ring-black/5',
+        'shadow-hover-lift border-border flex h-full flex-col rounded-2xl border bg-white p-5 ring-1 ring-black/5',
         _className
       )}
     >
@@ -141,10 +145,10 @@ export function SessionCalendarPanel({
               className={cn(
                 'relative flex gap-1.5 rounded-xl p-1.5',
                 variant === 'apricot'
-                  ? 'bg-gradient-to-r from-[#F4A9A0] to-[#E08B80]'
+                  ? 'from-role-student to-role-student-strong bg-gradient-to-r'
                   : variant === 'charcoal'
-                    ? 'bg-[#1F2933]'
-                    : 'bg-gradient-to-r from-[#3B82F6] to-[#3B82F6]'
+                    ? 'bg-foreground'
+                    : 'from-role-tutor to-role-tutor-strong bg-gradient-to-r'
               )}
             >
               {tabs.map(tab => (
@@ -154,10 +158,10 @@ export function SessionCalendarPanel({
                   className={cn(
                     'relative z-10 flex-1 rounded-lg text-white/80 transition-colors hover:text-white data-[state=active]:bg-transparent data-[state=active]:shadow-none',
                     variant === 'apricot'
-                      ? '!text-white/90 hover:!text-white data-[state=active]:!text-[#E08B80]'
+                      ? 'data-[state=active]:!text-role-student !text-white/90 hover:!text-white'
                       : variant === 'charcoal'
-                        ? 'data-[state=active]:!text-[#1F2933]'
-                        : 'data-[state=active]:!text-[#3B82F6]'
+                        ? 'data-[state=active]:!text-foreground'
+                        : 'data-[state=active]:!text-primary-500'
                   )}
                   style={{ color: tab.value === value ? activeTextColor : undefined }}
                 >
@@ -194,18 +198,18 @@ export function SessionCalendarPanel({
                   ))}
                 </div>
                 <Select value={timezone} onValueChange={onTimezoneChange}>
-                  <SelectTrigger className="h-9 w-[150px] rounded-lg border border-slate-300 bg-slate-50 text-xs text-slate-700 shadow-sm transition-all duration-200 hover:border-slate-400 hover:bg-slate-100 hover:shadow-md focus-visible:shadow-none">
+                  <SelectTrigger className="bg-background text-foreground hover:bg-muted h-9 w-[150px] rounded-lg border border-slate-300 text-xs shadow-sm transition-all duration-200 hover:border-slate-400 hover:shadow-md focus-visible:shadow-none">
                     <Globe className="mr-1.5 h-3.5 w-3.5 text-slate-500" />
                     <SelectValue placeholder="Timezone" />
                   </SelectTrigger>
-                  <SelectContent className="max-h-[280px] w-[var(--radix-select-trigger-width)] rounded-lg border border-slate-200 !bg-white !bg-none p-1.5 !text-slate-700 shadow-lg">
+                  <SelectContent className="border-border !text-foreground max-h-[280px] w-[var(--radix-select-trigger-width)] rounded-lg border !bg-white !bg-none p-1.5 shadow-lg">
                     {COMMON_TIMEZONES.map(tz => {
                       const { city } = formatTimezoneLabel(tz)
                       return (
                         <SelectItem
                           key={tz}
                           value={tz}
-                          className="!hover:bg-slate-100 rounded-md text-xs !text-slate-700"
+                          className="!hover:bg-muted !text-foreground rounded-md text-xs"
                         >
                           {city}
                         </SelectItem>

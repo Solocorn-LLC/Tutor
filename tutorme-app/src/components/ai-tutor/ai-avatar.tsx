@@ -139,7 +139,7 @@ export function AIAvatar({ isSpeaking = false, mood = 'neutral', size = 'md' }: 
 
   return (
     <div
-      className={`${sizeClasses[size]} overflow-hidden rounded-full bg-gradient-to-b from-blue-900 to-slate-900`}
+      className={`${sizeClasses[size]} from-primary-800 overflow-hidden rounded-full bg-gradient-to-b to-slate-900`}
     >
       <Canvas camera={{ position: [0, 0, 4], fov: 50 }}>
         <ambientLight intensity={0.5} />
@@ -175,7 +175,7 @@ export function AIAvatarPlaceholder({
 
   return (
     <div
-      className={`${sizeClasses[size]} flex items-center justify-center rounded-full bg-gradient-to-b from-blue-500 to-blue-700`}
+      className={`${sizeClasses[size]} from-primary-400 to-primary-600 flex items-center justify-center rounded-full bg-gradient-to-b`}
     >
       <span className="animate-pulse">{moodEmojis[mood]}</span>
     </div>

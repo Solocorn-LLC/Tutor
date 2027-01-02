@@ -43,8 +43,8 @@ export default function ParentTeachersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold text-gray-900">Teachers</h1>
-        <p className="mt-1 text-gray-500">Connect with your children&apos;s tutors</p>
+        <h1 className="text-foreground text-3xl font-bold">Teachers</h1>
+        <p className="text-muted-foreground mt-1">Connect with your children&apos;s tutors</p>
       </div>
 
       <div className="grid gap-4">
@@ -54,16 +54,16 @@ export default function ParentTeachersPage() {
               <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
                 <div className="flex items-center gap-4">
                   <Avatar className="h-16 w-16">
-                    <AvatarFallback className="bg-blue-600 text-xl text-white">
+                    <AvatarFallback className="bg-primary-500 text-xl text-white">
                       {teacher.name[0]}
                     </AvatarFallback>
                   </Avatar>
                   <div>
                     <h3 className="text-lg font-semibold">{teacher.name}</h3>
-                    <p className="text-gray-500">{teacher.subject} Teacher</p>
+                    <p className="text-muted-foreground">{teacher.subject} Teacher</p>
                     <div className="mt-1 flex items-center gap-2">
                       <Badge variant="secondary">For: {teacher.student}</Badge>
-                      <div className="flex items-center gap-1 text-yellow-600">
+                      <div className="flex items-center gap-1 text-yellow-700">
                         <Star className="h-4 w-4 fill-current" />
                         <span className="text-sm">{teacher.rating}</span>
                       </div>
@@ -71,13 +71,13 @@ export default function ParentTeachersPage() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-6 text-sm text-gray-500">
+                <div className="text-muted-foreground flex items-center gap-6 text-sm">
                   <div className="text-center">
-                    <p className="font-semibold text-gray-900">{teacher.classes}</p>
+                    <p className="text-foreground font-semibold">{teacher.classes}</p>
                     <p>Classes</p>
                   </div>
                   <div>
-                    <p className="text-sm text-gray-500">Next Class</p>
+                    <p className="text-muted-foreground text-sm">Next Class</p>
                     <p className="font-medium">{teacher.nextClass}</p>
                   </div>
                 </div>

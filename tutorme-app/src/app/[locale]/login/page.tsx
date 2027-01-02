@@ -207,7 +207,7 @@ function LoginForm() {
                 onChange={e => setEmail(e.target.value)}
                 required
                 disabled={isLoading}
-                className="h-10 rounded-lg border-0 bg-white px-4 text-base text-gray-800 shadow-sm placeholder:text-gray-400 focus-visible:ring-0 focus-visible:ring-offset-0"
+                className="text-foreground placeholder:text-muted-foreground h-10 rounded-lg border-0 bg-white px-4 text-base shadow-sm focus-visible:ring-0 focus-visible:ring-offset-0"
               />
             </div>
 
@@ -232,12 +232,12 @@ function LoginForm() {
                   onChange={e => setPassword(e.target.value)}
                   required
                   disabled={isLoading}
-                  className="h-10 rounded-lg border-0 bg-white px-4 pr-12 text-base text-gray-800 shadow-sm placeholder:text-gray-400 focus-visible:ring-0 focus-visible:ring-offset-0"
+                  className="text-foreground placeholder:text-muted-foreground h-10 rounded-lg border-0 bg-white px-4 pr-12 text-base shadow-sm focus-visible:ring-0 focus-visible:ring-offset-0"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 transition-colors duration-200 hover:text-gray-700"
+                  className="text-muted-foreground hover:text-foreground absolute right-4 top-1/2 -translate-y-1/2 transition-colors duration-200"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -251,7 +251,7 @@ function LoginForm() {
                 checked={rememberMe}
                 onCheckedChange={checked => setRememberMe(checked as boolean)}
                 disabled={isLoading}
-                className="h-5 w-5 rounded-full border-0 bg-white text-blue-600 data-[state=checked]:border-0 data-[state=checked]:bg-white data-[state=checked]:text-blue-600"
+                className="text-primary-500 data-[state=checked]:text-primary-500 h-5 w-5 rounded-full border-0 bg-white data-[state=checked]:border-0 data-[state=checked]:bg-white"
               />
               <Label htmlFor="remember" className="text-sm font-normal text-white/90">
                 Remember me
@@ -260,7 +260,7 @@ function LoginForm() {
 
             <Button
               type="submit"
-              className="h-10 w-full rounded-xl bg-[#f97316] text-base font-semibold text-white shadow-none transition-colors duration-200 hover:translate-y-0 hover:bg-white hover:text-[#f97316]"
+              className="text-primary hover:bg-primary-50 hover:text-primary h-10 w-full rounded-xl bg-white text-base font-semibold shadow-none transition-colors duration-200 hover:translate-y-0"
               disabled={isLoading}
             >
               {isLoading ? (

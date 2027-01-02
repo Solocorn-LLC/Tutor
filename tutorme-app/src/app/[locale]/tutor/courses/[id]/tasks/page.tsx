@@ -112,9 +112,11 @@ export default function CourseTasksPage() {
       case 'assigned':
         return <Badge className="border-green-200 bg-green-100 text-green-700">Assigned</Badge>
       case 'completed':
-        return <Badge className="border-blue-200 bg-blue-100 text-blue-600">Completed</Badge>
+        return (
+          <Badge className="border-primary-200 bg-primary-100 text-primary-500">Completed</Badge>
+        )
       default:
-        return <Badge className="border-gray-200 bg-gray-100 text-gray-700">Draft</Badge>
+        return <Badge className="border-border bg-muted text-foreground">Draft</Badge>
     }
   }
 
@@ -125,7 +127,7 @@ export default function CourseTasksPage() {
         : type === 'assignment'
           ? 'bg-purple-100 text-purple-700'
           : type === 'project'
-            ? 'bg-blue-100 text-blue-600'
+            ? 'bg-primary-100 text-primary-500'
             : 'bg-orange-100 text-orange-700'
     return <Badge className={`${color} border-0 capitalize`}>{type}</Badge>
   }
@@ -135,7 +137,7 @@ export default function CourseTasksPage() {
   const completed = tasks.filter(t => t.status === 'completed')
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4 sm:p-6">
+    <div className="bg-background min-h-screen p-4 sm:p-6">
       <div className="w-full">
         {/* Header */}
         <div className="mb-6 flex items-center justify-between">
@@ -147,10 +149,10 @@ export default function CourseTasksPage() {
             </Link>
             <div>
               <h1 className="flex items-center gap-2 text-2xl font-bold">
-                <ClipboardList className="h-6 w-6 text-blue-500" />
+                <ClipboardList className="text-primary-500 h-6 w-6" />
                 Course Tasks
               </h1>
-              <p className="text-gray-500">Manage tasks, quizzes, and assignments</p>
+              <p className="text-muted-foreground">Manage tasks, quizzes, and assignments</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -167,8 +169,8 @@ export default function CourseTasksPage() {
           <Card>
             <CardContent className="pb-4 pt-5">
               <div className="mb-1 flex items-center gap-2">
-                <ClipboardList className="h-4 w-4 text-blue-500" />
-                <span className="text-xs text-gray-500">Total Tasks</span>
+                <ClipboardList className="text-primary-500 h-4 w-4" />
+                <span className="text-muted-foreground text-xs">Total Tasks</span>
               </div>
               <p className="text-2xl font-bold">{tasks.length}</p>
             </CardContent>
@@ -176,8 +178,8 @@ export default function CourseTasksPage() {
           <Card>
             <CardContent className="pb-4 pt-5">
               <div className="mb-1 flex items-center gap-2">
-                <PenTool className="h-4 w-4 text-gray-500" />
-                <span className="text-xs text-gray-500">Drafts</span>
+                <PenTool className="text-muted-foreground h-4 w-4" />
+                <span className="text-muted-foreground text-xs">Drafts</span>
               </div>
               <p className="text-2xl font-bold">{drafts.length}</p>
             </CardContent>
@@ -186,7 +188,7 @@ export default function CourseTasksPage() {
             <CardContent className="pb-4 pt-5">
               <div className="mb-1 flex items-center gap-2">
                 <Send className="h-4 w-4 text-green-500" />
-                <span className="text-xs text-gray-500">Assigned</span>
+                <span className="text-muted-foreground text-xs">Assigned</span>
               </div>
               <p className="text-2xl font-bold">{assigned.length}</p>
             </CardContent>
@@ -194,8 +196,8 @@ export default function CourseTasksPage() {
           <Card>
             <CardContent className="pb-4 pt-5">
               <div className="mb-1 flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-blue-500" />
-                <span className="text-xs text-gray-500">Submissions</span>
+                <CheckCircle2 className="text-primary-500 h-4 w-4" />
+                <span className="text-muted-foreground text-xs">Submissions</span>
               </div>
               <p className="text-2xl font-bold">
                 {tasks.reduce((s, t) => s + t.submissionCount, 0)}
@@ -213,13 +215,13 @@ export default function CourseTasksPage() {
           <CardContent>
             {loading ? (
               <div className="flex items-center justify-center py-12">
-                <Loader2 className="h-8 w-8 animate-spin text-blue-500" />
+                <Loader2 className="text-primary-500 h-8 w-8 animate-spin" />
               </div>
             ) : tasks.length === 0 ? (
               <div className="py-12 text-center">
                 <FileQuestion className="mx-auto mb-4 h-12 w-12 text-gray-300" />
-                <h3 className="text-lg font-medium text-gray-700">No tasks yet</h3>
-                <p className="mb-4 mt-1 text-sm text-gray-500">
+                <h3 className="text-foreground text-lg font-medium">No tasks yet</h3>
+                <p className="text-muted-foreground mb-4 mt-1 text-sm">
                   Create tasks, quizzes, and homework from the Course Builder
                 </p>
                 <Link href={`/tutor/insights?tab=builder&courseId=${courseId}`}>
@@ -233,19 +235,21 @@ export default function CourseTasksPage() {
                 {tasks.map(task => (
                   <div
                     key={task.id}
-                    className="flex items-center justify-between rounded-lg border p-4 transition-colors hover:bg-gray-50"
+                    className="hover:bg-background flex items-center justify-between rounded-lg border p-4 transition-colors"
                   >
                     <div className="min-w-0 flex-1">
                       <div className="mb-1 flex flex-wrap items-center gap-2">
-                        <h3 className="font-medium text-gray-900">{task.title}</h3>
+                        <h3 className="text-foreground font-medium">{task.title}</h3>
                         {getTypeBadge(task.type)}
                         {getStatusBadge(task.status)}
                         <Badge variant="outline" className="text-xs capitalize">
                           {task.difficulty}
                         </Badge>
                       </div>
-                      <p className="line-clamp-1 text-sm text-gray-500">{task.description}</p>
-                      <div className="mt-1.5 flex items-center gap-4 text-xs text-gray-400">
+                      <p className="text-muted-foreground line-clamp-1 text-sm">
+                        {task.description}
+                      </p>
+                      <div className="text-muted-foreground mt-1.5 flex items-center gap-4 text-xs">
                         <span className="flex items-center gap-1">
                           <FileQuestion className="h-3 w-3" />
                           {task.questionCount} questions

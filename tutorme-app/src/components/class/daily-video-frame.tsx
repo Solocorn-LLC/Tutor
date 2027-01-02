@@ -538,7 +538,7 @@ export function DailyVideoFrame({
       }
     >
       <div
-        className={`relative flex h-full min-h-0 w-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-black ${className || ''}`}
+        className={`border-border relative flex h-full min-h-0 w-full flex-col overflow-hidden rounded-xl border bg-black ${className || ''}`}
       >
         {/* In-call camera/mic error (e.g. permission denied when enabling the
             camera) — previously only visible on the pre-join screen. */}
@@ -708,7 +708,7 @@ export function DailyVideoFrame({
                     type="button"
                     className={`inline-flex h-9 items-center gap-2 rounded-full px-4 text-sm font-semibold shadow-sm transition-colors ${
                       background !== 'none'
-                        ? 'bg-white text-slate-900 hover:bg-white/90'
+                        ? 'text-foreground bg-white hover:bg-white/90'
                         : 'bg-white/10 text-white hover:bg-white/15'
                     }`}
                   >
@@ -725,9 +725,9 @@ export function DailyVideoFrame({
                   // The floating video overlay is z-[9999]; the picker portals to
                   // body with the lower z-popover, so it rendered behind the
                   // video. Lift it above the overlay.
-                  className="z-[10000] max-h-[70vh] w-[340px] overflow-y-auto rounded-xl border border-slate-200 bg-white p-4"
+                  className="border-border z-[10000] max-h-[70vh] w-[340px] overflow-y-auto rounded-xl border bg-white p-4"
                 >
-                  <div className="mb-2 text-sm font-semibold text-slate-900">
+                  <div className="text-foreground mb-2 text-sm font-semibold">
                     Virtual background
                   </div>
                   <div className="grid grid-cols-4 gap-2">
@@ -745,7 +745,7 @@ export function DailyVideoFrame({
                       active={background === 'blur'}
                       onClick={() => applyBackground('blur', 'blur')}
                     >
-                      <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-200 to-slate-400 text-[10px] font-medium text-slate-700 blur-[1px]">
+                      <div className="text-foreground flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-200 to-slate-400 text-[10px] font-medium blur-[1px]">
                         Blur
                       </div>
                     </BackgroundSwatch>
@@ -805,7 +805,7 @@ export function DailyVideoFrame({
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      className="flex aspect-video flex-col items-center justify-center gap-0.5 rounded-md border-2 border-dashed border-slate-300 text-[10px] font-medium text-slate-500 transition-colors hover:border-indigo-400 hover:text-indigo-600"
+                      className="hover:text-primary-500 flex aspect-video flex-col items-center justify-center gap-0.5 rounded-md border-2 border-dashed border-slate-300 text-[10px] font-medium text-slate-500 transition-colors hover:border-indigo-400"
                     >
                       <Upload className="h-4 w-4" />
                       Upload
@@ -835,7 +835,7 @@ export function DailyVideoFrame({
             <button
               type="button"
               onClick={handleLeave}
-              className="inline-flex h-9 items-center gap-2 rounded-full bg-red-600 px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-red-500"
+              className="inline-flex h-9 items-center gap-2 rounded-full bg-red-600 px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-red-700"
             >
               <PhoneOff className="h-4 w-4" />
               Leave
@@ -853,14 +853,14 @@ export function DailyVideoFrame({
               </PopoverTrigger>
               <PopoverContent
                 align="end"
-                className="w-[360px] rounded-xl border border-slate-200 bg-white p-4"
+                className="border-border w-[360px] rounded-xl border bg-white p-4"
               >
                 <div className="flex items-center justify-between">
-                  <div className="text-sm font-semibold text-slate-900">Device settings</div>
+                  <div className="text-foreground text-sm font-semibold">Device settings</div>
                   <button
                     type="button"
                     onClick={() => void refreshDevices()}
-                    className="text-xs font-semibold text-indigo-600 hover:text-indigo-700"
+                    className="text-primary-500 hover:text-primary-600 text-xs font-semibold"
                     disabled={isRefreshingDevices}
                   >
                     {isRefreshingDevices ? 'Refreshing…' : 'Refresh'}
@@ -869,7 +869,7 @@ export function DailyVideoFrame({
 
                 <div className="mt-3 grid gap-3">
                   <div className="grid gap-1">
-                    <div className="text-xs font-semibold text-slate-600">Microphone</div>
+                    <div className="text-muted-foreground text-xs font-semibold">Microphone</div>
                     <Select value={audioInputId} onValueChange={setAudioInputId}>
                       <SelectTrigger className="h-9">
                         <SelectValue placeholder="Select microphone" />
@@ -885,7 +885,7 @@ export function DailyVideoFrame({
                   </div>
 
                   <div className="grid gap-1">
-                    <div className="text-xs font-semibold text-slate-600">Camera</div>
+                    <div className="text-muted-foreground text-xs font-semibold">Camera</div>
                     <Select value={videoInputId} onValueChange={setVideoInputId}>
                       <SelectTrigger className="h-9">
                         <SelectValue placeholder="Select camera" />
@@ -901,7 +901,7 @@ export function DailyVideoFrame({
                   </div>
 
                   <div className="grid gap-1">
-                    <div className="text-xs font-semibold text-slate-600">Speaker</div>
+                    <div className="text-muted-foreground text-xs font-semibold">Speaker</div>
                     <Select value={audioOutputId} onValueChange={setAudioOutputId}>
                       <SelectTrigger className="h-9">
                         <SelectValue placeholder="Select speaker" />
@@ -948,7 +948,7 @@ function BackgroundSwatch({
       onClick={onClick}
       title={label}
       className={`aspect-video overflow-hidden rounded-md border-2 transition-colors ${
-        active ? 'border-indigo-500' : 'border-transparent hover:border-slate-300'
+        active ? 'border-primary-400' : 'border-transparent hover:border-slate-300'
       }`}
     >
       {children}
@@ -982,7 +982,7 @@ function ControlButton({
         disabled
           ? 'cursor-not-allowed bg-white/5 text-white/40'
           : active
-            ? 'bg-white text-slate-900 hover:bg-white/90'
+            ? 'text-foreground bg-white hover:bg-white/90'
             : 'bg-white/10 text-white hover:bg-white/15'
       }`}
     >

@@ -67,8 +67,8 @@ export default function ParentProgressPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Progress Report</h1>
-          <p className="mt-1 text-gray-500">
+          <h1 className="text-foreground text-3xl font-bold">Progress Report</h1>
+          <p className="text-muted-foreground mt-1">
             Track your child's academic progress and achievements
           </p>
         </div>
@@ -96,11 +96,11 @@ export default function ParentProgressPage() {
             <Card>
               <CardContent className="p-6">
                 <div className="flex items-center gap-3">
-                  <div className="rounded-lg bg-blue-100 p-3">
-                    <TrendingUp className="h-5 w-5 text-blue-600" />
+                  <div className="bg-primary-100 rounded-lg p-3">
+                    <TrendingUp className="text-primary-500 h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-sm text-gray-500">Overall Progress</p>
+                    <p className="text-muted-foreground text-sm">Overall Progress</p>
                     <p className="text-2xl font-bold">88%</p>
                   </div>
                 </div>
@@ -110,10 +110,10 @@ export default function ParentProgressPage() {
               <CardContent className="p-6">
                 <div className="flex items-center gap-3">
                   <div className="rounded-lg bg-green-100 p-3">
-                    <BookOpen className="h-5 w-5 text-green-600" />
+                    <BookOpen className="h-5 w-5 text-green-700" />
                   </div>
                   <div>
-                    <p className="text-sm text-gray-500">Assignments</p>
+                    <p className="text-muted-foreground text-sm">Assignments</p>
                     <p className="text-2xl font-bold">45/51</p>
                   </div>
                 </div>
@@ -126,7 +126,7 @@ export default function ParentProgressPage() {
                     <Calendar className="h-5 w-5 text-purple-600" />
                   </div>
                   <div>
-                    <p className="text-sm text-gray-500">Attendance</p>
+                    <p className="text-muted-foreground text-sm">Attendance</p>
                     <p className="text-2xl font-bold">95%</p>
                   </div>
                 </div>
@@ -136,10 +136,10 @@ export default function ParentProgressPage() {
               <CardContent className="p-6">
                 <div className="flex items-center gap-3">
                   <div className="rounded-lg bg-yellow-100 p-3">
-                    <Award className="h-5 w-5 text-yellow-600" />
+                    <Award className="h-5 w-5 text-yellow-700" />
                   </div>
                   <div>
-                    <p className="text-sm text-gray-500">Achievements</p>
+                    <p className="text-muted-foreground text-sm">Achievements</p>
                     <p className="text-2xl font-bold">12</p>
                   </div>
                 </div>
@@ -180,11 +180,11 @@ export default function ParentProgressPage() {
                   <div className="flex flex-col gap-6 md:flex-row md:items-center">
                     <div className="md:w-1/4">
                       <h3 className="text-lg font-semibold">{subject.subject}</h3>
-                      <p className="mt-1 text-3xl font-bold text-blue-600">{subject.grade}</p>
+                      <p className="text-primary-500 mt-1 text-3xl font-bold">{subject.grade}</p>
                     </div>
                     <div className="flex-1">
                       <div className="mb-2 flex items-center justify-between text-sm">
-                        <span className="text-gray-500">Progress</span>
+                        <span className="text-muted-foreground">Progress</span>
                         <span className="font-medium">{subject.progress}%</span>
                       </div>
                       <Progress value={subject.progress} className="h-2" />
@@ -192,11 +192,11 @@ export default function ParentProgressPage() {
                     <div className="flex gap-6 text-sm">
                       <div className="text-center">
                         <p className="font-semibold">{subject.assignments}</p>
-                        <p className="text-gray-500">Assignments</p>
+                        <p className="text-muted-foreground">Assignments</p>
                       </div>
                       <div className="text-center">
                         <p className="font-semibold">{subject.attendance}</p>
-                        <p className="text-gray-500">Attendance</p>
+                        <p className="text-muted-foreground">Attendance</p>
                       </div>
                     </div>
                   </div>
@@ -215,8 +215,10 @@ export default function ParentProgressPage() {
                     <div className="text-4xl">{achievement.icon}</div>
                     <div className="flex-1">
                       <h3 className="text-lg font-semibold">{achievement.title}</h3>
-                      <p className="mt-1 text-gray-600">{achievement.description}</p>
-                      <p className="mt-2 text-sm text-gray-400">Earned on {achievement.date}</p>
+                      <p className="text-muted-foreground mt-1">{achievement.description}</p>
+                      <p className="text-muted-foreground mt-2 text-sm">
+                        Earned on {achievement.date}
+                      </p>
                     </div>
                   </div>
                 </CardContent>

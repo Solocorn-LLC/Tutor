@@ -140,7 +140,7 @@ export function DrawingPad({ value, onChange, onInteract, className = '' }: Draw
 
   const toolBtn = (active: boolean) =>
     `rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
-      active ? 'bg-[#F17623] text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+      active ? 'bg-role-student text-white' : 'bg-muted text-muted-foreground hover:bg-gray-200'
     }`
 
   return (
@@ -169,7 +169,7 @@ export function DrawingPad({ value, onChange, onInteract, className = '' }: Draw
         <button
           type="button"
           onClick={handleClear}
-          className="ml-auto rounded-md px-2.5 py-1 text-xs font-medium text-gray-500 hover:bg-gray-100 hover:text-gray-700"
+          className="text-muted-foreground hover:bg-muted hover:text-foreground ml-auto rounded-md px-2.5 py-1 text-xs font-medium"
         >
           Clear
         </button>
@@ -177,7 +177,7 @@ export function DrawingPad({ value, onChange, onInteract, className = '' }: Draw
       <div
         ref={wrapRef}
         style={{ height }}
-        className="relative w-full overflow-hidden rounded-md border border-gray-300 bg-white"
+        className="border-input relative w-full overflow-hidden rounded-md border bg-white"
       >
         <canvas
           ref={canvasRef}
@@ -204,12 +204,12 @@ export function DrawingPad({ value, onChange, onInteract, className = '' }: Draw
         onPointerDown={onResizeDown}
         onPointerMove={onResizeMove}
         onPointerUp={onResizeUp}
-        className="mt-0.5 flex h-4 w-full cursor-ns-resize touch-none items-center justify-center rounded-md hover:bg-gray-100"
+        className="hover:bg-muted mt-0.5 flex h-4 w-full cursor-ns-resize touch-none items-center justify-center rounded-md"
         title="Drag to resize the drawing area"
       >
         <div className="h-0.5 w-10 rounded-full bg-gray-300" />
       </div>
-      <p className="text-[10px] text-gray-400">
+      <p className="text-muted-foreground text-[10px]">
         Pen, mouse, or finger. Drag the bar above to resize.
       </p>
     </div>

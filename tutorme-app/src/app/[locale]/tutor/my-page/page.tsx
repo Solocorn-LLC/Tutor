@@ -394,7 +394,7 @@ function MyCoursesSection() {
         </div>
 
         <div className="h-10 w-[480px] self-center rounded-md bg-white px-3 py-2">
-          <p className="line-clamp-1 text-xs text-gray-700">
+          <p className="text-foreground line-clamp-1 text-xs">
             {demo.description || 'No description'}
           </p>
         </div>
@@ -472,8 +472,8 @@ function MyCoursesSection() {
         </div>
 
         {/* Middle: description */}
-        <div className="mx-4 hidden h-[44px] min-w-0 flex-1 flex-col justify-center rounded-md border border-slate-200 bg-white px-3 sm:flex">
-          <p className="line-clamp-2 text-xs text-slate-600">
+        <div className="border-border mx-4 hidden h-[44px] min-w-0 flex-1 flex-col justify-center rounded-md border bg-white px-3 sm:flex">
+          <p className="text-muted-foreground line-clamp-2 text-xs">
             {course.description?.trim() || 'No description'}
           </p>
         </div>
@@ -487,7 +487,7 @@ function MyCoursesSection() {
               const prefix = window.location.pathname.replace(/\/tutor\/my-page\/?$/, '')
               router.push(`${prefix}/tutor/insights?tab=builder&courseId=${course.id}`)
             }}
-            className="border-slate-300 bg-white text-slate-700 transition-all duration-200 hover:border-white hover:bg-slate-800 hover:text-white"
+            className="text-foreground border-slate-300 bg-white transition-all duration-200 hover:border-white hover:bg-slate-800 hover:text-white"
           >
             <Edit3 className="mr-1 h-3 w-3" />
             Edit
@@ -514,7 +514,7 @@ function MyCoursesSection() {
 
   return (
     <div ref={coursesScrollRef}>
-      <Card className="relative border border-[#E2E8F0] bg-white shadow-[0_14px_45px_rgba(0,0,0,0.12)]">
+      <Card className="border-border relative border bg-white shadow-[0_14px_45px_rgba(0,0,0,0.12)]">
         <button
           type="button"
           onClick={() => setIsExpanded(prev => !prev)}
@@ -536,21 +536,21 @@ function MyCoursesSection() {
         </button>
         <CardContent spacing="none" className="space-y-4 px-5 pb-5">
           {/* Tabs */}
-          <div className="flex gap-2 border-b border-[#E2E8F0] bg-white">
+          <div className="border-border flex gap-2 border-b bg-white">
             {(['active', 'enrolling', 'catalogued', 'demoClasses'] as const).map(tab => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
                 className={`relative px-4 py-2 text-sm font-medium transition ${
-                  activeTab === tab ? 'text-[#3B82F6]' : 'text-[#64748B] hover:text-[#1F2933]'
+                  activeTab === tab ? 'text-primary-500' : 'hover:text-foreground text-slate-500'
                 }`}
               >
                 <span>{TAB_LABELS[tab]}</span>
-                <span className="ml-1.5 rounded-full bg-[#F1F5F9] px-2 py-0.5 text-xs text-[#64748B]">
+                <span className="ml-1.5 rounded-full bg-[#F1F5F9] px-2 py-0.5 text-xs text-slate-500">
                   {courseCounts[tab]}
                 </span>
                 {activeTab === tab && (
-                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#3B82F6]" />
+                  <span className="bg-primary-500 absolute bottom-0 left-0 right-0 h-0.5" />
                 )}
               </button>
             ))}
@@ -568,12 +568,12 @@ function MyCoursesSection() {
             {activeTab === 'demoClasses' ? (
               demoLoading ? (
                 <div className="flex h-full items-center justify-center">
-                  <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#3B82F6] border-t-transparent" />
+                  <div className="border-primary-400 h-8 w-8 animate-spin rounded-full border-2 border-t-transparent" />
                 </div>
               ) : demoClasses.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center text-center">
                   <Play className="h-12 w-12 text-[#CBD5E1]" />
-                  <p className="mt-2 text-sm text-[#64748B]">No demo classes</p>
+                  <p className="mt-2 text-sm text-slate-500">No demo classes</p>
                 </div>
               ) : (
                 <div className="space-y-3">
@@ -582,12 +582,12 @@ function MyCoursesSection() {
               )
             ) : loading ? (
               <div className="flex h-full items-center justify-center">
-                <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#3B82F6] border-t-transparent" />
+                <div className="border-primary-400 h-8 w-8 animate-spin rounded-full border-2 border-t-transparent" />
               </div>
             ) : filteredCourses.length === 0 ? (
               <div className="flex h-full flex-col items-center justify-center text-center">
                 <BookOpen className="h-12 w-12 text-[#CBD5E1]" />
-                <p className="mt-2 text-sm text-[#64748B]">
+                <p className="mt-2 text-sm text-slate-500">
                   {activeTab === 'active'
                     ? 'No active courses yet'
                     : activeTab === 'enrolling'
@@ -960,20 +960,20 @@ export default function TutorMyPage() {
   const headerCardClass =
     'group relative overflow-hidden rounded-[20px] p-[1px] shadow-[0_14px_45px_rgba(0,0,0,0.12)] transition-all duration-200 ease-in-out hover:shadow-[0_20px_60px_rgba(0,0,0,0.16)]'
   const headerInnerClass =
-    'rounded-[20px] bg-[linear-gradient(135deg,#3B82F6_0%,#3B82F6_35%,#3B82F6_100%)] px-8 py-5 text-white'
+    'rounded-[20px] bg-gradient-to-br from-role-tutor to-role-tutor-strong px-8 py-5 text-white'
   const panelCardClass =
     'group rounded-[18px] bg-white p-5 shadow-[0_14px_45px_rgba(0,0,0,0.12)] transition-all duration-200 ease-in-out hover:shadow-[0_20px_60px_rgba(0,0,0,0.16)]'
 
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-slate-200 border-t-blue-500" />
+        <div className="border-border h-8 w-8 animate-spin rounded-full border-4 border-t-blue-500" />
       </div>
     )
   }
 
   return (
-    <div className="min-h-full bg-white text-[#1F2933]">
+    <div className="text-foreground min-h-full bg-white">
       <div className="w-full space-y-6 px-3 pt-2 lg:px-4 lg:pt-0">
         <section className={headerCardClass}>
           <div className={headerInnerClass}>
@@ -1063,7 +1063,7 @@ export default function TutorMyPage() {
                     >
                       <Button
                         size="lg"
-                        className="w-full border border-white bg-[#F17623] text-white shadow-[0_4px_14px_rgba(0,0,0,0.2)] hover:translate-y-0 hover:border-[#F17623] hover:bg-white hover:text-[#F17623] sm:w-auto"
+                        className="bg-role-student hover:border-role-student hover:text-role-student w-full border border-white text-white shadow-[0_4px_14px_rgba(0,0,0,0.2)] hover:translate-y-0 hover:bg-white sm:w-auto"
                       >
                         Preview Public Page
                       </Button>
@@ -1072,7 +1072,7 @@ export default function TutorMyPage() {
                     <Button
                       size="lg"
                       disabled
-                      className="w-full border border-white/50 bg-[#F17623]/50 text-white/70 hover:translate-y-0 sm:w-auto"
+                      className="bg-role-student/50 w-full border border-white/50 text-white/70 hover:translate-y-0 sm:w-auto"
                     >
                       Preview My Public Page
                     </Button>
@@ -1080,7 +1080,7 @@ export default function TutorMyPage() {
 
                   <Button
                     size="lg"
-                    className="w-full border border-white bg-[#3B82F6] text-white shadow-[0_4px_14px_rgba(0,0,0,0.12)] hover:translate-y-0 hover:bg-[#1F2933] hover:text-white hover:outline hover:outline-1 hover:outline-white sm:w-auto"
+                    className="bg-primary-500 hover:bg-foreground w-full border border-white text-white shadow-[0_4px_14px_rgba(0,0,0,0.12)] hover:translate-y-0 hover:text-white hover:outline hover:outline-1 hover:outline-white sm:w-auto"
                     onClick={() => void save()}
                     disabled={loading || saving}
                   >
@@ -1094,7 +1094,7 @@ export default function TutorMyPage() {
 
         <div className="grid gap-6 lg:grid-cols-2 lg:grid-rows-[auto_auto]">
           <div className={cn(panelCardClass, 'flex flex-col lg:col-start-1 lg:row-start-1')}>
-            <div className="-mx-5 -mt-5 mb-4 flex h-14 items-center gap-3 rounded-t-[18px] bg-[linear-gradient(135deg,#3B82F6_0%,#3B82F6_35%,#3B82F6_100%)] px-5 text-white">
+            <div className="from-role-tutor to-role-tutor-strong -mx-5 -mt-5 mb-4 flex h-14 items-center gap-3 rounded-t-[18px] bg-gradient-to-br px-5 text-white">
               <User className="h-5 w-5" />
               <span className="text-base font-semibold">Bio</span>
             </div>
@@ -1103,14 +1103,14 @@ export default function TutorMyPage() {
               <Textarea
                 value={bio}
                 readOnly
-                className="h-full min-h-0 flex-1 resize-none border-slate-200 bg-white text-[18px] leading-relaxed text-slate-700"
+                className="border-border text-foreground h-full min-h-0 flex-1 resize-none bg-white text-[18px] leading-relaxed"
                 style={{ fontFamily: "'EB Garamond', 'Garamond', 'Times New Roman', serif" }}
               />
             </div>
           </div>
 
           <div className={cn(panelCardClass, 'flex flex-col lg:col-start-2 lg:row-start-1')}>
-            <div className="-mx-5 -mt-5 mb-4 flex h-14 items-center justify-between rounded-t-[18px] bg-[linear-gradient(135deg,#3B82F6_0%,#3B82F6_35%,#3B82F6_100%)] px-5 text-white">
+            <div className="from-role-tutor to-role-tutor-strong -mx-5 -mt-5 mb-4 flex h-14 items-center justify-between rounded-t-[18px] bg-gradient-to-br px-5 text-white">
               <div className="flex items-center gap-3">
                 <Link2 className="h-5 w-5" />
                 <span className="text-base font-semibold">Connect</span>
@@ -1119,7 +1119,7 @@ export default function TutorMyPage() {
                 <Button
                   size="sm"
                   variant="outline"
-                  className="h-8 border border-white bg-transparent text-xs text-white hover:border-blue-500 hover:bg-white hover:text-blue-500 hover:shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
+                  className="hover:border-primary-400 hover:text-primary-500 h-8 border border-white bg-transparent text-xs text-white hover:bg-white hover:shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
                   onClick={handleCopyProfile}
                   disabled={!publicUrl}
                 >
@@ -1130,7 +1130,7 @@ export default function TutorMyPage() {
                   <Button
                     size="sm"
                     variant="outline"
-                    className="h-8 border border-white bg-transparent text-xs text-white hover:border-blue-500 hover:bg-white hover:text-blue-500 hover:shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
+                    className="hover:border-primary-400 hover:text-primary-500 h-8 border border-white bg-transparent text-xs text-white hover:bg-white hover:shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
                     onClick={handleShareProfile}
                   >
                     <Share2 className="mr-1.5 h-3.5 w-3.5" />
@@ -1148,7 +1148,7 @@ export default function TutorMyPage() {
                     alt="Solocorn"
                     className="h-12 w-12 shrink-0 rounded-xl object-cover"
                   />
-                  <div className="text-lg font-semibold text-slate-900">
+                  <div className="text-foreground text-lg font-semibold">
                     @{normalizedUsername || 'username'}
                   </div>
                 </div>
@@ -1159,15 +1159,15 @@ export default function TutorMyPage() {
                     className="h-12 w-12 shrink-0 rounded-xl object-cover"
                   />
                   <div className="min-w-0">
-                    <div className="truncate text-base font-semibold text-slate-900">
+                    <div className="text-foreground truncate text-base font-semibold">
                       Public Page
-                      <span className="ml-2 font-normal text-slate-600">{publicUrl}</span>
+                      <span className="text-muted-foreground ml-2 font-normal">{publicUrl}</span>
                     </div>
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="mt-4 rounded-2xl border border-dashed border-slate-200 p-4 text-sm text-slate-500">
+              <div className="border-border mt-4 rounded-2xl border border-dashed p-4 text-sm text-slate-500">
                 Add a username in profile settings to generate your public link.
               </div>
             )}
@@ -1219,7 +1219,7 @@ export default function TutorMyPage() {
                       : `https://${socialAccounts.facebook}`
                     : '—',
                   icon: Facebook,
-                  bgClass: 'bg-blue-500',
+                  bgClass: 'bg-primary-500',
                   muted: !socialAccounts.facebook,
                 },
                 {
@@ -1249,12 +1249,12 @@ export default function TutorMyPage() {
                       />
                     </div>
                     <div className="min-w-0">
-                      <div className="truncate text-base font-semibold text-slate-900">
+                      <div className="text-foreground truncate text-base font-semibold">
                         {item.label}
                         <span
                           className={cn(
                             'ml-2 font-normal',
-                            item.muted ? 'text-slate-400' : 'text-slate-600'
+                            item.muted ? 'text-muted-foreground' : 'text-muted-foreground'
                           )}
                         >
                           {item.value}
@@ -1273,7 +1273,7 @@ export default function TutorMyPage() {
               'flex flex-col lg:col-span-2 lg:col-start-1 lg:row-start-2'
             )}
           >
-            <div className="-mx-5 -mt-5 mb-4 flex h-14 items-center gap-3 rounded-t-[18px] bg-[linear-gradient(135deg,#3B82F6_0%,#3B82F6_35%,#3B82F6_100%)] px-5 text-white">
+            <div className="from-role-tutor to-role-tutor-strong -mx-5 -mt-5 mb-4 flex h-14 items-center gap-3 rounded-t-[18px] bg-gradient-to-br px-5 text-white">
               <Tags className="h-5 w-5" />
               <span className="text-base font-semibold">Categories</span>
               <span className="text-sm text-white/70">({publishedCourseCategories.length})</span>
@@ -1284,7 +1284,7 @@ export default function TutorMyPage() {
                 publishedCourseCategories.map((cat, i) => (
                   <span
                     key={`${cat}-${i}`}
-                    className="rounded-full border border-slate-100 bg-slate-50 px-4 py-1.5 text-sm font-medium text-slate-700"
+                    className="bg-background text-foreground rounded-full border border-slate-100 px-4 py-1.5 text-sm font-medium"
                   >
                     {cat}
                   </span>
@@ -1299,7 +1299,7 @@ export default function TutorMyPage() {
         </div>
 
         <div ref={profileScrollRef}>
-          <Card className="border border-[#E2E8F0] bg-white shadow-[0_14px_45px_rgba(0,0,0,0.12)]">
+          <Card className="border-border border bg-white shadow-[0_14px_45px_rgba(0,0,0,0.12)]">
             <button
               type="button"
               onClick={() => setProfileSettingsOpen(prev => !prev)}
@@ -1330,18 +1330,18 @@ export default function TutorMyPage() {
                 >
                   <CardContent spacing="none" className="space-y-4 bg-white px-6 py-4">
                     <div className="flex flex-col gap-2">
-                      <Label className="text-sm text-[#1F2933]">Public username</Label>
+                      <Label className="text-foreground text-sm">Public username</Label>
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="inline-flex items-center text-[#64748B]">@</span>
+                        <span className="inline-flex items-center text-slate-500">@</span>
                         <Input
                           placeholder="yourname"
                           value={username}
                           onChange={e => setUsername(e.target.value.replace(/^@+/, ''))}
                           disabled={loading || saving}
                           maxLength={30}
-                          className="max-w-xs border-[#E2E8F0] focus-visible:ring-[#3B82F6]"
+                          className="border-border focus-visible:ring-primary-400 max-w-xs"
                         />
-                        <span className="text-xs text-slate-400">
+                        <span className="text-muted-foreground text-xs">
                           Letters, numbers, dots and underscores (3+ characters). Saved with the
                           Save button below.
                         </span>
@@ -1349,7 +1349,7 @@ export default function TutorMyPage() {
                     </div>
                     <div className="grid gap-3 lg:grid-cols-2 lg:items-stretch">
                       <div className="flex min-h-[380px] flex-col gap-2 lg:min-h-0">
-                        <Label className="text-sm text-[#1F2933]">Bio</Label>
+                        <Label className="text-foreground text-sm">Bio</Label>
                         <Textarea
                           value={bio}
                           onChange={e => {
@@ -1361,13 +1361,13 @@ export default function TutorMyPage() {
                           disabled={loading || saving}
                           placeholder="Short bio for your public page..."
                           maxLength={800}
-                          className="min-h-[280px] flex-1 resize-none border-[#E2E8F0] focus-visible:ring-[#3B82F6]"
+                          className="border-border focus-visible:ring-primary-400 min-h-[280px] flex-1 resize-none"
                         />
                         <span
                           className={
                             bio.length > 800
                               ? 'text-xs font-medium text-red-500'
-                              : 'text-xs text-slate-400'
+                              : 'text-muted-foreground text-xs'
                           }
                         >
                           {bio.length}/800
@@ -1375,12 +1375,12 @@ export default function TutorMyPage() {
                       </div>
 
                       <div className="flex min-h-[250px] flex-col gap-2 lg:min-h-0">
-                        <Label className="text-sm text-[#1F2933]">Edit Social Media</Label>
+                        <Label className="text-foreground text-sm">Edit Social Media</Label>
                         <div className="grid gap-2.5 md:grid-cols-2">
                           <div className="flex items-center gap-2">
-                            <TikTokIcon className="h-9 w-9 shrink-0 text-[#64748B]" />
-                            <div className="flex flex-1 rounded-md border border-[#E2E8F0] focus-within:outline-none focus-within:ring-0">
-                              <span className="inline-flex items-center pl-3 text-[#64748B]">
+                            <TikTokIcon className="h-9 w-9 shrink-0 text-slate-500" />
+                            <div className="border-border flex flex-1 rounded-md border focus-within:outline-none focus-within:ring-0">
+                              <span className="inline-flex items-center pl-3 text-slate-500">
                                 @
                               </span>
                               <Input
@@ -1399,9 +1399,9 @@ export default function TutorMyPage() {
                           </div>
 
                           <div className="flex items-center gap-2">
-                            <Youtube className="h-9 w-9 shrink-0 text-[#64748B]" />
-                            <div className="flex flex-1 rounded-md border border-[#E2E8F0] focus-within:outline-none focus-within:ring-0">
-                              <span className="inline-flex items-center pl-3 text-[#64748B]">
+                            <Youtube className="h-9 w-9 shrink-0 text-slate-500" />
+                            <div className="border-border flex flex-1 rounded-md border focus-within:outline-none focus-within:ring-0">
+                              <span className="inline-flex items-center pl-3 text-slate-500">
                                 @
                               </span>
                               <Input
@@ -1420,9 +1420,9 @@ export default function TutorMyPage() {
                           </div>
 
                           <div className="flex items-center gap-2">
-                            <Instagram className="h-9 w-9 shrink-0 text-[#64748B]" />
-                            <div className="flex flex-1 rounded-md border border-[#E2E8F0] focus-within:outline-none focus-within:ring-0">
-                              <span className="inline-flex items-center pl-3 text-[#64748B]">
+                            <Instagram className="h-9 w-9 shrink-0 text-slate-500" />
+                            <div className="border-border flex flex-1 rounded-md border focus-within:outline-none focus-within:ring-0">
+                              <span className="inline-flex items-center pl-3 text-slate-500">
                                 @
                               </span>
                               <Input
@@ -1441,9 +1441,9 @@ export default function TutorMyPage() {
                           </div>
 
                           <div className="flex items-center gap-2">
-                            <Facebook className="h-9 w-9 shrink-0 text-[#64748B]" />
-                            <div className="flex flex-1 rounded-md border border-[#E2E8F0] focus-within:outline-none focus-within:ring-0">
-                              <span className="inline-flex items-center pl-3 text-xs text-[#64748B]">
+                            <Facebook className="h-9 w-9 shrink-0 text-slate-500" />
+                            <div className="border-border flex flex-1 rounded-md border focus-within:outline-none focus-within:ring-0">
+                              <span className="inline-flex items-center pl-3 text-xs text-slate-500">
                                 https://
                               </span>
                               <Input
@@ -1462,9 +1462,9 @@ export default function TutorMyPage() {
                           </div>
 
                           <div className="flex items-center gap-2">
-                            <XBrandIcon className="h-9 w-9 shrink-0 text-[#64748B]" />
-                            <div className="flex flex-1 rounded-md border border-[#E2E8F0] focus-within:outline-none focus-within:ring-0">
-                              <span className="inline-flex items-center pl-3 text-[#64748B]">
+                            <XBrandIcon className="h-9 w-9 shrink-0 text-slate-500" />
+                            <div className="border-border flex flex-1 rounded-md border focus-within:outline-none focus-within:ring-0">
+                              <span className="inline-flex items-center pl-3 text-slate-500">
                                 @
                               </span>
                               <Input
@@ -1483,9 +1483,9 @@ export default function TutorMyPage() {
                           </div>
 
                           <div className="flex items-center gap-2">
-                            <KakaoTalkIcon className="h-9 w-9 shrink-0 text-[#64748B]" />
-                            <div className="flex flex-1 rounded-md border border-[#E2E8F0] focus-within:outline-none focus-within:ring-0">
-                              <span className="inline-flex items-center pl-3 text-xs text-[#64748B]">
+                            <KakaoTalkIcon className="h-9 w-9 shrink-0 text-slate-500" />
+                            <div className="border-border flex flex-1 rounded-md border focus-within:outline-none focus-within:ring-0">
+                              <span className="inline-flex items-center pl-3 text-xs text-slate-500">
                                 https://
                               </span>
                               <Input
@@ -1567,7 +1567,7 @@ export default function TutorMyPage() {
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <Label>Categories</Label>
-                <span className="text-xs text-[#64748B]">{courseCategories.length} selected</span>
+                <span className="text-xs text-slate-500">{courseCategories.length} selected</span>
               </div>
               <div className="flex flex-wrap gap-2">
                 {aggregatedCategories.map(category => {
@@ -1579,8 +1579,8 @@ export default function TutorMyPage() {
                       onClick={() => toggleCourseCategory(category)}
                       className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
                         active
-                          ? 'border-[#3B82F6] bg-[#3B82F6] text-white'
-                          : 'border-[#E2E8F0] text-[#1F2933] hover:border-[#3B82F6]'
+                          ? 'border-primary-400 bg-primary-500 text-white'
+                          : 'border-border text-foreground hover:border-primary-400'
                       }`}
                     >
                       {category}

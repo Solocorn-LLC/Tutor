@@ -97,7 +97,7 @@ export default function ScheduleSessionPage() {
   const canScheduleLive = subscription && subscription.limits.liveSessions > 0
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="bg-background min-h-screen">
       {/* Header */}
       <header className="border-b bg-white">
         <div className="container mx-auto px-4 py-4">
@@ -105,7 +105,7 @@ export default function ScheduleSessionPage() {
             <BackButton href="/student/ai-tutor" />
             <div>
               <h1 className="text-2xl font-bold">Schedule Live Session</h1>
-              <p className="text-gray-600">
+              <p className="text-muted-foreground">
                 Book a real-time tutoring session with your English AI Tutor
               </p>
             </div>
@@ -118,7 +118,7 @@ export default function ScheduleSessionPage() {
           <Card className="mb-6 border-orange-200 bg-orange-50">
             <CardContent className="pt-6">
               <div className="flex items-start gap-3">
-                <AlertCircle className="mt-0.5 h-5 w-5 text-orange-600" />
+                <AlertCircle className="mt-0.5 h-5 w-5 text-orange-700" />
                 <div>
                   <h3 className="font-semibold text-orange-900">Live Sessions Not Available</h3>
                   <p className="mt-1 text-sm text-orange-700">
@@ -172,7 +172,7 @@ export default function ScheduleSessionPage() {
                       key={slot}
                       onClick={() => setTime(slot)}
                       className={`rounded p-2 text-sm transition-colors ${
-                        time === slot ? 'bg-blue-500 text-white' : 'bg-gray-100 hover:bg-gray-200'
+                        time === slot ? 'bg-primary-500 text-white' : 'bg-muted hover:bg-gray-200'
                       }`}
                     >
                       {slot}
@@ -194,8 +194,8 @@ export default function ScheduleSessionPage() {
                       onClick={() => setDuration(mins)}
                       className={`flex-1 rounded p-3 text-center transition-colors ${
                         duration === mins
-                          ? 'bg-blue-500 text-white'
-                          : 'bg-gray-100 hover:bg-gray-200'
+                          ? 'bg-primary-500 text-white'
+                          : 'bg-muted hover:bg-gray-200'
                       }`}
                     >
                       {mins} min
@@ -221,8 +221,8 @@ export default function ScheduleSessionPage() {
                   onClick={() => setFocus(area.id)}
                   className={`rounded-lg border p-4 text-left transition-all ${
                     focus === area.id
-                      ? 'border-blue-500 bg-blue-50'
-                      : 'border-gray-200 hover:border-gray-300'
+                      ? 'border-primary-400 bg-primary-50'
+                      : 'border-border hover:border-input'
                   }`}
                 >
                   <span className="mb-2 block text-2xl">{area.icon}</span>
@@ -241,25 +241,25 @@ export default function ScheduleSessionPage() {
           <CardContent>
             <div className="space-y-3">
               <div className="flex justify-between">
-                <span className="text-gray-600">Subject:</span>
+                <span className="text-muted-foreground">Subject:</span>
                 <span className="font-medium">English Language Arts</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-600">Date:</span>
+                <span className="text-muted-foreground">Date:</span>
                 <span className="font-medium">
                   {date ? date.toLocaleDateString() : 'Not selected'}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-600">Time:</span>
+                <span className="text-muted-foreground">Time:</span>
                 <span className="font-medium">{time}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-600">Duration:</span>
+                <span className="text-muted-foreground">Duration:</span>
                 <span className="font-medium">{duration} minutes</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-600">Focus:</span>
+                <span className="text-muted-foreground">Focus:</span>
                 <span className="font-medium capitalize">
                   {focusAreas.find(f => f.id === focus)?.label}
                 </span>

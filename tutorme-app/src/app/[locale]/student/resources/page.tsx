@@ -48,7 +48,7 @@ function getIcon(type: string) {
   const cls = 'h-8 w-8'
   switch (type) {
     case 'document':
-      return <FileText className={`${cls} text-blue-500`} />
+      return <FileText className={`${cls} text-primary-500`} />
     case 'image':
       return <Image className={`${cls} text-green-500`} />
     case 'video':
@@ -56,7 +56,7 @@ function getIcon(type: string) {
     case 'spreadsheet':
       return <FileSpreadsheet className={`${cls} text-orange-500`} />
     default:
-      return <File className={`${cls} text-gray-500`} />
+      return <File className={`${cls} text-muted-foreground`} />
   }
 }
 
@@ -119,17 +119,17 @@ export default function StudentResourcesPage() {
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="flex items-center gap-2 text-2xl font-bold text-gray-900">
+        <h1 className="text-foreground flex items-center gap-2 text-2xl font-bold">
           <FolderOpen className="h-6 w-6" />
           Resources
         </h1>
-        <p className="mt-1 text-gray-600">Materials shared with you by your tutors</p>
+        <p className="text-muted-foreground mt-1">Materials shared with you by your tutors</p>
       </div>
 
       {/* Search + Type Filter */}
       <div className="mb-6 flex flex-col gap-3 sm:flex-row">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+          <Search className="text-muted-foreground absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2" />
           <Input
             placeholder="Search resources..."
             value={searchQuery}
@@ -169,10 +169,10 @@ export default function StudentResourcesPage() {
         <Card>
           <CardContent className="py-16 text-center">
             <FolderOpen className="mx-auto mb-4 h-12 w-12 text-gray-300" />
-            <h3 className="mb-2 text-lg font-medium text-gray-700">
+            <h3 className="text-foreground mb-2 text-lg font-medium">
               {searchQuery || typeFilter !== 'all' ? 'No matching resources' : 'No resources yet'}
             </h3>
-            <p className="text-sm text-gray-500">
+            <p className="text-muted-foreground text-sm">
               {searchQuery || typeFilter !== 'all'
                 ? 'Try adjusting your search or filter'
                 : 'Your tutors will share materials here'}
@@ -189,17 +189,19 @@ export default function StudentResourcesPage() {
                   {resource.name}
                 </h3>
                 {resource.description && (
-                  <p className="mt-1 line-clamp-2 text-xs text-gray-500">{resource.description}</p>
+                  <p className="text-muted-foreground mt-1 line-clamp-2 text-xs">
+                    {resource.description}
+                  </p>
                 )}
                 {resource.sharedMessage && (
-                  <p className="mt-1 line-clamp-1 text-xs italic text-blue-600">
+                  <p className="text-primary-500 mt-1 line-clamp-1 text-xs italic">
                     &ldquo;{resource.sharedMessage}&rdquo;
                   </p>
                 )}
 
                 <div className="mt-2 flex items-center justify-between">
-                  <p className="text-xs text-gray-400">{formatFileSize(resource.size)}</p>
-                  <p className="text-xs text-gray-400">
+                  <p className="text-muted-foreground text-xs">{formatFileSize(resource.size)}</p>
+                  <p className="text-muted-foreground text-xs">
                     {formatDistanceToNow(new Date(resource.createdAt), { addSuffix: true })}
                   </p>
                 </div>
@@ -215,8 +217,8 @@ export default function StudentResourcesPage() {
                 )}
 
                 <div className="mt-1 flex items-center gap-1">
-                  <User className="h-3 w-3 text-gray-400" />
-                  <span className="text-xs text-gray-400">{resource.tutorName}</span>
+                  <User className="text-muted-foreground h-3 w-3" />
+                  <span className="text-muted-foreground text-xs">{resource.tutorName}</span>
                 </div>
 
                 <div className="mt-3 flex gap-2">

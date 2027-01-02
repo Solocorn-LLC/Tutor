@@ -434,7 +434,7 @@ export function DashboardCalendar({
             ? 'bg-emerald-500'
             : status === 'completed'
               ? 'bg-slate-400'
-              : 'bg-blue-500',
+              : 'bg-primary-500',
       }
     })
   }, [events])
@@ -496,14 +496,16 @@ export function DashboardCalendar({
             {/* Left column - 1-on-1 Sessions */}
             <div className="flex min-h-0 flex-col gap-4 overflow-hidden">
               <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[14px] border border-gray-400 bg-white p-4 shadow-[0_4px_14px_rgba(0,0,0,0.08)]">
-                <h3 className="mb-1 text-base font-semibold text-[#1F2933]">1-on-1 Sessions</h3>
-                <p className="mb-4 text-xs text-gray-500">Upcoming private tutoring sessions.</p>
+                <h3 className="text-foreground mb-1 text-base font-semibold">1-on-1 Sessions</h3>
+                <p className="text-muted-foreground mb-4 text-xs">
+                  Upcoming private tutoring sessions.
+                </p>
                 <div className="flex-1 overflow-y-auto pr-1">
                   {/* Pending requests — shown as soon as they're submitted, before
                       the tutor responds (they have no CalendarEvent yet). */}
                   {pendingRequests.length > 0 && (
                     <div className="mb-3 flex flex-col gap-2">
-                      <p className="text-xs font-semibold text-amber-600">
+                      <p className="text-xs font-semibold text-amber-700">
                         Awaiting tutor response
                       </p>
                       {groupIntoSeries(pendingRequests).map(group => {
@@ -533,7 +535,7 @@ export function DashboardCalendar({
                   )}
 
                   {oneOnOneSessions.length === 0 && pendingRequests.length === 0 ? (
-                    <div className="rounded-[12px] border border-dashed border-gray-200 bg-gray-50/60 py-10 text-center">
+                    <div className="border-border bg-background/60 rounded-[12px] border border-dashed py-10 text-center">
                       <BookOpen className="text-muted-foreground/60 mx-auto mb-3 h-10 w-10" />
                       <p className="text-muted-foreground text-sm">
                         No 1-on-1 sessions booked yet.
@@ -551,7 +553,7 @@ export function DashboardCalendar({
                         return (
                           <li
                             key={s.id}
-                            className="flex flex-col gap-2.5 rounded-[12px] border border-gray-200 bg-white p-3"
+                            className="border-border flex flex-col gap-2.5 rounded-[12px] border bg-white p-3"
                           >
                             <div className="flex items-start justify-between gap-3">
                               <div className="flex min-w-0 items-start gap-2.5">
@@ -563,20 +565,20 @@ export function DashboardCalendar({
                                     className="mt-0.5 h-9 w-9 shrink-0 rounded-full object-cover"
                                   />
                                 ) : (
-                                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 text-sm font-semibold text-blue-700">
+                                  <span className="bg-primary-100 text-primary-600 mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold">
                                     {(s.tutorName || 'T').charAt(0).toUpperCase()}
                                   </span>
                                 )}
                                 <div className="min-w-0">
-                                  <p className="truncate text-sm font-semibold text-[#1F2933]">
+                                  <p className="text-foreground truncate text-sm font-semibold">
                                     {s.title}
                                   </p>
                                   {s.tutorName ? (
-                                    <p className="truncate text-xs text-gray-500">
+                                    <p className="text-muted-foreground truncate text-xs">
                                       with {s.tutorName}
                                     </p>
                                   ) : null}
-                                  <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-500">
+                                  <div className="text-muted-foreground mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
                                     <span className="inline-flex items-center gap-1">
                                       <CalendarDays className="h-3 w-3" />
                                       {formatDate(s.start)}
@@ -600,7 +602,7 @@ export function DashboardCalendar({
                                     </span>
                                     {typeof s.costPerSession === 'number' &&
                                     s.costPerSession > 0 ? (
-                                      <span className="font-medium text-gray-600">
+                                      <span className="text-muted-foreground font-medium">
                                         ${s.costPerSession}
                                       </span>
                                     ) : null}
@@ -615,7 +617,7 @@ export function DashboardCalendar({
                                       <button
                                         type="button"
                                         onClick={() => setRescheduleRequestId(s.requestId ?? null)}
-                                        className="inline-flex items-center gap-1 rounded-lg border border-gray-300 px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50"
+                                        className="border-input text-foreground hover:bg-background inline-flex items-center gap-1 rounded-lg border px-3 py-1.5 text-xs font-semibold"
                                       >
                                         <CalendarDays className="h-3.5 w-3.5" />
                                         Reschedule
@@ -641,7 +643,7 @@ export function DashboardCalendar({
                                   <button
                                     type="button"
                                     onClick={() => setReviewRequestId(s.requestId ?? null)}
-                                    className="inline-flex items-center gap-1 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-600"
+                                    className="inline-flex items-center gap-1 rounded-lg bg-amber-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-800"
                                   >
                                     <Star className="h-3.5 w-3.5" />
                                     Rate
@@ -653,7 +655,7 @@ export function DashboardCalendar({
                                       onClick={() =>
                                         router.push(`/${locale}/payment?requestId=${s.requestId}`)
                                       }
-                                      className="inline-flex items-center gap-1 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-600"
+                                      className="inline-flex items-center gap-1 rounded-lg bg-amber-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-800"
                                       title="Your tutor accepted — complete payment to confirm and unlock the room."
                                     >
                                       <CreditCard className="h-3.5 w-3.5" />
@@ -677,7 +679,7 @@ export function DashboardCalendar({
                                       'inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold text-white',
                                       isJoinOpen
                                         ? 'bg-emerald-600 hover:bg-emerald-700'
-                                        : 'bg-blue-600 hover:bg-blue-700'
+                                        : 'bg-primary-500 hover:bg-primary-600'
                                     )}
                                   >
                                     <Video className="h-3.5 w-3.5" />
@@ -692,29 +694,29 @@ export function DashboardCalendar({
                                       'inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold text-white',
                                       isJoinOpen
                                         ? 'bg-emerald-600 hover:bg-emerald-700'
-                                        : 'bg-blue-600 hover:bg-blue-700'
+                                        : 'bg-primary-500 hover:bg-primary-600'
                                     )}
                                   >
                                     <Video className="h-3.5 w-3.5" />
                                     {isJoinOpen ? 'Join now' : 'Enter'}
                                   </a>
                                 ) : (
-                                  <span className="text-xs text-gray-400">Scheduled</span>
+                                  <span className="text-muted-foreground text-xs">Scheduled</span>
                                 )}
                               </div>
                             </div>
                             {/* Reschedule consent: tutor proposed a new time — student accepts/declines here */}
                             {s.reschedule && s.requestId ? (
                               s.reschedule.proposedByMe ? (
-                                <div className="flex items-center gap-2 rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-600">
-                                  <CalendarClock className="h-4 w-4 shrink-0 text-slate-400" />
+                                <div className="bg-background text-muted-foreground flex items-center gap-2 rounded-lg px-3 py-2 text-xs">
+                                  <CalendarClock className="text-muted-foreground h-4 w-4 shrink-0" />
                                   You proposed a new time — waiting for{' '}
                                   {s.tutorName || 'your tutor'} to respond.
                                 </div>
                               ) : (
                                 <div className="flex flex-col gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 sm:flex-row sm:items-center sm:justify-between">
                                   <div className="flex items-start gap-2 text-xs text-amber-900">
-                                    <CalendarClock className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+                                    <CalendarClock className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
                                     <span>
                                       <span className="font-semibold">
                                         {s.tutorName || 'Your tutor'}
@@ -737,7 +739,7 @@ export function DashboardCalendar({
                                       onClick={() =>
                                         handleRescheduleResponse(s.requestId as string, 'accept')
                                       }
-                                      className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+                                      className="inline-flex items-center gap-1 rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-800 disabled:opacity-60"
                                     >
                                       {respondingReschedule === s.requestId ? (
                                         <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -752,7 +754,7 @@ export function DashboardCalendar({
                                       onClick={() =>
                                         handleRescheduleResponse(s.requestId as string, 'decline')
                                       }
-                                      className="inline-flex items-center gap-1 rounded-lg border border-gray-300 px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-60"
+                                      className="border-input text-foreground hover:bg-background inline-flex items-center gap-1 rounded-lg border px-3 py-1.5 text-xs font-semibold disabled:opacity-60"
                                     >
                                       <X className="h-3.5 w-3.5" />
                                       Decline
@@ -772,10 +774,12 @@ export function DashboardCalendar({
 
             {/* Right column - Tutor Info */}
             <div className="flex min-h-0 flex-col overflow-hidden rounded-[14px] border border-gray-400 bg-white p-4 shadow-[0_4px_14px_rgba(0,0,0,0.08)]">
-              <h3 className="mb-1 text-base font-semibold text-[#1F2933]">Tutor Info</h3>
-              <p className="mb-4 text-xs text-gray-500">Details about your assigned tutor.</p>
+              <h3 className="text-foreground mb-1 text-base font-semibold">Tutor Info</h3>
+              <p className="text-muted-foreground mb-4 text-xs">
+                Details about your assigned tutor.
+              </p>
               <div className="flex-1 overflow-y-auto pr-1">
-                <div className="rounded-[12px] border border-dashed border-gray-200 bg-gray-50/60 py-10 text-center">
+                <div className="border-border bg-background/60 rounded-[12px] border border-dashed py-10 text-center">
                   <Users className="text-muted-foreground/60 mx-auto mb-3 h-10 w-10" />
                   <p className="text-muted-foreground text-sm">No tutor selected.</p>
                   <p className="text-muted-foreground/70 mt-1 text-xs">

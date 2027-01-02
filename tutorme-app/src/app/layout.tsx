@@ -24,8 +24,8 @@ export const metadata = {
     ],
   },
   other: {
-    'theme-color': '#7C3AED',
-    'msapplication-TileColor': '#7C3AED',
+    'theme-color': '#1D4ED8',
+    'msapplication-TileColor': '#1D4ED8',
   },
 }
 
@@ -37,15 +37,11 @@ const THEME_INIT_SCRIPT = `
     if (stored) {
       var parsed = JSON.parse(stored);
       if (parsed.theme) html.setAttribute('data-theme', parsed.theme);
-      var mode = parsed.mode || 'system';
-      var resolved = mode === 'system'
-        ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-        : mode;
-      html.classList.add(resolved);
     } else {
       html.setAttribute('data-theme', 'aura');
-      html.classList.add('light');
     }
+    // Dark mode is off; see DARK_MODE_ENABLED in theme-provider.tsx.
+    html.classList.add('light');
   } catch (e) {}
 })();
 `
@@ -65,7 +61,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           name="viewport"
           content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover"
         />
-        <meta name="theme-color" content="#7C3AED" />
+        <meta name="theme-color" content="#1D4ED8" />
         <meta name="format-detection" content="telephone=no" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />

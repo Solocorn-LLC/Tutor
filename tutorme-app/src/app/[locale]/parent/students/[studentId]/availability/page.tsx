@@ -39,7 +39,7 @@ export default function ParentStudentAvailabilityPage() {
         </Button>
         <div>
           <h1 className="text-2xl font-bold">Availability</h1>
-          <p className="text-sm text-gray-500">
+          <p className="text-muted-foreground text-sm">
             Set the hours {studentName ? studentName : 'your child'} is free for 1-on-1 sessions.
           </p>
         </div>

@@ -42,8 +42,10 @@ export default function ParentChildrenPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">My Children</h1>
-          <p className="mt-1 text-gray-500">Manage and track your children's learning progress</p>
+          <h1 className="text-foreground text-3xl font-bold">My Children</h1>
+          <p className="text-muted-foreground mt-1">
+            Manage and track your children's learning progress
+          </p>
         </div>
         <Button>
           <Plus className="mr-2 h-4 w-4" />
@@ -57,7 +59,7 @@ export default function ParentChildrenPage() {
             <CardContent className="p-6">
               <div className="flex flex-col gap-6 lg:flex-row">
                 <div className="flex items-start gap-4 lg:w-1/3">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-blue-600 text-xl font-bold text-white">
+                  <div className="bg-primary-500 flex h-16 w-16 items-center justify-center rounded-full text-xl font-bold text-white">
                     {child.name
                       .split(' ')
                       .map(n => n[0])
@@ -65,7 +67,7 @@ export default function ParentChildrenPage() {
                   </div>
                   <div>
                     <h3 className="text-xl font-semibold">{child.name}</h3>
-                    <p className="text-gray-500">
+                    <p className="text-muted-foreground">
                       {child.grade} • Age {child.age}
                     </p>
                     <div className="mt-2 flex flex-wrap gap-2">
@@ -84,27 +86,27 @@ export default function ParentChildrenPage() {
                 </div>
 
                 <div className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:w-1/3">
-                  <div className="rounded-lg bg-gray-50 p-4 text-center">
-                    <p className="text-2xl font-bold text-blue-600">{child.progress}%</p>
-                    <p className="text-xs text-gray-500">Progress</p>
+                  <div className="bg-background rounded-lg p-4 text-center">
+                    <p className="text-primary-500 text-2xl font-bold">{child.progress}%</p>
+                    <p className="text-muted-foreground text-xs">Progress</p>
                   </div>
-                  <div className="rounded-lg bg-gray-50 p-4 text-center">
-                    <p className="text-2xl font-bold text-green-600">{child.attendance}</p>
-                    <p className="text-xs text-gray-500">Attendance</p>
+                  <div className="bg-background rounded-lg p-4 text-center">
+                    <p className="text-2xl font-bold text-green-700">{child.attendance}</p>
+                    <p className="text-muted-foreground text-xs">Attendance</p>
                   </div>
-                  <div className="rounded-lg bg-gray-50 p-4 text-center">
+                  <div className="bg-background rounded-lg p-4 text-center">
                     <p className="text-2xl font-bold text-purple-600">{child.recentGrade}</p>
-                    <p className="text-xs text-gray-500">Recent Grade</p>
+                    <p className="text-muted-foreground text-xs">Recent Grade</p>
                   </div>
-                  <div className="rounded-lg bg-gray-50 p-4 text-center">
-                    <p className="text-2xl font-bold text-orange-600">{child.upcomingClasses}</p>
-                    <p className="text-xs text-gray-500">Upcoming</p>
+                  <div className="bg-background rounded-lg p-4 text-center">
+                    <p className="text-2xl font-bold text-orange-700">{child.upcomingClasses}</p>
+                    <p className="text-muted-foreground text-xs">Upcoming</p>
                   </div>
                 </div>
 
                 <div className="flex flex-col gap-2 lg:w-1/3">
                   <div className="flex items-center justify-between text-sm">
-                    <span className="text-gray-500">Assignments</span>
+                    <span className="text-muted-foreground">Assignments</span>
                     <span className="font-medium">
                       {child.completedAssignments}/{child.totalAssignments}
                     </span>

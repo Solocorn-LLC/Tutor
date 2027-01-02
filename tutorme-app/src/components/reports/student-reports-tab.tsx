@@ -119,7 +119,7 @@ export function StudentReportsTab() {
   if (loading) {
     return (
       <div className="flex h-full items-center justify-center p-12">
-        <Loader2 className="h-8 w-8 animate-spin text-indigo-600" />
+        <Loader2 className="text-primary-500 h-8 w-8 animate-spin" />
       </div>
     )
   }
@@ -127,15 +127,15 @@ export function StudentReportsTab() {
   return (
     <div className="mx-auto max-w-6xl space-y-6 p-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Student Reports</h1>
-        <p className="text-gray-500">
+        <h1 className="text-foreground text-2xl font-bold">Student Reports</h1>
+        <p className="text-muted-foreground">
           Manage requested reports, add feedback, and deploy them to students.
         </p>
       </div>
 
       <div className="grid gap-4">
         {reports.length === 0 ? (
-          <div className="rounded-xl border border-dashed bg-white p-12 text-center text-gray-500">
+          <div className="text-muted-foreground rounded-xl border border-dashed bg-white p-12 text-center">
             No report requests yet.
           </div>
         ) : (
@@ -144,7 +144,7 @@ export function StudentReportsTab() {
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
                 <div>
                   <CardTitle className="flex items-center gap-2 text-lg">
-                    <FileText className="h-5 w-5 text-indigo-600" />
+                    <FileText className="text-primary-500 h-5 w-5" />
                     {report.title}
                   </CardTitle>
                   <CardDescription className="mt-1">
@@ -195,13 +195,13 @@ export function StudentReportsTab() {
             {/* Strengths */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <h4 className="text-sm font-medium text-gray-900">Strengths</h4>
+                <h4 className="text-foreground text-sm font-medium">Strengths</h4>
                 <Button variant="outline" size="sm" onClick={addStrength} className="h-7 text-xs">
                   <Plus className="mr-1 h-3 w-3" /> Add
                 </Button>
               </div>
               {strengths.length === 0 && (
-                <p className="text-sm italic text-gray-500">No strengths added.</p>
+                <p className="text-muted-foreground text-sm italic">No strengths added.</p>
               )}
               {strengths.map((str, i) => (
                 <div key={i} className="flex items-start gap-2">
@@ -225,13 +225,13 @@ export function StudentReportsTab() {
             {/* Weaknesses */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <h4 className="text-sm font-medium text-gray-900">Areas for Improvement</h4>
+                <h4 className="text-foreground text-sm font-medium">Areas for Improvement</h4>
                 <Button variant="outline" size="sm" onClick={addWeakness} className="h-7 text-xs">
                   <Plus className="mr-1 h-3 w-3" /> Add
                 </Button>
               </div>
               {weaknesses.length === 0 && (
-                <p className="text-sm italic text-gray-500">No weaknesses added.</p>
+                <p className="text-muted-foreground text-sm italic">No weaknesses added.</p>
               )}
               {weaknesses.map((wk, i) => (
                 <div key={i} className="flex items-start gap-2">
@@ -254,7 +254,7 @@ export function StudentReportsTab() {
 
             {/* Comments */}
             <div className="space-y-3">
-              <h4 className="text-sm font-medium text-gray-900">Overall Comments</h4>
+              <h4 className="text-foreground text-sm font-medium">Overall Comments</h4>
               <Textarea
                 rows={4}
                 value={overallComments}
@@ -265,7 +265,7 @@ export function StudentReportsTab() {
 
             {/* Score */}
             <div className="space-y-3">
-              <h4 className="text-sm font-medium text-gray-900">Overall Score (%)</h4>
+              <h4 className="text-foreground text-sm font-medium">Overall Score (%)</h4>
               <Input
                 type="number"
                 min="0"

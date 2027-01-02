@@ -225,9 +225,9 @@ export default function AdminRegistrationPage() {
   ]
 
   const primaryBtnClass =
-    'flex-1 bg-white text-sm font-semibold text-[#1F2933] shadow-[0_4px_14px_rgba(0,0,0,0.15)] transition-all duration-200 hover:bg-[#F97316] hover:text-white hover:shadow-[0_6px_20px_rgba(0,0,0,0.2)] hover:!translate-y-0 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 active:scale-[0.98]'
+    'flex-1 bg-white text-sm font-semibold text-foreground shadow-[0_4px_14px_rgba(0,0,0,0.15)] transition-all duration-200 hover:bg-foreground hover:text-white hover:shadow-[0_6px_20px_rgba(0,0,0,0.2)] hover:!translate-y-0 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 active:scale-[0.98]'
   const secondaryBtnClass =
-    'flex-1 bg-white text-sm font-semibold text-[#1F2933] shadow-[0_4px_14px_rgba(0,0,0,0.15)] transition-all duration-200 hover:bg-[#1F2933] hover:text-white hover:shadow-[0_6px_20px_rgba(0,0,0,0.2)] hover:!translate-y-0 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 active:scale-[0.98]'
+    'flex-1 bg-white text-sm font-semibold text-foreground shadow-[0_4px_14px_rgba(0,0,0,0.15)] transition-all duration-200 hover:bg-foreground hover:text-white hover:shadow-[0_6px_20px_rgba(0,0,0,0.2)] hover:!translate-y-0 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 active:scale-[0.98]'
 
   return (
     <div className="flex min-h-screen flex-col items-center bg-white px-4 pt-[120px] sm:pt-[180px]">
@@ -240,19 +240,19 @@ export default function AdminRegistrationPage() {
             <div className="absolute left-0 right-0 top-[18px] h-[2px]">
               <div className="h-full w-full bg-gray-200" />
               <div
-                className="absolute left-0 top-0 h-full bg-red-500 transition-all duration-300"
+                className="bg-role-admin absolute left-0 top-0 h-full transition-all duration-300"
                 style={{ width: `${((step - 1) / (steps.length - 1)) * 100}%` }}
               />
             </div>
             {steps.map(s => (
               <div key={s.number} className="relative z-10 flex flex-col items-center">
                 <span
-                  className={`mb-2 text-[11px] font-medium ${step >= s.number ? 'text-red-500' : 'text-gray-400'}`}
+                  className={`mb-2 text-[11px] font-medium ${step >= s.number ? 'text-role-admin' : 'text-muted-foreground'}`}
                 >
                   {s.title}
                 </span>
                 <div
-                  className={`flex h-9 w-9 items-center justify-center rounded-full text-xs font-semibold text-white transition-all duration-200 ${step >= s.number ? 'bg-gradient-to-r from-red-500 to-red-600 shadow-[0_0_16px_rgba(239,68,68,0.45)]' : 'bg-gray-200 text-gray-500'}`}
+                  className={`flex h-9 w-9 items-center justify-center rounded-full text-xs font-semibold text-white transition-all duration-200 ${step >= s.number ? 'from-role-admin to-role-admin-strong bg-gradient-to-r shadow-[0_0_16px_rgba(239,68,68,0.45)]' : 'bg-gray-200 text-gray-500'}`}
                 >
                   {s.number}
                 </div>
@@ -261,7 +261,7 @@ export default function AdminRegistrationPage() {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-[20px] bg-gradient-to-br from-red-500 to-red-600 shadow-[0_20px_50px_rgba(0,0,0,0.18),0_8px_20px_rgba(0,0,0,0.12)]">
+        <div className="from-role-admin to-role-admin-strong overflow-hidden rounded-[20px] bg-gradient-to-br shadow-[0_20px_50px_rgba(0,0,0,0.18),0_8px_20px_rgba(0,0,0,0.12)]">
           {step >= 2 && (
             <div className="border-b border-white/10 px-5 pb-3 pt-5">
               <h2 className="text-lg font-semibold text-white/90">
@@ -284,25 +284,25 @@ export default function AdminRegistrationPage() {
                       <div className="space-y-1">
                         <Label className="text-xs text-white/70">First Name *</Label>
                         <Input
-                          className="h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400 focus-visible:ring-red-500/40"
+                          className="focus-visible:ring-role-admin/40 text-foreground h-8 border-white/10 bg-white text-sm placeholder:text-gray-400"
                           value={formData.firstName}
                           onChange={e => updateField('firstName', e.target.value)}
                           autoComplete="off"
                         />
                         {errors.firstName && (
-                          <p className="text-xs text-red-300">{errors.firstName}</p>
+                          <p className="text-xs font-medium text-white">{errors.firstName}</p>
                         )}
                       </div>
                       <div className="space-y-1">
                         <Label className="text-xs text-white/70">Last Name *</Label>
                         <Input
-                          className="h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400 focus-visible:ring-red-500/40"
+                          className="focus-visible:ring-role-admin/40 text-foreground h-8 border-white/10 bg-white text-sm placeholder:text-gray-400"
                           value={formData.lastName}
                           onChange={e => updateField('lastName', e.target.value)}
                           autoComplete="off"
                         />
                         {errors.lastName && (
-                          <p className="text-xs text-red-300">{errors.lastName}</p>
+                          <p className="text-xs font-medium text-white">{errors.lastName}</p>
                         )}
                       </div>
                     </div>
@@ -311,28 +311,30 @@ export default function AdminRegistrationPage() {
                     <div className="space-y-1">
                       <Label className="text-xs text-white/70">Email Address *</Label>
                       <Input
-                        className="h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400 focus-visible:ring-red-500/40"
+                        className="focus-visible:ring-role-admin/40 text-foreground h-8 border-white/10 bg-white text-sm placeholder:text-gray-400"
                         type="email"
                         name="admin_registration_email"
                         autoComplete="off"
                         value={formData.email}
                         onChange={e => updateField('email', e.target.value)}
                       />
-                      {errors.email && <p className="text-xs text-red-300">{errors.email}</p>}
+                      {errors.email && (
+                        <p className="text-xs font-medium text-white">{errors.email}</p>
+                      )}
                     </div>
 
                     {/* Phone */}
                     <div className="space-y-1">
                       <Label className="text-xs text-white/70">Phone Number *</Label>
                       <Input
-                        className="h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400 focus-visible:ring-red-500/40"
+                        className="focus-visible:ring-role-admin/40 text-foreground h-8 border-white/10 bg-white text-sm placeholder:text-gray-400"
                         value={formData.phoneNumber}
                         onChange={e => updateField('phoneNumber', e.target.value)}
                         placeholder="+86 138 0000 0000"
                         autoComplete="off"
                       />
                       {errors.phoneNumber && (
-                        <p className="text-xs text-red-300">{errors.phoneNumber}</p>
+                        <p className="text-xs font-medium text-white">{errors.phoneNumber}</p>
                       )}
                     </div>
 
@@ -353,21 +355,21 @@ export default function AdminRegistrationPage() {
                   <div className="space-y-1">
                     <Label className="text-xs text-white/70">Organization Name *</Label>
                     <Input
-                      className="h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400 focus-visible:ring-red-500/40"
+                      className="focus-visible:ring-role-admin/40 text-foreground h-8 border-white/10 bg-white text-sm placeholder:text-gray-400"
                       value={formData.organizationName}
                       onChange={e => updateField('organizationName', e.target.value)}
                       placeholder="Acme Education Inc."
                       autoComplete="off"
                     />
                     {errors.organizationName && (
-                      <p className="text-xs text-red-300">{errors.organizationName}</p>
+                      <p className="text-xs font-medium text-white">{errors.organizationName}</p>
                     )}
                   </div>
 
                   <div className="space-y-1">
                     <Label className="text-xs text-white/70">Organization Slug (optional)</Label>
                     <Input
-                      className="h-8 border-white/10 bg-white font-mono text-sm text-[#1F2933] placeholder:text-gray-400 focus-visible:ring-red-500/40"
+                      className="focus-visible:ring-role-admin/40 text-foreground h-8 border-white/10 bg-white font-mono text-sm placeholder:text-gray-400"
                       value={formData.organizationSlug}
                       onChange={e => updateField('organizationSlug', e.target.value)}
                       placeholder="acme-education"
@@ -386,7 +388,7 @@ export default function AdminRegistrationPage() {
                         updateField('adminLevel', v as 'super' | 'standard' | 'limited')
                       }
                     >
-                      <SelectTrigger className="h-8 w-full rounded-md border border-white/10 bg-white px-3 py-2 text-sm text-[#1F2933] shadow-sm transition-all duration-200 hover:border-slate-400/50 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-red-500/40">
+                      <SelectTrigger className="focus:ring-role-admin/40 text-foreground hover:bg-background h-8 w-full rounded-md border border-white/10 bg-white px-3 py-2 text-sm shadow-sm transition-all duration-200 hover:border-slate-400/50 focus:outline-none focus:ring-2">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent className="w-[var(--radix-select-trigger-width)] rounded-md border border-white/10 p-1.5 shadow-lg">
@@ -416,7 +418,7 @@ export default function AdminRegistrationPage() {
                     <div className="space-y-1">
                       <Label className="text-xs text-white/70">Job Title</Label>
                       <Input
-                        className="h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400 focus-visible:ring-red-500/40"
+                        className="focus-visible:ring-role-admin/40 text-foreground h-8 border-white/10 bg-white text-sm placeholder:text-gray-400"
                         value={formData.jobTitle}
                         onChange={e => updateField('jobTitle', e.target.value)}
                         placeholder="Platform Admin"
@@ -426,7 +428,7 @@ export default function AdminRegistrationPage() {
                     <div className="space-y-1">
                       <Label className="text-xs text-white/70">Department</Label>
                       <Input
-                        className="h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400 focus-visible:ring-red-500/40"
+                        className="focus-visible:ring-role-admin/40 text-foreground h-8 border-white/10 bg-white text-sm placeholder:text-gray-400"
                         value={formData.department}
                         onChange={e => updateField('department', e.target.value)}
                         placeholder="Operations"
@@ -455,7 +457,7 @@ export default function AdminRegistrationPage() {
                     <Label className="text-xs text-white/70">Password *</Label>
                     <div className="relative">
                       <Input
-                        className="h-8 border-white/10 bg-white pr-9 text-sm text-[#1F2933] placeholder:text-gray-400 focus-visible:ring-red-500/40"
+                        className="focus-visible:ring-role-admin/40 text-foreground h-8 border-white/10 bg-white pr-9 text-sm placeholder:text-gray-400"
                         type={showPassword ? 'text' : 'password'}
                         value={formData.password}
                         onChange={e => updateField('password', e.target.value)}
@@ -465,7 +467,7 @@ export default function AdminRegistrationPage() {
                       <button
                         type="button"
                         onClick={() => setShowPassword(prev => !prev)}
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                        className="hover:text-muted-foreground absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400"
                         aria-label={showPassword ? 'Hide password' : 'Show password'}
                       >
                         {showPassword ? (
@@ -478,7 +480,9 @@ export default function AdminRegistrationPage() {
                     <p className="text-xs text-white/50">
                       Min 8 chars, at least one uppercase, one lowercase, one number.
                     </p>
-                    {errors.password && <p className="text-xs text-red-300">{errors.password}</p>}
+                    {errors.password && (
+                      <p className="text-xs font-medium text-white">{errors.password}</p>
+                    )}
                   </div>
 
                   {/* Confirm Password */}
@@ -486,7 +490,7 @@ export default function AdminRegistrationPage() {
                     <Label className="text-xs text-white/70">Confirm Password *</Label>
                     <div className="relative">
                       <Input
-                        className="h-8 border-white/10 bg-white pr-9 text-sm text-[#1F2933] placeholder:text-gray-400 focus-visible:ring-red-500/40"
+                        className="focus-visible:ring-role-admin/40 text-foreground h-8 border-white/10 bg-white pr-9 text-sm placeholder:text-gray-400"
                         type={showConfirmPassword ? 'text' : 'password'}
                         value={formData.confirmPassword}
                         onChange={e => updateField('confirmPassword', e.target.value)}
@@ -496,7 +500,7 @@ export default function AdminRegistrationPage() {
                       <button
                         type="button"
                         onClick={() => setShowConfirmPassword(prev => !prev)}
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                        className="hover:text-muted-foreground absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400"
                         aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
                       >
                         {showConfirmPassword ? (
@@ -507,7 +511,7 @@ export default function AdminRegistrationPage() {
                       </button>
                     </div>
                     {errors.confirmPassword && (
-                      <p className="text-xs text-red-300">{errors.confirmPassword}</p>
+                      <p className="text-xs font-medium text-white">{errors.confirmPassword}</p>
                     )}
                   </div>
 
@@ -515,7 +519,7 @@ export default function AdminRegistrationPage() {
                   <div className="space-y-1">
                     <Label className="text-xs text-white/70">Bootstrap Key (if required)</Label>
                     <Input
-                      className="h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400 focus-visible:ring-red-500/40"
+                      className="focus-visible:ring-role-admin/40 text-foreground h-8 border-white/10 bg-white text-sm placeholder:text-gray-400"
                       type="password"
                       value={formData.bootstrapKey}
                       onChange={e => updateField('bootstrapKey', e.target.value)}
@@ -544,7 +548,7 @@ export default function AdminRegistrationPage() {
                             id={group.id}
                             checked={formData.permissions.includes(group.id)}
                             onCheckedChange={() => togglePermission(group.id)}
-                            className="border-white/40 data-[state=checked]:border-red-400 data-[state=checked]:bg-red-400 data-[state=checked]:text-white"
+                            className="data-[state=checked]:text-role-admin border-white/60 data-[state=checked]:border-white data-[state=checked]:bg-white"
                           />
                           <div className="flex-1 space-y-1">
                             <Label
@@ -559,7 +563,7 @@ export default function AdminRegistrationPage() {
                       ))}
                     </div>
                     {errors.permissions && (
-                      <p className="text-xs text-red-300">{errors.permissions}</p>
+                      <p className="text-xs font-medium text-white">{errors.permissions}</p>
                     )}
                   </div>
 
@@ -569,7 +573,7 @@ export default function AdminRegistrationPage() {
                       id="mfa"
                       checked={formData.mfaEnabled}
                       onCheckedChange={checked => updateField('mfaEnabled', checked === true)}
-                      className="border-white/40 data-[state=checked]:border-red-400 data-[state=checked]:bg-red-400 data-[state=checked]:text-white"
+                      className="data-[state=checked]:text-role-admin border-white/60 data-[state=checked]:border-white data-[state=checked]:bg-white"
                     />
                     <div className="space-y-1">
                       <Label
@@ -590,7 +594,7 @@ export default function AdminRegistrationPage() {
                       id="terms"
                       checked={formData.tosAccepted}
                       onCheckedChange={checked => updateField('tosAccepted', checked === true)}
-                      className="border-white/40 data-[state=checked]:border-red-400 data-[state=checked]:bg-red-400 data-[state=checked]:text-white"
+                      className="data-[state=checked]:text-role-admin border-white/60 data-[state=checked]:border-white data-[state=checked]:bg-white"
                     />
                     <Label
                       htmlFor="terms"
@@ -600,7 +604,7 @@ export default function AdminRegistrationPage() {
                     </Label>
                   </div>
                   {errors.tosAccepted && (
-                    <p className="text-xs text-red-300">{errors.tosAccepted}</p>
+                    <p className="text-xs font-medium text-white">{errors.tosAccepted}</p>
                   )}
                 </div>
 

@@ -64,14 +64,14 @@ interface Preferences {
 
 const NOTIFICATION_TYPES = [
   { key: 'assignment', label: 'Assignments & Homework', icon: BookOpen, color: 'text-amber-500' },
-  { key: 'class', label: 'Classes & Schedule', icon: Calendar, color: 'text-blue-500' },
+  { key: 'class', label: 'Classes & Schedule', icon: Calendar, color: 'text-primary-500' },
   { key: 'grade', label: 'Grades & Scores', icon: Zap, color: 'text-indigo-500' },
   { key: 'message', label: 'Messages', icon: MessageSquare, color: 'text-green-500' },
   { key: 'mention', label: 'Mentions', icon: AtSign, color: 'text-emerald-500' },
   { key: 'achievement', label: 'Achievements & Badges', icon: Trophy, color: 'text-purple-500' },
   { key: 'payment', label: 'Payments & Billing', icon: CreditCard, color: 'text-emerald-500' },
   { key: 'reminder', label: 'Reminders', icon: AlertCircle, color: 'text-orange-500' },
-  { key: 'system', label: 'System Updates', icon: Settings2, color: 'text-gray-500' },
+  { key: 'system', label: 'System Updates', icon: Settings2, color: 'text-muted-foreground' },
 ]
 
 const TIMEZONES = [
@@ -168,7 +168,7 @@ export function NotificationSettings() {
   }
 
   if (!prefs) return null
-  const sectionCardClass = 'border border-slate-200 bg-white shadow-[0_14px_45px_rgba(0,0,0,0.12)]'
+  const sectionCardClass = 'border border-border bg-white shadow-[0_14px_45px_rgba(0,0,0,0.12)]'
 
   return (
     <div className="space-y-6">
@@ -184,12 +184,12 @@ export function NotificationSettings() {
         <CardContent className="space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-100">
-                <Monitor className="h-4 w-4 text-blue-600" />
+              <div className="bg-primary-100 flex h-9 w-9 items-center justify-center rounded-lg">
+                <Monitor className="text-primary-500 h-4 w-4" />
               </div>
               <div>
                 <p className="text-sm font-medium">In-App Notifications</p>
-                <p className="text-xs text-gray-500">Show notifications inside the app</p>
+                <p className="text-muted-foreground text-xs">Show notifications inside the app</p>
               </div>
             </div>
             <Switch
@@ -203,11 +203,13 @@ export function NotificationSettings() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-green-100">
-                <Smartphone className="h-4 w-4 text-green-600" />
+                <Smartphone className="h-4 w-4 text-green-700" />
               </div>
               <div>
                 <p className="text-sm font-medium">Push Notifications</p>
-                <p className="text-xs text-gray-500">Real-time alerts while using the app</p>
+                <p className="text-muted-foreground text-xs">
+                  Real-time alerts while using the app
+                </p>
               </div>
             </div>
             <Switch checked={prefs.pushEnabled} onCheckedChange={v => update({ pushEnabled: v })} />
@@ -222,7 +224,7 @@ export function NotificationSettings() {
               </div>
               <div>
                 <p className="text-sm font-medium">Email Notifications</p>
-                <p className="text-xs text-gray-500">Receive notifications via email</p>
+                <p className="text-muted-foreground text-xs">Receive notifications via email</p>
               </div>
             </div>
             <Switch
@@ -233,7 +235,7 @@ export function NotificationSettings() {
 
           {prefs.emailEnabled && (
             <div className="ml-12 border-l-2 border-purple-100 pl-3">
-              <label className="text-sm font-medium text-gray-700">Email Frequency</label>
+              <label className="text-foreground text-sm font-medium">Email Frequency</label>
               <Select value={prefs.emailDigest} onValueChange={v => update({ emailDigest: v })}>
                 <SelectTrigger className="mt-1 w-48">
                   <SelectValue />
@@ -262,7 +264,7 @@ export function NotificationSettings() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="mb-3 grid grid-cols-[1fr,60px,60px,60px] gap-2 text-xs font-medium text-gray-500">
+          <div className="text-muted-foreground mb-3 grid grid-cols-[1fr,60px,60px,60px] gap-2 text-xs font-medium">
             <span>Category</span>
             <span className="text-center">In-App</span>
             <span className="text-center">Push</span>
@@ -320,7 +322,7 @@ export function NotificationSettings() {
         <CardContent className="space-y-4">
           <div className="flex flex-wrap items-center gap-4">
             <div>
-              <label className="mb-1 block text-xs font-medium text-gray-500">From</label>
+              <label className="text-muted-foreground mb-1 block text-xs font-medium">From</label>
               <input
                 type="time"
                 value={prefs.quietHoursStart || ''}
@@ -329,7 +331,7 @@ export function NotificationSettings() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-gray-500">To</label>
+              <label className="text-muted-foreground mb-1 block text-xs font-medium">To</label>
               <input
                 type="time"
                 value={prefs.quietHoursEnd || ''}
@@ -338,7 +340,9 @@ export function NotificationSettings() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-gray-500">Timezone</label>
+              <label className="text-muted-foreground mb-1 block text-xs font-medium">
+                Timezone
+              </label>
               <Select value={prefs.timezone} onValueChange={v => update({ timezone: v })}>
                 <SelectTrigger className="w-48">
                   <SelectValue />
@@ -354,7 +358,7 @@ export function NotificationSettings() {
             </div>
           </div>
           {prefs.quietHoursStart && prefs.quietHoursEnd && (
-            <p className="flex items-center gap-1 text-xs text-gray-500">
+            <p className="text-muted-foreground flex items-center gap-1 text-xs">
               <Clock className="h-3 w-3" />
               Push notifications will be paused from {prefs.quietHoursStart} to{' '}
               {prefs.quietHoursEnd} ({prefs.timezone})

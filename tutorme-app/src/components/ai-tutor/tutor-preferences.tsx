@@ -48,9 +48,9 @@ const AVATAR_STYLES = [
 ]
 
 const BACKGROUND_COLORS = [
-  { value: 'light', label: 'Light', color: 'bg-gray-50', textColor: 'text-gray-900' },
+  { value: 'light', label: 'Light', color: 'bg-background', textColor: 'text-foreground' },
   { value: 'warm', label: 'Warm', color: 'bg-amber-50', textColor: 'text-amber-900' },
-  { value: 'cool', label: 'Cool', color: 'bg-slate-100', textColor: 'text-slate-900' },
+  { value: 'cool', label: 'Cool', color: 'bg-muted', textColor: 'text-foreground' },
   { value: 'mint', label: 'Mint', color: 'bg-emerald-50', textColor: 'text-emerald-900' },
   { value: 'lavender', label: 'Lavender', color: 'bg-purple-50', textColor: 'text-purple-900' },
   { value: 'dark', label: 'Dark', color: 'bg-gray-900', textColor: 'text-gray-100' },
@@ -110,8 +110,8 @@ export function TutorPreferences({
                 onClick={() => setPreferences(prev => ({ ...prev, teachingAge: age.value }))}
                 className={`rounded-lg border p-3 text-left transition-all ${
                   preferences.teachingAge === age.value
-                    ? 'border-blue-500 bg-blue-50'
-                    : 'border-gray-200 hover:border-gray-300'
+                    ? 'border-primary-400 bg-primary-50'
+                    : 'border-border hover:border-gray-300'
                 }`}
               >
                 <span className="text-sm font-medium">{age.label}</span>
@@ -134,8 +134,8 @@ export function TutorPreferences({
                 onClick={() => setPreferences(prev => ({ ...prev, voiceGender: gender.value }))}
                 className={`flex-1 rounded-lg border p-3 text-center transition-all ${
                   preferences.voiceGender === gender.value
-                    ? 'border-blue-500 bg-blue-50'
-                    : 'border-gray-200 hover:border-gray-300'
+                    ? 'border-primary-400 bg-primary-50'
+                    : 'border-border hover:border-gray-300'
                 }`}
               >
                 <span className="text-2xl">{gender.emoji}</span>
@@ -158,8 +158,8 @@ export function TutorPreferences({
                 onClick={() => setPreferences(prev => ({ ...prev, voiceAccent: accent.value }))}
                 className={`flex-1 rounded-lg border p-3 text-center transition-all ${
                   preferences.voiceAccent === accent.value
-                    ? 'border-blue-500 bg-blue-50'
-                    : 'border-gray-200 hover:border-gray-300'
+                    ? 'border-primary-400 bg-primary-50'
+                    : 'border-border hover:border-gray-300'
                 }`}
               >
                 <span className="text-2xl">{accent.flag}</span>
@@ -182,8 +182,8 @@ export function TutorPreferences({
                 onClick={() => setPreferences(prev => ({ ...prev, avatarStyle: style.value }))}
                 className={`flex-1 rounded-lg border p-3 text-center transition-all ${
                   preferences.avatarStyle === style.value
-                    ? 'border-blue-500 bg-blue-50'
-                    : 'border-gray-200 hover:border-gray-300'
+                    ? 'border-primary-400 bg-primary-50'
+                    : 'border-border hover:border-gray-300'
                 }`}
               >
                 <p className="text-sm font-medium">{style.label}</p>
@@ -206,8 +206,8 @@ export function TutorPreferences({
                 onClick={() => setPreferences(prev => ({ ...prev, backgroundColor: bg.value }))}
                 className={`rounded-lg border-2 p-3 transition-all ${
                   preferences.backgroundColor === bg.value
-                    ? 'border-blue-500 ring-2 ring-blue-200'
-                    : 'border-gray-200 hover:border-gray-300'
+                    ? 'border-primary-400 ring-primary-200 ring-2'
+                    : 'border-border hover:border-gray-300'
                 }`}
               >
                 <div className={`h-8 w-full rounded-md ${bg.color} mb-2`} />

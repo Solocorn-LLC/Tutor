@@ -308,8 +308,8 @@ export default function StudentAccount() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-white">
         <div className="text-center">
-          <Loader2 className="mx-auto mb-4 h-8 w-8 animate-spin text-blue-500" />
-          <p className="text-gray-600">Loading account...</p>
+          <Loader2 className="text-primary-500 mx-auto mb-4 h-8 w-8 animate-spin" />
+          <p className="text-muted-foreground">Loading account...</p>
         </div>
       </div>
     )
@@ -318,7 +318,7 @@ export default function StudentAccount() {
   return (
     <div className="flex h-full min-h-full flex-col bg-white px-3 pb-0 lg:px-4">
       {/* Hero */}
-      <section className="relative mb-4 flex-shrink-0 overflow-hidden rounded-[20px] border border-white/10 bg-gradient-to-br from-[#F4A9A0] to-[#E08B80] p-5 shadow-[0_12px_40px_-4px_rgba(0,0,0,0.22)] ring-1 ring-white/20">
+      <section className="from-role-student to-role-student-strong relative mb-4 flex-shrink-0 overflow-hidden rounded-[20px] border border-white/10 bg-gradient-to-br p-5 shadow-[0_12px_40px_-4px_rgba(0,0,0,0.22)] ring-1 ring-white/20">
         <div className="text-center">
           <h1 className="text-xl font-bold text-white">Account Settings</h1>
           <p className="mt-1 text-sm text-white/60">Manage your profile and preferences</p>
@@ -366,7 +366,7 @@ export default function StudentAccount() {
                     />
                     <div className="flex-1">
                       <Label>Profile Photo</Label>
-                      <p className="mt-1 text-xs text-gray-500">
+                      <p className="text-muted-foreground mt-1 text-xs">
                         Upload your own or choose from the gallery
                       </p>
                     </div>
@@ -379,11 +379,11 @@ export default function StudentAccount() {
                     <div className="space-y-2">
                       <Label htmlFor="name">Full Name</Label>
                       <Input id="name" value={formData.name} disabled className="bg-white" />
-                      <p className="text-xs text-gray-500">
+                      <p className="text-muted-foreground text-xs">
                         Contact{' '}
                         <a
                           href="mailto:support@solocorn.co"
-                          className="text-blue-600 hover:underline"
+                          className="text-primary-500 hover:underline"
                         >
                           support@solocorn.co
                         </a>{' '}
@@ -393,11 +393,11 @@ export default function StudentAccount() {
                     <div className="space-y-2">
                       <Label htmlFor="email">Email Address</Label>
                       <Input id="email" value={formData.email} disabled className="bg-white" />
-                      <p className="text-xs text-gray-500">
+                      <p className="text-muted-foreground text-xs">
                         Contact{' '}
                         <a
                           href="mailto:support@solocorn.co"
-                          className="text-blue-600 hover:underline"
+                          className="text-primary-500 hover:underline"
                         >
                           support@solocorn.co
                         </a>{' '}
@@ -416,7 +416,7 @@ export default function StudentAccount() {
                         id="language"
                         value={formData.language}
                         onChange={e => setFormData({ ...formData, language: e.target.value })}
-                        className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+                        className="border-input focus:border-primary-400 w-full rounded-md border px-3 py-2 text-sm focus:outline-none"
                       >
                         {LANGUAGES.map(lang => (
                           <option key={lang.code} value={lang.code}>
@@ -470,8 +470,8 @@ export default function StudentAccount() {
                       className="flex items-center justify-between rounded-lg border p-4"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50">
-                          <CreditCard className="h-5 w-5 text-blue-600" />
+                        <div className="bg-primary-50 flex h-10 w-10 items-center justify-center rounded-full">
+                          <CreditCard className="text-primary-500 h-5 w-5" />
                         </div>
                         <div>
                           <p className="font-medium">
@@ -482,7 +482,7 @@ export default function StudentAccount() {
                               </span>
                             )}
                           </p>
-                          <p className="text-sm text-gray-500">
+                          <p className="text-muted-foreground text-sm">
                             Expires {method.expiryMonth}/{method.expiryYear}
                           </p>
                         </div>
@@ -530,7 +530,7 @@ export default function StudentAccount() {
                       >
                         <div>
                           <p className="font-medium">{invoice.description}</p>
-                          <p className="text-sm text-gray-500">{invoice.date}</p>
+                          <p className="text-muted-foreground text-sm">{invoice.date}</p>
                         </div>
                         <div className="flex items-center gap-4">
                           <div className="text-right">
@@ -538,9 +538,9 @@ export default function StudentAccount() {
                             <span
                               className={`text-xs ${
                                 invoice.status === 'paid'
-                                  ? 'text-green-600'
+                                  ? 'text-green-700'
                                   : invoice.status === 'pending'
-                                    ? 'text-yellow-600'
+                                    ? 'text-yellow-700'
                                     : 'text-red-600'
                               }`}
                             >
@@ -555,7 +555,7 @@ export default function StudentAccount() {
                     ))}
 
                     {billingHistory.length === 0 && (
-                      <div className="py-8 text-center text-gray-500">
+                      <div className="text-muted-foreground py-8 text-center">
                         <FileText className="mx-auto mb-2 h-8 w-8" />
                         <p>No billing history available</p>
                       </div>
@@ -582,7 +582,7 @@ export default function StudentAccount() {
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="font-medium">Marketing Emails</p>
-                        <p className="text-sm text-gray-500">
+                        <p className="text-muted-foreground text-sm">
                           Receive updates about new features and offers
                         </p>
                       </div>
@@ -599,7 +599,9 @@ export default function StudentAccount() {
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="font-medium">Lesson Reminders</p>
-                        <p className="text-sm text-gray-500">Get notified about upcoming lessons</p>
+                        <p className="text-muted-foreground text-sm">
+                          Get notified about upcoming lessons
+                        </p>
                       </div>
                       <Switch
                         checked={notifications.emailLessons}
@@ -614,7 +616,9 @@ export default function StudentAccount() {
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="font-medium">Billing Notifications</p>
-                        <p className="text-sm text-gray-500">Receipts and payment confirmations</p>
+                        <p className="text-muted-foreground text-sm">
+                          Receipts and payment confirmations
+                        </p>
                       </div>
                       <Switch
                         checked={notifications.emailBilling}
@@ -629,7 +633,7 @@ export default function StudentAccount() {
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="font-medium">Push Notifications</p>
-                        <p className="text-sm text-gray-500">
+                        <p className="text-muted-foreground text-sm">
                           Browser and mobile push notifications
                         </p>
                       </div>
@@ -646,7 +650,9 @@ export default function StudentAccount() {
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="font-medium">SMS Reminders</p>
-                        <p className="text-sm text-gray-500">Text message reminders for lessons</p>
+                        <p className="text-muted-foreground text-sm">
+                          Text message reminders for lessons
+                        </p>
                       </div>
                       <Switch
                         checked={notifications.smsReminders}
@@ -719,19 +725,19 @@ export default function StudentAccount() {
                     <div className="flex items-center justify-between">
                       <div>
                         <h3 className="font-medium">Two-Factor Authentication</h3>
-                        <p className="text-sm text-gray-500">
+                        <p className="text-muted-foreground text-sm">
                           Add an extra layer of security to your account
                         </p>
                       </div>
                       <Switch checked={twoFactorEnabled} onCheckedChange={setTwoFactorEnabled} />
                     </div>
                     {twoFactorEnabled && (
-                      <div className="rounded-lg bg-blue-50 p-4">
+                      <div className="bg-primary-50 rounded-lg p-4">
                         <div className="flex items-start gap-2">
-                          <Check className="mt-0.5 h-4 w-4 text-blue-600" />
+                          <Check className="text-primary-500 mt-0.5 h-4 w-4" />
                           <div>
-                            <p className="text-sm font-medium text-blue-800">2FA Enabled</p>
-                            <p className="text-xs text-blue-600">
+                            <p className="text-primary-700 text-sm font-medium">2FA Enabled</p>
+                            <p className="text-primary-500 text-xs">
                               Your account is protected with two-factor authentication
                             </p>
                           </div>
@@ -752,15 +758,15 @@ export default function StudentAccount() {
                           className="flex items-center justify-between rounded-lg border p-3"
                         >
                           <div className="flex items-center gap-3">
-                            <Smartphone className="h-5 w-5 text-gray-400" />
+                            <Smartphone className="text-muted-foreground h-5 w-5" />
                             <div>
                               <p className="font-medium">
                                 {device.name}
                                 {device.isCurrent && (
-                                  <span className="ml-2 text-xs text-green-600">(Current)</span>
+                                  <span className="ml-2 text-xs text-green-700">(Current)</span>
                                 )}
                               </p>
-                              <p className="text-xs text-gray-500">
+                              <p className="text-muted-foreground text-xs">
                                 {device.location} • {device.lastActive}
                               </p>
                             </div>
@@ -799,7 +805,7 @@ export default function StudentAccount() {
                   {/* Deactivate Account */}
                   <div className="rounded-lg border border-yellow-200 bg-yellow-50 p-4">
                     <div className="flex items-start gap-4">
-                      <Power className="mt-1 h-5 w-5 text-yellow-600" />
+                      <Power className="mt-1 h-5 w-5 text-yellow-700" />
                       <div className="flex-1">
                         <h3 className="font-medium text-yellow-800">Deactivate Account</h3>
                         <p className="text-sm text-yellow-700">
@@ -854,11 +860,11 @@ export default function StudentAccount() {
             </DialogHeader>
             <div className="p-6">
               <DialogPanel className="space-y-4 p-6">
-                <p className="text-sm text-gray-600">
+                <p className="text-muted-foreground text-sm">
                   This action is permanent and cannot be undone. All your data will be permanently
                   deleted.
                 </p>
-                <p className="text-sm text-gray-600">
+                <p className="text-muted-foreground text-sm">
                   To confirm deletion, type <strong>DELETE</strong> below:
                 </p>
                 <Input
@@ -899,12 +905,12 @@ export default function StudentAccount() {
             </DialogHeader>
             <div className="p-6">
               <DialogPanel className="space-y-4 p-6">
-                <p className="text-sm text-gray-600">
+                <p className="text-muted-foreground text-sm">
                   Your account will be temporarily disabled. You can reactivate it by logging in
                   again.
                 </p>
-                <p className="text-sm text-gray-600">While deactivated:</p>
-                <ul className="list-disc pl-5 text-sm text-gray-600">
+                <p className="text-muted-foreground text-sm">While deactivated:</p>
+                <ul className="text-muted-foreground list-disc pl-5 text-sm">
                   <li>You won&apos;t receive any notifications</li>
                   <li>Your profile will be hidden</li>
                   <li>Your data will be preserved</li>

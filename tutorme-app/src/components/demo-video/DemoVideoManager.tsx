@@ -95,18 +95,18 @@ export function DemoVideoManager({ sessionId, defaultTab = 'upload' }: DemoVideo
   }
 
   return (
-    <Card className="flex h-full flex-col border-slate-200 shadow-sm">
+    <Card className="border-border flex h-full flex-col shadow-sm">
       <CardContent className="flex flex-1 flex-col p-4">
         {loading ? (
           <div className="py-6 text-center text-sm text-slate-500">Loading…</div>
         ) : video ? (
           <div className="flex flex-1 flex-col gap-4">
-            <div className="flex items-start gap-3 rounded-xl bg-blue-50 p-3">
+            <div className="bg-primary-50 flex items-start gap-3 rounded-xl p-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white">
-                <Film className="h-5 w-5 text-blue-600" />
+                <Film className="text-primary-500 h-5 w-5" />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium text-slate-900">
+                <p className="text-foreground truncate text-sm font-medium">
                   {video.title || 'Demo video'}
                 </p>
                 <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500">
@@ -176,13 +176,13 @@ export function DemoVideoManager({ sessionId, defaultTab = 'upload' }: DemoVideo
                 />
                 <TabsTrigger
                   value="upload"
-                  className="relative z-10 gap-1 rounded-lg bg-transparent text-xs font-medium text-white/90 transition-colors hover:bg-transparent data-[state=active]:bg-transparent data-[state=active]:text-slate-700 data-[state=inactive]:hover:bg-transparent"
+                  className="data-[state=active]:text-foreground relative z-10 gap-1 rounded-lg bg-transparent text-xs font-medium text-white/90 transition-colors hover:bg-transparent data-[state=active]:bg-transparent data-[state=inactive]:hover:bg-transparent"
                 >
                   <Upload className="h-3.5 w-3.5" /> Replace
                 </TabsTrigger>
                 <TabsTrigger
                   value="record"
-                  className="relative z-10 gap-1 rounded-lg bg-transparent text-xs font-medium text-white/90 transition-colors hover:bg-transparent data-[state=active]:bg-transparent data-[state=active]:text-slate-700 data-[state=inactive]:hover:bg-transparent"
+                  className="data-[state=active]:text-foreground relative z-10 gap-1 rounded-lg bg-transparent text-xs font-medium text-white/90 transition-colors hover:bg-transparent data-[state=active]:bg-transparent data-[state=inactive]:hover:bg-transparent"
                 >
                   <Video className="h-3.5 w-3.5" /> Record
                 </TabsTrigger>
@@ -212,13 +212,13 @@ export function DemoVideoManager({ sessionId, defaultTab = 'upload' }: DemoVideo
               />
               <TabsTrigger
                 value="upload"
-                className="relative z-10 gap-1 rounded-lg bg-transparent text-xs font-medium text-white/90 transition-colors hover:bg-transparent data-[state=active]:bg-transparent data-[state=active]:text-slate-700 data-[state=inactive]:hover:bg-transparent"
+                className="data-[state=active]:text-foreground relative z-10 gap-1 rounded-lg bg-transparent text-xs font-medium text-white/90 transition-colors hover:bg-transparent data-[state=active]:bg-transparent data-[state=inactive]:hover:bg-transparent"
               >
                 <Upload className="h-3.5 w-3.5" /> Upload
               </TabsTrigger>
               <TabsTrigger
                 value="record"
-                className="relative z-10 gap-1 rounded-lg bg-transparent text-xs font-medium text-white/90 transition-colors hover:bg-transparent data-[state=active]:bg-transparent data-[state=active]:text-slate-700 data-[state=inactive]:hover:bg-transparent"
+                className="data-[state=active]:text-foreground relative z-10 gap-1 rounded-lg bg-transparent text-xs font-medium text-white/90 transition-colors hover:bg-transparent data-[state=active]:bg-transparent data-[state=inactive]:hover:bg-transparent"
               >
                 <Video className="h-3.5 w-3.5" /> Record
               </TabsTrigger>

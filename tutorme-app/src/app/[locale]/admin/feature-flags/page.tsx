@@ -104,8 +104,8 @@ export default function FeatureFlagsPage() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Feature Flags</h1>
-          <p className="text-slate-500">Control feature availability across the platform</p>
+          <h1 className="text-foreground text-2xl font-bold">Feature Flags</h1>
+          <p className="text-muted-foreground">Control feature availability across the platform</p>
         </div>
         <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
           <DialogTrigger asChild>
@@ -130,7 +130,7 @@ export default function FeatureFlagsPage() {
                   value={newFlag.key}
                   onChange={e => setNewFlag({ ...newFlag, key: e.target.value })}
                 />
-                <p className="text-xs text-slate-500">
+                <p className="text-muted-foreground text-xs">
                   Use lowercase letters, numbers, and underscores
                 </p>
               </div>
@@ -202,7 +202,7 @@ export default function FeatureFlagsPage() {
       <Card>
         <CardContent className="p-4">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="text-muted-foreground absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2" />
             <Input
               placeholder="Search feature flags..."
               className="pl-9"
@@ -262,8 +262,8 @@ export default function FeatureFlagsPage() {
               ) : filteredFlags.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={5} className="h-32 text-center">
-                    <p className="text-slate-500">No feature flags found</p>
-                    <p className="text-sm text-slate-400">
+                    <p className="text-muted-foreground">No feature flags found</p>
+                    <p className="text-muted-foreground text-sm">
                       {search ? 'Try adjusting your search' : 'Create your first feature flag'}
                     </p>
                   </TableCell>
@@ -274,9 +274,9 @@ export default function FeatureFlagsPage() {
                     <TableCell>
                       <div>
                         <p className="font-mono text-sm font-medium">{flag.key as string}</p>
-                        <p className="text-sm text-slate-500">{flag.name as string}</p>
+                        <p className="text-muted-foreground text-sm">{flag.name as string}</p>
                         {typeof flag.description === 'string' && flag.description.length > 0 && (
-                          <p className="text-xs text-slate-400">{flag.description}</p>
+                          <p className="text-muted-foreground text-xs">{flag.description}</p>
                         )}
                       </div>
                     </TableCell>
@@ -307,7 +307,7 @@ export default function FeatureFlagsPage() {
                         </Badge>
                       </div>
                     </TableCell>
-                    <TableCell className="text-sm text-slate-500">
+                    <TableCell className="text-muted-foreground text-sm">
                       {new Date(flag.updatedAt as string).toLocaleDateString()}
                     </TableCell>
                     <TableCell>

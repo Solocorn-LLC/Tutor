@@ -153,9 +153,9 @@ function ReviewPageInner() {
   }
 
   const getRetentionColor = (retention: number) => {
-    if (retention >= 80) return 'text-green-600'
-    if (retention >= 60) return 'text-yellow-600'
-    if (retention >= 40) return 'text-orange-600'
+    if (retention >= 80) return 'text-green-700'
+    if (retention >= 60) return 'text-yellow-700'
+    if (retention >= 40) return 'text-orange-700'
     return 'text-red-600'
   }
 
@@ -168,10 +168,10 @@ function ReviewPageInner() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50">
+      <div className="bg-background flex min-h-screen items-center justify-center">
         <div className="text-center">
-          <div className="mx-auto h-8 w-8 animate-spin rounded-full border-b-2 border-blue-600"></div>
-          <p className="mt-2 text-gray-600">Loading review session...</p>
+          <div className="border-primary-500 mx-auto h-8 w-8 animate-spin rounded-full border-b-2"></div>
+          <p className="text-muted-foreground mt-2">Loading review session...</p>
         </div>
       </div>
     )
@@ -180,7 +180,7 @@ function ReviewPageInner() {
   // Mode Selection Screen
   if (mode === 'select') {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="bg-background min-h-screen">
         <div className="mx-auto max-w-4xl p-6">
           {/* Header */}
           <div className="mb-6 flex items-center gap-4">
@@ -189,7 +189,7 @@ function ReviewPageInner() {
             </Button>
             <div>
               <h1 className="text-2xl font-bold">Review Session</h1>
-              <p className="text-gray-500">{session?.contentTitle || 'Content Review'}</p>
+              <p className="text-muted-foreground">{session?.contentTitle || 'Content Review'}</p>
             </div>
           </div>
 
@@ -198,7 +198,7 @@ function ReviewPageInner() {
             <CardContent className="pt-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-gray-500">Current Retention</p>
+                  <p className="text-muted-foreground text-sm">Current Retention</p>
                   <p
                     className={cn(
                       'text-3xl font-bold',
@@ -215,7 +215,7 @@ function ReviewPageInner() {
                 </div>
               </div>
               <Progress value={session?.currentRetention || 0} className="mt-4 h-2" />
-              <p className="mt-2 text-sm text-gray-600">
+              <p className="text-muted-foreground mt-2 text-sm">
                 {session?.currentRetention && session.currentRetention >= 60
                   ? 'Your memory of this content is stable. A quick review will keep it fresh.'
                   : 'This content needs attention. We recommend a thorough review.'}
@@ -226,15 +226,17 @@ function ReviewPageInner() {
           {/* Review Mode Selection */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <Card
-              className="cursor-pointer transition-colors hover:border-blue-300"
+              className="hover:border-primary-300 cursor-pointer transition-colors"
               onClick={() => handleStartReview('quick')}
             >
               <CardContent className="pt-6">
-                <div className="mb-4 w-fit rounded-full bg-blue-50 p-3">
-                  <Clock className="h-6 w-6 text-blue-600" />
+                <div className="bg-primary-50 mb-4 w-fit rounded-full p-3">
+                  <Clock className="text-primary-500 h-6 w-6" />
                 </div>
                 <h3 className="mb-2 text-lg font-semibold">Quick Review</h3>
-                <p className="mb-4 text-sm text-gray-500">5-minute rapid flashcard session</p>
+                <p className="text-muted-foreground mb-4 text-sm">
+                  5-minute rapid flashcard session
+                </p>
                 <Badge variant="outline">5 min</Badge>
               </CardContent>
             </Card>
@@ -248,7 +250,9 @@ function ReviewPageInner() {
                   <BookOpen className="h-6 w-6 text-purple-600" />
                 </div>
                 <h3 className="mb-2 text-lg font-semibold">Full Review</h3>
-                <p className="mb-4 text-sm text-gray-500">Complete content recap with examples</p>
+                <p className="text-muted-foreground mb-4 text-sm">
+                  Complete content recap with examples
+                </p>
                 <Badge variant="outline">15-20 min</Badge>
               </CardContent>
             </Card>
@@ -259,10 +263,12 @@ function ReviewPageInner() {
             >
               <CardContent className="pt-6">
                 <div className="mb-4 w-fit rounded-full bg-green-50 p-3">
-                  <BarChart3 className="h-6 w-6 text-green-600" />
+                  <BarChart3 className="h-6 w-6 text-green-700" />
                 </div>
                 <h3 className="mb-2 text-lg font-semibold">Practice Quiz</h3>
-                <p className="mb-4 text-sm text-gray-500">Test your knowledge with questions</p>
+                <p className="text-muted-foreground mb-4 text-sm">
+                  Test your knowledge with questions
+                </p>
                 <Badge variant="outline">10-15 min</Badge>
               </CardContent>
             </Card>
@@ -286,7 +292,7 @@ function ReviewPageInner() {
     const progress = ((currentCardIndex + 1) / flashcards.length) * 100
 
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="bg-background min-h-screen">
         <div className="mx-auto max-w-2xl p-6">
           {/* Header */}
           <div className="mb-6 flex items-center justify-between">
@@ -295,7 +301,7 @@ function ReviewPageInner() {
               Back
             </Button>
             <div className="flex items-center gap-2">
-              <span className="text-sm text-gray-500">
+              <span className="text-muted-foreground text-sm">
                 Card {currentCardIndex + 1} of {flashcards.length}
               </span>
             </div>
@@ -323,9 +329,11 @@ function ReviewPageInner() {
                 </>
               ) : (
                 <>
-                  <p className="mb-6 text-lg text-gray-700">{currentCard.back}</p>
+                  <p className="text-foreground mb-6 text-lg">{currentCard.back}</p>
                   <div className="w-full">
-                    <p className="mb-3 text-sm text-gray-500">How well did you know this?</p>
+                    <p className="text-muted-foreground mb-3 text-sm">
+                      How well did you know this?
+                    </p>
                     <div className="grid grid-cols-3 gap-3">
                       <Button
                         variant="outline"
@@ -376,35 +384,35 @@ function ReviewPageInner() {
     const accuracy = Math.round((correct / totalCards) * 100)
 
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50">
+      <div className="bg-background flex min-h-screen items-center justify-center">
         <div className="mx-auto w-full max-w-md p-6">
           <Card className="text-center">
             <CardContent className="pb-8 pt-8">
               <div className="mx-auto mb-4 w-fit rounded-full bg-green-50 p-4">
-                <Trophy className="h-12 w-12 text-green-600" />
+                <Trophy className="h-12 w-12 text-green-700" />
               </div>
               <h2 className="mb-2 text-2xl font-bold">Review Complete!</h2>
-              <p className="mb-6 text-gray-500">
+              <p className="text-muted-foreground mb-6">
                 Great job! You've strengthened your memory of this content.
               </p>
 
               <div className="mb-6 grid grid-cols-3 gap-4">
-                <div className="rounded-lg bg-gray-50 p-3">
-                  <p className="text-2xl font-bold text-green-600">{results.easy}</p>
-                  <p className="text-xs text-gray-500">Easy</p>
+                <div className="bg-background rounded-lg p-3">
+                  <p className="text-2xl font-bold text-green-700">{results.easy}</p>
+                  <p className="text-muted-foreground text-xs">Easy</p>
                 </div>
-                <div className="rounded-lg bg-gray-50 p-3">
-                  <p className="text-2xl font-bold text-yellow-600">{results.medium}</p>
-                  <p className="text-xs text-gray-500">Medium</p>
+                <div className="bg-background rounded-lg p-3">
+                  <p className="text-2xl font-bold text-yellow-700">{results.medium}</p>
+                  <p className="text-muted-foreground text-xs">Medium</p>
                 </div>
-                <div className="rounded-lg bg-gray-50 p-3">
+                <div className="bg-background rounded-lg p-3">
                   <p className="text-2xl font-bold text-red-600">{results.hard}</p>
-                  <p className="text-xs text-gray-500">Hard</p>
+                  <p className="text-muted-foreground text-xs">Hard</p>
                 </div>
               </div>
 
-              <div className="mb-6 rounded-lg bg-blue-50 p-4">
-                <p className="text-sm text-blue-700">
+              <div className="bg-primary-50 mb-6 rounded-lg p-4">
+                <p className="text-primary-600 text-sm">
                   Your next review for this content is scheduled in{' '}
                   {session?.currentRetention && session.currentRetention > 80 ? '7 days' : '3 days'}
                 </p>

@@ -43,8 +43,10 @@ export default function ParentClassesPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Classes & Schedule</h1>
-          <p className="mt-1 text-gray-500">View and manage your children&apos;s class schedules</p>
+          <h1 className="text-foreground text-3xl font-bold">Classes & Schedule</h1>
+          <p className="text-muted-foreground mt-1">
+            View and manage your children&apos;s class schedules
+          </p>
         </div>
         <Button>
           <BookOpen className="mr-2 h-4 w-4" />
@@ -58,8 +60,8 @@ export default function ParentClassesPage() {
             <CardContent className="p-6">
               <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
                 <div className="flex items-start gap-4">
-                  <div className="rounded-lg bg-blue-100 p-3">
-                    <BookOpen className="h-6 w-6 text-blue-600" />
+                  <div className="bg-primary-100 rounded-lg p-3">
+                    <BookOpen className="text-primary-500 h-6 w-6" />
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
@@ -68,25 +70,25 @@ export default function ParentClassesPage() {
                         {cls.status}
                       </Badge>
                     </div>
-                    <p className="text-gray-500">{cls.tutor}</p>
-                    <p className="mt-1 text-sm text-gray-400">For: {cls.student}</p>
+                    <p className="text-muted-foreground">{cls.tutor}</p>
+                    <p className="text-muted-foreground mt-1 text-sm">For: {cls.student}</p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-6 text-sm">
                   <div className="flex items-center gap-2">
-                    <Calendar className="h-4 w-4 text-gray-400" />
+                    <Calendar className="text-muted-foreground h-4 w-4" />
                     {cls.schedule}
                   </div>
                   <div className="flex items-center gap-2">
-                    <Clock className="h-4 w-4 text-gray-400" />
+                    <Clock className="text-muted-foreground h-4 w-4" />
                     {cls.time}
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2">
                   <div className="mr-4 text-right">
-                    <p className="text-sm text-gray-500">Next Class</p>
+                    <p className="text-muted-foreground text-sm">Next Class</p>
                     <p className="font-medium">{cls.nextClass}</p>
                   </div>
                   <Button variant="outline" size="sm">

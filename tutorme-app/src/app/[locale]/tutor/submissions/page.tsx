@@ -104,7 +104,7 @@ export default function TutorSubmissionsPage() {
   return (
     <div className="flex h-full min-h-full flex-col bg-white px-3 pb-0 lg:px-4">
       {/* Hero — Analytics-style header */}
-      <section className="relative mb-4 flex-shrink-0 rounded-[20px] border border-white/10 bg-gradient-to-br from-[#3B82F6] to-[#3B82F6] p-5 shadow-[0_12px_40px_-4px_rgba(0,0,0,0.22)] ring-1 ring-white/20">
+      <section className="from-role-tutor to-role-tutor-strong relative mb-4 flex-shrink-0 rounded-[20px] border border-white/10 bg-gradient-to-br p-5 shadow-[0_12px_40px_-4px_rgba(0,0,0,0.22)] ring-1 ring-white/20">
         <div className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:items-center">
           <div className="flex flex-1 flex-col items-center justify-center text-center">
             <h1 className="text-xl font-bold text-white">Grading</h1>
@@ -207,7 +207,7 @@ function SubmissionList({
   if (loading) {
     return (
       <div className="flex items-center justify-center py-16">
-        <Loader2 className="h-8 w-8 animate-spin text-blue-500" />
+        <Loader2 className="text-primary-500 h-8 w-8 animate-spin" />
       </div>
     )
   }
@@ -216,8 +216,8 @@ function SubmissionList({
     return (
       <div className="py-16 text-center">
         <FileQuestion className="mx-auto mb-4 h-12 w-12 text-gray-300" />
-        <h3 className="text-lg font-medium text-gray-700">No submissions</h3>
-        <p className="mt-1 text-sm text-gray-500">{emptyMessage}</p>
+        <h3 className="text-foreground text-lg font-medium">No submissions</h3>
+        <p className="text-muted-foreground mt-1 text-sm">{emptyMessage}</p>
       </div>
     )
   }
@@ -384,9 +384,9 @@ function SubmissionRow({
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2">
             {expanded ? (
-              <ChevronDown className="h-4 w-4 shrink-0 text-gray-400" />
+              <ChevronDown className="text-muted-foreground h-4 w-4 shrink-0" />
             ) : (
-              <ChevronRight className="h-4 w-4 shrink-0 text-gray-400" />
+              <ChevronRight className="text-muted-foreground h-4 w-4 shrink-0" />
             )}
             <div className="min-w-0">
               <CardTitle className="truncate text-base">{submission.taskTitle}</CardTitle>
@@ -399,7 +399,7 @@ function SubmissionRow({
           </div>
           <div className="flex shrink-0 items-center gap-2">
             {submission.score != null && (
-              <span className="text-sm font-semibold text-gray-700">
+              <span className="text-foreground text-sm font-semibold">
                 {Math.round(submission.score)}/{submission.maxScore}
               </span>
             )}
@@ -417,7 +417,7 @@ function SubmissionRow({
         <CardContent ref={contentRef} className="space-y-4 border-t pt-4">
           <div>
             <div className="mb-2 flex items-center gap-2">
-              <h4 className="text-sm font-semibold text-gray-700">Answers</h4>
+              <h4 className="text-foreground text-sm font-semibold">Answers</h4>
               {reviewCount > 0 && (
                 <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-700">
                   {reviewCount} need{reviewCount === 1 ? 's' : ''} your review
@@ -436,7 +436,7 @@ function SubmissionRow({
               )}
             </div>
             {answerEntries.length === 0 ? (
-              <p className="text-sm text-gray-400">No structured answers recorded.</p>
+              <p className="text-muted-foreground text-sm">No structured answers recorded.</p>
             ) : (
               <ul className="space-y-2">
                 {answerEntries.map(([qid, ans]) => {
@@ -445,11 +445,11 @@ function SubmissionRow({
                     <li
                       key={qid}
                       className={`rounded-md p-2 text-sm ${
-                        meta?.needsReview ? 'border border-amber-200 bg-amber-50' : 'bg-gray-50'
+                        meta?.needsReview ? 'border border-amber-200 bg-amber-50' : 'bg-background'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <span className="font-medium text-gray-600">
+                        <span className="text-muted-foreground font-medium">
                           {meta?.questionText ?? `Q${qid}`}
                         </span>
                         {meta?.needsReview && (
@@ -493,36 +493,38 @@ function SubmissionRow({
                         return (
                           <div className="mt-1">
                             {text && (
-                              <div className="text-gray-800">
-                                <span className="text-gray-400">Typed: </span>
+                              <div className="text-foreground">
+                                <span className="text-muted-foreground">Typed: </span>
                                 {hasMath(text) ? (
-                                  <MathText text={text} className="mt-0.5 text-gray-800" />
+                                  <MathText text={text} className="text-foreground mt-0.5" />
                                 ) : (
                                   <span className="whitespace-pre-wrap">{text}</span>
                                 )}
                               </div>
                             )}
                             {converted && (
-                              <div className="mt-1 text-gray-800">
-                                <span className="text-gray-400">Handwriting (converted): </span>
-                                <MathText text={converted} className="mt-0.5 text-gray-800" />
+                              <div className="text-foreground mt-1">
+                                <span className="text-muted-foreground">
+                                  Handwriting (converted):{' '}
+                                </span>
+                                <MathText text={converted} className="text-foreground mt-0.5" />
                               </div>
                             )}
                             {drawing && (
                               <div className="mt-1">
-                                <span className="text-xs text-gray-400">
+                                <span className="text-muted-foreground text-xs">
                                   Handwriting (original):
                                 </span>
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
                                 <img
                                   src={drawing}
                                   alt="Student's handwritten answer"
-                                  className="mt-1 max-h-72 w-full rounded-md border border-gray-200 bg-white object-contain"
+                                  className="border-border mt-1 max-h-72 w-full rounded-md border bg-white object-contain"
                                 />
                               </div>
                             )}
                             {!text && !converted && !drawing && (
-                              <p className="text-gray-400">No answer recorded.</p>
+                              <p className="text-muted-foreground">No answer recorded.</p>
                             )}
                           </div>
                         )
@@ -595,16 +597,16 @@ function SubmissionRow({
 
               {(submission.aiFeedback?.items?.length ?? 0) > 0 && (
                 <div className="mb-3">
-                  <p className="mb-1 text-xs font-medium text-gray-600">
+                  <p className="text-muted-foreground mb-1 text-xs font-medium">
                     Study hints shown to the student
                   </p>
                   <ul className="space-y-1.5">
                     {submission.aiFeedback!.items!.map((h, i) => (
-                      <li key={i} className="rounded-md bg-white/70 p-2 text-xs text-gray-700">
-                        <span className="font-medium text-gray-500">Q{h.questionId}: </span>
+                      <li key={i} className="text-foreground rounded-md bg-white/70 p-2 text-xs">
+                        <span className="text-muted-foreground font-medium">Q{h.questionId}: </span>
                         {h.explanation}
                         {h.misconception && (
-                          <span className="text-gray-400"> (slip: {h.misconception})</span>
+                          <span className="text-muted-foreground"> (slip: {h.misconception})</span>
                         )}
                       </li>
                     ))}
@@ -614,20 +616,20 @@ function SubmissionRow({
 
               {(submission.followUps?.length ?? 0) > 0 && (
                 <div>
-                  <p className="mb-1 text-xs font-medium text-gray-600">
+                  <p className="text-muted-foreground mb-1 text-xs font-medium">
                     Follow-up questions the student asked
                   </p>
                   <ul className="space-y-1.5">
                     {submission.followUps!.map((f, i) => (
                       <li key={i} className="rounded-md bg-white/70 p-2 text-xs">
-                        <p className="text-gray-800">
+                        <p className="text-foreground">
                           <span className="font-medium text-violet-700">
                             Q{f.questionId} · asked:{' '}
                           </span>
                           {f.question}
                         </p>
-                        <p className="mt-0.5 text-gray-600">
-                          <span className="text-gray-400">assistant: </span>
+                        <p className="text-muted-foreground mt-0.5">
+                          <span className="text-muted-foreground">assistant: </span>
                           {f.answer}
                         </p>
                       </li>

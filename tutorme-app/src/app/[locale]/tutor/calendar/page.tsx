@@ -130,13 +130,13 @@ export default function TutorCalendarPage() {
   const getEventColor = (type: string) => {
     switch (type) {
       case 'class':
-        return 'bg-blue-100 text-blue-600 border-blue-200'
+        return 'bg-primary-100 text-primary-500 border-primary-200'
       case 'clinic':
         return 'bg-purple-100 text-purple-700 border-purple-200'
       case 'course_start':
         return 'bg-green-100 text-green-700 border-green-200'
       default:
-        return 'bg-gray-100 text-gray-700 border-gray-200'
+        return 'bg-muted text-foreground border-border'
     }
   }
 
@@ -162,11 +162,11 @@ export default function TutorCalendarPage() {
     <div className="w-full px-4 py-8 sm:px-6 lg:px-8">
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-bold text-gray-900">
+          <h1 className="text-foreground flex items-center gap-2 text-2xl font-bold">
             <CalendarDays className="h-6 w-6" />
             Calendar
           </h1>
-          <p className="mt-1 text-gray-600">Manage your schedule and upcoming classes</p>
+          <p className="text-muted-foreground mt-1">Manage your schedule and upcoming classes</p>
         </div>
         <div className="flex gap-2">
           <Button variant="outline" onClick={goToToday}>
@@ -201,7 +201,7 @@ export default function TutorCalendarPage() {
             {/* Day headers */}
             <div className="mb-2 grid grid-cols-7 gap-2 text-center">
               {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
-                <div key={day} className="py-2 text-sm font-semibold text-gray-500">
+                <div key={day} className="text-muted-foreground py-2 text-sm font-semibold">
                   {day}
                 </div>
               ))}
@@ -221,10 +221,10 @@ export default function TutorCalendarPage() {
                 return (
                   <div
                     key={day}
-                    className={`aspect-square overflow-hidden rounded-lg border p-1 ${isToday ? 'border-blue-300 bg-blue-50' : 'hover:bg-gray-50'} ${dayEvents.length > 0 ? 'cursor-pointer' : ''} `}
+                    className={`aspect-square overflow-hidden rounded-lg border p-1 ${isToday ? 'border-primary-300 bg-primary-50' : 'hover:bg-background'} ${dayEvents.length > 0 ? 'cursor-pointer' : ''} `}
                   >
                     <div
-                      className={`mb-1 text-sm font-medium ${isToday ? 'text-blue-600' : 'text-gray-700'} `}
+                      className={`mb-1 text-sm font-medium ${isToday ? 'text-primary-500' : 'text-foreground'} `}
                     >
                       {day}
                     </div>
@@ -240,7 +240,7 @@ export default function TutorCalendarPage() {
                         </Link>
                       ))}
                       {dayEvents.length > 3 && (
-                        <div className="px-1 text-xs text-gray-500">
+                        <div className="text-muted-foreground px-1 text-xs">
                           +{dayEvents.length - 3} more
                         </div>
                       )}
@@ -270,19 +270,19 @@ export default function TutorCalendarPage() {
                   ))}
                 </div>
               ) : upcomingEvents.length === 0 ? (
-                <p className="py-4 text-center text-sm text-gray-500">No upcoming events</p>
+                <p className="text-muted-foreground py-4 text-center text-sm">No upcoming events</p>
               ) : (
                 <div className="space-y-3">
                   {upcomingEvents.map(event => (
                     <Link key={event.id} href={event.link}>
-                      <div className="mb-2 rounded-lg border p-3 transition-colors hover:bg-gray-50">
+                      <div className="hover:bg-background mb-2 rounded-lg border p-3 transition-colors">
                         <div className="mb-1 flex items-center gap-2">
                           <Badge variant="outline" className={getEventColor(event.type)}>
                             {getEventIcon(event.type)}
                           </Badge>
                           <span className="truncate text-sm font-medium">{event.title}</span>
                         </div>
-                        <p className="text-xs text-gray-500">
+                        <p className="text-muted-foreground text-xs">
                           {formatTime(event.startTime)} • {event.enrolledCount} enrolled
                         </p>
                       </div>
@@ -301,7 +301,7 @@ export default function TutorCalendarPage() {
             <CardContent>
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
-                  <div className="h-3 w-3 rounded-full bg-blue-500" />
+                  <div className="bg-primary-500 h-3 w-3 rounded-full" />
                   <span className="text-sm">Class</span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -323,17 +323,17 @@ export default function TutorCalendarPage() {
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-2 gap-4">
-                <div className="rounded-lg bg-gray-50 p-3 text-center">
-                  <p className="text-2xl font-bold text-blue-500">
+                <div className="bg-background rounded-lg p-3 text-center">
+                  <p className="text-primary-500 text-2xl font-bold">
                     {events.filter(e => e.type === 'class').length}
                   </p>
-                  <p className="text-xs text-gray-500">Classes</p>
+                  <p className="text-muted-foreground text-xs">Classes</p>
                 </div>
-                <div className="rounded-lg bg-gray-50 p-3 text-center">
+                <div className="bg-background rounded-lg p-3 text-center">
                   <p className="text-2xl font-bold text-purple-600">
                     {events.filter(e => e.type === 'clinic').length}
                   </p>
-                  <p className="text-xs text-gray-500">Clinics</p>
+                  <p className="text-muted-foreground text-xs">Clinics</p>
                 </div>
               </div>
             </CardContent>

@@ -93,7 +93,7 @@ export function GraphDialog({
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <TrendingUp className="h-5 w-5 text-blue-500" />
+            <TrendingUp className="text-primary-500 h-5 w-5" />
             Function Graph
           </DialogTitle>
         </DialogHeader>
@@ -120,7 +120,7 @@ export function GraphDialog({
               <button
                 key={p.expr}
                 onClick={() => applyPreset(p.expr)}
-                className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 transition-colors hover:bg-blue-100 hover:text-blue-700"
+                className="bg-muted text-muted-foreground hover:bg-primary-100 hover:text-primary-600 rounded-full px-2.5 py-1 text-xs font-medium transition-colors"
               >
                 {p.label}
               </button>

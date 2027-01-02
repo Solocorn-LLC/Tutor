@@ -103,7 +103,7 @@ export function MathText({ text, className = '' }: { text: string; className?: s
         }
         // Still loading (or render failed) → show the LaTeX source.
         return (
-          <span key={i} className="rounded bg-gray-100 px-1 font-mono text-xs text-gray-700">
+          <span key={i} className="bg-muted text-foreground rounded px-1 font-mono text-xs">
             {t.content}
           </span>
         )

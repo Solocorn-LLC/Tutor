@@ -29,11 +29,11 @@ const roles: RoleConfig[] = [
     title: 'Student',
     icon: GraduationCap,
     href: '/register/student',
-    color: 'bg-orange-500',
-    textColor: 'text-orange-500',
+    color: 'bg-role-student',
+    textColor: 'text-role-student',
     tintBg: 'bg-orange-100/50',
     borderColor: 'border-orange-200',
-    hoverText: 'hover:text-orange-500',
+    hoverText: 'hover:text-role-student',
     requiresCode: false,
   },
   {
@@ -41,11 +41,11 @@ const roles: RoleConfig[] = [
     title: 'Parent',
     icon: Users,
     href: '/register/parent',
-    color: 'bg-emerald-500',
-    textColor: 'text-emerald-500',
+    color: 'bg-role-parent',
+    textColor: 'text-role-parent',
     tintBg: 'bg-emerald-100/50',
     borderColor: 'border-emerald-200',
-    hoverText: 'hover:text-emerald-500',
+    hoverText: 'hover:text-role-parent',
     requiresCode: true,
   },
   {
@@ -53,11 +53,11 @@ const roles: RoleConfig[] = [
     title: 'Tutor',
     icon: Presentation,
     href: '/register/tutor',
-    color: 'bg-blue-600',
-    textColor: 'text-blue-600',
-    tintBg: 'bg-blue-100/50',
-    borderColor: 'border-blue-200',
-    hoverText: 'hover:text-blue-600',
+    color: 'bg-role-tutor',
+    textColor: 'text-role-tutor',
+    tintBg: 'bg-primary-100/50',
+    borderColor: 'border-primary-200',
+    hoverText: 'hover:text-role-tutor',
     requiresCode: false,
   },
   {
@@ -65,11 +65,11 @@ const roles: RoleConfig[] = [
     title: 'Administrator',
     icon: Shield,
     href: '/register/admin',
-    color: 'bg-red-500',
-    textColor: 'text-red-500',
-    tintBg: 'bg-red-100/50',
-    borderColor: 'border-red-200',
-    hoverText: 'hover:text-red-500',
+    color: 'bg-role-admin',
+    textColor: 'text-role-admin',
+    tintBg: 'bg-muted',
+    borderColor: 'border-slate-300',
+    hoverText: 'hover:text-role-admin',
     requiresCode: true,
   },
 ]
@@ -140,7 +140,7 @@ function RoleCard({ role, localePrefix }: { role: RoleConfig; localePrefix: stri
             <role.icon className="h-7 w-7" />
           </div>
           <div className="flex-1">
-            <h2 className="text-xl font-bold text-gray-800">{role.title}</h2>
+            <h2 className="text-foreground text-xl font-bold">{role.title}</h2>
           </div>
         </div>
         <AnimatePresence mode="wait" initial={false}>
@@ -161,7 +161,7 @@ function RoleCard({ role, localePrefix }: { role: RoleConfig; localePrefix: stri
                 onChange={e => setCode(e.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder="Access Code"
-                className="h-10 w-full border-0 bg-white text-center text-sm font-semibold text-gray-800 shadow-md placeholder:text-gray-400"
+                className="text-foreground h-10 w-full border-0 bg-white text-center text-sm font-semibold shadow-md placeholder:text-gray-400"
               />
             </motion.form>
           ) : (
@@ -196,7 +196,7 @@ export default function RoleSelectionPage() {
   const localePrefix = params?.locale ? `/${params.locale}` : ''
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 p-4">
+    <div className="bg-background flex min-h-screen items-center justify-center p-4">
       <div className="w-full max-w-3xl">
         {/* Header */}
         <div className="mb-8 text-center">

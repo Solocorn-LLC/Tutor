@@ -171,7 +171,7 @@ export function TutorGroupSessionsPanel({ embedded = false }: TutorGroupSessions
   const totalCount = sessions.length
 
   const field =
-    'w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-gray-900 focus:border-blue-500 focus:outline-none'
+    'w-full rounded-lg border border-input px-3 py-2 text-sm text-foreground focus:border-primary-400 focus:outline-none'
 
   return (
     <div
@@ -182,7 +182,7 @@ export function TutorGroupSessionsPanel({ embedded = false }: TutorGroupSessions
     >
       {/* Hero — only outside the dashboard tab (the dashboard has its own header). */}
       {!embedded && (
-        <section className="relative mb-4 flex-shrink-0 rounded-[20px] border border-white/10 bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] p-5 shadow-[0_12px_40px_-4px_rgba(0,0,0,0.22)] ring-1 ring-white/20">
+        <section className="from-role-tutor to-role-tutor-strong relative mb-4 flex-shrink-0 rounded-[20px] border border-white/10 bg-gradient-to-br p-5 shadow-[0_12px_40px_-4px_rgba(0,0,0,0.22)] ring-1 ring-white/20">
           <div className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:items-center">
             <div className="flex flex-1 flex-col items-center justify-center text-center">
               <h1 className="text-xl font-bold text-white">Group Sessions</h1>
@@ -233,13 +233,13 @@ export function TutorGroupSessionsPanel({ embedded = false }: TutorGroupSessions
           <TabsContent value="create" className="flex h-full flex-col gap-4 pb-4">
             <CollapsibleCard
               title="Create Session"
-              icon={<Plus className="h-5 w-5 text-slate-900" />}
+              icon={<Plus className="text-foreground h-5 w-5" />}
               defaultOpen={true}
               fillHeight={true}
             >
               <div className="h-full overflow-y-auto">
                 <div className="grid gap-4 p-6 sm:grid-cols-2">
-                  <label className="text-sm font-medium text-slate-700 sm:col-span-2">
+                  <label className="text-foreground text-sm font-medium sm:col-span-2">
                     Title
                     <input
                       className={field}
@@ -249,7 +249,7 @@ export function TutorGroupSessionsPanel({ embedded = false }: TutorGroupSessions
                       onChange={e => setForm({ ...form, title: e.target.value })}
                     />
                   </label>
-                  <label className="text-sm font-medium text-slate-700 sm:col-span-2">
+                  <label className="text-foreground text-sm font-medium sm:col-span-2">
                     Description (optional)
                     <textarea
                       className={field}
@@ -259,7 +259,7 @@ export function TutorGroupSessionsPanel({ embedded = false }: TutorGroupSessions
                       onChange={e => setForm({ ...form, description: e.target.value })}
                     />
                   </label>
-                  <div className="text-sm font-medium text-slate-700 sm:col-span-2">
+                  <div className="text-foreground text-sm font-medium sm:col-span-2">
                     Course (optional)
                     <div className="mt-1">
                       <CourseCombobox
@@ -270,12 +270,12 @@ export function TutorGroupSessionsPanel({ embedded = false }: TutorGroupSessions
                         placeholder="Build this session around a course…"
                       />
                     </div>
-                    <p className="mt-1 text-xs font-normal text-slate-400">
+                    <p className="text-muted-foreground mt-1 text-xs font-normal">
                       Linking a course lets you deploy its lessons, tasks and assessments live in
                       the room. Published and draft courses are both available.
                     </p>
                   </div>
-                  <label className="text-sm font-medium text-slate-700">
+                  <label className="text-foreground text-sm font-medium">
                     Date
                     <input
                       type="date"
@@ -285,7 +285,7 @@ export function TutorGroupSessionsPanel({ embedded = false }: TutorGroupSessions
                     />
                   </label>
                   <div className="grid grid-cols-2 gap-3">
-                    <label className="text-sm font-medium text-slate-700">
+                    <label className="text-foreground text-sm font-medium">
                       Start
                       <input
                         type="time"
@@ -294,7 +294,7 @@ export function TutorGroupSessionsPanel({ embedded = false }: TutorGroupSessions
                         onChange={e => setForm({ ...form, startTime: e.target.value })}
                       />
                     </label>
-                    <label className="text-sm font-medium text-slate-700">
+                    <label className="text-foreground text-sm font-medium">
                       End
                       <input
                         type="time"
@@ -304,7 +304,7 @@ export function TutorGroupSessionsPanel({ embedded = false }: TutorGroupSessions
                       />
                     </label>
                   </div>
-                  <label className="text-sm font-medium text-slate-700">
+                  <label className="text-foreground text-sm font-medium">
                     Seats
                     <input
                       type="number"
@@ -314,22 +314,22 @@ export function TutorGroupSessionsPanel({ embedded = false }: TutorGroupSessions
                       value={form.capacity}
                       onChange={e => setForm({ ...form, capacity: e.target.value })}
                     />
-                    <span className="mt-1 block text-xs font-normal text-slate-400">
+                    <span className="text-muted-foreground mt-1 block text-xs font-normal">
                       Set 1 seat for a private 1-on-1.
                     </span>
                   </label>
-                  <label className="text-sm font-medium text-slate-700">
+                  <label className="text-foreground text-sm font-medium">
                     Price per seat
                     <input
                       type="number"
                       min={0}
                       disabled={form.free}
-                      className={`${field} disabled:bg-slate-100 disabled:text-slate-400`}
+                      className={`${field} disabled:bg-muted disabled:text-muted-foreground`}
                       value={form.free ? '0' : form.pricePerSeat}
                       onChange={e => setForm({ ...form, pricePerSeat: e.target.value })}
                     />
                   </label>
-                  <label className="flex items-center gap-2 self-end pb-2 text-sm font-medium text-slate-700 sm:col-span-2">
+                  <label className="text-foreground flex items-center gap-2 self-end pb-2 text-sm font-medium sm:col-span-2">
                     <input
                       type="checkbox"
                       checked={form.free}
@@ -353,20 +353,20 @@ export function TutorGroupSessionsPanel({ embedded = false }: TutorGroupSessions
           <TabsContent value="sessions" className="flex h-full flex-col gap-4 pb-4">
             <CollapsibleCard
               title="Your Sessions"
-              icon={<Users className="h-5 w-5 text-slate-900" />}
+              icon={<Users className="text-foreground h-5 w-5" />}
               defaultOpen={true}
               fillHeight={true}
             >
               <div className="flex h-full flex-col p-6">
                 {loading ? (
-                  <div className="flex items-center gap-2 text-slate-500">
+                  <div className="text-muted-foreground flex items-center gap-2">
                     <Loader2 className="h-4 w-4 animate-spin" /> Loading…
                   </div>
                 ) : sessions.length === 0 ? (
                   <div className="py-16 text-center">
                     <CalendarDays className="mx-auto mb-4 h-12 w-12 text-gray-300" />
-                    <h3 className="text-lg font-medium text-gray-700">No group sessions yet.</h3>
-                    <p className="mt-1 text-sm text-gray-500">
+                    <h3 className="text-foreground text-lg font-medium">No group sessions yet.</h3>
+                    <p className="text-muted-foreground mt-1 text-sm">
                       Create your first session above to get started.
                     </p>
                   </div>
@@ -378,18 +378,18 @@ export function TutorGroupSessionsPanel({ embedded = false }: TutorGroupSessions
                         return (
                           <li
                             key={gs.groupSessionId}
-                            className="flex flex-col gap-3 rounded-lg border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between"
+                            className="border-border flex flex-col gap-3 rounded-lg border bg-white p-4 sm:flex-row sm:items-center sm:justify-between"
                           >
                             <div className="min-w-0">
                               <div className="flex items-center gap-2">
-                                <span className="truncate font-medium text-slate-900">
+                                <span className="text-foreground truncate font-medium">
                                   {gs.title}
                                 </span>
                                 <span
                                   className={
                                     'rounded-full px-2 py-0.5 text-xs font-medium ' +
                                     (cancelled
-                                      ? 'bg-slate-100 text-slate-500'
+                                      ? 'bg-muted text-muted-foreground'
                                       : gs.status === 'FULL'
                                         ? 'bg-amber-100 text-amber-700'
                                         : 'bg-emerald-100 text-emerald-700')
@@ -398,7 +398,7 @@ export function TutorGroupSessionsPanel({ embedded = false }: TutorGroupSessions
                                   {gs.status}
                                 </span>
                               </div>
-                              <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600">
+                              <div className="text-muted-foreground mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
                                 <span className="inline-flex items-center gap-1">
                                   <CalendarDays className="h-3.5 w-3.5" />
                                   {formatDate(gs.requestedDate)} · {gs.startTime}–{gs.endTime}
@@ -412,7 +412,7 @@ export function TutorGroupSessionsPanel({ embedded = false }: TutorGroupSessions
                                   {gs.capacity - gs.seatsLeft}/{gs.capacity} booked
                                 </span>
                                 {gs.courseName ? (
-                                  <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700">
+                                  <span className="bg-primary-50 text-primary-600 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium">
                                     <BookOpen className="h-3 w-3" />
                                     {gs.courseName}
                                     {gs.coursePublished === false ? (

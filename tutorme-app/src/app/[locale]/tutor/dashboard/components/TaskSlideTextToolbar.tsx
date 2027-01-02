@@ -196,14 +196,14 @@ export function TaskSlideTextToolbar({
   return (
     <div
       className={cn(
-        'flex items-center gap-2 rounded-xl border border-slate-200/60 bg-white/90 p-1.5 shadow-lg backdrop-blur-md',
+        'border-border/60 flex items-center gap-2 rounded-xl border bg-white/90 p-1.5 shadow-lg backdrop-blur-md',
         className
       )}
     >
       {/* Font family */}
       <Select value={fontFamily} onValueChange={handleFontFamilyChange}>
         <SelectTrigger
-          className="h-8 w-[140px] border-slate-200 bg-white text-xs font-medium text-slate-700"
+          className="border-border text-foreground h-8 w-[140px] bg-white text-xs font-medium"
           aria-label="Font family"
         >
           <SelectValue placeholder={currentFamilyLabel} />
@@ -223,22 +223,22 @@ export function TaskSlideTextToolbar({
       </Select>
 
       {/* Font size */}
-      <div className="flex h-8 items-center overflow-hidden rounded-md border border-slate-200 bg-white">
+      <div className="border-border flex h-8 items-center overflow-hidden rounded-md border bg-white">
         <input
           type="number"
           min={MIN_SIZE}
           max={MAX_SIZE}
           value={fontSize}
           onChange={e => handleFontSizeChange(parseInt(e.target.value, 10) || DEFAULT_SIZE)}
-          className="h-full w-12 border-0 bg-transparent px-1.5 text-center text-xs font-medium text-slate-700 focus:outline-none focus-visible:ring-0"
+          className="text-foreground h-full w-12 border-0 bg-transparent px-1.5 text-center text-xs font-medium focus:outline-none focus-visible:ring-0"
           aria-label="Font size"
         />
-        <div className="flex h-full flex-col border-l border-slate-200">
+        <div className="border-border flex h-full flex-col border-l">
           <button
             type="button"
             onClick={() => handleFontSizeChange(fontSize + 1)}
             disabled={fontSize >= MAX_SIZE}
-            className="flex h-4 w-5 items-center justify-center text-[9px] text-slate-600 hover:bg-slate-50 disabled:opacity-30"
+            className="text-muted-foreground hover:bg-background flex h-4 w-5 items-center justify-center text-[9px] disabled:opacity-30"
             aria-label="Increase font size"
           >
             ▲
@@ -247,7 +247,7 @@ export function TaskSlideTextToolbar({
             type="button"
             onClick={() => handleFontSizeChange(fontSize - 1)}
             disabled={fontSize <= MIN_SIZE}
-            className="flex h-4 w-5 items-center justify-center text-[9px] text-slate-600 hover:bg-slate-50 disabled:opacity-30"
+            className="text-muted-foreground hover:bg-background flex h-4 w-5 items-center justify-center text-[9px] disabled:opacity-30"
             aria-label="Decrease font size"
           >
             ▼
@@ -260,11 +260,11 @@ export function TaskSlideTextToolbar({
         <PopoverTrigger asChild>
           <button
             type="button"
-            className="flex h-8 items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            className="border-border text-foreground hover:bg-background flex h-8 items-center gap-1.5 rounded-md border bg-white px-2 text-xs font-medium"
             aria-label="Open text color picker"
           >
             <span
-              className="h-4 w-4 rounded border border-slate-200"
+              className="border-border h-4 w-4 rounded border"
               style={{ backgroundColor: color }}
             />
             Color
@@ -274,17 +274,17 @@ export function TaskSlideTextToolbar({
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <div
-                className="h-10 w-10 rounded-lg border border-slate-200 shadow-sm"
+                className="border-border h-10 w-10 rounded-lg border shadow-sm"
                 style={{ backgroundColor: pickerColor }}
               />
               <div className="flex-1">
-                <p className="text-sm font-medium text-slate-900">Color</p>
-                <p className="text-xs text-slate-500">{pickerColor.toUpperCase()}</p>
+                <p className="text-foreground text-sm font-medium">Color</p>
+                <p className="text-muted-foreground text-xs">{pickerColor.toUpperCase()}</p>
               </div>
             </div>
 
             <div className="space-y-2">
-              <Label className="text-xs text-slate-600">RGB</Label>
+              <Label className="text-muted-foreground text-xs">RGB</Label>
               <div className="flex gap-2">
                 {(['r', 'g', 'b'] as const).map(key => (
                   <div key={key} className="flex-1">
@@ -296,7 +296,7 @@ export function TaskSlideTextToolbar({
                       onChange={e => handleRgbChange(key, e.target.value)}
                       className="h-8 px-2 text-center text-xs"
                     />
-                    <span className="block text-center text-[10px] uppercase text-slate-400">
+                    <span className="text-muted-foreground block text-center text-[10px] uppercase">
                       {key}
                     </span>
                   </div>
@@ -309,7 +309,7 @@ export function TaskSlideTextToolbar({
             </Button>
 
             <div>
-              <Label className="text-xs text-slate-600">Swatches</Label>
+              <Label className="text-muted-foreground text-xs">Swatches</Label>
               <div className="mt-2 grid grid-cols-5 gap-2">
                 {customColors.map((swatch, i) => (
                   <button
@@ -320,7 +320,7 @@ export function TaskSlideTextToolbar({
                       'h-7 w-7 rounded-full border shadow-sm transition-transform hover:scale-110',
                       swatch.toUpperCase() === color.toUpperCase()
                         ? 'border-slate-900 ring-2 ring-slate-400'
-                        : 'border-slate-200'
+                        : 'border-border'
                     )}
                     style={{ backgroundColor: swatch }}
                     aria-label={`Select color ${swatch}`}

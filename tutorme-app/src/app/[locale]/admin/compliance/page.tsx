@@ -79,7 +79,7 @@ interface ComplianceData {
 }
 
 const COMPLIANCE_BADGES = [
-  { label: 'COPPA', color: 'bg-blue-100 text-blue-800 border-blue-200' },
+  { label: 'COPPA', color: 'bg-primary-100 text-primary-700 border-primary-200' },
   { label: 'FERPA', color: 'bg-purple-100 text-purple-800 border-purple-200' },
   { label: 'GDPR', color: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
 ]
@@ -164,7 +164,7 @@ export default function CompliancePage() {
       <div className="flex items-start justify-between">
         <div>
           <h1 className="flex items-center gap-2 text-3xl font-bold">
-            <Shield className="h-7 w-7 text-blue-600" />
+            <Shield className="text-primary-500 h-7 w-7" />
             Privacy & Compliance
           </h1>
           <p className="text-muted-foreground mt-1">
@@ -216,7 +216,7 @@ export default function CompliancePage() {
         <Card>
           <CardHeader className="pb-1">
             <CardTitle className="flex items-center gap-1 text-sm font-medium">
-              <Download className="h-4 w-4 text-blue-500" /> Export Requests
+              <Download className="text-primary-500 h-4 w-4" /> Export Requests
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -232,7 +232,7 @@ export default function CompliancePage() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-amber-600">
+            <div className="text-2xl font-bold text-amber-700">
               {s?.minorsWithoutParentalConsent ?? 0}
             </div>
             <p className="text-muted-foreground text-xs">missing consent</p>
@@ -258,7 +258,7 @@ export default function CompliancePage() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-orange-600">
+            <div className="text-2xl font-bold text-orange-700">
               {s?.thirdPartyServicesNonCompliant ?? 0}
             </div>
             <p className="text-muted-foreground text-xs">3rd parties</p>
@@ -318,7 +318,7 @@ export default function CompliancePage() {
                         </div>
                         <Badge
                           variant="outline"
-                          className="border-amber-300 bg-amber-50 text-amber-600"
+                          className="border-amber-300 bg-amber-50 text-amber-700"
                         >
                           {r.status}
                         </Badge>
@@ -393,9 +393,9 @@ export default function CompliancePage() {
                                 log.action === 'delete'
                                   ? 'bg-red-100 text-red-700'
                                   : log.action === 'export'
-                                    ? 'bg-blue-100 text-blue-700'
+                                    ? 'bg-primary-100 text-primary-600'
                                     : log.action === 'read'
-                                      ? 'bg-gray-100 text-gray-700'
+                                      ? 'bg-muted text-foreground'
                                       : 'bg-amber-100 text-amber-700'
                               }`}
                             >
@@ -454,7 +454,7 @@ export default function CompliancePage() {
                             href={tp.privacyPolicyUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-1 text-xs text-blue-500 hover:underline"
+                            className="text-primary-500 flex items-center gap-1 text-xs hover:underline"
                           >
                             Privacy Policy <ExternalLink className="h-3 w-3" />
                           </a>
@@ -481,11 +481,11 @@ export default function CompliancePage() {
               )}
 
               {/* Default third-party services info box */}
-              <div className="mt-6 rounded-lg border border-blue-200 bg-blue-50 p-4">
-                <h4 className="mb-2 flex items-center gap-2 text-sm font-semibold text-blue-800">
+              <div className="border-primary-200 bg-primary-50 mt-6 rounded-lg border p-4">
+                <h4 className="text-primary-700 mb-2 flex items-center gap-2 text-sm font-semibold">
                   <Shield className="h-4 w-4" /> Configured AI Data Policy
                 </h4>
-                <p className="text-xs text-blue-700">
+                <p className="text-primary-600 text-xs">
                   All AI providers (Kimi) are configured with the <strong>no-training</strong>{' '}
                   system instruction. Student and tutor data is explicitly marked as not available
                   for model training. This is stated in our Privacy Policy.
@@ -494,7 +494,7 @@ export default function CompliancePage() {
                   {[{ name: 'Kimi K2.5', note: '⚠️ Verify DPA with Moonshot AI' }].map(ai => (
                     <div
                       key={ai.name}
-                      className="rounded border border-blue-100 bg-white p-2 text-xs"
+                      className="border-primary-100 rounded border bg-white p-2 text-xs"
                     >
                       <div className="font-medium">{ai.name}</div>
                       <div className="text-muted-foreground">{ai.note}</div>

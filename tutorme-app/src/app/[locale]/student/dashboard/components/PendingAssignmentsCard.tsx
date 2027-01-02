@@ -32,7 +32,7 @@ export function PendingAssignmentsCard() {
           <div className="h-5 w-44 rounded bg-gray-200" />
         </CardHeader>
         <CardContent>
-          <div className="h-16 rounded bg-gray-100" />
+          <div className="bg-muted h-16 rounded" />
         </CardContent>
       </Card>
     )
@@ -52,10 +52,12 @@ export function PendingAssignmentsCard() {
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <CardTitle className="flex items-center gap-2 text-lg">
-            <ClipboardList className="h-5 w-5 text-blue-500" />
+            <ClipboardList className="text-primary-500 h-5 w-5" />
             Pending Assignments
             {assignments.length > 0 && (
-              <Badge className="ml-1 bg-blue-100 text-xs text-blue-800">{assignments.length}</Badge>
+              <Badge className="bg-primary-100 text-primary-700 ml-1 text-xs">
+                {assignments.length}
+              </Badge>
             )}
           </CardTitle>
           <Link href="/student/assignments">
@@ -67,9 +69,9 @@ export function PendingAssignmentsCard() {
       </CardHeader>
       <CardContent>
         {assignments.length === 0 ? (
-          <div className="py-4 text-center text-gray-500">
+          <div className="text-muted-foreground py-4 text-center">
             <CheckCircle2 className="mx-auto mb-2 h-8 w-8 text-green-400" />
-            <p className="text-sm font-medium text-gray-700">All done!</p>
+            <p className="text-foreground text-sm font-medium">All done!</p>
             <p className="mt-0.5 text-xs">No pending assignments</p>
           </div>
         ) : (
@@ -78,14 +80,16 @@ export function PendingAssignmentsCard() {
               const countdown = assignment.dueDate ? getCountdown(assignment.dueDate) : null
               return (
                 <Link key={assignment.id} href="/student/assignments">
-                  <div className="flex items-center justify-between rounded-lg border p-2.5 transition-colors hover:bg-gray-50">
+                  <div className="hover:bg-background flex items-center justify-between rounded-lg border p-2.5 transition-colors">
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-medium">{assignment.title}</p>
                       <div className="mt-0.5 flex items-center gap-2">
                         <Badge variant="secondary" className="text-xs capitalize">
                           {assignment.type}
                         </Badge>
-                        <span className="text-xs text-gray-400">{assignment.maxScore} pts</span>
+                        <span className="text-muted-foreground text-xs">
+                          {assignment.maxScore} pts
+                        </span>
                       </div>
                     </div>
                     {countdown && (

@@ -69,7 +69,7 @@ export function FollowUpInsightsCard() {
               className="rounded-lg border border-violet-100 bg-white/70 p-2.5"
             >
               <div className="flex items-center justify-between gap-2 text-sm">
-                <span className="min-w-0 truncate font-medium text-gray-800">
+                <span className="text-foreground min-w-0 truncate font-medium">
                   {it.taskTitle} · Q{it.questionId}
                 </span>
                 <span className="shrink-0 rounded-full bg-violet-100 px-2 py-0.5 text-xs font-medium text-violet-700">
@@ -79,7 +79,7 @@ export function FollowUpInsightsCard() {
               {it.samples.length > 0 && (
                 <ul className="mt-1 space-y-0.5">
                   {it.samples.map((s, i) => (
-                    <li key={i} className="truncate text-xs text-gray-500">
+                    <li key={i} className="text-muted-foreground truncate text-xs">
                       “{s}”
                     </li>
                   ))}

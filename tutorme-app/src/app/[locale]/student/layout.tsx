@@ -39,7 +39,7 @@ const navItems: NavItem[] = [
     href: '/student/dashboard',
     label: 'Dashboard',
     icon: LayoutDashboard,
-    iconColor: 'text-[#2563EB]',
+    iconColor: 'text-primary-500',
   },
   {
     href: '/student/tutors',
@@ -59,7 +59,7 @@ const navItems: NavItem[] = [
 ]
 
 const bottomNavItems: NavItem[] = [
-  { href: '/student/account', label: 'Account', icon: User, iconColor: 'text-[#64748B]' },
+  { href: '/student/account', label: 'Account', icon: User, iconColor: 'text-muted-foreground' },
 ]
 
 export default function StudentLayout({ children }: { children: React.ReactNode }) {
@@ -120,7 +120,7 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
       href: '/student/dashboard',
       label: 'Leave Class',
       icon: ArrowLeft,
-      iconColor: 'text-[#64748B]',
+      iconColor: 'text-muted-foreground',
     },
   ]
 
@@ -147,7 +147,7 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
                 <div className="flex items-center gap-2">
                   <Link
                     href="/student/dashboard"
-                    className="text-lg font-bold text-blue-600"
+                    className="text-primary-500 text-lg font-bold"
                     aria-label="Student dashboard"
                   ></Link>
                 </div>
@@ -164,7 +164,7 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
               <nav className="min-h-0 flex-1 space-y-2 overflow-y-auto px-4 pb-4 pt-2">
                 {isLiveClassRoute ? (
                   <div>
-                    <p className="mb-1.5 px-3 text-xs font-semibold uppercase tracking-wider text-gray-400">
+                    <p className="text-muted-foreground mb-1.5 px-3 text-xs font-semibold uppercase tracking-wider">
                       Live Session
                     </p>
                     <div className="space-y-0.5">
@@ -180,8 +180,8 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
                             className={cn(
                               'flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors',
                               isActive
-                                ? 'bg-blue-50 font-medium text-blue-700'
-                                : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
+                                ? 'bg-role-student-soft text-role-student-strong font-medium'
+                                : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                             )}
                           >
                             <Icon className={cn('h-5 w-5 flex-shrink-0', item.iconColor)} />
@@ -203,8 +203,8 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
                         className={cn(
                           'flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors',
                           isActive
-                            ? 'bg-blue-50 font-medium text-blue-700'
-                            : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
+                            ? 'bg-role-student-soft text-role-student-strong font-medium'
+                            : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                         )}
                       >
                         <Icon className={cn('h-5 w-5 flex-shrink-0', item.iconColor)} />
@@ -227,8 +227,8 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
                       className={cn(
                         'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors',
                         isActive
-                          ? 'bg-blue-50 font-medium text-blue-700'
-                          : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
+                          ? 'bg-role-student-soft text-role-student-strong font-medium'
+                          : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                       )}
                     >
                       <Icon className={cn('h-5 w-5 flex-shrink-0', item.iconColor)} />
@@ -241,7 +241,7 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
                     e.stopPropagation()
                     signOut({ callbackUrl: '/' })
                   }}
-                  className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
+                  className="text-muted-foreground hover:bg-muted hover:text-foreground flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors"
                 >
                   <LogOut className="h-5 w-5 flex-shrink-0 text-[#EF4444]" />
                   <span className="font-medium">Logout</span>
@@ -259,15 +259,15 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
             'fixed top-1/2 z-[400] hidden h-16 -translate-y-1/2 cursor-pointer items-center justify-center rounded-r-full border border-l-0 shadow-[2px_0_8px_rgba(0,0,0,0.08)] transition-all duration-500 ease-in-out hover:w-10 lg:flex',
             desktopNavOpen ? 'left-64' : 'left-0',
             desktopNavOpen
-              ? 'border-[#E5E7EB] bg-white'
-              : 'border-white/20 bg-gradient-to-br from-[#F97316] to-[#EA580C]',
+              ? 'border-border bg-white'
+              : 'from-role-student to-role-student-strong border-white/20 bg-gradient-to-br',
             isPeeking ? 'w-10' : 'w-8'
           )}
           onClick={() => setDesktopNavOpen(!desktopNavOpen)}
           title={desktopNavOpen ? 'Hide navigation' : 'Show navigation'}
         >
           {desktopNavOpen ? (
-            <ChevronLeft className="h-5 w-5 text-[#2B5FB8]" />
+            <ChevronLeft className="text-primary-500 h-5 w-5" />
           ) : (
             <ChevronRight className="h-5 w-5 text-white" />
           )}
@@ -286,7 +286,7 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
               >
                 {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
               </Button>
-              <Link href="/student/dashboard" className="text-xl font-bold text-blue-600"></Link>
+              <Link href="/student/dashboard" className="text-primary-500 text-xl font-bold"></Link>
             </div>
             <div className="flex items-center gap-2">
               <Link href="/student/account">
@@ -306,7 +306,7 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
           <nav className="space-y-0.5">
             {isLiveClassRoute ? (
               <div>
-                <p className="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-gray-400">
+                <p className="text-muted-foreground mb-2 px-3 text-xs font-semibold uppercase tracking-wider">
                   Live Session
                 </p>
                 <div className="space-y-0.5">
@@ -321,8 +321,8 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
                         className={cn(
                           'flex items-center gap-3 rounded-lg px-3 py-3 transition-colors',
                           isActive
-                            ? 'bg-blue-50 font-medium text-blue-700'
-                            : 'text-gray-600 hover:bg-gray-100'
+                            ? 'bg-role-student-soft text-role-student-strong font-medium'
+                            : 'text-muted-foreground hover:bg-muted'
                         )}
                       >
                         <Icon className={cn('h-5 w-5', item.iconColor)} />
@@ -345,8 +345,8 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
                       className={cn(
                         'flex items-center gap-3 rounded-lg px-3 py-3 transition-colors',
                         isActive
-                          ? 'bg-blue-50 font-medium text-blue-700'
-                          : 'text-gray-600 hover:bg-gray-100'
+                          ? 'bg-role-student-soft text-role-student-strong font-medium'
+                          : 'text-muted-foreground hover:bg-muted'
                       )}
                     >
                       <Icon className={cn('h-5 w-5', item.iconColor)} />
@@ -354,7 +354,7 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
                     </Link>
                   )
                 })}
-                <div className="mt-2 border-t border-gray-100 pt-2">
+                <div className="border-border mt-2 border-t pt-2">
                   {bottomNavItems.map(item => {
                     const Icon = item.icon
                     const isActive = pathname === item.href || pathname.startsWith(item.href + '/')
@@ -366,8 +366,8 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
                         className={cn(
                           'flex items-center gap-3 rounded-lg px-3 py-3 transition-colors',
                           isActive
-                            ? 'bg-blue-50 font-medium text-blue-700'
-                            : 'text-gray-600 hover:bg-gray-100'
+                            ? 'bg-role-student-soft text-role-student-strong font-medium'
+                            : 'text-muted-foreground hover:bg-muted'
                         )}
                       >
                         <Icon className={cn('h-5 w-5', item.iconColor)} />
@@ -380,7 +380,7 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
                       setMobileMenuOpen(false)
                       signOut({ callbackUrl: '/' })
                     }}
-                    className="flex w-full items-center gap-3 rounded-lg px-3 py-3 text-gray-600 transition-colors hover:bg-gray-100"
+                    className="text-muted-foreground hover:bg-muted flex w-full items-center gap-3 rounded-lg px-3 py-3 transition-colors"
                   >
                     <LogOut className="h-5 w-5 text-[#EF4444]" />
                     <span className="font-medium">Logout</span>

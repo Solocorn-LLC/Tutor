@@ -21,14 +21,14 @@ export function ChatSettings({ prefs, onChange }: ChatSettingsProps) {
     {
       key: 'enterToSend' as const,
       icon: Keyboard,
-      iconBg: 'bg-blue-50 text-blue-600',
+      iconBg: 'bg-primary-50 text-primary-500',
       label: 'Enter to Send',
       description: 'Press Enter to send; off = Enter adds a new line (Ctrl+Enter sends)',
     },
     {
       key: 'soundsOn' as const,
       icon: Volume2,
-      iconBg: 'bg-emerald-50 text-emerald-600',
+      iconBg: 'bg-emerald-50 text-emerald-700',
       label: 'Message Sounds',
       description: 'Play a soft sound when a new message arrives',
     },
@@ -42,7 +42,7 @@ export function ChatSettings({ prefs, onChange }: ChatSettingsProps) {
     {
       key: 'autoScrollOnNew' as const,
       icon: ArrowDownToLine,
-      iconBg: 'bg-amber-50 text-amber-600',
+      iconBg: 'bg-amber-50 text-amber-700',
       label: 'Auto-scroll to Newest',
       description: 'Jump to the latest message when one arrives',
     },
@@ -67,8 +67,8 @@ export function ChatSettings({ prefs, onChange }: ChatSettingsProps) {
                 <Icon />
               </div>
               <div>
-                <p className="text-sm font-semibold text-slate-800">{label}</p>
-                <p className="text-xs text-slate-500">{description}</p>
+                <p className="text-foreground text-sm font-semibold">{label}</p>
+                <p className="text-muted-foreground text-xs">{description}</p>
               </div>
             </div>
             <Switch

@@ -88,14 +88,14 @@ export default function CreateCoursePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 px-4 py-8">
+    <div className="bg-background min-h-screen px-4 py-8">
       <div className="w-full">
         <BackButton href="/tutor/my-page" className="mb-4" />
 
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <BookOpen className="h-5 w-5 text-blue-500" />
+              <BookOpen className="text-primary-500 h-5 w-5" />
               Create New Course
             </CardTitle>
             <CardDescription>
@@ -106,7 +106,7 @@ export default function CreateCoursePage() {
             <>
               <div className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="courseName" className="text-sm font-semibold text-gray-700">
+                  <Label htmlFor="courseName" className="text-foreground text-sm font-semibold">
                     Course Name *
                   </Label>
                   <Input
@@ -119,10 +119,10 @@ export default function CreateCoursePage() {
                     placeholder="e.g. AP Calculus Mastery"
                     disabled={creating}
                     aria-invalid={!!nameError}
-                    className={`h-11 focus:ring-blue-500 ${
+                    className={`focus:ring-primary-400 h-11 ${
                       nameError
                         ? 'border-red-500 focus:border-red-500'
-                        : 'border-gray-200 focus:border-blue-500'
+                        : 'border-border focus:border-primary-400'
                     }`}
                   />
                   {nameError && (
@@ -133,10 +133,10 @@ export default function CreateCoursePage() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label className="text-sm font-semibold text-gray-700">Category *</Label>
+                  <Label className="text-foreground text-sm font-semibold">Category *</Label>
                   <div
                     className={`rounded-lg border p-4 ${
-                      categoryError ? 'border-red-500' : 'border-gray-200'
+                      categoryError ? 'border-red-500' : 'border-border'
                     }`}
                   >
                     <CourseCategoryPicker
@@ -146,6 +146,7 @@ export default function CreateCoursePage() {
                         if (categoryError) setCategoryError(null)
                       }}
                       storageUserId={session?.user?.id}
+                      tone="light"
                     />
                   </div>
                   {categoryError && (
@@ -157,11 +158,11 @@ export default function CreateCoursePage() {
 
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <Label htmlFor="description" className="text-sm font-semibold text-gray-700">
+                    <Label htmlFor="description" className="text-foreground text-sm font-semibold">
                       Course Description
                     </Label>
                     <span
-                      className={`text-[10px] font-medium uppercase tracking-wider ${descriptionCount > DESCRIPTION_LIMIT ? 'text-red-600' : 'text-gray-400'}`}
+                      className={`text-[10px] font-medium uppercase tracking-wider ${descriptionCount > DESCRIPTION_LIMIT ? 'text-red-600' : 'text-muted-foreground'}`}
                     >
                       {descriptionCount}/{DESCRIPTION_LIMIT}
                     </span>
@@ -173,7 +174,7 @@ export default function CreateCoursePage() {
                     placeholder="Describe the course focus, expected outcomes, and who it is for."
                     rows={6}
                     disabled={creating}
-                    className="resize-none border-gray-200 focus:border-blue-500 focus:ring-blue-500"
+                    className="border-border focus:border-primary-400 focus:ring-primary-400 resize-none"
                   />
                 </div>
               </div>
@@ -181,14 +182,14 @@ export default function CreateCoursePage() {
               <div className="flex gap-4 pt-4">
                 <Button
                   variant="outline"
-                  className="h-11 flex-1 border-gray-200 text-gray-600 hover:bg-gray-50"
+                  className="border-border text-muted-foreground hover:bg-background h-11 flex-1"
                   asChild
                   disabled={creating}
                 >
                   <Link href="/tutor/my-page">Cancel</Link>
                 </Button>
                 <Button
-                  className="h-11 flex-1 bg-blue-500 font-semibold shadow-lg shadow-blue-200 hover:bg-blue-600"
+                  className="bg-primary-500 hover:bg-primary-600 h-11 flex-1 font-semibold shadow-lg shadow-blue-200"
                   onClick={handleConfirm}
                   disabled={creating || !courseName.trim() || categories.length === 0}
                 >

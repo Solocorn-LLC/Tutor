@@ -84,7 +84,7 @@ export function ReviewImpactViz({
         <div className="flex items-center justify-between">
           <div>
             <CardTitle className="flex items-center gap-2 text-lg">
-              <TrendingUp className="h-5 w-5 text-green-600" />
+              <TrendingUp className="h-5 w-5 text-green-700" />
               Review Impact
             </CardTitle>
             <CardDescription>How this review strengthened your memory</CardDescription>
@@ -97,7 +97,7 @@ export function ReviewImpactViz({
 
       <CardContent className="space-y-4">
         {/* Title */}
-        <p className="font-medium text-gray-700">{contentTitle}</p>
+        <p className="text-foreground font-medium">{contentTitle}</p>
 
         {/* Comparison Chart */}
         <div className="relative">
@@ -210,7 +210,7 @@ export function ReviewImpactViz({
               After review
             </span>
             <span className="flex items-center gap-1">
-              <span className="h-2 w-2 rounded-full bg-blue-500" />
+              <span className="bg-primary-500 h-2 w-2 rounded-full" />
               Next review
             </span>
           </div>
@@ -219,17 +219,17 @@ export function ReviewImpactViz({
         {/* Stats */}
         <div className="grid grid-cols-3 gap-3">
           <div className="rounded-lg bg-white p-3 text-center">
-            <p className="text-xs text-gray-500">Was</p>
+            <p className="text-muted-foreground text-xs">Was</p>
             <p className="text-xl font-bold text-red-500">{beforeRetention.toFixed(0)}%</p>
           </div>
           <div className="rounded-lg bg-white p-3 text-center">
-            <p className="text-xs text-gray-500">Now</p>
-            <p className="text-xl font-bold text-green-600">{afterRetention.toFixed(0)}%</p>
+            <p className="text-muted-foreground text-xs">Now</p>
+            <p className="text-xl font-bold text-green-700">{afterRetention.toFixed(0)}%</p>
           </div>
           <div className="rounded-lg bg-white p-3 text-center">
-            <p className="text-xs text-gray-500">Next Review</p>
+            <p className="text-muted-foreground text-xs">Next Review</p>
             <div className="flex items-center justify-center gap-1">
-              <Calendar className="h-4 w-4 text-blue-500" />
+              <Calendar className="text-primary-500 h-4 w-4" />
               <p className="text-sm font-bold">{intervalDays}d</p>
             </div>
           </div>
@@ -238,7 +238,7 @@ export function ReviewImpactViz({
         {/* Interval growth message */}
         {Number(intervalGrowth) > 0 && (
           <div className="flex items-center gap-2 rounded-lg bg-green-100 p-3 text-sm">
-            <TrendingUp className="h-4 w-4 text-green-600" />
+            <TrendingUp className="h-4 w-4 text-green-700" />
             <span className="text-green-700">
               Great job! Next review extended by {intervalGrowth}% due to strong performance.
             </span>
@@ -246,7 +246,7 @@ export function ReviewImpactViz({
         )}
 
         {/* Next review info */}
-        <div className="flex items-center justify-between text-sm text-gray-600">
+        <div className="text-muted-foreground flex items-center justify-between text-sm">
           <span className="flex items-center gap-1">
             <Clock className="h-4 w-4" />
             Next review scheduled

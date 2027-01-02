@@ -63,11 +63,11 @@ export default function TutorDocumentsPage() {
   }
 
   return (
-    <div className="flex h-[calc(100vh-4rem)] flex-col bg-gray-50 p-6">
+    <div className="bg-background flex h-[calc(100vh-4rem)] flex-col p-6">
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">PDF Viewer</h1>
-          <p className="text-sm text-gray-500">Upload and view PDF documents</p>
+          <h1 className="text-foreground text-2xl font-bold">PDF Viewer</h1>
+          <p className="text-muted-foreground text-sm">Upload and view PDF documents</p>
         </div>
         <div className="flex items-center gap-4">
           {fileUrl && (
@@ -90,13 +90,13 @@ export default function TutorDocumentsPage() {
         </div>
       </div>
 
-      <div className="flex-1 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+      <div className="border-border flex-1 overflow-hidden rounded-xl border bg-white shadow-sm">
         {fileUrl ? (
           <PDFViewer fileUrl={fileUrl} className="h-full w-full" />
         ) : (
-          <div className="flex h-full flex-col items-center justify-center text-gray-400">
+          <div className="text-muted-foreground flex h-full flex-col items-center justify-center">
             <FileText className="mb-4 h-16 w-16 text-gray-300" />
-            <p className="text-lg font-medium text-gray-600">No document selected</p>
+            <p className="text-muted-foreground text-lg font-medium">No document selected</p>
             <p className="mt-2 text-sm">Click the upload button to view a PDF</p>
             <Button
               variant="outline"

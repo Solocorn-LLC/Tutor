@@ -58,7 +58,7 @@ export function AIWhiteboard({
       case 'tip':
         return <Lightbulb className="h-4 w-4 text-green-500" />
       default:
-        return <Type className="h-4 w-4 text-blue-500" />
+        return <Type className="text-primary-500 h-4 w-4" />
     }
   }
 
@@ -71,7 +71,7 @@ export function AIWhiteboard({
       case 'tip':
         return 'bg-green-50 border-green-200'
       default:
-        return 'bg-blue-50 border-blue-200'
+        return 'bg-primary-50 border-primary-200'
     }
   }
 
@@ -86,14 +86,14 @@ export function AIWhiteboard({
         <div className="my-2 h-px w-8 bg-gray-200" />
 
         <div className="flex flex-col items-center gap-2 py-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 text-xs font-medium text-blue-600">
+          <div className="bg-primary-100 text-primary-500 flex h-8 w-8 items-center justify-center rounded-full text-xs font-medium">
             {items.length}
           </div>
           <div className="flex h-8 w-8 items-center justify-center rounded-full bg-purple-100">
             <Quote className="h-4 w-4 text-purple-600" />
           </div>
           <div className="flex h-8 w-8 items-center justify-center rounded-full bg-yellow-100">
-            <Lightbulb className="h-4 w-4 text-yellow-600" />
+            <Lightbulb className="h-4 w-4 text-yellow-700" />
           </div>
         </div>
       </Card>
@@ -105,7 +105,7 @@ export function AIWhiteboard({
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <CardTitle className="flex items-center gap-2 text-sm font-medium">
-            <span className="flex h-6 w-6 items-center justify-center rounded bg-blue-100 text-blue-600">
+            <span className="bg-primary-100 text-primary-500 flex h-6 w-6 items-center justify-center rounded">
               📋
             </span>
             AI Whiteboard
@@ -136,8 +136,8 @@ export function AIWhiteboard({
               onClick={() => setActiveTab(tab)}
               className={`rounded-full px-3 py-1 text-xs capitalize transition-colors ${
                 activeTab === tab
-                  ? 'bg-blue-500 text-white'
-                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                  ? 'bg-primary-500 text-white'
+                  : 'bg-muted text-muted-foreground hover:bg-gray-200'
               }`}
             >
               {tab}
@@ -148,7 +148,7 @@ export function AIWhiteboard({
       <CardContent>
         <ScrollArea className="h-64">
           {filteredItems.length === 0 ? (
-            <div className="py-8 text-center text-gray-400">
+            <div className="text-muted-foreground py-8 text-center">
               <p className="text-sm">Key points will appear here as you chat</p>
               <p className="mt-1 text-xs">The AI will add examples, tips, and important notes</p>
             </div>
@@ -162,8 +162,8 @@ export function AIWhiteboard({
                   <div className="flex items-start gap-2">
                     {getItemIcon(item.type)}
                     <div className="flex-1">
-                      <p className="whitespace-pre-wrap text-gray-800">{item.content}</p>
-                      <p className="mt-1 text-xs text-gray-400">
+                      <p className="text-foreground whitespace-pre-wrap">{item.content}</p>
+                      <p className="text-muted-foreground mt-1 text-xs">
                         {new Date(item.timestamp).toLocaleTimeString([], {
                           hour: '2-digit',
                           minute: '2-digit',

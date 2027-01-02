@@ -61,21 +61,21 @@ export default function SecurityPage() {
       label: 'Active admin sessions',
       value: s?.activeSessions,
       icon: Activity,
-      color: 'bg-emerald-100 text-emerald-600',
+      color: 'bg-emerald-100 text-emerald-700',
     },
     {
       label: 'Whitelisted IPs',
       value: s?.whitelistActive,
       icon: Globe,
-      color: 'bg-blue-100 text-blue-600',
+      color: 'bg-primary-100 text-primary-500',
     },
   ]
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Security</h1>
-        <p className="text-slate-500">
+        <h1 className="text-foreground text-2xl font-bold">Security</h1>
+        <p className="text-muted-foreground">
           IP whitelist {s?.whitelistEnforced ? 'enforced' : 'not enforced'} · audit logging active
         </p>
       </div>
@@ -91,7 +91,7 @@ export default function SecurityPage() {
                   <stat.icon className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-sm text-slate-500">{stat.label}</p>
+                  <p className="text-muted-foreground text-sm">{stat.label}</p>
                   {loading ? (
                     <Skeleton className="mt-1 h-7 w-12" />
                   ) : (
@@ -115,7 +115,7 @@ export default function SecurityPage() {
             {loading ? (
               <Skeleton className="h-24 w-full" />
             ) : !data?.whitelist?.length ? (
-              <p className="py-4 text-center text-sm text-slate-500">
+              <p className="text-muted-foreground py-4 text-center text-sm">
                 No IP restrictions — admin access is open to any IP.
               </p>
             ) : (
@@ -123,8 +123,10 @@ export default function SecurityPage() {
                 {data.whitelist.map(w => (
                   <div key={w.id} className="flex items-center justify-between py-2">
                     <div>
-                      <p className="font-mono text-sm text-slate-900">{w.ipAddress}</p>
-                      {w.description && <p className="text-xs text-slate-500">{w.description}</p>}
+                      <p className="text-foreground font-mono text-sm">{w.ipAddress}</p>
+                      {w.description && (
+                        <p className="text-muted-foreground text-xs">{w.description}</p>
+                      )}
                     </div>
                     <Badge variant={w.isActive ? 'default' : 'secondary'} className="text-xs">
                       {w.isActive ? 'Active' : 'Inactive'}
@@ -146,13 +148,15 @@ export default function SecurityPage() {
             {loading ? (
               <Skeleton className="h-24 w-full" />
             ) : !data?.recentActions?.length ? (
-              <p className="py-4 text-center text-sm text-slate-500">No admin actions logged yet</p>
+              <p className="text-muted-foreground py-4 text-center text-sm">
+                No admin actions logged yet
+              </p>
             ) : (
               <div className="divide-y">
                 {data.recentActions.map(a => (
                   <div key={a.id} className="flex items-center justify-between py-2">
-                    <span className="font-mono text-xs text-slate-700">{a.action}</span>
-                    <span className="text-xs text-slate-400">
+                    <span className="text-foreground font-mono text-xs">{a.action}</span>
+                    <span className="text-muted-foreground text-xs">
                       {a.ipAddress || '—'} · {new Date(a.createdAt).toLocaleString()}
                     </span>
                   </div>

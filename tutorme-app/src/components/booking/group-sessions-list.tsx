@@ -72,9 +72,9 @@ export function GroupSessionsList({ tutorId }: { tutorId: string }) {
   if (loading || sessions.length === 0) return null
 
   return (
-    <section className="mt-7 rounded-[18px] border border-slate-200 bg-white p-5 shadow-sm">
-      <div className="mb-4 flex items-center gap-2 text-slate-900">
-        <Users className="h-5 w-5 text-blue-700" />
+    <section className="border-border mt-7 rounded-[18px] border bg-white p-5 shadow-sm">
+      <div className="text-foreground mb-4 flex items-center gap-2">
+        <Users className="text-primary-600 h-5 w-5" />
         <h2 className="text-base font-semibold">Group sessions</h2>
       </div>
       <ul className="flex flex-col gap-3">
@@ -83,11 +83,11 @@ export function GroupSessionsList({ tutorId }: { tutorId: string }) {
           return (
             <li
               key={gs.groupSessionId}
-              className="flex flex-col gap-3 rounded-lg border border-slate-200 p-4 sm:flex-row sm:items-center sm:justify-between"
+              className="border-border flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="min-w-0">
-                <div className="truncate font-medium text-slate-900">{gs.title}</div>
-                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600">
+                <div className="text-foreground truncate font-medium">{gs.title}</div>
+                <div className="text-muted-foreground mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
                   <span className="inline-flex items-center gap-1">
                     <CalendarDays className="h-3.5 w-3.5" />
                     {formatDate(gs.requestedDate)} · {gs.startTime}–{gs.endTime} ({gs.timezone})
@@ -97,12 +97,14 @@ export function GroupSessionsList({ tutorId }: { tutorId: string }) {
                       ? `${formatEarnings(gs.pricePerSeat, gs.currency || 'USD')}/seat`
                       : 'Free'}
                   </span>
-                  <span className={full ? 'text-slate-400' : 'text-emerald-700'}>
+                  <span className={full ? 'text-muted-foreground' : 'text-emerald-700'}>
                     {full ? 'Full' : `${gs.seatsLeft} of ${gs.capacity} seats left`}
                   </span>
                 </div>
                 {gs.description ? (
-                  <p className="mt-1 line-clamp-2 text-sm text-slate-500">{gs.description}</p>
+                  <p className="text-muted-foreground mt-1 line-clamp-2 text-sm">
+                    {gs.description}
+                  </p>
                 ) : null}
               </div>
               <Button

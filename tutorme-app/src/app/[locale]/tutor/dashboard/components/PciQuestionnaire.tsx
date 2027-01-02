@@ -207,14 +207,14 @@ function FieldHelp({
           clearTimer()
           setOpen(o => !o)
         }}
-        className="text-slate-600 transition-colors hover:text-indigo-600"
+        className="text-muted-foreground hover:text-primary-500 transition-colors"
       >
         <HelpCircle className="h-3.5 w-3.5" />
       </button>
       {open && (
-        <div className="absolute right-0 top-full z-50 mt-1 max-h-72 w-64 overflow-y-auto rounded-md border border-slate-200 bg-white p-2.5 text-[11px] shadow-lg">
-          <p className="mb-1.5 leading-snug text-slate-600">{explain}</p>
-          <p className="mb-1 font-semibold text-slate-500">
+        <div className="border-border absolute right-0 top-full z-50 mt-1 max-h-72 w-64 overflow-y-auto rounded-md border bg-white p-2.5 text-[11px] shadow-lg">
+          <p className="text-muted-foreground mb-1.5 leading-snug">{explain}</p>
+          <p className="text-muted-foreground mb-1 font-semibold">
             {disabled ? 'Examples:' : 'Examples (click one to use it):'}
           </p>
           <ul className="space-y-1">
@@ -227,7 +227,7 @@ function FieldHelp({
                     onUse(ex)
                     setOpen(false)
                   }}
-                  className="w-full rounded border border-slate-200 bg-slate-50 px-1.5 py-1 text-left leading-snug text-slate-700 transition-colors hover:border-indigo-300 hover:bg-indigo-50 disabled:cursor-default disabled:hover:border-slate-200 disabled:hover:bg-slate-50"
+                  className="border-border bg-background text-foreground hover:border-primary-300 hover:bg-primary-50 disabled:hover:border-border disabled:hover:bg-background w-full rounded border px-1.5 py-1 text-left leading-snug transition-colors disabled:cursor-default"
                 >
                   {ex}
                 </button>
@@ -384,9 +384,9 @@ export function PciQuestionnaire({
   const filledCount = Object.keys(spec).length
 
   return (
-    <div className="mt-2 rounded-lg border border-indigo-200 bg-indigo-50/50 p-3">
+    <div className="border-primary-200 bg-primary-50/50 mt-2 rounded-lg border p-3">
       <div className="mb-2 flex items-center justify-between gap-2">
-        <span className="text-xs font-semibold text-indigo-900">Guided marking policy</span>
+        <span className="text-primary-800 text-xs font-semibold">Guided marking policy</span>
         <div className="flex items-center gap-2">
           {canEdit && onUploadMarkingScheme && (
             <>
@@ -422,7 +422,7 @@ export function PciQuestionnaire({
               type="button"
               onClick={() => prefill()}
               disabled={prefilling}
-              className="inline-flex items-center gap-1 rounded-full border border-indigo-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-indigo-700 transition-colors hover:bg-indigo-100 disabled:opacity-60"
+              className="border-primary-300 text-primary-600 hover:bg-primary-100 inline-flex items-center gap-1 rounded-full border bg-white px-2.5 py-1 text-[11px] font-semibold transition-colors disabled:opacity-60"
             >
               {prefilling ? (
                 <Loader2 className="h-3 w-3 animate-spin" />
@@ -435,14 +435,14 @@ export function PciQuestionnaire({
           <button
             type="button"
             onClick={onClose}
-            className="text-[11px] font-medium text-slate-500 hover:text-slate-700"
+            className="text-muted-foreground hover:text-foreground text-[11px] font-medium"
           >
             Close
           </button>
         </div>
       </div>
 
-      <p className="mb-2 text-[11px] leading-snug text-slate-500">
+      <p className="text-muted-foreground mb-2 text-[11px] leading-snug">
         Policy only — keep answers, marks, and per-question rubric in the{' '}
         {source === 'assessment' ? 'marking scheme' : 'policy'}. Leave anything you don&rsquo;t want
         to specify blank.
@@ -461,15 +461,15 @@ export function PciQuestionnaire({
         ) : null}
       </p>
 
-      <div className="mb-2 flex items-center gap-1 rounded-md border border-slate-200 bg-white/70 p-1">
+      <div className="border-border mb-2 flex items-center gap-1 rounded-md border bg-white/70 p-1">
         <button
           type="button"
           onClick={() => setActiveStep('policy')}
           className={cn(
             'flex-1 rounded px-2 py-1 text-[11px] font-medium transition-colors',
             activeStep === 'policy'
-              ? 'bg-indigo-600 text-white'
-              : 'text-slate-600 hover:bg-slate-100'
+              ? 'bg-primary-500 text-white'
+              : 'text-muted-foreground hover:bg-muted'
           )}
         >
           Marking policy
@@ -480,8 +480,8 @@ export function PciQuestionnaire({
           className={cn(
             'flex-1 rounded px-2 py-1 text-[11px] font-medium transition-colors',
             activeStep === 'word-limits'
-              ? 'bg-indigo-600 text-white'
-              : 'text-slate-600 hover:bg-slate-100'
+              ? 'bg-primary-500 text-white'
+              : 'text-muted-foreground hover:bg-muted'
           )}
         >
           Response length
@@ -493,7 +493,7 @@ export function PciQuestionnaire({
           {onExamContextChange && (
             <div
               className={cn(
-                'mb-3 grid gap-2 rounded-md border border-slate-200 bg-white/70 p-2',
+                'border-border mb-3 grid gap-2 rounded-md border bg-white/70 p-2',
                 // Board (AP, IB, SAT…) applies to assessments only; tasks show subject alone.
                 source === 'assessment' ? 'grid-cols-2' : 'grid-cols-1'
               )}
@@ -502,7 +502,7 @@ export function PciQuestionnaire({
                 <div>
                   <label
                     htmlFor={`pci-board-${source}`}
-                    className="block text-[11px] font-medium text-slate-700"
+                    className="text-foreground block text-[11px] font-medium"
                   >
                     Board
                   </label>
@@ -511,7 +511,7 @@ export function PciQuestionnaire({
                     value={board ?? ''}
                     disabled={!canEdit}
                     onChange={e => onExamContextChange({ board: e.target.value })}
-                    className="mt-0.5 w-full rounded-md border border-gray-300 p-1.5 text-[11px] text-gray-900"
+                    className="border-input text-foreground mt-0.5 w-full rounded-md border p-1.5 text-[11px]"
                   >
                     <option value="">—</option>
                     {EXAM_BOARDS.map(b => (
@@ -525,7 +525,7 @@ export function PciQuestionnaire({
               <div>
                 <label
                   htmlFor={`pci-subject-${source}`}
-                  className="block text-[11px] font-medium text-slate-700"
+                  className="text-foreground block text-[11px] font-medium"
                 >
                   Subject / category
                 </label>
@@ -536,7 +536,7 @@ export function PciQuestionnaire({
                   disabled={!canEdit}
                   onChange={e => onExamContextChange({ category: e.target.value })}
                   placeholder="Search the catalog…"
-                  className="mt-0.5 w-full rounded-md border border-gray-300 p-1.5 text-[11px] text-gray-900"
+                  className="border-input text-foreground mt-0.5 w-full rounded-md border p-1.5 text-[11px]"
                 />
                 <datalist id={`pci-subject-list-${source}`}>
                   {(categoryOptions ?? []).map(c => (
@@ -544,7 +544,7 @@ export function PciQuestionnaire({
                   ))}
                 </datalist>
               </div>
-              <p className="col-span-2 text-[10px] leading-snug text-slate-600">
+              <p className="text-muted-foreground col-span-2 text-[10px] leading-snug">
                 Shared with Course details — set it here for a new course, or it shows the published
                 course&rsquo;s category. Board auto-fills from the subject; override if needed.
               </p>
@@ -557,7 +557,7 @@ export function PciQuestionnaire({
                 <div className="flex items-center justify-between gap-1">
                   <label
                     htmlFor={`pci-field-${source}-${key}`}
-                    className="block text-[11px] font-medium text-slate-700"
+                    className="text-foreground block text-[11px] font-medium"
                   >
                     {label}
                   </label>
@@ -575,7 +575,7 @@ export function PciQuestionnaire({
                   onChange={e => setField(key, e.target.value)}
                   placeholder={FIELD_HELP[key].placeholder}
                   rows={1}
-                  className="mt-0.5 min-h-[32px] w-full resize-y rounded-md border border-gray-300 p-1.5 text-[11px] text-gray-900 placeholder:text-slate-500"
+                  className="border-input text-foreground placeholder:text-muted-foreground mt-0.5 min-h-[32px] w-full resize-y rounded-md border p-1.5 text-[11px]"
                 />
               </div>
             ))}
@@ -591,13 +591,13 @@ export function PciQuestionnaire({
 
       {canEdit && (
         <div className="mt-3 flex items-center justify-between gap-2">
-          <span className="text-[11px] text-slate-500">
+          <span className="text-muted-foreground text-[11px]">
             {filledCount} field{filledCount === 1 ? '' : 's'} set
           </span>
           <button
             type="button"
             onClick={handleSave}
-            className="rounded-md bg-indigo-600 px-3 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-indigo-700"
+            className="bg-primary-500 hover:bg-primary-600 rounded-md px-3 py-1.5 text-[11px] font-semibold text-white transition-colors"
           >
             Save to PCI
           </button>

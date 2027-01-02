@@ -136,9 +136,9 @@ const subjectConfig: Record<
   english: {
     name: 'English',
     icon: <Languages className="h-6 w-6" />,
-    color: 'text-blue-600',
-    bgColor: 'bg-blue-50',
-    borderColor: 'border-blue-200',
+    color: 'text-primary-500',
+    bgColor: 'bg-primary-50',
+    borderColor: 'border-primary-200',
     greeting:
       "Hello! I'm your English tutor. I can help with grammar, writing, literature analysis, and more. What would you like to work on today?",
     isLanguage: true,
@@ -437,7 +437,7 @@ const subjectConfig: Record<
   chemistry: {
     name: 'Chemistry',
     icon: <Microscope className="h-6 w-6" />,
-    color: 'text-green-600',
+    color: 'text-green-700',
     bgColor: 'bg-green-50',
     borderColor: 'border-green-200',
     greeting:
@@ -490,7 +490,7 @@ const subjectConfig: Record<
   biology: {
     name: 'Biology',
     icon: <Microscope className="h-6 w-6" />,
-    color: 'text-emerald-600',
+    color: 'text-emerald-700',
     bgColor: 'bg-emerald-50',
     borderColor: 'border-emerald-200',
     greeting:
@@ -605,9 +605,9 @@ const subjectConfig: Record<
   toefl: {
     name: 'TOEFL',
     icon: <GraduationCap className="h-6 w-6" />,
-    color: 'text-blue-700',
-    bgColor: 'bg-blue-50',
-    borderColor: 'border-blue-200',
+    color: 'text-primary-600',
+    bgColor: 'bg-primary-50',
+    borderColor: 'border-primary-200',
     greeting: 'Welcome to TOEFL preparation! I can help you prepare for all sections of the test.',
     isLanguage: true,
     preferences: {
@@ -657,9 +657,9 @@ const subjectConfig: Record<
   cs: {
     name: 'Computer Science',
     icon: <Monitor className="h-6 w-6" />,
-    color: 'text-gray-700',
-    bgColor: 'bg-gray-50',
-    borderColor: 'border-gray-200',
+    color: 'text-foreground',
+    bgColor: 'bg-background',
+    borderColor: 'border-border',
     greeting:
       "Hello! I'm your CS tutor. I can help with programming, algorithms, data structures, and more.",
     isLanguage: false,
@@ -742,9 +742,9 @@ function QuickActionsPanel({
   ]
 
   const practiceModes = [
-    { id: 'quiz', label: 'Quick Quiz', icon: HelpCircle, color: 'bg-blue-100 text-blue-600' },
-    { id: 'flashcards', label: 'Flashcards', icon: BookOpen, color: 'bg-green-100 text-green-600' },
-    { id: 'timed', label: 'Timed Practice', icon: Clock, color: 'bg-orange-100 text-orange-600' },
+    { id: 'quiz', label: 'Quick Quiz', icon: HelpCircle, color: 'bg-primary-100 text-primary-500' },
+    { id: 'flashcards', label: 'Flashcards', icon: BookOpen, color: 'bg-green-100 text-green-700' },
+    { id: 'timed', label: 'Timed Practice', icon: Clock, color: 'bg-orange-100 text-orange-700' },
     {
       id: 'challenge',
       label: 'Challenge Mode',
@@ -763,11 +763,11 @@ function QuickActionsPanel({
         <div className="my-2 h-px w-8 bg-gray-200" />
 
         <div className="flex flex-col items-center gap-2 py-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100">
-            <Target className="h-4 w-4 text-blue-600" />
+          <div className="bg-primary-100 flex h-8 w-8 items-center justify-center rounded-full">
+            <Target className="text-primary-500 h-4 w-4" />
           </div>
           <div className="flex h-8 w-8 items-center justify-center rounded-full bg-green-100">
-            <CheckCircle className="h-4 w-4 text-green-600" />
+            <CheckCircle className="h-4 w-4 text-green-700" />
           </div>
           <div className="flex h-8 w-8 items-center justify-center rounded-full bg-purple-100">
             <Gamepad2 className="h-4 w-4 text-purple-600" />
@@ -828,26 +828,26 @@ function QuickActionsPanel({
                 {practiceModes.map(mode => (
                   <button
                     key={mode.id}
-                    className="group rounded-lg border p-3 text-left transition-all hover:border-blue-300 hover:shadow-md"
+                    className="hover:border-primary-300 group rounded-lg border p-3 text-left transition-all hover:shadow-md"
                   >
                     <div
                       className={`h-8 w-8 rounded-full ${mode.color} mb-2 flex items-center justify-center`}
                     >
                       <mode.icon className="h-4 w-4" />
                     </div>
-                    <span className="text-xs font-medium group-hover:text-blue-600">
+                    <span className="group-hover:text-primary-500 text-xs font-medium">
                       {mode.label}
                     </span>
                   </button>
                 ))}
               </div>
 
-              <div className="mt-4 rounded-lg border bg-gradient-to-r from-blue-50 to-purple-50 p-3">
+              <div className="from-primary-50 mt-4 rounded-lg border bg-gradient-to-r to-purple-50 p-3">
                 <h4 className="mb-2 flex items-center gap-2 text-sm font-medium">
-                  <Play className="h-4 w-4 text-blue-500" />
+                  <Play className="text-primary-500 h-4 w-4" />
                   Daily Challenge
                 </h4>
-                <p className="mb-2 text-xs text-gray-600">
+                <p className="text-muted-foreground mb-2 text-xs">
                   Complete today&apos;s {config.name} challenge for bonus XP!
                 </p>
                 <Button size="sm" className="w-full text-xs">
@@ -866,7 +866,7 @@ function QuickActionsPanel({
               ) : (
                 <div className="space-y-2">
                   {savedItems.map((item, idx) => (
-                    <div key={idx} className="rounded bg-gray-50 p-2 text-sm">
+                    <div key={idx} className="bg-background rounded p-2 text-sm">
                       {item}
                     </div>
                   ))}
@@ -909,9 +909,9 @@ export default function SubjectChatPage() {
   const config = subjectConfig[subjectCode.toLowerCase()] || {
     name: subjectCode.charAt(0).toUpperCase() + subjectCode.slice(1),
     icon: <BookOpen className="h-6 w-6" />,
-    color: 'text-blue-600',
-    bgColor: 'bg-blue-50',
-    borderColor: 'border-blue-200',
+    color: 'text-primary-500',
+    bgColor: 'bg-primary-50',
+    borderColor: 'border-primary-200',
     greeting: `Hello! I'm your ${subjectCode} tutor. How can I help you today?`,
     isLanguage: false,
     preferences: {
@@ -1061,9 +1061,9 @@ export default function SubjectChatPage() {
 
   // Background color classes mapping
   const bgColorClasses: Record<string, string> = {
-    light: 'bg-gray-50',
+    light: 'bg-background',
     warm: 'bg-amber-50',
-    cool: 'bg-slate-100',
+    cool: 'bg-muted',
     mint: 'bg-emerald-50',
     lavender: 'bg-purple-50',
     dark: 'bg-gray-900',
@@ -1071,7 +1071,7 @@ export default function SubjectChatPage() {
 
   return (
     <div
-      className={`min-h-screen ${bgColorClasses[backgroundColor] || 'bg-gray-50'} flex flex-col`}
+      className={`min-h-screen ${bgColorClasses[backgroundColor] || 'bg-background'} flex flex-col`}
     >
       {/* Header - Full Width */}
       <header className={`${config.bgColor} border-b ${config.borderColor}`}>
@@ -1082,7 +1082,7 @@ export default function SubjectChatPage() {
               <div className={`rounded-lg p-2 ${config.color} bg-white`}>{config.icon}</div>
               <div>
                 <h1 className="text-xl font-bold">{config.name} AI Tutor</h1>
-                <p className="text-sm text-gray-600">
+                <p className="text-muted-foreground text-sm">
                   Teaching like a {config.preferences.teachingAge}-year-old with{' '}
                   {config.preferences.voiceGender} {config.preferences.voiceAccent} voice
                 </p>
@@ -1171,7 +1171,7 @@ export default function SubjectChatPage() {
               <Card className="flex h-full flex-col">
                 <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                   <div className="flex items-center gap-2">
-                    <BookOpen className="h-4 w-4 text-blue-500" />
+                    <BookOpen className="text-primary-500 h-4 w-4" />
                     <CardTitle className="text-sm font-medium">Topics</CardTitle>
                   </div>
                 </CardHeader>
@@ -1189,7 +1189,7 @@ export default function SubjectChatPage() {
               className={cn(
                 'flex items-center justify-between rounded-lg px-4 py-2 text-sm',
                 teachingMode === 'socratic' && 'border border-amber-200 bg-amber-50',
-                teachingMode === 'direct' && 'border border-blue-200 bg-blue-50',
+                teachingMode === 'direct' && 'border-primary-200 bg-primary-50 border',
                 teachingMode === 'lesson' && 'border border-purple-200 bg-purple-50',
                 teachingMode === 'practice' && 'border border-green-200 bg-green-50'
               )}
@@ -1248,7 +1248,7 @@ export default function SubjectChatPage() {
                       <div
                         className={`max-w-[80%] rounded-lg p-3 ${
                           message.role === 'user'
-                            ? 'bg-blue-600 text-white'
+                            ? 'bg-primary-500 text-white'
                             : 'border bg-white shadow-sm'
                         }`}
                       >
@@ -1268,9 +1268,9 @@ export default function SubjectChatPage() {
                       <AIAvatarPlaceholder mood="thinking" size="sm" />
                       <div className="rounded-lg border bg-white p-3">
                         <div className="flex gap-1">
-                          <span className="h-2 w-2 animate-bounce rounded-full bg-blue-500" />
-                          <span className="h-2 w-2 animate-bounce rounded-full bg-blue-500 [animation-delay:0.1s]" />
-                          <span className="h-2 w-2 animate-bounce rounded-full bg-blue-500 [animation-delay:0.2s]" />
+                          <span className="bg-primary-500 h-2 w-2 animate-bounce rounded-full" />
+                          <span className="bg-primary-500 h-2 w-2 animate-bounce rounded-full [animation-delay:0.1s]" />
+                          <span className="bg-primary-500 h-2 w-2 animate-bounce rounded-full [animation-delay:0.2s]" />
                         </div>
                       </div>
                     </div>
@@ -1281,7 +1281,7 @@ export default function SubjectChatPage() {
               </ScrollArea>
 
               {/* Input Area */}
-              <CardContent className="border-t bg-gray-50 pt-4">
+              <CardContent className="bg-background border-t pt-4">
                 <div className="flex gap-2">
                   <Button
                     variant="outline"

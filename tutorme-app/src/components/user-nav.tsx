@@ -8,7 +8,7 @@ export function UserNav() {
 
   return (
     <div className="flex items-center gap-4">
-      <span className="text-sm text-gray-600">
+      <span className="text-muted-foreground text-sm">
         Welcome, {session?.user?.name || session?.user?.email?.split('@')[0] || 'User'}
       </span>
       <Button variant="outline" size="sm" onClick={() => signOut({ callbackUrl: '/' })}>

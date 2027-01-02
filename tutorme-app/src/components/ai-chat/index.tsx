@@ -38,20 +38,20 @@ export function AIChat({ context, className }: AIChatProps) {
   return (
     <div className={cn('fixed bottom-4 right-4 z-50', className)}>
       {isOpen && (
-        <Card className="mb-4 flex h-[500px] w-96 flex-col border-2 border-blue-200 shadow-2xl">
-          <div className="flex items-center justify-between rounded-t-lg border-b bg-blue-500 p-4 text-white">
+        <Card className="border-primary-200 mb-4 flex h-[500px] w-96 flex-col border-2 shadow-2xl">
+          <div className="bg-primary-500 flex items-center justify-between rounded-t-lg border-b p-4 text-white">
             <div className="flex items-center gap-2">
               <Bot className="h-5 w-5" />
               <div>
                 <h3 className="font-semibold">AI Tutor</h3>
-                <p className="text-xs text-blue-100">{context?.subject || 'general'} Help</p>
+                <p className="text-primary-100 text-xs">{context?.subject || 'general'} Help</p>
               </div>
             </div>
             <Button
               variant="ghost"
               size="icon"
               onClick={() => setIsOpen(false)}
-              className="text-white hover:bg-blue-600"
+              className="hover:bg-primary-500 text-white"
             >
               <X className="h-4 w-4" />
             </Button>
@@ -93,8 +93,8 @@ export function AIChat({ context, className }: AIChatProps) {
         className={cn(
           'h-14 w-14 rounded-full shadow-lg transition-all',
           isOpen
-            ? 'bg-gray-600 hover:bg-[#1F2933] hover:text-white hover:outline hover:outline-1 hover:outline-white'
-            : 'bg-blue-500 hover:bg-blue-600'
+            ? 'hover:bg-foreground bg-gray-600 hover:text-white hover:outline hover:outline-1 hover:outline-white'
+            : 'bg-primary-500 hover:bg-primary-600'
         )}
       >
         {isOpen ? <X className="h-6 w-6" /> : <MessageSquare className="h-6 w-6" />}
@@ -107,15 +107,15 @@ function MessageBubble({ message }: { message: Message }) {
   return (
     <div className={cn('flex gap-2', message.role === 'user' ? 'justify-end' : 'justify-start')}>
       {message.role === 'assistant' && (
-        <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-blue-100">
-          <Bot className="h-4 w-4 text-blue-600" />
+        <div className="bg-primary-100 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full">
+          <Bot className="text-primary-500 h-4 w-4" />
         </div>
       )}
 
       <div
         className={cn(
           'max-w-[80%] rounded-lg p-3',
-          message.role === 'user' ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-800'
+          message.role === 'user' ? 'bg-primary-500 text-white' : 'bg-muted text-foreground'
         )}
       >
         <p className="whitespace-pre-wrap text-sm">{message.content}</p>
@@ -126,7 +126,7 @@ function MessageBubble({ message }: { message: Message }) {
               message.hintType === 'socratic' && 'bg-purple-100 text-purple-700',
               message.hintType === 'encouragement' && 'bg-green-100 text-green-700',
               message.hintType === 'direct' && 'bg-orange-100 text-orange-700',
-              message.hintType === 'clarification' && 'bg-blue-100 text-blue-700'
+              message.hintType === 'clarification' && 'bg-primary-100 text-primary-600'
             )}
           >
             {message.hintType === 'socratic' && '💡 Socratic'}
@@ -138,7 +138,10 @@ function MessageBubble({ message }: { message: Message }) {
         {message.relevantConcepts && message.relevantConcepts.length > 0 && (
           <div className="mt-2 flex flex-wrap gap-1">
             {message.relevantConcepts.map((concept, idx) => (
-              <span key={idx} className="rounded bg-blue-50 px-2 py-0.5 text-xs text-blue-600">
+              <span
+                key={idx}
+                className="bg-primary-50 text-primary-500 rounded px-2 py-0.5 text-xs"
+              >
                 {concept}
               </span>
             ))}
@@ -147,7 +150,7 @@ function MessageBubble({ message }: { message: Message }) {
         <p
           className={cn(
             'mt-1 text-xs',
-            message.role === 'user' ? 'text-blue-100' : 'text-gray-500'
+            message.role === 'user' ? 'text-primary-100' : 'text-gray-500'
           )}
         >
           {formatTime(message.timestamp)}
@@ -156,7 +159,7 @@ function MessageBubble({ message }: { message: Message }) {
 
       {message.role === 'user' && (
         <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-gray-200">
-          <User className="h-4 w-4 text-gray-600" />
+          <User className="text-muted-foreground h-4 w-4" />
         </div>
       )}
     </div>
@@ -166,14 +169,14 @@ function MessageBubble({ message }: { message: Message }) {
 function LoadingBubble() {
   return (
     <div className="flex justify-start gap-2">
-      <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-blue-100">
-        <Bot className="h-4 w-4 text-blue-600" />
+      <div className="bg-primary-100 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full">
+        <Bot className="text-primary-500 h-4 w-4" />
       </div>
-      <div className="rounded-lg bg-gray-100 p-3">
+      <div className="bg-muted rounded-lg p-3">
         <div className="flex gap-1">
-          <span className="h-2 w-2 animate-bounce rounded-full bg-blue-500" />
-          <span className="h-2 w-2 animate-bounce rounded-full bg-blue-500 delay-100" />
-          <span className="h-2 w-2 animate-bounce rounded-full bg-blue-500 delay-200" />
+          <span className="bg-primary-500 h-2 w-2 animate-bounce rounded-full" />
+          <span className="bg-primary-500 h-2 w-2 animate-bounce rounded-full delay-100" />
+          <span className="bg-primary-500 h-2 w-2 animate-bounce rounded-full delay-200" />
         </div>
       </div>
     </div>

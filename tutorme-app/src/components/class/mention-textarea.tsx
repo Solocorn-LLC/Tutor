@@ -241,7 +241,7 @@ export function MentionTextarea({
   const dropdownRef = useRef<HTMLDivElement>(null)
 
   const typeColors: Record<string, string> = {
-    lesson: 'bg-blue-100 text-blue-700 border-blue-200',
+    lesson: 'bg-primary-100 text-primary-600 border-primary-200',
     task: 'bg-emerald-100 text-emerald-700 border-emerald-200',
     assessment: 'bg-indigo-100 text-indigo-700 border-indigo-200',
     extension: 'bg-orange-100 text-orange-700 border-orange-200',
@@ -269,19 +269,19 @@ export function MentionTextarea({
           onClick={() => insertMention(item)}
           className={cn(
             'flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-xs transition-colors',
-            idx === highlightedIndex ? 'bg-slate-100' : 'hover:bg-slate-50'
+            idx === highlightedIndex ? 'bg-muted' : 'hover:bg-background'
           )}
         >
           <span
             className={cn(
               'shrink-0 rounded px-1 py-0.5 text-[9px] font-semibold uppercase',
-              typeColors[item.type] || 'bg-gray-100 text-gray-600'
+              typeColors[item.type] || 'bg-muted text-muted-foreground'
             )}
           >
             {item.type}
           </span>
           <div className="min-w-0">
-            <p className="truncate font-medium text-gray-900">{item.label}</p>
+            <p className="text-foreground truncate font-medium">{item.label}</p>
             {item.subtitle && <p className="truncate text-[10px] text-gray-500">{item.subtitle}</p>}
           </div>
         </button>
@@ -299,7 +299,7 @@ export function MentionTextarea({
               key={`${m.id}-${i}`}
               className={cn(
                 'inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-medium',
-                typeColors[m.type] || 'border-gray-200 bg-gray-100 text-gray-700'
+                typeColors[m.type] || 'border-border bg-muted text-foreground'
               )}
             >
               <AtSign className="h-2.5 w-2.5" />

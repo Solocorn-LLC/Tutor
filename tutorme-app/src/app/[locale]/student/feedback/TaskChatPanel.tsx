@@ -202,12 +202,12 @@ export function TaskChatPanel({
   return (
     <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-[rgba(241,118,35,0.4)] bg-white">
       <div className="flex items-center gap-2 border-b border-orange-100 bg-orange-50/60 px-4 py-2">
-        <Sparkles className="h-4 w-4 text-[#F17623]" />
-        <span className="text-sm font-semibold text-gray-800">
+        <Sparkles className="text-role-student h-4 w-4" />
+        <span className="text-foreground text-sm font-semibold">
           {completed ? 'Ask about this task' : 'Answer by chat'}
         </span>
         {completed && (
-          <span className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-emerald-600">
+          <span className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-emerald-700">
             <CheckCircle2 className="h-3.5 w-3.5" /> Completed
           </span>
         )}
@@ -227,24 +227,25 @@ export function TaskChatPanel({
 
       <div ref={scrollRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4">
         {!loaded && (
-          <div className="flex items-center gap-1.5 text-xs text-gray-400">
+          <div className="text-muted-foreground flex items-center gap-1.5 text-xs">
             <Loader2 className="h-3.5 w-3.5 animate-spin" /> Loading…
           </div>
         )}
         {loaded && messages.length === 0 && (
-          <p className="text-sm leading-relaxed text-gray-500">
-            {taskTitle ? <span className="font-medium text-gray-700">{taskTitle}. </span> : null}
+          <p className="text-muted-foreground text-sm leading-relaxed">
+            {taskTitle ? <span className="text-foreground font-medium">{taskTitle}. </span> : null}
             {previewMode ? (
               <>
                 This is how the student answers this task — by chat. They send each answer, click{' '}
-                <span className="font-medium text-[#9a4a12]">Task complete</span>, and the AI
-                responds to each per your marking policy.
+                <span className="text-role-student-strong font-medium">Task complete</span>, and the
+                AI responds to each per your marking policy.
               </>
             ) : (
               <>
                 Chat your answer(s) below — send each one, then click{' '}
-                <span className="font-medium text-[#9a4a12]">Task complete</span>. Your tutor’s AI
-                will respond to each answer, and then you can ask about anything you got wrong.
+                <span className="text-role-student-strong font-medium">Task complete</span>. Your
+                tutor’s AI will respond to each answer, and then you can ask about anything you got
+                wrong.
               </>
             )}
           </p>
@@ -252,32 +253,32 @@ export function TaskChatPanel({
         {messages.map((m, i) =>
           m.role === 'student' ? (
             <div key={i} className="flex justify-end">
-              <span className="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-sm bg-[#F17623] px-3 py-2 text-sm text-white">
+              <span className="bg-role-student max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-sm px-3 py-2 text-sm text-white">
                 {m.content}
               </span>
             </div>
           ) : (
             <div key={i} className="flex flex-col items-start">
               {m.re && (
-                <span className="mb-0.5 max-w-[85%] truncate rounded-md bg-gray-100 px-2 py-0.5 text-[11px] text-gray-500">
+                <span className="bg-muted text-muted-foreground mb-0.5 max-w-[85%] truncate rounded-md px-2 py-0.5 text-[11px]">
                   Re: {m.re}
                 </span>
               )}
-              <span className="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-bl-sm border border-gray-200 bg-gray-50 px-3 py-2 text-sm leading-relaxed text-gray-800">
+              <span className="border-border bg-background text-foreground max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-bl-sm border px-3 py-2 text-sm leading-relaxed">
                 {m.content}
               </span>
             </div>
           )
         )}
         {busy && (
-          <div className="flex items-center gap-1.5 text-xs text-gray-400">
+          <div className="text-muted-foreground flex items-center gap-1.5 text-xs">
             <Loader2 className="h-3.5 w-3.5 animate-spin" />
             {completed ? 'Thinking…' : 'Checking your answers…'}
           </div>
         )}
       </div>
 
-      <div className="border-t border-gray-100 p-2">
+      <div className="border-border border-t p-2">
         <div className="flex items-end gap-2">
           <textarea
             value={draft}
@@ -291,7 +292,7 @@ export function TaskChatPanel({
             disabled={busy}
             rows={1}
             placeholder={completed ? 'Ask about this task or your answers…' : 'Type your answer…'}
-            className="max-h-28 min-h-[40px] flex-1 resize-none rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-1 focus:ring-[#F17623]"
+            className="focus:ring-role-student border-input text-foreground placeholder:text-muted-foreground max-h-28 min-h-[40px] flex-1 resize-none rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-1"
           />
           <button
             type="button"
@@ -308,7 +309,7 @@ export function TaskChatPanel({
             type="button"
             onClick={complete}
             disabled={busy || (studentAnswers.length === 0 && !draft.trim())}
-            className="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#F17623] px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#d9631a] disabled:opacity-50"
+            className="bg-role-student mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#d9631a] disabled:opacity-50"
           >
             {busy ? (
               <Loader2 className="h-4 w-4 animate-spin" />

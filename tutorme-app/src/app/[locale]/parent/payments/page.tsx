@@ -42,28 +42,30 @@ export default function ParentPaymentsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold text-gray-900">Payments</h1>
-        <p className="mt-1 text-gray-500">Manage your payments and view transaction history</p>
+        <h1 className="text-foreground text-3xl font-bold">Payments</h1>
+        <p className="text-muted-foreground mt-1">
+          Manage your payments and view transaction history
+        </p>
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <Card>
           <CardContent className="p-6">
-            <p className="text-sm text-gray-500">Total Spent (This Month)</p>
+            <p className="text-muted-foreground text-sm">Total Spent (This Month)</p>
             <p className="mt-2 text-3xl font-bold">¥3,200</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-6">
-            <p className="text-sm text-gray-500">Upcoming Payments</p>
+            <p className="text-muted-foreground text-sm">Upcoming Payments</p>
             <p className="mt-2 text-3xl font-bold">¥1,400</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-6">
-            <p className="text-sm text-gray-500">Monthly Budget</p>
+            <p className="text-muted-foreground text-sm">Monthly Budget</p>
             <p className="mt-2 text-3xl font-bold">¥5,000</p>
-            <p className="mt-1 text-sm text-green-600">¥1,800 remaining</p>
+            <p className="mt-1 text-sm text-green-700">¥1,800 remaining</p>
           </CardContent>
         </Card>
       </div>
@@ -89,13 +91,13 @@ export default function ParentPaymentsPage() {
                   >
                     <div>
                       <p className="font-medium">{payment.description}</p>
-                      <p className="text-sm text-gray-500">
+                      <p className="text-muted-foreground text-sm">
                         {payment.date} • {payment.method}
                       </p>
                     </div>
                     <div className="text-right">
                       <p className="font-semibold">¥{payment.amount}</p>
-                      <Badge variant="outline" className="text-green-600">
+                      <Badge variant="outline" className="text-green-700">
                         {payment.status}
                       </Badge>
                     </div>
@@ -120,7 +122,7 @@ export default function ParentPaymentsPage() {
                   >
                     <div>
                       <p className="font-medium">{payment.description}</p>
-                      <p className="text-sm text-gray-500">Due: {payment.dueDate}</p>
+                      <p className="text-muted-foreground text-sm">Due: {payment.dueDate}</p>
                     </div>
                     <div className="flex items-center gap-3">
                       <p className="font-semibold">¥{payment.amount}</p>
@@ -145,12 +147,12 @@ export default function ParentPaymentsPage() {
               <div className="space-y-4">
                 <div className="flex items-center justify-between rounded-lg border p-4">
                   <div className="flex items-center gap-3">
-                    <div className="rounded bg-blue-100 p-2">
-                      <CreditCard className="h-5 w-5 text-blue-600" />
+                    <div className="bg-primary-100 rounded p-2">
+                      <CreditCard className="text-primary-500 h-5 w-5" />
                     </div>
                     <div>
                       <p className="font-medium">Visa ending in 4242</p>
-                      <p className="text-sm text-gray-500">Expires 12/26</p>
+                      <p className="text-muted-foreground text-sm">Expires 12/26</p>
                     </div>
                   </div>
                   <Badge>Default</Badge>

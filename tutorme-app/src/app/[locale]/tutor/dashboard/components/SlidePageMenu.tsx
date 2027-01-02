@@ -73,7 +73,7 @@ export function SlidePageMenu({
             variant="ghost"
             size="sm"
             onClick={onAddPage}
-            className="h-8 gap-1 rounded-xl text-slate-700 hover:bg-slate-100"
+            className="text-foreground hover:bg-muted h-8 gap-1 rounded-xl"
           >
             <Plus className="h-4 w-4" /> New Page
           </Button>
@@ -90,7 +90,7 @@ export function SlidePageMenu({
           scrollToPage(next)
         }}
         disabled={!canGoBack}
-        className="h-8 w-8 shrink-0 rounded-xl p-0 text-slate-700 hover:bg-slate-100 disabled:opacity-30"
+        className="text-foreground hover:bg-muted h-8 w-8 shrink-0 rounded-xl p-0 disabled:opacity-30"
       >
         <ChevronLeft className="h-4 w-4" />
       </Button>
@@ -107,8 +107,8 @@ export function SlidePageMenu({
             className={cn(
               'flex items-center gap-1 whitespace-nowrap rounded-xl px-3 py-1.5 text-sm transition-all',
               index === currentPageIndex
-                ? 'bg-blue-500 text-white shadow-md shadow-blue-500/20'
-                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                ? 'bg-primary-500 text-white shadow-md shadow-blue-500/20'
+                : 'text-muted-foreground hover:bg-muted hover:text-foreground'
             )}
           >
             <Grid3X3 className="h-3 w-3" />
@@ -135,7 +135,7 @@ export function SlidePageMenu({
           scrollToPage(next)
         }}
         disabled={!canGoForward}
-        className="h-8 w-8 shrink-0 rounded-xl p-0 text-slate-700 hover:bg-slate-100 disabled:opacity-30"
+        className="text-foreground hover:bg-muted h-8 w-8 shrink-0 rounded-xl p-0 disabled:opacity-30"
       >
         <ChevronRight className="h-4 w-4" />
       </Button>

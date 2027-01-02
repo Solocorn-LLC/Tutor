@@ -17,23 +17,23 @@ function PaymentCancelContent() {
   const tryAgainUrl = isCourse && courseId ? `/student/dashboard` : '/student/classes'
 
   return (
-    <div className="safe-top safe-bottom flex min-h-screen items-center justify-center bg-gray-50 p-4">
+    <div className="safe-top safe-bottom bg-background flex min-h-screen items-center justify-center p-4">
       <div className="w-full max-w-md">
         <BackButton fallbackHref="/student/dashboard" className="mb-4" />
         <Card>
           <CardHeader>
             <div className="flex items-center gap-3">
               <div className="rounded-full bg-amber-100 p-2">
-                <XCircle className="h-10 w-10 text-amber-600" />
+                <XCircle className="h-10 w-10 text-amber-700" />
               </div>
               <div>
                 <CardTitle className="text-xl">Payment cancelled</CardTitle>
-                <p className="mt-0.5 text-sm text-gray-500">No charge was made</p>
+                <p className="text-muted-foreground mt-0.5 text-sm">No charge was made</p>
               </div>
             </div>
           </CardHeader>
           <CardContent className="space-y-4">
-            <p className="text-gray-600">
+            <p className="text-muted-foreground">
               {isCourse
                 ? 'Your payment was cancelled or failed. You can try again from your dashboard or the course page.'
                 : 'Your payment was cancelled or failed. Your booking may still be pending—complete payment from "My bookings" to confirm your spot.'}
@@ -70,7 +70,7 @@ export default function PaymentCancelPage() {
   return (
     <Suspense
       fallback={
-        <div className="safe-top safe-bottom flex min-h-screen items-center justify-center bg-gray-50 p-4">
+        <div className="safe-top safe-bottom bg-background flex min-h-screen items-center justify-center p-4">
           <Card className="w-full max-w-md">
             <CardContent className="pt-6">
               <p className="text-muted-foreground text-sm">Loading...</p>

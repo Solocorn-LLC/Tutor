@@ -53,8 +53,8 @@ export function TaskAiHelper({ taskId, subject }: { taskId: string | null; subje
   }
 
   return (
-    <div className="mt-2 rounded-lg border border-indigo-100 bg-indigo-50/40 p-3">
-      <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-indigo-700">
+    <div className="border-primary-100 bg-primary-50/40 mt-2 rounded-lg border p-3">
+      <div className="text-primary-600 mb-2 flex items-center gap-1.5 text-xs font-semibold">
         <Sparkles className="h-3.5 w-3.5" />
         Ask the AI tutor about this task
       </div>
@@ -66,7 +66,7 @@ export function TaskAiHelper({ taskId, subject }: { taskId: string | null; subje
         }}
         rows={2}
         placeholder="Stuck? Ask for a hint on how to approach this…"
-        className="w-full resize-none rounded-md border border-gray-200 bg-white p-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-indigo-400 focus:outline-none"
+        className="border-border text-foreground placeholder:text-muted-foreground w-full resize-none rounded-md border bg-white p-2 text-sm focus:border-indigo-400 focus:outline-none"
         disabled={loading}
       />
       <div className="mt-2 flex justify-end">
@@ -77,7 +77,7 @@ export function TaskAiHelper({ taskId, subject }: { taskId: string | null; subje
       </div>
       {error && <p className="mt-2 text-xs text-red-600">{error}</p>}
       {answer && (
-        <div className="mt-2 whitespace-pre-wrap rounded-md border border-indigo-100 bg-white p-2 text-sm text-gray-800">
+        <div className="border-primary-100 text-foreground mt-2 whitespace-pre-wrap rounded-md border bg-white p-2 text-sm">
           {answer}
         </div>
       )}

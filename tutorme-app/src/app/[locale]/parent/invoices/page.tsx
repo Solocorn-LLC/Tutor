@@ -36,8 +36,8 @@ export default function ParentInvoicesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold text-gray-900">Invoices</h1>
-        <p className="mt-1 text-gray-500">View and download your payment invoices</p>
+        <h1 className="text-foreground text-3xl font-bold">Invoices</h1>
+        <p className="text-muted-foreground mt-1">View and download your payment invoices</p>
       </div>
 
       <Card>
@@ -52,13 +52,13 @@ export default function ParentInvoicesPage() {
                 className="flex items-center justify-between rounded-lg border p-4"
               >
                 <div className="flex items-center gap-4">
-                  <div className="rounded bg-blue-100 p-2">
-                    <FileText className="h-5 w-5 text-blue-600" />
+                  <div className="bg-primary-100 rounded p-2">
+                    <FileText className="text-primary-500 h-5 w-5" />
                   </div>
                   <div>
                     <p className="font-medium">{invoice.id}</p>
-                    <p className="text-sm text-gray-500">{invoice.description}</p>
-                    <p className="text-xs text-gray-400">
+                    <p className="text-muted-foreground text-sm">{invoice.description}</p>
+                    <p className="text-muted-foreground text-xs">
                       For: {invoice.student} • {invoice.date}
                     </p>
                   </div>
@@ -66,7 +66,7 @@ export default function ParentInvoicesPage() {
                 <div className="flex items-center gap-4">
                   <div className="text-right">
                     <p className="font-semibold">¥{invoice.amount}</p>
-                    <Badge variant="outline" className="text-green-600">
+                    <Badge variant="outline" className="text-green-700">
                       {invoice.status}
                     </Badge>
                   </div>

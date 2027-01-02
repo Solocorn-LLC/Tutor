@@ -40,11 +40,11 @@ export default function LessonReplaysPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="mb-8">
-        <h1 className="flex items-center gap-2 text-2xl font-bold text-gray-900">
+        <h1 className="text-foreground flex items-center gap-2 text-2xl font-bold">
           <Video className="h-6 w-6" />
           Lesson Replays
         </h1>
-        <p className="mt-1 text-gray-600">
+        <p className="text-muted-foreground mt-1">
           Recordings, tasks, and AI lesson recap from attended sessions.
         </p>
       </div>

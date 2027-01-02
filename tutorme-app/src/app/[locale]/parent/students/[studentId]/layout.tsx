@@ -99,7 +99,7 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
                 (student?.name ?? 'Student')
               )}
             </h1>
-            <p className="text-sm text-gray-500">
+            <p className="text-muted-foreground text-sm">
               {loading ? (
                 <span className="inline-block h-4 w-48 animate-pulse rounded bg-gray-200" />
               ) : (
@@ -133,7 +133,7 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
 
       {loading ? (
         <div className="flex min-h-[300px] items-center justify-center">
-          <Loader2 className="h-8 w-8 animate-spin text-gray-400" />
+          <Loader2 className="text-muted-foreground h-8 w-8 animate-spin" />
         </div>
       ) : (
         children

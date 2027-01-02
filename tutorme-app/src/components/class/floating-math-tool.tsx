@@ -266,15 +266,15 @@ export function FloatingMathTool({
       style={{ touchAction: 'none' }}
     >
       {isOpen ? (
-        <div className="w-[300px] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
+        <div className="border-border w-[300px] overflow-hidden rounded-2xl border bg-white shadow-2xl">
           {/* Header (drag handle) */}
-          <div className="flex cursor-grab items-center justify-between border-b border-slate-100 bg-slate-50 px-3 py-2 active:cursor-grabbing">
-            <span className="flex items-center gap-1.5 text-sm font-semibold text-slate-700">
-              <Sigma className="h-4 w-4 text-blue-500" /> Math
+          <div className="bg-background flex cursor-grab items-center justify-between border-b border-slate-100 px-3 py-2 active:cursor-grabbing">
+            <span className="text-foreground flex items-center gap-1.5 text-sm font-semibold">
+              <Sigma className="text-primary-500 h-4 w-4" /> Math
             </span>
             <button
               onClick={() => setIsOpen(false)}
-              className="rounded-full p-1 text-slate-400 transition-colors hover:bg-slate-200 hover:text-slate-700"
+              className="hover:text-foreground rounded-full p-1 text-slate-400 transition-colors hover:bg-slate-200"
               title="Close"
             >
               <X className="h-4 w-4" />
@@ -300,7 +300,7 @@ export function FloatingMathTool({
                 placeholder="Type or tap symbols below…"
                 spellCheck={false}
                 autoComplete="off"
-                className="w-full rounded-lg border border-slate-200 py-2 pl-2.5 pr-8 font-mono text-sm focus:border-blue-400 focus:outline-none focus:ring-1 focus:ring-blue-200"
+                className="border-border focus:ring-primary-200 w-full rounded-lg border py-2 pl-2.5 pr-8 font-mono text-sm focus:border-blue-400 focus:outline-none focus:ring-1"
               />
               {latex && (
                 <button
@@ -310,7 +310,7 @@ export function FloatingMathTool({
                     setError('')
                     inputRef.current?.focus()
                   }}
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-1 text-slate-400 hover:text-slate-700"
+                  className="hover:text-foreground absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-1 text-slate-400"
                   title="Clear"
                 >
                   <Eraser className="h-3.5 w-3.5" />
@@ -324,7 +324,7 @@ export function FloatingMathTool({
                 <button
                   key={t.label}
                   onClick={() => insert(t.latex, t.caretBack)}
-                  className="min-w-[34px] rounded-md border border-slate-200 bg-white px-1.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"
+                  className="border-border text-foreground hover:border-primary-300 hover:bg-primary-50 hover:text-primary-600 min-w-[34px] rounded-md border bg-white px-1.5 py-1 text-xs font-medium transition-colors"
                   title={t.latex}
                 >
                   {t.label}
@@ -342,7 +342,7 @@ export function FloatingMathTool({
                     'shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-colors',
                     activeGroup === g.name
                       ? 'bg-slate-800 text-white'
-                      : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
+                      : 'bg-muted text-slate-500 hover:bg-slate-200'
                   )}
                 >
                   {g.name}
@@ -356,7 +356,7 @@ export function FloatingMathTool({
                 <button
                   key={s.latex}
                   onClick={() => insert(s.latex)}
-                  className="flex h-8 items-center justify-center rounded-md border border-slate-200 bg-white text-sm text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"
+                  className="border-border text-foreground hover:border-primary-300 hover:bg-primary-50 hover:text-primary-600 flex h-8 items-center justify-center rounded-md border bg-white text-sm transition-colors"
                   title={s.latex.trim()}
                 >
                   {s.display}
@@ -365,7 +365,7 @@ export function FloatingMathTool({
             </div>
 
             {/* Preview */}
-            <div className="flex min-h-[56px] items-center justify-center rounded-lg border border-slate-100 bg-slate-50 p-2">
+            <div className="bg-background flex min-h-[56px] items-center justify-center rounded-lg border border-slate-100 p-2">
               {isLoading ? (
                 <Loader2 className="h-4 w-4 animate-spin text-slate-400" />
               ) : error ? (
@@ -408,7 +408,7 @@ export function FloatingMathTool({
                       'rounded px-1.5 py-0.5 text-[11px] font-medium transition-colors',
                       scale === s
                         ? 'bg-slate-800 text-white'
-                        : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
+                        : 'bg-muted text-slate-500 hover:bg-slate-200'
                     )}
                     title={`Scale ${s}x`}
                   >
@@ -421,7 +421,7 @@ export function FloatingMathTool({
             <button
               onClick={handlePlace}
               disabled={isLoading || !previewSvg}
-              className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-blue-600 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
+              className="bg-primary-500 hover:bg-primary-600 flex w-full items-center justify-center gap-1.5 rounded-lg py-2 text-sm font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-40"
             >
               <CornerDownLeft className="h-4 w-4" /> Place on Board
             </button>
@@ -432,7 +432,7 @@ export function FloatingMathTool({
           onClick={() => setIsOpen(true)}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          className="flex h-14 w-14 cursor-grab items-center justify-center rounded-full bg-white text-slate-800 shadow-[0_0_15px_rgba(0,0,0,0.15)] transition-colors hover:bg-slate-50 active:cursor-grabbing"
+          className="text-foreground hover:bg-background flex h-14 w-14 cursor-grab items-center justify-center rounded-full bg-white shadow-[0_0_15px_rgba(0,0,0,0.15)] transition-colors active:cursor-grabbing"
           title="Math tool"
         >
           <Sigma className="h-6 w-6" />

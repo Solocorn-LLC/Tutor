@@ -166,7 +166,7 @@ function OneOnOneSettingsCard() {
       <CollapsibleCard
         className={SECTION_CARD_CLASS}
         title="1-on-1 Booking"
-        icon={<Calendar className="h-5 w-5 text-slate-900" />}
+        icon={<Calendar className="text-foreground h-5 w-5" />}
         defaultOpen
       >
         <div className="flex items-center justify-center py-8">
@@ -180,12 +180,12 @@ function OneOnOneSettingsCard() {
     <CollapsibleCard
       className={SECTION_CARD_CLASS}
       title="1-on-1 Booking"
-      icon={<Calendar className="h-5 w-5 text-slate-900" />}
+      icon={<Calendar className="text-foreground h-5 w-5" />}
       defaultOpen
     >
       <div className="space-y-6 p-6">
         {/* Enable/Disable Toggle */}
-        <div className="flex items-center justify-between rounded-[12px] border p-4 transition-all hover:bg-slate-50 hover:shadow-sm">
+        <div className="hover:bg-background flex items-center justify-between rounded-[12px] border p-4 transition-all hover:shadow-sm">
           <div>
             <p className="font-medium">Enable 1-on-1 Booking</p>
             <p className="text-sm text-gray-500">
@@ -205,7 +205,7 @@ function OneOnOneSettingsCard() {
             <Separator />
 
             {/* Free sessions toggle */}
-            <div className="flex items-center justify-between rounded-[12px] border p-4 transition-all hover:bg-slate-50 hover:shadow-sm">
+            <div className="hover:bg-background flex items-center justify-between rounded-[12px] border p-4 transition-all hover:shadow-sm">
               <div>
                 <p className="font-medium">Offer sessions for free</p>
                 <p className="text-sm text-gray-500">
@@ -222,7 +222,7 @@ function OneOnOneSettingsCard() {
             </div>
 
             {/* Recurring bookings toggle */}
-            <div className="flex items-center justify-between rounded-[12px] border p-4 transition-all hover:bg-slate-50 hover:shadow-sm">
+            <div className="hover:bg-background flex items-center justify-between rounded-[12px] border p-4 transition-all hover:shadow-sm">
               <div>
                 <p className="font-medium">Allow recurring bookings</p>
                 <p className="text-sm text-gray-500">
@@ -327,7 +327,7 @@ function OneOnOneSettingsCard() {
 
         <div className="flex justify-end">
           <Button
-            className="bg-[#3B82F6] text-white hover:border-[#3B82F6] hover:bg-white hover:text-[#3B82F6]"
+            className="bg-primary-500 hover:border-primary-400 hover:text-primary-500 text-white hover:bg-white"
             onClick={handleSave}
             disabled={saving}
           >
@@ -714,8 +714,8 @@ export default function TutorSettings() {
     return (
       <div className="flex h-full items-center justify-center bg-white">
         <div className="text-center">
-          <Loader2 className="mx-auto mb-4 h-8 w-8 animate-spin text-blue-500" />
-          <p className="text-gray-600">Loading account...</p>
+          <Loader2 className="text-primary-500 mx-auto mb-4 h-8 w-8 animate-spin" />
+          <p className="text-muted-foreground">Loading account...</p>
         </div>
       </div>
     )
@@ -724,7 +724,7 @@ export default function TutorSettings() {
   return (
     <div className="flex h-full min-h-full flex-col bg-white px-3 pb-0 pt-2 lg:px-4 lg:pt-0">
       {/* Hero */}
-      <section className="relative mb-4 flex-shrink-0 overflow-hidden rounded-[20px] border border-white/10 bg-gradient-to-br from-[#3B82F6] to-[#3B82F6] p-5 shadow-[0_12px_40px_-4px_rgba(0,0,0,0.22)] ring-1 ring-white/20">
+      <section className="from-role-tutor to-role-tutor-strong relative mb-4 flex-shrink-0 overflow-hidden rounded-[20px] border border-white/10 bg-gradient-to-br p-5 shadow-[0_12px_40px_-4px_rgba(0,0,0,0.22)] ring-1 ring-white/20">
         <div className="text-center">
           <h1 className="text-xl font-bold text-white">Account Settings</h1>
           <p className="mt-1 text-sm text-white/60">Manage your profile and preferences</p>
@@ -755,7 +755,7 @@ export default function TutorSettings() {
             <CollapsibleCard
               className={SECTION_CARD_CLASS}
               title="Your Profile"
-              icon={<User className="h-5 w-5 text-slate-900" />}
+              icon={<User className="text-foreground h-5 w-5" />}
               defaultOpen
             >
               <div className="space-y-6 p-6">
@@ -794,7 +794,7 @@ export default function TutorSettings() {
                       Contact{' '}
                       <a
                         href="mailto:support@solocorn.co"
-                        className="text-blue-500 hover:underline"
+                        className="text-primary-500 hover:underline"
                       >
                         support@solocorn.co
                       </a>{' '}
@@ -808,7 +808,7 @@ export default function TutorSettings() {
                       Contact{' '}
                       <a
                         href="mailto:support@solocorn.co"
-                        className="text-blue-500 hover:underline"
+                        className="text-primary-500 hover:underline"
                       >
                         support@solocorn.co
                       </a>{' '}
@@ -827,7 +827,7 @@ export default function TutorSettings() {
                       id="language"
                       value={formData.language}
                       onChange={e => setFormData({ ...formData, language: e.target.value })}
-                      className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+                      className="focus:border-primary-400 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none"
                     >
                       {LANGUAGES.map(lang => (
                         <option key={lang.code} value={lang.code}>
@@ -851,7 +851,7 @@ export default function TutorSettings() {
                 {/* Bio Preview */}
                 <div className="space-y-4">
                   <div className="min-w-0 flex-1">
-                    <p className="font-medium text-slate-900">{formData.name || 'Your Name'}</p>
+                    <p className="text-foreground font-medium">{formData.name || 'Your Name'}</p>
                     <p className="mt-1 line-clamp-3 text-sm text-slate-500">
                       {formData.bio ||
                         'No bio added yet. Your bio helps students learn more about you.'}
@@ -868,7 +868,7 @@ export default function TutorSettings() {
                             href={url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600 hover:bg-slate-200"
+                            className="bg-muted text-muted-foreground inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium hover:bg-slate-200"
                           >
                             {platform.charAt(0).toUpperCase() + platform.slice(1)}
                           </a>
@@ -896,7 +896,7 @@ export default function TutorSettings() {
 
                 <div className="flex justify-end">
                   <Button
-                    className="bg-[#3B82F6] text-white hover:border-[#3B82F6] hover:bg-white hover:text-[#3B82F6]"
+                    className="bg-primary-500 hover:border-primary-400 hover:text-primary-500 text-white hover:bg-white"
                     onClick={handleSaveProfile}
                     disabled={saving}
                   >
@@ -920,7 +920,7 @@ export default function TutorSettings() {
             <CollapsibleCard
               className={SECTION_CARD_CLASS}
               title="Tax Information"
-              icon={<FileText className="h-5 w-5 text-slate-900" />}
+              icon={<FileText className="text-foreground h-5 w-5" />}
             >
               <div className="space-y-6 p-6">
                 <div className="grid gap-4 md:grid-cols-2">
@@ -1035,18 +1035,18 @@ export default function TutorSettings() {
             <CollapsibleCard
               className={SECTION_CARD_CLASS}
               title="Payment Methods"
-              icon={<CreditCard className="h-5 w-5 text-slate-900" />}
+              icon={<CreditCard className="text-foreground h-5 w-5" />}
               defaultOpen
             >
               <div className="space-y-6 p-6">
                 {paymentMethods.map(method => (
                   <div
                     key={method.id}
-                    className="flex items-center justify-between rounded-[12px] border p-4 transition-all hover:bg-slate-50 hover:shadow-sm"
+                    className="hover:bg-background flex items-center justify-between rounded-[12px] border p-4 transition-all hover:shadow-sm"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50">
-                        <CreditCard className="h-5 w-5 text-blue-500" />
+                      <div className="bg-primary-50 flex h-10 w-10 items-center justify-center rounded-full">
+                        <CreditCard className="text-primary-500 h-5 w-5" />
                       </div>
                       <div>
                         <p className="font-medium">
@@ -1083,7 +1083,7 @@ export default function TutorSettings() {
             <CollapsibleCard
               className={SECTION_CARD_CLASS}
               title="Subscription Plan"
-              icon={<DollarSign className="h-5 w-5 text-slate-900" />}
+              icon={<DollarSign className="text-foreground h-5 w-5" />}
             >
               <div className="space-y-6 p-6">
                 <div className="grid gap-4 md:grid-cols-3">
@@ -1107,7 +1107,7 @@ export default function TutorSettings() {
                   <div className="space-y-2">
                     <Label>Action</Label>
                     <Button
-                      className="w-full bg-[#3B82F6] text-white hover:bg-[#1E40AF]"
+                      className="bg-primary-500 w-full text-white hover:bg-[#1E40AF]"
                       onClick={() => toast.message('Subscription renewal queued')}
                     >
                       Renew
@@ -1144,7 +1144,7 @@ export default function TutorSettings() {
             <CollapsibleCard
               className={SECTION_CARD_CLASS}
               title="Payout Settings"
-              icon={<DollarSign className="h-5 w-5 text-slate-900" />}
+              icon={<DollarSign className="text-foreground h-5 w-5" />}
             >
               <div className="space-y-6 p-6">
                 <div className="grid gap-4 md:grid-cols-2">
@@ -1186,13 +1186,13 @@ export default function TutorSettings() {
             <CollapsibleCard
               className={SECTION_CARD_CLASS}
               title="Billing History"
-              icon={<FileText className="h-5 w-5 text-slate-900" />}
+              icon={<FileText className="text-foreground h-5 w-5" />}
             >
               <div className="space-y-4 p-6">
                 {billingHistory.map(invoice => (
                   <div
                     key={invoice.id}
-                    className="flex items-center justify-between rounded-[12px] border p-4 transition-all hover:bg-slate-50 hover:shadow-sm"
+                    className="hover:bg-background flex items-center justify-between rounded-[12px] border p-4 transition-all hover:shadow-sm"
                   >
                     <div>
                       <p className="font-medium">{invoice.description}</p>
@@ -1204,9 +1204,9 @@ export default function TutorSettings() {
                         <span
                           className={`text-xs ${
                             invoice.status === 'paid'
-                              ? 'text-green-600'
+                              ? 'text-green-700'
                               : invoice.status === 'pending'
-                                ? 'text-yellow-600'
+                                ? 'text-yellow-700'
                                 : 'text-red-600'
                           }`}
                         >
@@ -1238,7 +1238,7 @@ export default function TutorSettings() {
             <CollapsibleCard
               className={SECTION_CARD_CLASS}
               title="Refunds"
-              icon={<DollarSign className="h-5 w-5 text-slate-900" />}
+              icon={<DollarSign className="text-foreground h-5 w-5" />}
               defaultOpen
             >
               <div className="p-6">
@@ -1255,7 +1255,7 @@ export default function TutorSettings() {
             <CollapsibleCard
               className={SECTION_CARD_CLASS}
               title="Notification Preferences"
-              icon={<Bell className="h-5 w-5 text-slate-900" />}
+              icon={<Bell className="text-foreground h-5 w-5" />}
               defaultOpen
             >
               <div className="space-y-6 p-6">
@@ -1363,7 +1363,7 @@ export default function TutorSettings() {
             <CollapsibleCard
               className={SECTION_CARD_CLASS}
               title="Privacy & Security"
-              icon={<Shield className="h-5 w-5 text-slate-900" />}
+              icon={<Shield className="text-foreground h-5 w-5" />}
               defaultOpen
             >
               <div className="space-y-6 p-6">
@@ -1404,12 +1404,12 @@ export default function TutorSettings() {
                     <Switch checked={twoFactorEnabled} onCheckedChange={setTwoFactorEnabled} />
                   </div>
                   {twoFactorEnabled && (
-                    <div className="rounded-lg bg-blue-50 p-4">
+                    <div className="bg-primary-50 rounded-lg p-4">
                       <div className="flex items-start gap-2">
-                        <Check className="mt-0.5 h-4 w-4 text-blue-500" />
+                        <Check className="text-primary-500 mt-0.5 h-4 w-4" />
                         <div>
-                          <p className="text-sm font-medium text-blue-700">2FA Enabled</p>
-                          <p className="text-xs text-blue-500">
+                          <p className="text-primary-600 text-sm font-medium">2FA Enabled</p>
+                          <p className="text-primary-500 text-xs">
                             Your account is protected with two-factor authentication
                           </p>
                         </div>
@@ -1427,7 +1427,7 @@ export default function TutorSettings() {
                     {connectedDevices.map(device => (
                       <div
                         key={device.id}
-                        className="flex items-center justify-between rounded-[12px] border p-3 transition-all hover:bg-slate-50 hover:shadow-sm"
+                        className="hover:bg-background flex items-center justify-between rounded-[12px] border p-3 transition-all hover:shadow-sm"
                       >
                         <div className="flex items-center gap-3">
                           <Smartphone className="h-5 w-5 text-gray-400" />
@@ -1435,7 +1435,7 @@ export default function TutorSettings() {
                             <p className="font-medium">
                               {device.name}
                               {device.isCurrent && (
-                                <span className="ml-2 text-xs text-green-600">(Current)</span>
+                                <span className="ml-2 text-xs text-green-700">(Current)</span>
                               )}
                             </p>
                             <p className="text-xs text-gray-500">
@@ -1469,7 +1469,7 @@ export default function TutorSettings() {
             <CollapsibleCard
               className={SECTION_CARD_CLASS}
               title="Live Session Mirroring"
-              icon={<Smartphone className="h-5 w-5 text-slate-900" />}
+              icon={<Smartphone className="text-foreground h-5 w-5" />}
               defaultOpen
             >
               <div className="space-y-6 p-6">
@@ -1528,7 +1528,7 @@ export default function TutorSettings() {
             <CollapsibleCard
               className={SECTION_CARD_CLASS}
               title="Course Sync Mode"
-              icon={<LayoutPanelTop className="h-5 w-5 text-slate-900" />}
+              icon={<LayoutPanelTop className="text-foreground h-5 w-5" />}
             >
               <div className="space-y-6 p-6">
                 <div className="space-y-3">
@@ -1557,7 +1557,7 @@ export default function TutorSettings() {
                       className={`flex cursor-pointer items-start gap-3 rounded-lg border p-4 transition-colors ${
                         syncMode === option.value
                           ? 'border-indigo-300 bg-indigo-50'
-                          : 'border-slate-200 bg-white hover:bg-slate-50'
+                          : 'border-border hover:bg-background bg-white'
                       }`}
                     >
                       <input
@@ -1569,7 +1569,7 @@ export default function TutorSettings() {
                         className="mt-1"
                       />
                       <div>
-                        <p className="font-medium text-slate-800">{option.label}</p>
+                        <p className="text-foreground font-medium">{option.label}</p>
                         <p className="text-sm text-slate-500">{option.description}</p>
                       </div>
                     </label>
@@ -1589,7 +1589,7 @@ export default function TutorSettings() {
             <CollapsibleCard
               className={SECTION_CARD_CLASS}
               title="Document Import"
-              icon={<FileText className="h-5 w-5 text-slate-900" />}
+              icon={<FileText className="text-foreground h-5 w-5" />}
             >
               <div className="space-y-6 p-6">
                 <div className="flex items-center justify-between">
@@ -1621,13 +1621,13 @@ export default function TutorSettings() {
             <CollapsibleCard
               className={SECTION_CARD_CLASS}
               title="Account Controls"
-              icon={<UserCircle className="h-5 w-5 text-slate-900" />}
+              icon={<UserCircle className="text-foreground h-5 w-5" />}
             >
               <div className="space-y-6 p-6">
                 {/* Deactivate Account */}
                 <div className="rounded-lg border border-yellow-200 bg-yellow-50 p-4">
                   <div className="flex items-start gap-4">
-                    <Power className="mt-1 h-5 w-5 text-yellow-600" />
+                    <Power className="mt-1 h-5 w-5 text-yellow-700" />
                     <div className="flex-1">
                       <h3 className="font-medium text-yellow-800">Deactivate Account</h3>
                       <p className="text-sm text-yellow-700">
@@ -1685,7 +1685,7 @@ export default function TutorSettings() {
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
-            <p className="text-sm text-gray-600">
+            <p className="text-muted-foreground text-sm">
               To confirm deletion, type <strong>DELETE</strong> below:
             </p>
             <Input
@@ -1721,8 +1721,8 @@ export default function TutorSettings() {
               Your account will be temporarily disabled. You can reactivate it by logging in again.
             </DialogDescription>
           </DialogHeader>
-          <p className="text-sm text-gray-600">While deactivated:</p>
-          <ul className="list-disc pl-5 text-sm text-gray-600">
+          <p className="text-muted-foreground text-sm">While deactivated:</p>
+          <ul className="text-muted-foreground list-disc pl-5 text-sm">
             <li>You won&apos;t receive any notifications</li>
             <li>Your profile will be hidden</li>
             <li>Your data will be preserved</li>

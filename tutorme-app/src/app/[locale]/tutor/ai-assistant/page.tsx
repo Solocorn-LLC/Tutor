@@ -185,7 +185,7 @@ export default function AIAssistantPage() {
   const getTypeColor = (type: string) => {
     switch (type) {
       case 'lesson_idea':
-        return 'bg-blue-100 text-blue-600'
+        return 'bg-primary-100 text-primary-500'
       case 'student_analysis':
         return 'bg-orange-100 text-orange-700'
       case 'content_suggestion':
@@ -193,7 +193,7 @@ export default function AIAssistantPage() {
       case 'engagement_tip':
         return 'bg-purple-100 text-purple-700'
       default:
-        return 'bg-gray-100 text-gray-700'
+        return 'bg-muted text-foreground'
     }
   }
 
@@ -201,7 +201,7 @@ export default function AIAssistantPage() {
     return (
       <div className="w-full px-4 py-8 sm:px-6 lg:px-8">
         <div className="flex h-[60vh] items-center justify-center">
-          <Loader2 className="h-8 w-8 animate-spin text-blue-500" />
+          <Loader2 className="text-primary-500 h-8 w-8 animate-spin" />
         </div>
       </div>
     )
@@ -210,8 +210,8 @@ export default function AIAssistantPage() {
   return (
     <div className="w-full px-4 py-8 sm:px-6 lg:px-8">
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-gray-900">AI Teaching Assistant</h1>
-        <p className="mt-1 text-gray-600">
+        <h1 className="text-foreground text-2xl font-bold">AI Teaching Assistant</h1>
+        <p className="text-muted-foreground mt-1">
           Get AI-powered insights and assistance for your teaching
         </p>
       </div>
@@ -223,12 +223,12 @@ export default function AIAssistantPage() {
             <CardHeader className="border-b pb-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-purple-500 to-blue-500">
+                  <div className="to-primary-400 flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-purple-500">
                     <Sparkles className="h-5 w-5 text-white" />
                   </div>
                   <div>
                     <CardTitle className="text-base">AI Assistant</CardTitle>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-muted-foreground text-xs">
                       {session?.messages.length || 0} messages
                     </p>
                   </div>
@@ -248,8 +248,8 @@ export default function AIAssistantPage() {
                 <button
                   className={`flex-1 py-2 text-sm font-medium ${
                     activeTab === 'chat'
-                      ? 'border-b-2 border-blue-500 text-blue-500'
-                      : 'text-gray-600 hover:text-gray-800'
+                      ? 'border-primary-400 text-primary-500 border-b-2'
+                      : 'text-muted-foreground hover:text-foreground'
                   }`}
                   onClick={() => setActiveTab('chat')}
                 >
@@ -258,8 +258,8 @@ export default function AIAssistantPage() {
                 <button
                   className={`flex-1 py-2 text-sm font-medium ${
                     activeTab === 'insights'
-                      ? 'border-b-2 border-blue-500 text-blue-500'
-                      : 'text-gray-600 hover:text-gray-800'
+                      ? 'border-primary-400 text-primary-500 border-b-2'
+                      : 'text-muted-foreground hover:text-foreground'
                   }`}
                   onClick={() => setActiveTab('insights')}
                 >
@@ -282,7 +282,7 @@ export default function AIAssistantPage() {
                             {message.role === 'user' ? (
                               <AvatarFallback className="bg-gray-200">You</AvatarFallback>
                             ) : (
-                              <AvatarFallback className="bg-gradient-to-br from-purple-500 to-blue-500 text-white">
+                              <AvatarFallback className="to-primary-400 bg-gradient-to-br from-purple-500 text-white">
                                 AI
                               </AvatarFallback>
                             )}
@@ -290,8 +290,8 @@ export default function AIAssistantPage() {
                           <div
                             className={`max-w-[80%] rounded-lg p-3 text-sm ${
                               message.role === 'user'
-                                ? 'bg-blue-500 text-white'
-                                : 'bg-gray-100 text-gray-800'
+                                ? 'bg-primary-500 text-white'
+                                : 'bg-muted text-foreground'
                             }`}
                           >
                             <div className="whitespace-pre-wrap">{message.content}</div>
@@ -322,7 +322,7 @@ export default function AIAssistantPage() {
                           }
                         }}
                         disabled={sending}
-                        className="min-h-[44px] flex-1 shadow-sm focus-visible:ring-blue-500"
+                        className="focus-visible:ring-primary-400 min-h-[44px] flex-1 shadow-sm"
                       />
                       <Button
                         onClick={sendMessage}
@@ -336,7 +336,7 @@ export default function AIAssistantPage() {
                         )}
                       </Button>
                     </div>
-                    <p className="mt-2 text-xs text-gray-400">
+                    <p className="text-muted-foreground mt-2 text-xs">
                       Try: "Help me explain derivatives to struggling students" or "Generate a quiz
                       on quadratic equations"
                     </p>
@@ -346,7 +346,7 @@ export default function AIAssistantPage() {
                 <ScrollArea className="flex-1 p-4">
                   <div className="space-y-3">
                     {session?.insights.filter(i => !i.applied).length === 0 ? (
-                      <div className="py-8 text-center text-gray-500">
+                      <div className="text-muted-foreground py-8 text-center">
                         <Lightbulb className="mx-auto mb-3 h-12 w-12 text-gray-300" />
                         <p>No pending insights</p>
                         <p className="text-sm">Continue chatting to generate insights</p>
@@ -365,7 +365,7 @@ export default function AIAssistantPage() {
                                   <span className="text-sm font-medium">{insight.title}</span>
                                 </div>
                               </div>
-                              <p className="mt-2 line-clamp-3 text-sm text-gray-600">
+                              <p className="text-muted-foreground mt-2 line-clamp-3 text-sm">
                                 {insight.content}
                               </p>
                               <div className="mt-3 flex gap-2">
@@ -395,25 +395,25 @@ export default function AIAssistantPage() {
               <CardTitle className="text-base">Quick Tips</CardTitle>
             </CardHeader>
             <CardContent>
-              <ul className="space-y-3 text-sm text-gray-600">
+              <ul className="text-muted-foreground space-y-3 text-sm">
                 <li className="flex items-start gap-2">
-                  <ChevronRight className="mt-0.5 h-4 w-4 text-blue-500" />
+                  <ChevronRight className="text-primary-500 mt-0.5 h-4 w-4" />
                   Ask for lesson plan ideas for any topic
                 </li>
                 <li className="flex items-start gap-2">
-                  <ChevronRight className="mt-0.5 h-4 w-4 text-blue-500" />
+                  <ChevronRight className="text-primary-500 mt-0.5 h-4 w-4" />
                   Get help explaining complex concepts
                 </li>
                 <li className="flex items-start gap-2">
-                  <ChevronRight className="mt-0.5 h-4 w-4 text-blue-500" />
+                  <ChevronRight className="text-primary-500 mt-0.5 h-4 w-4" />
                   Generate practice questions and quizzes
                 </li>
                 <li className="flex items-start gap-2">
-                  <ChevronRight className="mt-0.5 h-4 w-4 text-blue-500" />
+                  <ChevronRight className="text-primary-500 mt-0.5 h-4 w-4" />
                   Analyze student engagement strategies
                 </li>
                 <li className="flex items-start gap-2">
-                  <ChevronRight className="mt-0.5 h-4 w-4 text-blue-500" />
+                  <ChevronRight className="text-primary-500 mt-0.5 h-4 w-4" />
                   Request Socratic questioning examples
                 </li>
               </ul>
@@ -426,17 +426,17 @@ export default function AIAssistantPage() {
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-2 gap-4">
-                <div className="rounded-lg bg-gray-50 p-3 text-center">
-                  <p className="text-2xl font-bold text-blue-500">
+                <div className="bg-background rounded-lg p-3 text-center">
+                  <p className="text-primary-500 text-2xl font-bold">
                     {session?.messages.filter(m => m.role === 'user').length || 0}
                   </p>
-                  <p className="text-xs text-gray-500">Your Messages</p>
+                  <p className="text-muted-foreground text-xs">Your Messages</p>
                 </div>
-                <div className="rounded-lg bg-gray-50 p-3 text-center">
+                <div className="bg-background rounded-lg p-3 text-center">
                   <p className="text-2xl font-bold text-purple-600">
                     {session?.insights.filter(i => !i.applied).length || 0}
                   </p>
-                  <p className="text-xs text-gray-500">Pending Insights</p>
+                  <p className="text-muted-foreground text-xs">Pending Insights</p>
                 </div>
               </div>
             </CardContent>

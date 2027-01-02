@@ -26,7 +26,7 @@ export function AITutorSuggestion({ weakTopics }: AITutorSuggestionProps) {
   if (criticalTopics.length === 0) return null
 
   return (
-    <Card className="border-purple-200 bg-gradient-to-br from-purple-50 to-blue-50">
+    <Card className="to-primary-50 border-purple-200 bg-gradient-to-br from-purple-50">
       <CardContent className="pt-6">
         <div className="flex items-start gap-4">
           <div className="flex-shrink-0 rounded-full bg-purple-100 p-3">
@@ -41,7 +41,7 @@ export function AITutorSuggestion({ weakTopics }: AITutorSuggestionProps) {
               </Badge>
             </div>
 
-            <p className="mb-4 text-sm text-gray-600">
+            <p className="text-muted-foreground mb-4 text-sm">
               You're having trouble remembering some key concepts. Our AI Tutor can explain these
               topics in a new way.
             </p>

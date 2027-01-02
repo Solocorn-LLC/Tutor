@@ -241,7 +241,7 @@ export function ScheduleViewModal({
           <div className="max-h-[65vh] overflow-y-auto p-1">
             {loading ? (
               <div className="flex items-center justify-center py-10">
-                <Loader2 className="h-6 w-6 animate-spin text-indigo-500" />
+                <Loader2 className="text-primary-500 h-6 w-6 animate-spin" />
               </div>
             ) : error ? (
               <p className="py-8 text-center text-sm text-red-500">{error}</p>
@@ -258,15 +258,15 @@ export function ScheduleViewModal({
                       key={s.scheduleId}
                       className={`flex flex-col rounded-lg border p-4 ${
                         isCurrent
-                          ? 'border-indigo-400 bg-indigo-50/60 ring-1 ring-indigo-300'
-                          : 'bg-gray-50'
+                          ? 'bg-primary-50/60 ring-primary-300 border-indigo-400 ring-1'
+                          : 'bg-background'
                       }`}
                     >
                       <div className="mb-2 flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <h4 className="font-semibold text-gray-900">{s.name}</h4>
+                          <h4 className="text-foreground font-semibold">{s.name}</h4>
                           {isCurrent && (
-                            <span className="rounded-full bg-indigo-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-indigo-700">
+                            <span className="bg-primary-100 text-primary-600 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide">
                               Current
                             </span>
                           )}
@@ -305,7 +305,7 @@ export function ScheduleViewModal({
                           : null
                         return (
                           <div className="space-y-1">
-                            <p className="text-sm text-gray-700">{line}</p>
+                            <p className="text-foreground text-sm">{line}</p>
                             <p className="text-xs text-gray-500">
                               {count} session{count === 1 ? '' : 's'}
                               {start && end ? ` · ${start} – ${end}` : null}
@@ -386,7 +386,7 @@ export function ScheduleViewModal({
 
           <DialogFooter align="end">
             <Button
-              className="border border-[#1F2933] bg-white text-[#1F2933] hover:bg-[#1F2933] hover:text-white hover:outline hover:outline-1 hover:outline-white"
+              className="text-foreground hover:bg-foreground border border-[#1F2933] bg-white hover:text-white hover:outline hover:outline-1 hover:outline-white"
               onClick={onClose}
             >
               Close

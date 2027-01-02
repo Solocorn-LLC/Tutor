@@ -173,10 +173,10 @@ export default function LearnPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50">
+      <div className="bg-background flex min-h-screen items-center justify-center">
         <div className="text-center">
-          <div className="mx-auto h-8 w-8 animate-spin rounded-full border-b-2 border-blue-600"></div>
-          <p className="mt-2 text-gray-600">Loading lesson...</p>
+          <div className="border-primary-500 mx-auto h-8 w-8 animate-spin rounded-full border-b-2"></div>
+          <p className="text-muted-foreground mt-2">Loading lesson...</p>
         </div>
       </div>
     )
@@ -184,12 +184,12 @@ export default function LearnPage() {
 
   if (error || !content) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50 p-4">
+      <div className="bg-background flex min-h-screen items-center justify-center p-4">
         <Card className="w-full max-w-md">
           <CardContent className="pb-8 pt-8 text-center">
             <AlertCircle className="mx-auto mb-4 h-16 w-16 text-red-500" />
             <h2 className="mb-2 text-xl font-bold">Content Not Found</h2>
-            <p className="mb-4 text-gray-600">{error || 'The lesson does not exist.'}</p>
+            <p className="text-muted-foreground mb-4">{error || 'The lesson does not exist.'}</p>
             <Link href="/student/dashboard">
               <Button>Back to Dashboard</Button>
             </Link>
@@ -200,20 +200,20 @@ export default function LearnPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="bg-background min-h-screen">
       <header className="safe-top sticky top-0 z-40 border-b bg-white">
         <div className="container mx-auto flex items-center justify-between px-4 py-4">
           <div className="flex items-center gap-4">
             <BackButton href="/student/dashboard" />
             <div>
               <h1 className="text-xl font-bold">{content.topic}</h1>
-              <p className="text-sm text-gray-600">{content.subject}</p>
+              <p className="text-muted-foreground text-sm">{content.subject}</p>
             </div>
             <Button
               variant="ghost"
               size="icon"
               onClick={toggleBookmark}
-              className={isBookmarked ? 'text-yellow-500' : 'text-gray-400'}
+              className={isBookmarked ? 'text-yellow-500' : 'text-muted-foreground'}
               title={isBookmarked ? 'Remove bookmark' : 'Add bookmark'}
             >
               <Bookmark className={`h-5 w-5 ${isBookmarked ? 'fill-current' : ''}`} />
@@ -286,7 +286,7 @@ export default function LearnPage() {
               </>
             ) : (
               <Card>
-                <CardContent className="py-8 text-center text-gray-500">
+                <CardContent className="text-muted-foreground py-8 text-center">
                   No video link yet. Please upload or set a video URL first.
                 </CardContent>
               </Card>
@@ -297,8 +297,8 @@ export default function LearnPage() {
                 <CardTitle>About This Lesson</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-gray-700">{content.transcript || '—'}</p>
-                <p className="mt-4 text-sm text-gray-400">
+                <p className="text-foreground">{content.transcript || '—'}</p>
+                <p className="text-muted-foreground mt-4 text-sm">
                   Duration: {content.duration ? Math.floor(content.duration / 60) : 0} minutes
                 </p>
               </CardContent>

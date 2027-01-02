@@ -63,9 +63,9 @@ function studentDisplayName(student?: OneOnOneStudent | null): string {
 function statusBadgeClass(status: string) {
   const s = status.toUpperCase()
   if (s === 'PAID') return 'border-emerald-200 bg-emerald-100 text-emerald-700'
-  if (s === 'ACCEPTED') return 'border-blue-200 bg-blue-100 text-blue-600'
+  if (s === 'ACCEPTED') return 'border-primary-200 bg-primary-100 text-primary-500'
   if (s === 'PENDING') return 'border-amber-200 bg-amber-100 text-amber-700'
-  return 'border-slate-200 bg-slate-100 text-slate-600'
+  return 'border-border bg-muted text-muted-foreground'
 }
 
 export function UpcomingOneOnOneCard({
@@ -80,16 +80,16 @@ export function UpcomingOneOnOneCard({
   const description = `1-on-1 with ${studentDisplayName(request.student)} · ${request.timezone}`
 
   return (
-    <div className="flex flex-col gap-3 rounded-lg border border-l-4 border-slate-200 border-l-blue-500 bg-white p-4 shadow-sm transition-all duration-200 hover:shadow-md sm:flex-row sm:items-center sm:justify-between">
+    <div className="border-border flex flex-col gap-3 rounded-lg border border-l-4 border-l-blue-500 bg-white p-4 shadow-sm transition-all duration-200 hover:shadow-md sm:flex-row sm:items-center sm:justify-between">
       <div className="min-w-0 flex-1 space-y-2">
         <div className="flex flex-wrap items-center gap-2">
           <Badge
             variant="outline"
-            className="border-blue-200 bg-blue-100 text-[10px] uppercase tracking-wide text-blue-600"
+            className="border-primary-200 bg-primary-100 text-primary-500 text-[10px] uppercase tracking-wide"
           >
             Booking
           </Badge>
-          <span className="truncate text-sm font-semibold text-slate-900">
+          <span className="text-foreground truncate text-sm font-semibold">
             {studentDisplayName(request.student)}
           </span>
           <Badge
@@ -100,7 +100,7 @@ export function UpcomingOneOnOneCard({
           </Badge>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
+        <div className="text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
           <span className="flex items-center gap-1 leading-none">
             <Calendar className="h-3 w-3 -translate-y-px" />
             {format(scheduledAt, 'EEEE, MMM d, h:mm a')}
@@ -121,11 +121,11 @@ export function UpcomingOneOnOneCard({
           </span>
         </div>
 
-        <div className="text-xs text-slate-500">{request.timezone}</div>
+        <div className="text-muted-foreground text-xs">{request.timezone}</div>
       </div>
 
-      <div className="mx-4 hidden h-[44px] min-w-0 flex-1 flex-col justify-center rounded-md border border-slate-200 bg-white px-3 sm:flex">
-        <ClampedTitle text={description} className="text-xs text-slate-600">
+      <div className="border-border mx-4 hidden h-[44px] min-w-0 flex-1 flex-col justify-center rounded-md border bg-white px-3 sm:flex">
+        <ClampedTitle text={description} className="text-muted-foreground text-xs">
           {description}
         </ClampedTitle>
       </div>
@@ -136,7 +136,7 @@ export function UpcomingOneOnOneCard({
             size="sm"
             disabled={isJoining}
             onClick={() => onJoinOneOnOne(request.requestId)}
-            className="bg-blue-500 text-white transition-all duration-200 hover:bg-blue-500"
+            className="bg-primary-500 hover:bg-primary-600 text-white transition-all duration-200"
           >
             <Video className="mr-1 h-3 w-3 -translate-y-px" />
             {isJoining ? 'Opening…' : 'Join session'}
@@ -144,7 +144,7 @@ export function UpcomingOneOnOneCard({
         ) : (
           <Badge
             variant="outline"
-            className="border-slate-200 bg-slate-100 text-[10px] uppercase tracking-wide text-slate-600"
+            className="border-border bg-muted text-muted-foreground text-[10px] uppercase tracking-wide"
           >
             Awaiting payment
           </Badge>

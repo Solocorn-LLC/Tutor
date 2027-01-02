@@ -136,13 +136,13 @@ export const TaskWhiteboard = forwardRef<TaskWhiteboardHandle, { className?: str
     return (
       <div className={cn('flex flex-col gap-2', className)}>
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1 rounded-md border border-slate-200 p-1">
+          <div className="border-border flex items-center gap-1 rounded-md border p-1">
             <button
               type="button"
               onClick={() => setTool('pen')}
               className={cn(
                 'rounded p-1.5',
-                tool === 'pen' ? 'bg-indigo-100 text-indigo-700' : 'text-slate-500'
+                tool === 'pen' ? 'bg-primary-100 text-primary-600' : 'text-muted-foreground'
               )}
               title="Pen"
             >
@@ -153,7 +153,7 @@ export const TaskWhiteboard = forwardRef<TaskWhiteboardHandle, { className?: str
               onClick={() => setTool('eraser')}
               className={cn(
                 'rounded p-1.5',
-                tool === 'eraser' ? 'bg-indigo-100 text-indigo-700' : 'text-slate-500'
+                tool === 'eraser' ? 'bg-primary-100 text-primary-600' : 'text-muted-foreground'
               )}
               title="Eraser"
             >
@@ -193,9 +193,11 @@ export const TaskWhiteboard = forwardRef<TaskWhiteboardHandle, { className?: str
           onPointerMove={onMove}
           onPointerUp={onUp}
           onPointerLeave={onUp}
-          className="h-64 w-full touch-none rounded-md border border-slate-300 bg-white"
+          className="border-input h-64 w-full touch-none rounded-md border bg-white"
         />
-        {!hasDrawn && <p className="text-xs text-slate-400">Draw your working here (optional).</p>}
+        {!hasDrawn && (
+          <p className="text-muted-foreground text-xs">Draw your working here (optional).</p>
+        )}
       </div>
     )
   }

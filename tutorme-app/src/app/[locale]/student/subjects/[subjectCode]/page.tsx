@@ -73,7 +73,7 @@ const subjectIcons: Record<string, React.ReactNode> = {
 }
 
 const subjectColors: Record<string, { bg: string; text: string; border: string }> = {
-  english: { bg: 'bg-blue-500', text: 'text-blue-600', border: 'border-blue-200' },
+  english: { bg: 'bg-primary-500', text: 'text-primary-500', border: 'border-primary-200' },
   math: { bg: 'bg-purple-500', text: 'text-purple-600', border: 'border-purple-200' },
   precalculus: { bg: 'bg-indigo-500', text: 'text-indigo-600', border: 'border-indigo-200' },
   'ap-calculus-ab': { bg: 'bg-violet-500', text: 'text-violet-600', border: 'border-violet-200' },
@@ -84,11 +84,11 @@ const subjectColors: Record<string, { bg: string; text: string; border: string }
   },
   'ap-statistics': { bg: 'bg-pink-500', text: 'text-pink-600', border: 'border-pink-200' },
   physics: { bg: 'bg-indigo-500', text: 'text-indigo-600', border: 'border-indigo-200' },
-  chemistry: { bg: 'bg-green-500', text: 'text-green-600', border: 'border-green-200' },
-  biology: { bg: 'bg-emerald-500', text: 'text-emerald-600', border: 'border-emerald-200' },
+  chemistry: { bg: 'bg-green-500', text: 'text-green-700', border: 'border-green-200' },
+  biology: { bg: 'bg-emerald-500', text: 'text-emerald-700', border: 'border-emerald-200' },
   ielts: { bg: 'bg-red-600', text: 'text-red-600', border: 'border-red-200' },
-  toefl: { bg: 'bg-blue-700', text: 'text-blue-700', border: 'border-blue-200' },
-  cs: { bg: 'bg-gray-700', text: 'text-gray-700', border: 'border-gray-200' },
+  toefl: { bg: 'bg-primary-600', text: 'text-primary-600', border: 'border-primary-200' },
+  cs: { bg: 'bg-gray-700', text: 'text-foreground', border: 'border-border' },
 }
 
 export default function SubjectDetailPage() {
@@ -137,29 +137,29 @@ export default function SubjectDetailPage() {
   const getSubjectColors = () => {
     return (
       subjectColors[subjectCode.toLowerCase()] || {
-        bg: 'bg-blue-500',
-        text: 'text-blue-600',
-        border: 'border-blue-200',
+        bg: 'bg-primary-500',
+        text: 'text-primary-500',
+        border: 'border-primary-200',
       }
     )
   }
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50">
-        <Loader2 className="h-8 w-8 animate-spin text-blue-600" />
+      <div className="bg-background flex min-h-screen items-center justify-center">
+        <Loader2 className="text-primary-500 h-8 w-8 animate-spin" />
       </div>
     )
   }
 
   if (!subject) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50">
+      <div className="bg-background flex min-h-screen items-center justify-center">
         <Card className="max-w-md">
           <CardContent className="pb-8 pt-8 text-center">
             <AlertCircle className="mx-auto mb-4 h-16 w-16 text-red-500" />
             <h2 className="mb-2 text-xl font-bold">Subject Not Found</h2>
-            <p className="mb-4 text-gray-600">
+            <p className="text-muted-foreground mb-4">
               The subject you&apos;re looking for doesn&apos;t exist.
             </p>
             <Button onClick={() => router.push('/student/dashboard')}>Back to Dashboard</Button>
@@ -172,7 +172,7 @@ export default function SubjectDetailPage() {
   const colors = getSubjectColors()
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="bg-background min-h-screen">
       {/* Header */}
       <header className="border-b bg-white">
         <div className="container mx-auto px-4 py-4">
@@ -183,7 +183,7 @@ export default function SubjectDetailPage() {
                 <div className={`rounded-lg p-2 text-white ${colors.bg}`}>{getSubjectIcon()}</div>
                 <div>
                   <h1 className="text-2xl font-bold">{subject.name}</h1>
-                  <p className="text-sm text-gray-600">{subject.description}</p>
+                  <p className="text-muted-foreground text-sm">{subject.description}</p>
                 </div>
               </div>
             </div>

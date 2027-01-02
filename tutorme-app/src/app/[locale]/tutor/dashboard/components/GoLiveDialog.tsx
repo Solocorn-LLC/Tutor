@@ -81,7 +81,7 @@ export function GoLiveDialog({
         onOpenChange(isOpen)
       }}
     >
-      <DialogContent className="max-w-md border border-slate-200 shadow-2xl">
+      <DialogContent className="border-border max-w-md border shadow-2xl">
         <DialogHeader className="text-center">
           <DialogTitle className="mx-auto text-center text-white">Create a Class</DialogTitle>
         </DialogHeader>
@@ -105,7 +105,7 @@ export function GoLiveDialog({
                 }}
                 placeholder="Name this demo lesson (defaults to the course name)"
                 maxLength={100}
-                className="border-white/20 bg-white text-gray-700 placeholder:text-gray-500"
+                className="text-foreground placeholder:text-muted-foreground border-white/20 bg-white"
               />
             </div>
           )}
@@ -115,7 +115,7 @@ export function GoLiveDialog({
               <div className="space-y-2">
                 <Label className="text-white">Select an unpublished course</Label>
                 <Select value={selectedCourseId} onValueChange={setSelectedCourseId}>
-                  <SelectTrigger className="border-white/20 bg-white text-gray-700 data-[placeholder]:text-gray-500 [&>span]:text-gray-700">
+                  <SelectTrigger className="text-foreground data-[placeholder]:text-muted-foreground [&>span]:text-foreground border-white/20 bg-white">
                     <SelectValue placeholder="Choose a course" />
                   </SelectTrigger>
                   <SelectContent>
@@ -139,7 +139,7 @@ export function GoLiveDialog({
                   placeholder="Describe what this demo will cover"
                   rows={2}
                   maxLength={200}
-                  className="resize-none border-white/20 bg-white text-gray-700 placeholder:text-gray-500"
+                  className="text-foreground placeholder:text-muted-foreground resize-none border-white/20 bg-white"
                 />
                 <p className="text-right text-xs text-white/70">{description.length}/200</p>
               </div>

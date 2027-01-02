@@ -199,7 +199,7 @@ export default function SubjectCoursesPage() {
                       <div className="flex flex-col p-5">
                         <h3 className="text-xl font-semibold text-slate-100">{c.name}</h3>
                         {c.variantName && (
-                          <p className="mt-0.5 text-sm font-medium text-blue-300">
+                          <p className="text-primary-300 mt-0.5 text-sm font-medium">
                             {c.variantName}
                           </p>
                         )}
@@ -217,7 +217,7 @@ export default function SubjectCoursesPage() {
                           </p>
                         )}
 
-                        <div className="mt-6 flex flex-wrap items-center gap-4 text-xs text-slate-400">
+                        <div className="text-muted-foreground mt-6 flex flex-wrap items-center gap-4 text-xs">
                           <span className="flex items-center gap-1.5">
                             <Clock className="h-3.5 w-3.5" /> {c.estimatedHours}h estimated
                           </span>

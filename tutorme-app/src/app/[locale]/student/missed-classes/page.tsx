@@ -62,11 +62,13 @@ export default function MissedClassesPage() {
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="flex items-center gap-2 text-2xl font-bold text-gray-900">
+        <h1 className="text-foreground flex items-center gap-2 text-2xl font-bold">
           <Video className="h-6 w-6" />
           Missed Sessions
         </h1>
-        <p className="mt-1 text-gray-600">Catch up on sessions you missed with recordings</p>
+        <p className="text-muted-foreground mt-1">
+          Catch up on sessions you missed with recordings
+        </p>
       </div>
 
       {/* Filter Tabs */}
@@ -99,8 +101,8 @@ export default function MissedClassesPage() {
         <Card>
           <CardContent className="py-12 text-center">
             <PartyPopper className="mx-auto mb-3 h-12 w-12 text-green-400" />
-            <h3 className="font-semibold text-gray-900">No missed sessions!</h3>
-            <p className="mt-1 text-sm text-gray-500">
+            <h3 className="text-foreground font-semibold">No missed sessions!</h3>
+            <p className="text-muted-foreground mt-1 text-sm">
               Great job — you&apos;ve been attending all your sessions.
             </p>
           </CardContent>
@@ -123,7 +125,7 @@ export default function MissedClassesPage() {
                         </Badge>
                       )}
                     </div>
-                    <div className="flex flex-wrap items-center gap-3 text-sm text-gray-500">
+                    <div className="text-muted-foreground flex flex-wrap items-center gap-3 text-sm">
                       <span className="flex items-center gap-1">
                         <User className="h-3.5 w-3.5" />
                         {session.tutorName}
@@ -154,7 +156,7 @@ export default function MissedClassesPage() {
                         </Button>
                       </a>
                     ) : (
-                      <Badge variant="outline" className="gap-1 text-xs text-gray-400">
+                      <Badge variant="outline" className="text-muted-foreground gap-1 text-xs">
                         <AlertCircle className="h-3 w-3" />
                         No recording
                       </Badge>

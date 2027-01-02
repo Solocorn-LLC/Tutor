@@ -69,7 +69,7 @@ export default function LandingSubmissionsPage() {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="flex items-center gap-2 text-lg">
-              <Mail className="h-5 w-5 text-blue-500" />
+              <Mail className="text-primary-500 h-5 w-5" />
               Contact Messages
             </CardTitle>
           </CardHeader>
@@ -128,7 +128,10 @@ export default function LandingSubmissionsPage() {
                     <div>
                       <CardTitle className="text-base">{msg.name}</CardTitle>
                       <CardDescription>
-                        <a href={`mailto:${msg.email}`} className="text-blue-500 hover:underline">
+                        <a
+                          href={`mailto:${msg.email}`}
+                          className="text-primary-500 hover:underline"
+                        >
                           {msg.email}
                         </a>
                       </CardDescription>
@@ -168,7 +171,7 @@ export default function LandingSubmissionsPage() {
                           className="h-12 w-12 rounded-full border object-cover"
                         />
                       ) : (
-                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-lg font-bold text-emerald-600">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-lg font-bold text-emerald-700">
                           {signup.username[0]?.toUpperCase()}
                         </div>
                       )}

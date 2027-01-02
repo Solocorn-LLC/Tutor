@@ -100,7 +100,7 @@ export function FloatingVideoOverlay() {
   return (
     <div className="pointer-events-none fixed inset-0 z-[9999]">
       <div
-        className="pointer-events-auto absolute overflow-hidden rounded-2xl border border-slate-200 bg-black shadow-2xl"
+        className="border-border pointer-events-auto absolute overflow-hidden rounded-2xl border bg-black shadow-2xl"
         style={{ left: frame.x, top: frame.y, width: frame.w, height: frame.h }}
       >
         <div

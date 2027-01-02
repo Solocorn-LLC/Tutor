@@ -486,10 +486,10 @@ export default function MessagingPanel({
         </AvatarFallback>
       </Avatar>
       <div className="min-w-0 flex-1">
-        <span className="block truncate text-sm font-semibold text-slate-800">
+        <span className="text-foreground block truncate text-sm font-semibold">
           {f.name || (f.handle ? `@${f.handle}` : 'User')}
         </span>
-        <p className="mt-0.5 truncate text-xs text-slate-500">
+        <p className="text-muted-foreground mt-0.5 truncate text-xs">
           {f.bio || (f.handle ? `@${f.handle}` : fallbackLabel)}
         </p>
       </div>
@@ -512,12 +512,12 @@ export default function MessagingPanel({
 
   const requestStatusStyles: Record<string, string> = {
     PENDING: 'bg-amber-100 text-amber-700',
-    ACCEPTED: 'bg-blue-100 text-blue-700',
+    ACCEPTED: 'bg-primary-100 text-primary-600',
     PAID: 'bg-emerald-100 text-emerald-700',
     COMPLETED: 'bg-emerald-100 text-emerald-700',
-    REJECTED: 'bg-slate-100 text-slate-500',
-    EXPIRED: 'bg-slate-100 text-slate-500',
-    CANCELLED: 'bg-slate-100 text-slate-500',
+    REJECTED: 'bg-muted text-muted-foreground',
+    EXPIRED: 'bg-muted text-muted-foreground',
+    CANCELLED: 'bg-muted text-muted-foreground',
   }
 
   const renderRequestCard = (r: OneOnOneRequestItem) => {
@@ -534,7 +534,7 @@ export default function MessagingPanel({
           type="button"
           onClick={() => startChatWithFollower(st.userId)}
           disabled={startingChatId === st.userId}
-          className="flex w-full items-center gap-3 rounded-[12px] border border-[rgba(0,0,0,0.04)] bg-white p-4 text-left transition-colors hover:bg-slate-50 disabled:opacity-60"
+          className="hover:bg-background flex w-full items-center gap-3 rounded-[12px] border border-[rgba(0,0,0,0.04)] bg-white p-4 text-left transition-colors disabled:opacity-60"
         >
           <Avatar className="h-10 w-10 shrink-0">
             {st.image ? <AvatarImage src={st.image} alt={firstName} /> : null}
@@ -542,13 +542,13 @@ export default function MessagingPanel({
               {firstName.charAt(0).toUpperCase()}
             </AvatarFallback>
           </Avatar>
-          <span className="min-w-0 flex-1 truncate text-sm font-semibold text-slate-800">
+          <span className="text-foreground min-w-0 flex-1 truncate text-sm font-semibold">
             {firstName}
           </span>
           {st.country ? (
             <CountryFlag countryName={st.country} size="xs" showLabel />
           ) : (
-            <span className="text-xs text-slate-400">—</span>
+            <span className="text-muted-foreground text-xs">—</span>
           )}
         </button>
       )
@@ -567,17 +567,17 @@ export default function MessagingPanel({
         className="rounded-[12px] border border-[rgba(0,0,0,0.04)] bg-white p-4"
       >
         <div className="flex items-center justify-between gap-2">
-          <span className="truncate text-sm font-semibold text-slate-800">{name}</span>
+          <span className="text-foreground truncate text-sm font-semibold">{name}</span>
           <Badge
             className={cn(
               'border-0 text-[10px] hover:bg-transparent',
-              requestStatusStyles[r.status] || 'bg-slate-100 text-slate-500'
+              requestStatusStyles[r.status] || 'bg-muted text-muted-foreground'
             )}
           >
             {r.status.charAt(0) + r.status.slice(1).toLowerCase()}
           </Badge>
         </div>
-        <p className="mt-1 truncate text-xs text-slate-500">
+        <p className="text-muted-foreground mt-1 truncate text-xs">
           {dateLabel}
           {r.courseName ? ` · ${r.courseName}` : ''}
         </p>
@@ -588,7 +588,7 @@ export default function MessagingPanel({
   return (
     <div className="flex h-full w-full overflow-hidden bg-white">
       {/* Left menu rail */}
-      <div className="flex w-40 flex-col items-center gap-2 border-r border-gray-200 py-4">
+      <div className="border-border flex w-40 flex-col items-center gap-2 border-r py-4">
         {topItems.map(item => {
           const Icon = item.icon
           const active = activeSection === item.id
@@ -600,7 +600,7 @@ export default function MessagingPanel({
                 'flex w-14 flex-col items-center justify-center gap-1 rounded-xl px-2 py-2.5 text-[10px] font-semibold transition-colors',
                 active
                   ? 'bg-indigo-50 text-indigo-600'
-                  : 'text-slate-500 hover:bg-slate-100 hover:text-slate-700'
+                  : 'text-muted-foreground hover:bg-muted hover:text-foreground'
               )}
             >
               <Icon className="h-5 w-5" />
@@ -615,7 +615,7 @@ export default function MessagingPanel({
             'mt-auto flex w-14 flex-col items-center justify-center gap-1 rounded-xl px-2 py-2.5 text-[10px] font-semibold transition-colors',
             activeSection === 'settings'
               ? 'bg-indigo-50 text-indigo-600'
-              : 'text-slate-500 hover:bg-slate-100 hover:text-slate-700'
+              : 'text-muted-foreground hover:bg-muted hover:text-foreground'
           )}
         >
           <Settings className="h-5 w-5" />
@@ -624,16 +624,16 @@ export default function MessagingPanel({
       </div>
 
       {/* List column */}
-      <div className="flex w-full flex-col overflow-hidden border-r border-gray-200 sm:w-72 lg:w-80">
-        <div className="border-b border-gray-200 p-4">
-          <h2 className="text-lg font-bold capitalize text-slate-800">{activeSection}</h2>
+      <div className="border-border flex w-full flex-col overflow-hidden border-r sm:w-72 lg:w-80">
+        <div className="border-border border-b p-4">
+          <h2 className="text-foreground text-lg font-bold capitalize">{activeSection}</h2>
           <div className="relative mt-3">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="text-muted-foreground absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2" />
             <Input
               placeholder="Search"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              className="rounded-full border-slate-200 bg-slate-50/50 pl-9 text-sm"
+              className="border-border bg-background/50 rounded-full pl-9 text-sm"
             />
           </div>
         </div>
@@ -641,11 +641,11 @@ export default function MessagingPanel({
         <div className="scrollbar-hide flex min-h-0 flex-1 flex-col overflow-y-auto">
           {activeSection === 'chats' && loading ? (
             <div className="flex flex-1 items-center justify-center">
-              <Loader2 className="h-6 w-6 animate-spin text-slate-400" />
+              <Loader2 className="text-muted-foreground h-6 w-6 animate-spin" />
             </div>
           ) : activeSection === 'chats' && filteredConversations.length > 0 ? (
             <ScrollArea className="h-full">
-              <div className="divide-y divide-slate-100">
+              <div className="divide-border divide-y">
                 {filteredConversations.map(conv => (
                   <button
                     key={conv.id}
@@ -659,8 +659,8 @@ export default function MessagingPanel({
                       }
                     }}
                     className={cn(
-                      'flex w-full items-center gap-3 p-4 text-left transition-colors hover:bg-slate-50',
-                      selectedConversation?.id === conv.id && 'bg-slate-50'
+                      'hover:bg-background flex w-full items-center gap-3 p-4 text-left transition-colors',
+                      selectedConversation?.id === conv.id && 'bg-background'
                     )}
                   >
                     <Avatar className="h-10 w-10">
@@ -676,14 +676,14 @@ export default function MessagingPanel({
                     </Avatar>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between">
-                        <span className="truncate text-sm font-semibold text-slate-800">
+                        <span className="text-foreground truncate text-sm font-semibold">
                           {conv.otherParticipant.name}
                         </span>
                         {conv.unreadCount > 0 && (
                           <Badge className="ml-2 bg-red-500 text-[10px]">{conv.unreadCount}</Badge>
                         )}
                       </div>
-                      <p className="mt-0.5 truncate text-xs text-slate-500">
+                      <p className="text-muted-foreground mt-0.5 truncate text-xs">
                         {conv.lastMessage?.content || 'No messages yet'}
                       </p>
                     </div>
@@ -693,27 +693,27 @@ export default function MessagingPanel({
             </ScrollArea>
           ) : activeSection === 'followers' && followersLoading ? (
             <div className="flex flex-1 items-center justify-center">
-              <Loader2 className="h-6 w-6 animate-spin text-slate-400" />
+              <Loader2 className="text-muted-foreground h-6 w-6 animate-spin" />
             </div>
           ) : activeSection === 'followers' && filteredFollowers.length > 0 ? (
             <ScrollArea className="h-full">
-              <div className="divide-y divide-slate-100">
+              <div className="divide-border divide-y">
                 {filteredFollowers.map(f => renderPersonRow(f, 'Follows you'))}
               </div>
             </ScrollArea>
           ) : activeSection === 'contacts' && contactsLoading ? (
             <div className="flex flex-1 items-center justify-center">
-              <Loader2 className="h-6 w-6 animate-spin text-slate-400" />
+              <Loader2 className="text-muted-foreground h-6 w-6 animate-spin" />
             </div>
           ) : activeSection === 'contacts' && filteredContacts.length > 0 ? (
             <ScrollArea className="h-full">
-              <div className="divide-y divide-slate-100">
+              <div className="divide-border divide-y">
                 {filteredContacts.map(f => renderPersonRow(f, 'Following'))}
               </div>
             </ScrollArea>
           ) : activeSection === 'requests' && requestsLoading ? (
             <div className="flex flex-1 items-center justify-center">
-              <Loader2 className="h-6 w-6 animate-spin text-slate-400" />
+              <Loader2 className="text-muted-foreground h-6 w-6 animate-spin" />
             </div>
           ) : activeSection === 'requests' && filteredRequests.length > 0 ? (
             <ScrollArea className="h-full">
@@ -721,11 +721,11 @@ export default function MessagingPanel({
             </ScrollArea>
           ) : (
             <div className="flex min-h-0 flex-1 flex-col items-center justify-center p-6 text-center">
-              <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-slate-100">
-                <ListIcon className="h-7 w-7 text-slate-400" />
+              <div className="bg-muted mb-3 flex h-14 w-14 items-center justify-center rounded-full">
+                <ListIcon className="text-muted-foreground h-7 w-7" />
               </div>
-              <p className="text-sm font-semibold text-slate-700">{list.title}</p>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="text-foreground text-sm font-semibold">{list.title}</p>
+              <p className="text-muted-foreground mt-1 text-xs">
                 {activeSection === 'requests' && role !== 'student'
                   ? 'Students who book a 1-on-1 session will appear here'
                   : list.hint}
@@ -736,7 +736,7 @@ export default function MessagingPanel({
       </div>
 
       {/* Detail / chat area */}
-      <div className="flex min-h-0 flex-1 flex-col overflow-hidden bg-slate-50/30">
+      <div className="bg-background/30 flex min-h-0 flex-1 flex-col overflow-hidden">
         {/* Chat viewport */}
         <div className="scrollbar-hide flex min-h-0 flex-1 flex-col overflow-y-auto">
           {activeSection === 'settings' ? (
@@ -746,18 +746,18 @@ export default function MessagingPanel({
           ) : !selectedConversation ? (
             <div className="flex min-h-0 flex-1 flex-col items-center justify-center p-6 text-center">
               <Inbox className="mb-3 h-16 w-16 text-slate-300" />
-              <p className="text-lg font-bold text-slate-700">
+              <p className="text-foreground text-lg font-bold">
                 Select a {activeSection.slice(0, -1)}
               </p>
-              <p className="mt-1 text-sm text-slate-500">
+              <p className="text-muted-foreground mt-1 text-sm">
                 Choose an item from the {activeSection} list to view details
               </p>
             </div>
           ) : messages.length === 0 ? (
             <div className="flex min-h-0 flex-1 flex-col items-center justify-center p-6 text-center">
               <MessageSquare className="mb-3 h-12 w-12 text-slate-300" />
-              <p className="font-medium text-slate-700">No messages yet</p>
-              <p className="mt-1 text-sm text-slate-500">Start the conversation!</p>
+              <p className="text-foreground font-medium">No messages yet</p>
+              <p className="text-muted-foreground mt-1 text-sm">Start the conversation!</p>
             </div>
           ) : (
             <ScrollArea className="h-full">
@@ -775,7 +775,7 @@ export default function MessagingPanel({
                             'text-xs font-medium',
                             isMe
                               ? 'bg-indigo-600 text-white'
-                              : 'border border-slate-200 bg-white text-slate-600'
+                              : 'border-border text-muted-foreground border bg-white'
                           )}
                         >
                           {(msg.sender.profile?.name || 'U').charAt(0).toUpperCase()}
@@ -786,7 +786,7 @@ export default function MessagingPanel({
                           'max-w-[70%] rounded-2xl p-3.5 text-sm shadow-sm',
                           isMe
                             ? 'rounded-tr-sm bg-indigo-600 text-white'
-                            : 'rounded-tl-sm border border-slate-100 bg-white text-slate-800'
+                            : 'border-border text-foreground rounded-tl-sm border bg-white'
                         )}
                       >
                         <p className="leading-relaxed">{renderMentions(msg.content)}</p>
@@ -794,7 +794,7 @@ export default function MessagingPanel({
                           <span
                             className={cn(
                               'mt-1.5 block text-[10px] font-medium',
-                              isMe ? 'text-indigo-200' : 'text-slate-400'
+                              isMe ? 'text-indigo-200' : 'text-muted-foreground'
                             )}
                           >
                             {chatPrefs.showTimestamps &&
@@ -816,12 +816,12 @@ export default function MessagingPanel({
         </div>
 
         {/* Message input */}
-        <div className="shrink-0 border-t border-gray-200 p-4">
+        <div className="border-border shrink-0 border-t p-4">
           {selectedConversation && typingUserIds.size > 0 && (
-            <div className="mb-2 flex items-center gap-1.5 text-xs text-slate-500">
+            <div className="text-muted-foreground mb-2 flex items-center gap-1.5 text-xs">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-blue-500" />
+                <span className="bg-primary-500 relative inline-flex h-2 w-2 rounded-full" />
               </span>
               {typingUserIds.size === 1 ? 'Someone is typing...' : 'Several people are typing...'}
             </div>
@@ -845,7 +845,7 @@ export default function MessagingPanel({
                 }
               }}
               disabled={!selectedConversation || sending}
-              className="min-h-[40px] flex-1 resize-none rounded-lg border border-gray-200 px-3 py-2 text-sm focus-visible:ring-blue-500"
+              className="border-border focus-visible:ring-primary-400 min-h-[40px] flex-1 resize-none rounded-lg border px-3 py-2 text-sm"
             />
             <button
               type="button"
@@ -855,7 +855,7 @@ export default function MessagingPanel({
                 'rounded-lg px-4 py-2 text-sm font-medium text-white transition-colors',
                 !selectedConversation || sending || !inputMessage.trim()
                   ? 'cursor-not-allowed bg-blue-400'
-                  : 'bg-blue-600 hover:bg-blue-700'
+                  : 'bg-primary-500 hover:bg-primary-600'
               )}
             >
               {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Send'}

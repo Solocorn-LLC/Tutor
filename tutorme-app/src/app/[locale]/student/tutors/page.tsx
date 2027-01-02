@@ -278,7 +278,7 @@ export default function StudentTutorDirectoryPage() {
   return (
     <div className="flex h-full min-h-full flex-col bg-white px-3 pb-0 lg:px-4">
       {/* Hero */}
-      <section className="relative mb-4 flex-shrink-0 overflow-hidden rounded-[20px] border border-white/10 bg-gradient-to-br from-[#F4A9A0] to-[#E08B80] p-5 shadow-[0_12px_40px_-4px_rgba(0,0,0,0.22)] ring-1 ring-white/20">
+      <section className="from-role-student to-role-student-strong relative mb-4 flex-shrink-0 overflow-hidden rounded-[20px] border border-white/10 bg-gradient-to-br p-5 shadow-[0_12px_40px_-4px_rgba(0,0,0,0.22)] ring-1 ring-white/20">
         <div className="relative flex flex-wrap items-center justify-center gap-3">
           <div className="text-center">
             <h2 className="text-xl font-bold text-white">Solocorn Tutors</h2>
@@ -316,28 +316,28 @@ export default function StudentTutorDirectoryPage() {
       <div className="flex min-h-0 flex-1 flex-col pt-2">
         <Card
           hoverable={false}
-          className="shadow-hover-lift flex h-full flex-col overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white ring-1 ring-black/5"
+          className="shadow-hover-lift border-border flex h-full flex-col overflow-hidden rounded-2xl border bg-white ring-1 ring-black/5"
         >
           {/* Panel header — gives the panel a visible top edge for the floating effect */}
-          <div className="flex flex-shrink-0 items-center justify-between border-b border-[#E5E7EB] bg-slate-50 px-5 py-2.5">
-            <h3 className="text-sm font-semibold text-slate-700">Find Tutors</h3>
-            <span className="text-xs text-slate-400">{filteredTutors.length} available</span>
+          <div className="border-border bg-background flex flex-shrink-0 items-center justify-between border-b px-5 py-2.5">
+            <h3 className="text-foreground text-sm font-semibold">Find Tutors</h3>
+            <span className="text-muted-foreground text-xs">{filteredTutors.length} available</span>
           </div>
           {/* Filters */}
           <div className="grid grid-cols-1 gap-3 px-5 pb-0 pt-5 md:grid-cols-4">
             {/* Edit 3: Search input with category grid icon */}
             <div className="relative flex items-center gap-2">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Search className="text-muted-foreground pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2" />
               <Input
                 value={searchQuery}
                 onChange={event => setSearchQuery(event.target.value)}
                 placeholder="Search tutor, subject, specialty..."
-                className="h-9 border-slate-700/25 bg-white pl-9 pr-10 text-sm text-slate-900 placeholder:text-slate-400"
+                className="text-foreground placeholder:text-muted-foreground h-9 border-slate-700/25 bg-white pl-9 pr-10 text-sm"
               />
               <button
                 type="button"
                 onClick={() => setShowCategories(true)}
-                className="absolute right-2 inline-flex h-7 w-7 items-center justify-center rounded-md border border-slate-200 bg-white transition-colors hover:bg-slate-50"
+                className="border-border hover:bg-background absolute right-2 inline-flex h-7 w-7 items-center justify-center rounded-md border bg-white transition-colors"
                 aria-label="Browse categories"
               >
                 <CategoryGridIcon className="h-4 w-4" />
@@ -350,7 +350,7 @@ export default function StudentTutorDirectoryPage() {
                 setSelectedCountryCode('')
               }}
             >
-              <SelectTrigger className="h-9 w-full rounded-lg border border-slate-700/25 bg-white/30 text-sm text-slate-700 shadow-sm backdrop-blur-sm transition-all duration-200 hover:-translate-y-[1px] hover:border-slate-700/50 hover:bg-white/60 hover:shadow-md focus:outline-none focus-visible:!shadow-none focus-visible:outline-none disabled:border-slate-400/20 disabled:bg-slate-100/20 disabled:text-slate-400 disabled:backdrop-blur-none">
+              <SelectTrigger className="text-foreground disabled:bg-muted/20 disabled:text-muted-foreground h-9 w-full rounded-lg border border-slate-700/25 bg-white/30 text-sm shadow-sm backdrop-blur-sm transition-all duration-200 hover:-translate-y-[1px] hover:border-slate-700/50 hover:bg-white/60 hover:shadow-md focus:outline-none focus-visible:!shadow-none focus-visible:outline-none disabled:border-slate-400/20 disabled:backdrop-blur-none">
                 <SelectValue placeholder="Region" />
               </SelectTrigger>
               <SelectContent className="w-[var(--radix-select-trigger-width)] rounded-lg border border-slate-700/25 bg-white/30 bg-none p-1.5 shadow-lg backdrop-blur-xl">
@@ -358,7 +358,7 @@ export default function StudentTutorDirectoryPage() {
                   <SelectItem
                     key={region.id}
                     value={region.id}
-                    className="mx-1.5 rounded-md text-slate-700 hover:bg-slate-100/50 focus:text-slate-900 focus:outline-none"
+                    className="text-foreground hover:bg-muted/50 focus:text-foreground mx-1.5 rounded-md focus:outline-none"
                   >
                     {region.name}
                   </SelectItem>
@@ -370,7 +370,7 @@ export default function StudentTutorDirectoryPage() {
               onValueChange={setSelectedCountryCode}
               disabled={!selectedRegion || selectedRegion === 'global'}
             >
-              <SelectTrigger className="h-9 w-full rounded-lg border border-slate-700/25 bg-white/30 text-sm text-slate-700 shadow-sm backdrop-blur-sm transition-all duration-200 hover:-translate-y-[1px] hover:border-slate-700/50 hover:bg-white/60 hover:shadow-md focus:outline-none focus-visible:!shadow-none focus-visible:outline-none disabled:border-slate-400/20 disabled:bg-slate-100/20 disabled:text-slate-400 disabled:backdrop-blur-none disabled:hover:translate-y-0 disabled:hover:border-slate-400/20 disabled:hover:bg-slate-100/20 disabled:hover:shadow-sm">
+              <SelectTrigger className="text-foreground disabled:bg-muted/20 disabled:text-muted-foreground disabled:hover:bg-muted/20 h-9 w-full rounded-lg border border-slate-700/25 bg-white/30 text-sm shadow-sm backdrop-blur-sm transition-all duration-200 hover:-translate-y-[1px] hover:border-slate-700/50 hover:bg-white/60 hover:shadow-md focus:outline-none focus-visible:!shadow-none focus-visible:outline-none disabled:border-slate-400/20 disabled:backdrop-blur-none disabled:hover:translate-y-0 disabled:hover:border-slate-400/20 disabled:hover:shadow-sm">
                 <SelectValue placeholder="Country" />
               </SelectTrigger>
               <SelectContent className="w-[var(--radix-select-trigger-width)] rounded-lg border border-slate-700/25 bg-white/30 bg-none p-1.5 shadow-lg backdrop-blur-xl">
@@ -378,7 +378,7 @@ export default function StudentTutorDirectoryPage() {
                   <SelectItem
                     key={country.code}
                     value={country.code}
-                    className="mx-1.5 rounded-md text-slate-700 hover:bg-slate-100/50 focus:text-slate-900 focus:outline-none"
+                    className="text-foreground hover:bg-muted/50 focus:text-foreground mx-1.5 rounded-md focus:outline-none"
                   >
                     {country.name}
                   </SelectItem>
@@ -386,37 +386,37 @@ export default function StudentTutorDirectoryPage() {
               </SelectContent>
             </Select>
             <Select value={sortBy} onValueChange={value => setSortBy(value as typeof sortBy)}>
-              <SelectTrigger className="h-9 w-full rounded-lg border border-slate-700/25 bg-white/30 text-sm text-slate-700 shadow-sm backdrop-blur-sm transition-all duration-200 hover:-translate-y-[1px] hover:border-slate-700/50 hover:bg-white/60 hover:shadow-md focus:outline-none focus-visible:!shadow-none focus-visible:outline-none">
+              <SelectTrigger className="text-foreground h-9 w-full rounded-lg border border-slate-700/25 bg-white/30 text-sm shadow-sm backdrop-blur-sm transition-all duration-200 hover:-translate-y-[1px] hover:border-slate-700/50 hover:bg-white/60 hover:shadow-md focus:outline-none focus-visible:!shadow-none focus-visible:outline-none">
                 <SelectValue placeholder="Sort by" />
               </SelectTrigger>
               <SelectContent className="w-[var(--radix-select-trigger-width)] rounded-lg border border-slate-700/25 bg-white/30 bg-none p-1.5 shadow-lg backdrop-blur-xl">
                 <SelectItem
                   value="following"
-                  className="mx-1.5 rounded-md text-slate-700 hover:bg-slate-100/50 focus:text-slate-900 focus:outline-none"
+                  className="text-foreground hover:bg-muted/50 focus:text-foreground mx-1.5 rounded-md focus:outline-none"
                 >
                   Following
                 </SelectItem>
                 <SelectItem
                   value="popular"
-                  className="mx-1.5 rounded-md text-slate-700 hover:bg-slate-100/50 focus:text-slate-900 focus:outline-none"
+                  className="text-foreground hover:bg-muted/50 focus:text-foreground mx-1.5 rounded-md focus:outline-none"
                 >
                   Most Popular
                 </SelectItem>
                 <SelectItem
                   value="newest"
-                  className="mx-1.5 rounded-md text-slate-700 hover:bg-slate-100/50 focus:text-slate-900 focus:outline-none"
+                  className="text-foreground hover:bg-muted/50 focus:text-foreground mx-1.5 rounded-md focus:outline-none"
                 >
                   Recently Updated
                 </SelectItem>
                 <SelectItem
                   value="courses"
-                  className="mx-1.5 rounded-md text-slate-700 hover:bg-slate-100/50 focus:text-slate-900 focus:outline-none"
+                  className="text-foreground hover:bg-muted/50 focus:text-foreground mx-1.5 rounded-md focus:outline-none"
                 >
                   Most Courses
                 </SelectItem>
                 <SelectItem
                   value="rate"
-                  className="mx-1.5 rounded-md text-slate-700 hover:bg-slate-100/50 focus:text-slate-900 focus:outline-none"
+                  className="text-foreground hover:bg-muted/50 focus:text-foreground mx-1.5 rounded-md focus:outline-none"
                 >
                   Highest Rated
                 </SelectItem>
@@ -432,7 +432,7 @@ export default function StudentTutorDirectoryPage() {
                   Array.from({ length: 8 }).map((_, index) => (
                     <Card
                       key={`loading-${index}`}
-                      className="animate-pulse overflow-hidden rounded-[20px] border border-white/10 bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] shadow-[0_12px_30px_rgba(0,0,0,0.25)]"
+                      className="from-role-tutor to-role-tutor-strong animate-pulse overflow-hidden rounded-[20px] border border-white/10 bg-gradient-to-br shadow-[0_12px_30px_rgba(0,0,0,0.25)]"
                     >
                       <CardHeader className="space-y-2 p-4">
                         <div className="h-5 w-2/3 rounded bg-white/10" />
@@ -445,7 +445,7 @@ export default function StudentTutorDirectoryPage() {
                     </Card>
                   ))
                 ) : filteredTutors.length === 0 ? (
-                  <div className="col-span-full py-10 text-center text-sm text-gray-500">
+                  <div className="text-muted-foreground col-span-full py-10 text-center text-sm">
                     Unfortunately, the search did not find any tutors. Please try again.
                   </div>
                 ) : (
@@ -494,7 +494,7 @@ export default function StudentTutorDirectoryPage() {
                     'flex h-8 w-8 items-center justify-center rounded-lg text-sm transition-colors',
                     currentPage === 1
                       ? 'cursor-not-allowed text-slate-300'
-                      : 'text-slate-600 hover:bg-slate-100'
+                      : 'text-muted-foreground hover:bg-muted'
                   )}
                 >
                   <ChevronLeft className="h-4 w-4" />
@@ -507,8 +507,8 @@ export default function StudentTutorDirectoryPage() {
                     className={cn(
                       'flex h-8 w-8 items-center justify-center rounded-lg text-sm font-medium transition-colors',
                       page === currentPage
-                        ? 'bg-[#2563EB] text-white'
-                        : 'text-slate-600 hover:bg-slate-100'
+                        ? 'bg-primary-500 text-white'
+                        : 'text-muted-foreground hover:bg-muted'
                     )}
                   >
                     {page}
@@ -522,7 +522,7 @@ export default function StudentTutorDirectoryPage() {
                     'flex h-8 w-8 items-center justify-center rounded-lg text-sm transition-colors',
                     currentPage === totalPages
                       ? 'cursor-not-allowed text-slate-300'
-                      : 'text-slate-600 hover:bg-slate-100'
+                      : 'text-muted-foreground hover:bg-muted'
                   )}
                 >
                   <ChevronRight className="h-4 w-4" />
