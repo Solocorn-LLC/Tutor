@@ -54,20 +54,20 @@ export function InsightsReportView({
   const count = isPoll ? pollResults.length : questionResults.length
 
   return (
-    <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-blue-100 bg-white/60 p-3 shadow-sm backdrop-blur-md">
-      <div className="mb-3 flex items-center justify-between border-b border-blue-100 pb-2">
-        <span className="text-sm font-semibold uppercase tracking-wider text-blue-700">
+    <div className="border-primary-100 flex flex-1 flex-col overflow-hidden rounded-2xl border bg-white/60 p-3 shadow-sm backdrop-blur-md">
+      <div className="border-primary-100 mb-3 flex items-center justify-between border-b pb-2">
+        <span className="text-primary-600 text-sm font-semibold uppercase tracking-wider">
           {isPoll ? 'Poll Results' : 'Question Results'}
         </span>
         {count > 0 && (
-          <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-blue-500">
+          <span className="bg-primary-50 text-primary-500 rounded-full px-2 py-0.5 text-[11px] font-medium">
             {count} sent
           </span>
         )}
       </div>
       <div className="flex-1 space-y-3 overflow-y-auto pr-2">
         {!hasData ? (
-          <p className="py-8 text-center text-xs text-slate-600">
+          <p className="text-muted-foreground py-8 text-center text-xs">
             {isPoll
               ? 'No polls sent yet. Send a poll to the class to see results here.'
               : 'No questions sent yet. Ask the class a question to see answers here.'}
@@ -76,16 +76,16 @@ export function InsightsReportView({
           pollResults.map(poll => (
             <div
               key={poll.id}
-              className="rounded-2xl border border-blue-100 bg-white/70 p-2.5 shadow-sm"
+              className="border-primary-100 rounded-2xl border bg-white/70 p-2.5 shadow-sm"
             >
               <div className="mb-2 flex items-start justify-between gap-2">
-                <p className="text-xs font-semibold text-slate-800">{poll.question}</p>
+                <p className="text-foreground text-xs font-semibold">{poll.question}</p>
                 <div className="flex shrink-0 items-center gap-2">
-                  <span className="text-[11px] text-slate-600">
+                  <span className="text-muted-foreground text-[11px]">
                     {poll.totalResponses} {poll.totalResponses === 1 ? 'vote' : 'votes'}
                   </span>
                   {poll.closed ? (
-                    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-500">
+                    <span className="bg-muted text-muted-foreground rounded-full px-2 py-0.5 text-[10px] font-medium">
                       Closed
                     </span>
                   ) : (
@@ -93,7 +93,7 @@ export function InsightsReportView({
                       <button
                         type="button"
                         onClick={() => onClose('poll', poll.id)}
-                        className="rounded-full border border-blue-200 bg-white px-2 py-0.5 text-[10px] font-semibold text-blue-600 hover:bg-blue-50"
+                        className="border-primary-200 text-primary-500 hover:bg-primary-50 rounded-full border bg-white px-2 py-0.5 text-[10px] font-semibold"
                       >
                         Close
                       </button>
@@ -105,17 +105,17 @@ export function InsightsReportView({
                 {poll.options.map((item, i) => (
                   <div
                     key={`${poll.id}-${i}`}
-                    className="rounded-lg p-1.5 transition-colors hover:bg-blue-50/50"
+                    className="hover:bg-primary-50/50 rounded-lg p-1.5 transition-colors"
                   >
-                    <div className="mb-1 flex justify-between text-xs font-medium text-slate-700">
+                    <div className="text-foreground mb-1 flex justify-between text-xs font-medium">
                       <span>{item.label}</span>
-                      <span className="text-blue-500">
+                      <span className="text-primary-500">
                         {item.count} ({item.percent}%)
                       </span>
                     </div>
-                    <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                    <div className="bg-muted h-2 w-full overflow-hidden rounded-full">
                       <div
-                        className="h-full rounded-full bg-blue-500"
+                        className="bg-primary-500 h-full rounded-full"
                         style={{ width: `${item.percent}%` }}
                       />
                     </div>
@@ -126,7 +126,7 @@ export function InsightsReportView({
                             key={`${poll.id}-${i}-${si}`}
                             type="button"
                             onClick={() => onMentionStudent(s)}
-                            className="rounded-full bg-blue-50 px-2 py-0.5 text-[11px] text-blue-600 hover:bg-blue-100"
+                            className="bg-primary-50 text-primary-500 hover:bg-primary-100 rounded-full px-2 py-0.5 text-[11px]"
                           >
                             {s}
                           </button>
@@ -142,12 +142,12 @@ export function InsightsReportView({
           questionResults.map(q => (
             <div
               key={q.id}
-              className="rounded-2xl border border-blue-100 bg-white/70 p-2.5 shadow-sm"
+              className="border-primary-100 rounded-2xl border bg-white/70 p-2.5 shadow-sm"
             >
               <div className="mb-2 flex items-start justify-between gap-2">
-                <p className="text-xs font-semibold text-slate-800">{q.prompt}</p>
+                <p className="text-foreground text-xs font-semibold">{q.prompt}</p>
                 {q.closed ? (
-                  <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-500">
+                  <span className="bg-muted text-muted-foreground shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium">
                     Closed
                   </span>
                 ) : (
@@ -155,7 +155,7 @@ export function InsightsReportView({
                     <button
                       type="button"
                       onClick={() => onClose('question', q.id)}
-                      className="shrink-0 rounded-full border border-blue-200 bg-white px-2 py-0.5 text-[10px] font-semibold text-blue-600 hover:bg-blue-50"
+                      className="border-primary-200 text-primary-500 hover:bg-primary-50 shrink-0 rounded-full border bg-white px-2 py-0.5 text-[10px] font-semibold"
                     >
                       Close
                     </button>
@@ -163,22 +163,22 @@ export function InsightsReportView({
                 )}
               </div>
               {q.answers.length === 0 ? (
-                <p className="text-[11px] text-slate-600">No answers yet.</p>
+                <p className="text-muted-foreground text-[11px]">No answers yet.</p>
               ) : (
                 <div className="space-y-2">
                   {q.answers.map((a, i) => (
                     <div
                       key={`${q.id}-${a.studentName}-${i}`}
-                      className="rounded-xl border border-slate-100 bg-white/50 p-2"
+                      className="border-border rounded-xl border bg-white/50 p-2"
                     >
                       <button
                         type="button"
                         onClick={() => onMentionStudent(a.studentName)}
-                        className="text-xs font-semibold text-blue-600 hover:underline"
+                        className="text-primary-500 text-xs font-semibold hover:underline"
                       >
                         {a.studentName}
                       </button>
-                      <p className="mt-0.5 whitespace-pre-wrap text-sm text-slate-700">
+                      <p className="text-foreground mt-0.5 whitespace-pre-wrap text-sm">
                         {a.answer}
                       </p>
                     </div>

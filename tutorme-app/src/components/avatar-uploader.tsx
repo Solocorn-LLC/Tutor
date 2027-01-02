@@ -541,7 +541,7 @@ export function AvatarUploader({
     <>
       <div className="relative inline-block">
         <div
-          className="flex items-center justify-center overflow-hidden rounded-xl border-2 border-white bg-slate-100 shadow-sm"
+          className="bg-muted flex items-center justify-center overflow-hidden rounded-xl border-2 border-white shadow-sm"
           style={{ width: size, height: size }}
         >
           {avatarUrl ? (
@@ -563,7 +563,7 @@ export function AvatarUploader({
             <button
               type="button"
               disabled={uploading}
-              className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full bg-white text-slate-700 shadow hover:bg-slate-50 disabled:opacity-50"
+              className="text-foreground hover:bg-background absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full bg-white shadow disabled:opacity-50"
               aria-label="Edit profile photo"
             >
               <Pencil className="h-3.5 w-3.5" />
@@ -572,7 +572,7 @@ export function AvatarUploader({
           <PopoverContent
             align="end"
             sideOffset={6}
-            className="w-44 border-white/10 bg-[#1F2933] p-1.5 text-white shadow-lg"
+            className="bg-foreground w-44 border-white/10 p-1.5 text-white shadow-lg"
           >
             <button
               type="button"
@@ -647,7 +647,7 @@ export function AvatarUploader({
                     type="button"
                     disabled={selectingUrl !== null}
                     onClick={() => void selectPreset(a.url)}
-                    className="group relative aspect-square overflow-hidden rounded-full border-2 border-white/15 bg-white/5 transition-all hover:border-[#1D4ED8] focus:border-[#1D4ED8] focus:outline-none disabled:opacity-60"
+                    className="hover:border-primary focus:border-primary group relative aspect-square overflow-hidden rounded-full border-2 border-white/15 bg-white/5 transition-all focus:outline-none disabled:opacity-60"
                     aria-label={`Select ${a.name}`}
                   >
                     <img src={a.url} alt={a.name} className="h-full w-full object-cover" />
@@ -686,7 +686,7 @@ export function AvatarUploader({
             {cropSourceUrl ? (
               <div
                 ref={cropViewportRef}
-                className="relative mx-auto w-full max-w-[360px] touch-none select-none overflow-hidden rounded-xl border border-[#E2E8F0] bg-white"
+                className="border-border relative mx-auto w-full max-w-[360px] touch-none select-none overflow-hidden rounded-xl border bg-white"
                 style={{ aspectRatio: '1 / 1' }}
                 onPointerDown={handleCropPointerDown}
                 onPointerMove={handleCropPointerMove}
@@ -710,7 +710,7 @@ export function AvatarUploader({
                     })`,
                   }}
                 />
-                <div className="pointer-events-none absolute inset-0 ring-2 ring-[#1D4ED8]/70" />
+                <div className="ring-primary/70 pointer-events-none absolute inset-0 ring-2" />
               </div>
             ) : null}
 

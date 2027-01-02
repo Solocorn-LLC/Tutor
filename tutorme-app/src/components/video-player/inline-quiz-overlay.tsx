@@ -44,7 +44,9 @@ export function InlineQuizOverlay({
     return (
       <div className="absolute inset-0 z-30 flex items-center justify-center bg-black/80 p-4">
         <div className="max-w-md rounded-lg bg-white p-6 text-center">
-          <p className="mb-4 text-gray-600">{locale === 'zh' ? '暂无题目' : 'No questions.'}</p>
+          <p className="text-muted-foreground mb-4">
+            {locale === 'zh' ? '暂无题目' : 'No questions.'}
+          </p>
           <Button onClick={onSkip}>{labels.skip}</Button>
         </div>
       </div>
@@ -55,13 +57,13 @@ export function InlineQuizOverlay({
     <div className="absolute inset-0 z-30 flex items-center justify-center overflow-auto bg-black/80 p-4">
       <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-lg bg-white p-6">
         <div className="mb-4 flex items-center gap-2">
-          <MessageSquare className="h-8 w-8 shrink-0 text-blue-500" />
+          <MessageSquare className="text-primary-500 h-8 w-8 shrink-0" />
           <h3 className="text-lg font-bold">{title || labels.title}</h3>
         </div>
         <div className="space-y-4">
           {questions.map((q, i) => (
             <div key={i} className="text-left">
-              <p className="mb-2 font-medium text-gray-900">
+              <p className="text-foreground mb-2 font-medium">
                 {i + 1}. {q.question}
               </p>
               {q.options && q.options.length > 0 ? (

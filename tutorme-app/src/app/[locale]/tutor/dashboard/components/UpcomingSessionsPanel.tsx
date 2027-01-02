@@ -116,23 +116,23 @@ export function UpcomingSessionsPanel({
   }, [items])
 
   return (
-    <Card className="flex h-full flex-col overflow-hidden border border-slate-200 bg-white/95 shadow-2xl backdrop-blur-md">
+    <Card className="border-border flex h-full flex-col overflow-hidden border bg-white/95 shadow-2xl backdrop-blur-md">
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 text-lg font-semibold text-slate-900">
-          <Calendar className="h-5 w-5 text-slate-600" />
+        <CardTitle className="text-foreground flex items-center gap-2 text-lg font-semibold">
+          <Calendar className="text-muted-foreground h-5 w-5" />
           Upcoming Sessions
         </CardTitle>
       </CardHeader>
       <CardContent className="scrollbar-hide min-h-0 flex-1 overflow-y-auto">
         {items.length === 0 ? (
-          <div className="text-muted-foreground border-border/30 rounded-lg border border-dashed p-6 text-center text-sm text-slate-500">
+          <div className="text-muted-foreground border-border/30 text-muted-foreground rounded-lg border border-dashed p-6 text-center text-sm">
             No upcoming sessions or 1-on-1 bookings.
           </div>
         ) : (
           <div className="space-y-6">
             {groups.map(group => (
               <div key={group.date.toISOString()} className="space-y-3">
-                <h3 className="text-sm font-semibold text-slate-700">
+                <h3 className="text-foreground text-sm font-semibold">
                   {format(group.date, 'EEEE, MMMM d, yyyy')}
                 </h3>
                 <div className="space-y-3">

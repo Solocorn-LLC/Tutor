@@ -44,7 +44,7 @@ const navItems: NavItem[] = [
     href: '/tutor/dashboard',
     label: 'Dashboard',
     icon: LayoutDashboard,
-    iconColor: 'text-[#3B82F6]',
+    iconColor: 'text-primary-500',
   },
   { href: '/tutor/my-page', label: 'My Page', icon: Globe, iconColor: 'text-[#7C3AED]' },
   {
@@ -66,7 +66,7 @@ const navItems: NavItem[] = [
 ]
 
 const bottomNavItems: NavItem[] = [
-  { href: '/tutor/settings', label: 'Account', icon: User, iconColor: 'text-[#64748B]' },
+  { href: '/tutor/settings', label: 'Account', icon: User, iconColor: 'text-muted-foreground' },
 ]
 
 export default function TutorLayout({ children }: { children: React.ReactNode }) {
@@ -227,7 +227,7 @@ export default function TutorLayout({ children }: { children: React.ReactNode })
           <div className="flex h-full w-60 flex-col">
             <div className="flex min-w-[240px] shrink-0 items-center justify-between px-4 py-2">
               <div className="flex items-center gap-2">
-                <Link href="/tutor/dashboard" className="text-xl font-bold text-blue-500"></Link>
+                <Link href="/tutor/dashboard" className="text-primary-500 text-xl font-bold"></Link>
               </div>
               <div className="flex items-center gap-2">
                 <div onClick={e => e.stopPropagation()}>
@@ -254,7 +254,7 @@ export default function TutorLayout({ children }: { children: React.ReactNode })
                       item.inactive && 'pointer-events-none opacity-50',
                       isActive
                         ? 'bg-role-tutor-soft text-role-tutor-strong font-medium'
-                        : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
+                        : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                     )}
                   >
                     <Icon className={cn('h-5 w-5 flex-shrink-0', item.iconColor)} />
@@ -277,7 +277,7 @@ export default function TutorLayout({ children }: { children: React.ReactNode })
                       'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors',
                       isActive
                         ? 'bg-role-tutor-soft text-role-tutor-strong font-medium'
-                        : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
+                        : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                     )}
                   >
                     <Icon className={cn('h-5 w-5 flex-shrink-0', item.iconColor)} />
@@ -290,7 +290,7 @@ export default function TutorLayout({ children }: { children: React.ReactNode })
                   e.stopPropagation()
                   signOut({ callbackUrl: '/' })
                 }}
-                className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
+                className="text-muted-foreground hover:bg-muted hover:text-foreground flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors"
               >
                 <LogOut className="h-5 w-5 flex-shrink-0 text-[#EF4444]" />
                 <span className="font-medium">Logout</span>
@@ -306,8 +306,8 @@ export default function TutorLayout({ children }: { children: React.ReactNode })
           'fixed top-1/2 z-[400] hidden h-16 -translate-y-1/2 cursor-pointer items-center justify-center rounded-r-full border border-l-0 shadow-[2px_0_8px_rgba(0,0,0,0.08)] transition-all duration-500 ease-in-out hover:w-10 lg:flex',
           desktopNavOpen ? 'left-64' : 'left-0',
           desktopNavOpen
-            ? 'border-[#E5E7EB] bg-white'
-            : 'border-[#3B82F6]/30 bg-[linear-gradient(135deg,#3B82F6_0%,#3B82F6_35%,#3B82F6_100%)]',
+            ? 'border-border bg-white'
+            : 'border-primary-400/30 from-role-tutor to-role-tutor-strong bg-gradient-to-br',
           isPeeking ? 'w-10' : 'w-8'
         )}
         onClick={() => setDesktopNavOpen(!desktopNavOpen)}
@@ -315,11 +315,11 @@ export default function TutorLayout({ children }: { children: React.ReactNode })
       >
         {desktopNavOpen ? (
           <ChevronLeft
-            className={cn('h-5 w-5', desktopNavOpen ? 'text-[#2B5FB8]' : 'text-white')}
+            className={cn('h-5 w-5', desktopNavOpen ? 'text-primary-500' : 'text-white')}
           />
         ) : (
           <ChevronRight
-            className={cn('h-5 w-5', desktopNavOpen ? 'text-[#2B5FB8]' : 'text-white')}
+            className={cn('h-5 w-5', desktopNavOpen ? 'text-primary-500' : 'text-white')}
           />
         )}
       </div>
@@ -331,7 +331,7 @@ export default function TutorLayout({ children }: { children: React.ReactNode })
             <Button variant="ghost" size="icon" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </Button>
-            <Link href="/tutor/dashboard" className="text-xl font-bold text-blue-500"></Link>
+            <Link href="/tutor/dashboard" className="text-primary-500 text-xl font-bold"></Link>
           </div>
           <div className="flex items-center gap-2">
             <Link href="/tutor/settings">
@@ -360,7 +360,7 @@ export default function TutorLayout({ children }: { children: React.ReactNode })
                     'flex items-center gap-3 rounded-lg px-3 py-3 transition-colors',
                     isActive
                       ? 'bg-role-tutor-soft text-role-tutor-strong font-medium'
-                      : 'text-gray-600 hover:bg-gray-100'
+                      : 'text-muted-foreground hover:bg-muted'
                   )}
                 >
                   <Icon className="h-5 w-5" />

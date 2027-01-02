@@ -203,7 +203,7 @@ export default function UsersPage() {
       case 'TUTOR':
         return 'bg-green-100 text-green-800 hover:bg-green-100'
       default:
-        return 'bg-blue-100 text-blue-800 hover:bg-blue-100'
+        return 'bg-primary-100 text-primary-700 hover:bg-primary-200'
     }
   }
 
@@ -212,8 +212,8 @@ export default function UsersPage() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Users</h1>
-          <p className="text-slate-500">Manage user accounts and permissions</p>
+          <h1 className="text-foreground text-2xl font-bold">Users</h1>
+          <p className="text-muted-foreground">Manage user accounts and permissions</p>
         </div>
         <Button onClick={() => setAddOpen(true)}>
           <UserPlus className="mr-2 h-4 w-4" />
@@ -226,7 +226,7 @@ export default function UsersPage() {
         <CardContent className="p-4">
           <div className="flex flex-col gap-4 sm:flex-row">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Search className="text-muted-foreground absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2" />
               <Input
                 placeholder="Search by name or email..."
                 className="pl-9"
@@ -306,8 +306,10 @@ export default function UsersPage() {
               ) : users.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={6} className="h-32 text-center">
-                    <p className="text-slate-500">No users found</p>
-                    <p className="text-sm text-slate-400">Try adjusting your search or filters</p>
+                    <p className="text-muted-foreground">No users found</p>
+                    <p className="text-muted-foreground text-sm">
+                      Try adjusting your search or filters
+                    </p>
                   </TableCell>
                 </TableRow>
               ) : (
@@ -319,13 +321,13 @@ export default function UsersPage() {
                         <div className="flex items-center gap-3">
                           <Avatar className="h-9 w-9">
                             <AvatarImage src={user.avatar as string} />
-                            <AvatarFallback className="bg-slate-100 text-xs">
+                            <AvatarFallback className="bg-muted text-xs">
                               {(user.name as string)?.[0] || (user.email as string)?.[0]}
                             </AvatarFallback>
                           </Avatar>
                           <div>
                             <p className="font-medium">{(user.name as string) || 'Unnamed'}</p>
-                            <p className="text-sm text-slate-500">{user.email as string}</p>
+                            <p className="text-muted-foreground text-sm">{user.email as string}</p>
                           </div>
                         </div>
                       </TableCell>
@@ -358,7 +360,7 @@ export default function UsersPage() {
                         )}
                       </TableCell>
                       <TableCell>
-                        <div className="text-sm text-slate-500">
+                        <div className="text-muted-foreground text-sm">
                           <span>
                             {(user.stats as Record<string, number>)?.enrollments || 0} enrollments
                           </span>
@@ -368,7 +370,7 @@ export default function UsersPage() {
                           </span>
                         </div>
                       </TableCell>
-                      <TableCell className="text-slate-500">
+                      <TableCell className="text-muted-foreground">
                         {new Date(user.createdAt as string).toLocaleDateString()}
                       </TableCell>
                       <TableCell>
@@ -402,7 +404,7 @@ export default function UsersPage() {
                             <DropdownMenuItem
                               disabled={busyUserId === user.id}
                               className={
-                                user.status === 'suspended' ? 'text-emerald-600' : 'text-red-600'
+                                user.status === 'suspended' ? 'text-emerald-700' : 'text-red-600'
                               }
                               onSelect={e => {
                                 e.preventDefault()
@@ -438,7 +440,7 @@ export default function UsersPage() {
           {/* Pagination */}
           {pagination && pagination.totalPages > 1 && (
             <div className="mt-4 flex items-center justify-between">
-              <p className="text-sm text-slate-500">
+              <p className="text-muted-foreground text-sm">
                 Page {pagination.page} of {pagination.totalPages}
               </p>
               <div className="flex gap-2">

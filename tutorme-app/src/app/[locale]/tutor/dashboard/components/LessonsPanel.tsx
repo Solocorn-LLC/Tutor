@@ -155,8 +155,8 @@ export function LessonsPanel({
     // Single schedule: display its name as read-only text.
     if (schedules.length === 1) {
       return (
-        <div className="flex w-full items-center rounded-lg border border-blue-100 bg-white px-3 py-2 text-sm">
-          <span className="truncate font-medium text-gray-900">{schedules[0].name}</span>
+        <div className="border-primary-100 flex w-full items-center rounded-lg border bg-white px-3 py-2 text-sm">
+          <span className="text-foreground truncate font-medium">{schedules[0].name}</span>
         </div>
       )
     }
@@ -168,7 +168,7 @@ export function LessonsPanel({
           if (value) setSelectedScheduleId(value)
         }}
       >
-        <SelectTrigger className="w-full rounded-lg border-blue-100 bg-white text-sm focus:ring-0 focus:ring-offset-0">
+        <SelectTrigger className="border-primary-100 w-full rounded-lg bg-white text-sm focus:ring-0 focus:ring-offset-0">
           <SelectValue placeholder="Select Schedule" />
         </SelectTrigger>
         <SelectContent>
@@ -185,7 +185,7 @@ export function LessonsPanel({
   const renderSessionHeader = () => {
     if (filteredSessions.length === 0) {
       return (
-        <div className="flex items-center rounded-lg border border-blue-100 bg-white px-3 py-2 text-sm text-gray-500">
+        <div className="border-primary-100 text-muted-foreground flex items-center rounded-lg border bg-white px-3 py-2 text-sm">
           No sessions available
         </div>
       )
@@ -211,7 +211,7 @@ export function LessonsPanel({
           }
         }}
       >
-        <SelectTrigger className="w-full rounded-lg border-blue-100 bg-white text-sm focus:ring-0 focus:ring-offset-0">
+        <SelectTrigger className="border-primary-100 w-full rounded-lg bg-white text-sm focus:ring-0 focus:ring-offset-0">
           <SelectValue placeholder="Select a session" />
         </SelectTrigger>
         <SelectContent>
@@ -240,7 +240,7 @@ export function LessonsPanel({
         <ScrollArea className="min-h-0 flex-1">
           <div className="space-y-3 pr-2">
             {baseTasks.length === 0 && liveHomework.length === 0 && (
-              <p className="text-sm text-gray-500">No tasks deployed yet.</p>
+              <p className="text-muted-foreground text-sm">No tasks deployed yet.</p>
             )}
 
             {baseTasks.length > 0 && (
@@ -254,26 +254,28 @@ export function LessonsPanel({
                         type="button"
                         onClick={() => onSelectTask?.(task.id, task.source || 'task')}
                         className={cn(
-                          'flex w-full items-center gap-3 rounded-lg border border-blue-500 bg-white px-3 py-2 text-left transition-colors',
-                          isActive && 'ring-2 ring-blue-500 ring-offset-1'
+                          'border-primary-400 flex w-full items-center gap-3 rounded-lg border bg-white px-3 py-2 text-left transition-colors',
+                          isActive && 'ring-primary-400 ring-2 ring-offset-1'
                         )}
                       >
                         <span
                           className={cn(
                             'flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold',
-                            'bg-blue-100 text-blue-700'
+                            'bg-primary-100 text-primary-600'
                           )}
                         >
                           {idx + 1}
                         </span>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-sm font-medium text-blue-600">{task.title}</span>
+                            <span className="text-primary-500 text-sm font-medium">
+                              {task.title}
+                            </span>
                             <div className="flex items-center gap-1">
                               {!canManageTasks ? (
                                 <Tooltip>
                                   <TooltipTrigger asChild>
-                                    <Lock className="h-4 w-4 shrink-0 text-gray-400" />
+                                    <Lock className="text-muted-foreground h-4 w-4 shrink-0" />
                                   </TooltipTrigger>
                                   <TooltipContent side="left">
                                     <p className="max-w-[200px] text-xs">
@@ -290,7 +292,7 @@ export function LessonsPanel({
                                     void handleUndeploy(task)
                                   }}
                                   disabled={undeployingIds.has(task.id)}
-                                  className="flex h-6 w-6 items-center justify-center rounded-md text-gray-400 hover:bg-red-50 hover:text-red-500"
+                                  className="text-muted-foreground flex h-6 w-6 items-center justify-center rounded-md hover:bg-red-50 hover:text-red-500"
                                   aria-label={`Remove ${task.title}`}
                                 >
                                   {undeployingIds.has(task.id) ? (
@@ -302,14 +304,14 @@ export function LessonsPanel({
                               )}
                             </div>
                           </div>
-                          <span className="text-xs text-gray-500">
+                          <span className="text-muted-foreground text-xs">
                             Deployed {new Date(task.deployedAt).toLocaleTimeString()}
                           </span>
                         </div>
                       </button>
 
                       {extensions.length > 0 && (
-                        <div className="relative ml-6 space-y-1 border-l-2 border-blue-100 pl-3">
+                        <div className="border-primary-100 relative ml-6 space-y-1 border-l-2 pl-3">
                           {extensions.map(ext => {
                             const extActive = activeTaskId === ext.id
                             return (
@@ -318,18 +320,18 @@ export function LessonsPanel({
                                 type="button"
                                 onClick={() => onSelectTask?.(ext.id, ext.source || 'task')}
                                 className={cn(
-                                  'flex w-full items-center gap-2 rounded-lg border border-blue-500 bg-white px-3 py-2 text-left transition-colors',
-                                  extActive && 'ring-2 ring-blue-500 ring-offset-1'
+                                  'border-primary-400 flex w-full items-center gap-2 rounded-lg border bg-white px-3 py-2 text-left transition-colors',
+                                  extActive && 'ring-primary-400 ring-2 ring-offset-1'
                                 )}
                               >
-                                <span className="min-w-0 flex-1 text-sm font-medium text-blue-600">
+                                <span className="text-primary-500 min-w-0 flex-1 text-sm font-medium">
                                   {ext.title}
                                 </span>
                                 <div className="flex items-center gap-1">
                                   {!canManageTasks ? (
                                     <Tooltip>
                                       <TooltipTrigger asChild>
-                                        <Lock className="ml-auto h-4 w-4 shrink-0 text-gray-400" />
+                                        <Lock className="text-muted-foreground ml-auto h-4 w-4 shrink-0" />
                                       </TooltipTrigger>
                                       <TooltipContent side="left">
                                         <p className="max-w-[200px] text-xs">
@@ -346,7 +348,7 @@ export function LessonsPanel({
                                         void handleUndeploy(ext as LiveTask)
                                       }}
                                       disabled={undeployingIds.has(ext.id)}
-                                      className="flex h-6 w-6 items-center justify-center rounded-md text-gray-400 hover:bg-red-50 hover:text-red-500"
+                                      className="text-muted-foreground flex h-6 w-6 items-center justify-center rounded-md hover:bg-red-50 hover:text-red-500"
                                       aria-label={`Remove ${ext.title}`}
                                     >
                                       {undeployingIds.has(ext.id) ? (
@@ -373,12 +375,12 @@ export function LessonsPanel({
                 <button
                   type="button"
                   onClick={() => setFoldersOpen(prev => ({ ...prev, homework: !prev.homework }))}
-                  className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm font-semibold text-gray-700 hover:bg-slate-100"
+                  className="text-foreground hover:bg-muted flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm font-semibold"
                 >
                   {foldersOpen.homework ? (
-                    <ChevronDown className="h-4 w-4 shrink-0 text-slate-500" />
+                    <ChevronDown className="text-muted-foreground h-4 w-4 shrink-0" />
                   ) : (
-                    <ChevronRight className="h-4 w-4 shrink-0 text-slate-500" />
+                    <ChevronRight className="text-muted-foreground h-4 w-4 shrink-0" />
                   )}
                   <Folder className="h-4 w-4 shrink-0 text-blue-400" fill="currentColor" />
                   Homework
@@ -391,16 +393,16 @@ export function LessonsPanel({
                         type="button"
                         onClick={() => onSelectTask?.(hw.id, 'homework')}
                         className={cn(
-                          'flex w-full items-center justify-between gap-2 rounded-lg border border-blue-500 bg-white px-3 py-2 text-left transition-colors',
-                          activeTaskId === hw.id && 'ring-2 ring-blue-500 ring-offset-1'
+                          'border-primary-400 flex w-full items-center justify-between gap-2 rounded-lg border bg-white px-3 py-2 text-left transition-colors',
+                          activeTaskId === hw.id && 'ring-primary-400 ring-2 ring-offset-1'
                         )}
                       >
-                        <span className="text-sm font-medium text-blue-600">{hw.title}</span>
+                        <span className="text-primary-500 text-sm font-medium">{hw.title}</span>
                         <div className="flex items-center gap-1">
                           {!canManageTasks ? (
                             <Tooltip>
                               <TooltipTrigger asChild>
-                                <Lock className="h-4 w-4 shrink-0 text-gray-400" />
+                                <Lock className="text-muted-foreground h-4 w-4 shrink-0" />
                               </TooltipTrigger>
                               <TooltipContent side="left">
                                 <p className="max-w-[200px] text-xs">
@@ -417,7 +419,7 @@ export function LessonsPanel({
                                 void handleUndeploy(hw)
                               }}
                               disabled={undeployingIds.has(hw.id)}
-                              className="flex h-6 w-6 items-center justify-center rounded-md text-gray-400 hover:bg-red-50 hover:text-red-500"
+                              className="text-muted-foreground flex h-6 w-6 items-center justify-center rounded-md hover:bg-red-50 hover:text-red-500"
                               aria-label={`Remove ${hw.title}`}
                             >
                               {undeployingIds.has(hw.id) ? (

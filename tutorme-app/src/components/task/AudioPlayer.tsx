@@ -34,18 +34,18 @@ export function AudioPlayer({ track, className }: AudioPlayerProps) {
     <div
       className={
         className ??
-        'flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-sm'
+        'border-border flex items-center gap-3 rounded-xl border bg-white p-3 shadow-sm'
       }
     >
-      <Headphones className="h-5 w-5 shrink-0 text-slate-400" />
+      <Headphones className="text-muted-foreground h-5 w-5 shrink-0" />
       <div className="min-w-0 flex-1">
-        <p className="truncate text-xs font-medium text-slate-700">{name}</p>
+        <p className="text-foreground truncate text-xs font-medium">{name}</p>
         {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
         <audio
           controls
           preload="metadata"
           src={url}
-          className="mt-1 h-8 w-full [&::-webkit-media-controls-panel]:bg-slate-50"
+          className="[&::-webkit-media-controls-panel]:bg-background mt-1 h-8 w-full"
         />
       </div>
     </div>

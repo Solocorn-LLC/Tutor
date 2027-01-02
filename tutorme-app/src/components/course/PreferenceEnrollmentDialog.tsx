@@ -170,8 +170,8 @@ export function PreferenceEnrollmentDialog({
         <div className="space-y-6">
           {/* Schedule selector (if multiple schedules exist) */}
           {hasSchedules && (
-            <div className="rounded-xl border border-blue-100 bg-blue-50/50 p-4">
-              <h4 className="flex items-center gap-2 text-sm font-semibold text-blue-900">
+            <div className="border-primary-100 bg-primary-50/50 rounded-xl border p-4">
+              <h4 className="text-primary-800 flex items-center gap-2 text-sm font-semibold">
                 Select a Schedule
               </h4>
               <div className="mt-3 space-y-2">
@@ -193,7 +193,7 @@ export function PreferenceEnrollmentDialog({
                       className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition-colors ${
                         selectedScheduleId === sch.scheduleId
                           ? 'border-indigo-300 bg-indigo-50'
-                          : 'border-slate-200 bg-white hover:bg-slate-50'
+                          : 'border-border hover:bg-background bg-white'
                       }`}
                     >
                       <input
@@ -205,7 +205,7 @@ export function PreferenceEnrollmentDialog({
                         className="mt-1"
                       />
                       <div className="flex-1">
-                        <p className="text-sm font-semibold text-slate-800">
+                        <p className="text-foreground text-sm font-semibold">
                           Schedule {sch.scheduleIndex}
                         </p>
                         <div className="mt-1 grid gap-1 sm:grid-cols-2">
@@ -214,11 +214,11 @@ export function PreferenceEnrollmentDialog({
                               const slots = schSlotsByDay.get(day) ?? []
                               return (
                                 <div key={day} className="flex flex-col gap-0.5">
-                                  <p className="text-[11px] font-bold uppercase text-slate-500">
+                                  <p className="text-muted-foreground text-[11px] font-bold uppercase">
                                     {day}
                                   </p>
                                   {slots.map((slot, i) => (
-                                    <p key={i} className="text-xs text-slate-600">
+                                    <p key={i} className="text-muted-foreground text-xs">
                                       {slotLabel(slot)}
                                     </p>
                                   ))}
@@ -227,7 +227,9 @@ export function PreferenceEnrollmentDialog({
                             }
                           )}
                           {sch.schedule.length === 0 && (
-                            <p className="text-xs italic text-gray-400">No slots configured</p>
+                            <p className="text-muted-foreground text-xs italic">
+                              No slots configured
+                            </p>
                           )}
                         </div>
                       </div>
@@ -240,8 +242,8 @@ export function PreferenceEnrollmentDialog({
 
           {/* Legacy: show fixed schedule if no multi-schedules */}
           {!hasSchedules && (
-            <div className="rounded-xl border border-blue-100 bg-blue-50/50 p-4">
-              <h4 className="flex items-center gap-2 text-sm font-semibold text-blue-900">
+            <div className="border-primary-100 bg-primary-50/50 rounded-xl border p-4">
+              <h4 className="text-primary-800 flex items-center gap-2 text-sm font-semibold">
                 Fixed Schedule
               </h4>
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -249,9 +251,9 @@ export function PreferenceEnrollmentDialog({
                   const slots = slotsByDay.get(day) ?? []
                   return (
                     <div key={day} className="flex flex-col gap-1">
-                      <p className="text-xs font-bold uppercase text-blue-800">{day}</p>
+                      <p className="text-primary-700 text-xs font-bold uppercase">{day}</p>
                       {slots.map((slot, i) => (
-                        <p key={i} className="text-sm text-blue-700">
+                        <p key={i} className="text-primary-600 text-sm">
                           {slotLabel(slot)}
                         </p>
                       ))}
@@ -259,7 +261,7 @@ export function PreferenceEnrollmentDialog({
                   )
                 })}
                 {isUnavailable && (
-                  <p className="col-span-2 text-sm italic text-gray-500">
+                  <p className="text-muted-foreground col-span-2 text-sm italic">
                     No schedule published yet.
                   </p>
                 )}
@@ -268,7 +270,7 @@ export function PreferenceEnrollmentDialog({
           )}
 
           <div className="grid gap-2">
-            <label className="text-sm font-medium text-gray-900" htmlFor="startDate">
+            <label className="text-foreground text-sm font-medium" htmlFor="startDate">
               Select Start Date
             </label>
             <Input

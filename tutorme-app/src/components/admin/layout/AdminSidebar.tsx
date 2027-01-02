@@ -113,7 +113,7 @@ export function AdminSidebar({ collapsed, onToggle }: AdminSidebarProps) {
       <div className="flex h-16 items-center justify-between border-b border-slate-700 px-4">
         {!collapsed && (
           <Link href="/admin" className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600">
+            <div className="bg-primary-500 flex h-8 w-8 items-center justify-center rounded-lg">
               <span className="text-lg font-bold">A</span>
             </div>
             <span className="font-semibold">Admin</span>
@@ -122,7 +122,7 @@ export function AdminSidebar({ collapsed, onToggle }: AdminSidebarProps) {
         <button
           onClick={onToggle}
           className={cn(
-            'flex h-8 w-8 items-center justify-center rounded-lg hover:bg-[#1F2933] hover:text-white hover:outline hover:outline-1 hover:outline-white',
+            'hover:bg-foreground flex h-8 w-8 items-center justify-center rounded-lg hover:text-white hover:outline hover:outline-1 hover:outline-white',
             collapsed && 'mx-auto'
           )}
         >
@@ -146,7 +146,7 @@ export function AdminSidebar({ collapsed, onToggle }: AdminSidebarProps) {
               className={cn(
                 'flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors',
                 isActive
-                  ? 'bg-blue-600 text-white'
+                  ? 'bg-primary-500 text-white'
                   : 'text-slate-400 hover:bg-slate-800 hover:text-white',
                 collapsed && 'justify-center px-2'
               )}
@@ -162,7 +162,7 @@ export function AdminSidebar({ collapsed, onToggle }: AdminSidebarProps) {
       {/* Footer */}
       {!collapsed && (
         <div className="absolute bottom-0 left-0 right-0 border-t border-slate-700 p-4">
-          <div className="text-xs text-slate-500">Solocorn Admin v1.0</div>
+          <div className="text-xs text-slate-400">Solocorn Admin v1.0</div>
         </div>
       )}
     </aside>

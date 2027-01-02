@@ -108,7 +108,7 @@ function AdminLayoutContent({ children }: { children: React.ReactNode }) {
 
   return (
     <AdminContext.Provider value={{ session, logout }}>
-      <div className="min-h-screen bg-slate-50">
+      <div className="bg-background min-h-screen">
         {isAuthReady && (
           <>
             <AdminSidebar
@@ -132,7 +132,7 @@ function AdminLayoutContent({ children }: { children: React.ReactNode }) {
               children
             ) : (
               <div className="flex h-[calc(100vh-4rem)] items-center justify-center">
-                <Loader2 className="h-10 w-10 animate-spin text-blue-600" />
+                <Loader2 className="text-primary-500 h-10 w-10 animate-spin" />
               </div>
             )}
           </div>

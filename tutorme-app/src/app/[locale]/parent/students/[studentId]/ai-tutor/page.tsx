@@ -128,7 +128,7 @@ export default function StudentAITutorPage() {
   if (loading) {
     return (
       <div className="flex min-h-[400px] items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-gray-400" />
+        <Loader2 className="text-muted-foreground h-8 w-8 animate-spin" />
       </div>
     )
   }
@@ -141,7 +141,7 @@ export default function StudentAITutorPage() {
             <ArrowLeft className="h-4 w-4" />
           </Link>
         </Button>
-        <p className="text-gray-500">Failed to load AI tutoring data</p>
+        <p className="text-muted-foreground">Failed to load AI tutoring data</p>
       </div>
     )
   }
@@ -159,7 +159,7 @@ export default function StudentAITutorPage() {
           </Button>
           <div>
             <h1 className="text-2xl font-bold">AI Tutor</h1>
-            <p className="text-sm text-gray-500">
+            <p className="text-muted-foreground text-sm">
               AI interaction history, Socratic dialogue, and learning performance
             </p>
           </div>
@@ -172,10 +172,10 @@ export default function StudentAITutorPage() {
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-500">Total conversations</p>
+                <p className="text-muted-foreground text-sm">Total conversations</p>
                 <p className="text-2xl font-bold">{metrics.totalSessions}</p>
               </div>
-              <MessageSquare className="h-8 w-8 text-blue-500" />
+              <MessageSquare className="text-primary-500 h-8 w-8" />
             </div>
           </CardContent>
         </Card>
@@ -183,7 +183,7 @@ export default function StudentAITutorPage() {
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-500">Total messages</p>
+                <p className="text-muted-foreground text-sm">Total messages</p>
                 <p className="text-2xl font-bold">{metrics.totalMessages}</p>
               </div>
               <Bot className="h-8 w-8 text-purple-500" />
@@ -194,7 +194,7 @@ export default function StudentAITutorPage() {
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-500">Time used (minutes)</p>
+                <p className="text-muted-foreground text-sm">Time used (minutes)</p>
                 <p className="text-2xl font-bold">{metrics.totalMinutes}</p>
               </div>
               <Calendar className="h-8 w-8 text-green-500" />
@@ -205,7 +205,7 @@ export default function StudentAITutorPage() {
           <CardContent className="pt-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-gray-500">Active subjects</p>
+                <p className="text-muted-foreground text-sm">Active subjects</p>
                 <p className="text-2xl font-bold">{metrics.activeSubjects}</p>
               </div>
               <BookOpen className="h-8 w-8 text-amber-500" />
@@ -250,13 +250,13 @@ export default function StudentAITutorPage() {
         </CardHeader>
         <CardContent>
           {sessionSummaries.length === 0 ? (
-            <p className="py-8 text-center text-gray-500">No lesson conversations yet</p>
+            <p className="text-muted-foreground py-8 text-center">No lesson conversations yet</p>
           ) : (
             <div className="space-y-4">
               {sessionSummaries.slice(0, 15).map(s => (
                 <div
                   key={s.id}
-                  className="rounded-lg border p-4 transition-colors hover:bg-gray-50/50"
+                  className="hover:bg-background/50 rounded-lg border p-4 transition-colors"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="min-w-0 flex-1">
@@ -274,19 +274,19 @@ export default function StudentAITutorPage() {
                           {s.status === 'completed' ? 'Completed' : s.currentSection}
                         </Badge>
                       </div>
-                      <p className="mt-1 text-sm text-gray-500">
+                      <p className="text-muted-foreground mt-1 text-sm">
                         {s.messageCount} messages · last active: {formatDate(s.lastActivityAt)}
                       </p>
                       {s.lastMessage && (
-                        <div className="mt-2 rounded bg-gray-50 p-2 text-sm">
-                          <p className="text-gray-600">
-                            <span className="font-medium text-gray-700">Student:</span>{' '}
+                        <div className="bg-background mt-2 rounded p-2 text-sm">
+                          <p className="text-muted-foreground">
+                            <span className="text-foreground font-medium">Student:</span>{' '}
                             {s.lastMessage.length > 100
                               ? s.lastMessage.slice(0, 100) + '...'
                               : s.lastMessage}
                           </p>
                           {s.lastResponse && (
-                            <p className="mt-1 text-gray-600">
+                            <p className="text-muted-foreground mt-1">
                               <span className="font-medium text-purple-700">AI:</span>{' '}
                               {s.lastResponse.length > 150
                                 ? s.lastResponse.slice(0, 150) + '...'
@@ -319,11 +319,11 @@ export default function StudentAITutorPage() {
               {enrollments.map(e => (
                 <div key={e.subjectCode} className="flex flex-col gap-2 rounded-lg border p-4">
                   <span className="font-medium">{e.subjectCode}</span>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-muted-foreground text-sm">
                     {e.totalSessions} conversations · {e.totalMinutes} min
                   </p>
                   {e.lastSessionAt && (
-                    <p className="text-xs text-gray-400">
+                    <p className="text-muted-foreground text-xs">
                       Latest: {formatDateShort(e.lastSessionAt)}
                     </p>
                   )}
@@ -348,10 +348,10 @@ export default function StudentAITutorPage() {
             <div className="flex gap-2 overflow-x-auto pb-2">
               {dailyUsage.slice(0, 7).map(u => (
                 <div key={u.date} className="w-24 shrink-0 rounded-lg border p-3 text-center">
-                  <p className="text-xs text-gray-500">{formatDateShort(u.date)}</p>
+                  <p className="text-muted-foreground text-xs">{formatDateShort(u.date)}</p>
                   <p className="font-semibold">{u.messageCount}</p>
-                  <p className="text-xs text-gray-400">messages</p>
-                  <p className="text-xs text-gray-400">{u.minutesUsed} min</p>
+                  <p className="text-muted-foreground text-xs">messages</p>
+                  <p className="text-muted-foreground text-xs">{u.minutesUsed} min</p>
                 </div>
               ))}
             </div>

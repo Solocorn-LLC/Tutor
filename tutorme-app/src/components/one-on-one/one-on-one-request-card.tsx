@@ -55,13 +55,25 @@ interface Props {
 }
 
 const STATUS_META: Record<string, { label: string; className: string }> = {
-  PENDING: { label: 'Pending', className: 'bg-amber-500/15 text-amber-600 ring-amber-500/30' },
-  ACCEPTED: { label: 'Accepted', className: 'bg-blue-500/15 text-blue-600 ring-blue-500/30' },
-  PAID: { label: 'Confirmed', className: 'bg-emerald-500/15 text-emerald-600 ring-emerald-500/30' },
-  COMPLETED: { label: 'Completed', className: 'bg-slate-500/15 text-slate-500 ring-slate-500/30' },
+  PENDING: { label: 'Pending', className: 'bg-amber-500/15 text-amber-700 ring-amber-500/30' },
+  ACCEPTED: {
+    label: 'Accepted',
+    className: 'bg-primary-400/15 text-primary-500 ring-primary-400/30',
+  },
+  PAID: { label: 'Confirmed', className: 'bg-emerald-500/15 text-emerald-700 ring-emerald-500/30' },
+  COMPLETED: {
+    label: 'Completed',
+    className: 'bg-slate-500/15 text-muted-foreground ring-slate-500/30',
+  },
   REJECTED: { label: 'Declined', className: 'bg-rose-500/15 text-rose-600 ring-rose-500/30' },
-  CANCELLED: { label: 'Cancelled', className: 'bg-slate-500/15 text-slate-500 ring-slate-500/30' },
-  EXPIRED: { label: 'Expired', className: 'bg-slate-500/15 text-slate-500 ring-slate-500/30' },
+  CANCELLED: {
+    label: 'Cancelled',
+    className: 'bg-slate-500/15 text-muted-foreground ring-slate-500/30',
+  },
+  EXPIRED: {
+    label: 'Expired',
+    className: 'bg-slate-500/15 text-muted-foreground ring-slate-500/30',
+  },
 }
 
 function partyName(p?: OneOnOneParty | null): string {
@@ -176,7 +188,7 @@ export function OneOnOneRequestCard({
   const status = (request.status || '').toUpperCase()
   const meta = STATUS_META[status] ?? {
     label: status || 'Request',
-    className: 'bg-slate-500/15 text-slate-500 ring-slate-500/30',
+    className: 'bg-slate-500/15 text-muted-foreground ring-slate-500/30',
   }
   const dur = durationLabel(request)
   const isSeries = !!series && series.count > 1
@@ -188,8 +200,8 @@ export function OneOnOneRequestCard({
   // A series shows its combined cost; a single session shows its own.
   const cost = money(isSeries ? series!.totalCost : request.costPerSession, request.currency)
 
-  const detail = dark ? 'text-white/60' : 'text-slate-500'
-  const strong = dark ? 'text-white' : 'text-slate-900'
+  const detail = dark ? 'text-white/60' : 'text-muted-foreground'
+  const strong = dark ? 'text-white' : 'text-foreground'
 
   return (
     <div
@@ -197,7 +209,7 @@ export function OneOnOneRequestCard({
         'flex flex-col gap-3 rounded-xl border p-4 transition-colors',
         dark
           ? 'border-white/10 bg-white/[0.04] hover:border-white/20'
-          : 'border-slate-200 bg-white hover:border-slate-300'
+          : 'border-border hover:border-input bg-white'
       )}
     >
       {/* header: who + status */}
@@ -208,7 +220,7 @@ export function OneOnOneRequestCard({
             <AvatarFallback
               className={cn(
                 'text-sm font-semibold',
-                dark ? 'bg-white/10 text-white' : 'bg-slate-100 text-slate-600'
+                dark ? 'bg-white/10 text-white' : 'bg-muted text-muted-foreground'
               )}
             >
               {initial(name)}
@@ -277,11 +289,11 @@ export function OneOnOneRequestCard({
       {(request.createdAt || (status === 'ACCEPTED' && request.paymentDueAt) || request.paidAt) && (
         <div className={cn('flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]', detail)}>
           {status === 'ACCEPTED' && request.paymentDueAt ? (
-            <span className="font-medium text-amber-600">
+            <span className="font-medium text-amber-700">
               Payment due {untilLabel(request.paymentDueAt)}
             </span>
           ) : request.paidAt ? (
-            <span className="font-medium text-emerald-600">
+            <span className="font-medium text-emerald-700">
               Paid {relativeTime(request.paidAt)}
             </span>
           ) : request.createdAt ? (
@@ -295,7 +307,7 @@ export function OneOnOneRequestCard({
         <div
           className={cn(
             'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium',
-            dark ? 'bg-white/10 text-white/80' : 'bg-blue-50 text-blue-700'
+            dark ? 'bg-white/10 text-white/80' : 'bg-primary-50 text-primary-600'
           )}
         >
           <BookOpen className="h-3 w-3" />
@@ -310,7 +322,7 @@ export function OneOnOneRequestCard({
             'rounded-lg border-l-2 py-1.5 pl-3 text-xs',
             dark
               ? 'border-white/20 bg-white/[0.03] text-white/70'
-              : 'border-slate-300 bg-slate-50 text-slate-600'
+              : 'border-input bg-background text-muted-foreground'
           )}
         >
           <span className={cn('mr-1 font-semibold', detail)}>

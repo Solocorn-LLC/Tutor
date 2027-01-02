@@ -205,7 +205,7 @@ function SessionList({
           status === 'active'
             ? 'bg-emerald-100 text-emerald-700 border-emerald-200'
             : status === 'ended'
-              ? 'bg-slate-100 text-slate-600 border-slate-200'
+              ? 'bg-muted text-muted-foreground border-border'
               : status === 'cancelled'
                 ? 'bg-rose-50 text-rose-500 border-rose-200'
                 : status === 'opening_soon'
@@ -219,7 +219,7 @@ function SessionList({
           >
             <div className="min-w-0 flex-1 space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h4 className="truncate font-semibold text-gray-900">{session.title}</h4>
+                <h4 className="text-foreground truncate font-semibold">{session.title}</h4>
                 <span
                   className={cn(
                     'rounded-full border px-1.5 py-0.5 text-[10px] uppercase tracking-wide',
@@ -237,7 +237,7 @@ function SessionList({
                 )}
               </div>
               {session.scheduledAt && (
-                <div className="flex items-center text-sm text-gray-500">
+                <div className="text-muted-foreground flex items-center text-sm">
                   <Clock className="mr-1.5 h-4 w-4 shrink-0" />
                   <span>
                     {new Date(session.scheduledAt).toLocaleString(undefined, {
@@ -256,7 +256,7 @@ function SessionList({
                 </div>
               )}
               {isPassedSession && (
-                <p className="text-xs text-amber-600">
+                <p className="text-xs text-amber-700">
                   This session has passed. If it was recorded, content will load automatically.
                   Otherwise, contact your tutor for materials.
                 </p>
@@ -542,39 +542,41 @@ function CoursePageInner() {
           </DialogHeader>
           <div className="space-y-4 p-6">
             <DialogPanel className="space-y-4 p-6">
-              <p className="text-base leading-relaxed text-gray-600">
+              <p className="text-muted-foreground text-base leading-relaxed">
                 {detailCourse?.description || 'No description provided.'}
               </p>
               <div className="grid grid-cols-2 gap-4">
-                <div className="rounded-lg bg-gray-50 p-4">
-                  <p className="text-sm text-gray-600">Category</p>
-                  <p className="font-medium capitalize text-gray-900">{detailCourse?.subject}</p>
+                <div className="bg-background rounded-lg p-4">
+                  <p className="text-muted-foreground text-sm">Category</p>
+                  <p className="text-foreground font-medium capitalize">{detailCourse?.subject}</p>
                 </div>
-                <div className="rounded-lg bg-gray-50 p-4">
-                  <p className="text-sm text-gray-600">Tutor Name</p>
-                  <p className="font-medium text-gray-900">
+                <div className="bg-background rounded-lg p-4">
+                  <p className="text-muted-foreground text-sm">Tutor Name</p>
+                  <p className="text-foreground font-medium">
                     {detailCourse?.tutorName || detailCourse?.tutorHandle || 'Unknown'}
                   </p>
                 </div>
-                <div className="rounded-lg bg-gray-50 p-4">
-                  <p className="text-sm text-gray-600">Total Lessons</p>
-                  <p className="font-medium text-gray-900">{detailCourse?._count?.lessons || 0}</p>
+                <div className="bg-background rounded-lg p-4">
+                  <p className="text-muted-foreground text-sm">Total Lessons</p>
+                  <p className="text-foreground font-medium">
+                    {detailCourse?._count?.lessons || 0}
+                  </p>
                 </div>
-                <div className="rounded-lg bg-gray-50 p-4">
-                  <p className="text-sm text-gray-600">No. of Sessions</p>
-                  <p className="font-medium text-gray-900">{detailCourse?.sessionCount || 0}</p>
+                <div className="bg-background rounded-lg p-4">
+                  <p className="text-muted-foreground text-sm">No. of Sessions</p>
+                  <p className="text-foreground font-medium">{detailCourse?.sessionCount || 0}</p>
                 </div>
-                <div className="rounded-lg bg-gray-50 p-4">
-                  <p className="text-sm text-gray-600">Remaining</p>
-                  <p className="font-medium text-gray-900">
+                <div className="bg-background rounded-lg p-4">
+                  <p className="text-muted-foreground text-sm">Remaining</p>
+                  <p className="text-foreground font-medium">
                     {detailCourse?.remainingSessions ?? detailCourse?.sessionCount ?? 0}
                   </p>
                 </div>
               </div>
 
               {detailCourse?.enrollment?.startDate && (
-                <div className="rounded-lg bg-blue-50 p-4">
-                  <p className="text-sm text-blue-700">
+                <div className="bg-primary-50 rounded-lg p-4">
+                  <p className="text-primary-600 text-sm">
                     <span className="font-semibold">Commencement Date:</span>{' '}
                     {formatEnrollmentDate(detailCourse.enrollment.startDate)}
                   </p>
@@ -622,9 +624,9 @@ function CoursePageInner() {
                 return (
                   <div
                     key={s.id}
-                    className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                    className="border-border flex items-center justify-between gap-3 rounded-lg border px-3 py-2 text-sm"
                   >
-                    <span className="font-medium text-slate-800">
+                    <span className="text-foreground font-medium">
                       {s.scheduledAt
                         ? new Date(s.scheduledAt).toLocaleString('en-US', {
                             weekday: 'short',
@@ -637,14 +639,16 @@ function CoursePageInner() {
                         : 'Unscheduled'}
                     </span>
                     {isCompleted ? (
-                      <span className="flex shrink-0 items-center gap-1 text-xs font-semibold text-emerald-600">
+                      <span className="flex shrink-0 items-center gap-1 text-xs font-semibold text-emerald-700">
                         <CheckCircle className="h-3.5 w-3.5" />
                         Completed
                       </span>
                     ) : isLive ? (
-                      <span className="shrink-0 text-xs font-semibold text-blue-600">Live</span>
+                      <span className="text-primary-500 shrink-0 text-xs font-semibold">Live</span>
                     ) : (
-                      <span className="shrink-0 text-xs font-medium text-slate-400">Upcoming</span>
+                      <span className="text-muted-foreground shrink-0 text-xs font-medium">
+                        Upcoming
+                      </span>
                     )}
                   </div>
                 )
@@ -684,7 +688,7 @@ function CoursePageInner() {
                   {ongoing.length === 0 ? (
                     <div className="flex h-full flex-col items-center justify-center text-center">
                       <BookOpen className="mx-auto mb-4 h-16 w-16 text-gray-300" />
-                      <h3 className="text-lg font-medium text-gray-900">
+                      <h3 className="text-foreground text-lg font-medium">
                         No courses in this section
                       </h3>
                     </div>
@@ -707,7 +711,7 @@ function CoursePageInner() {
                   {upcoming.length === 0 ? (
                     <div className="flex h-full flex-col items-center justify-center text-center">
                       <BookOpen className="mx-auto mb-4 h-16 w-16 text-gray-300" />
-                      <h3 className="text-lg font-medium text-gray-900">
+                      <h3 className="text-foreground text-lg font-medium">
                         No courses in this section
                       </h3>
                     </div>
@@ -730,7 +734,7 @@ function CoursePageInner() {
                   {completed.length === 0 ? (
                     <div className="flex h-full flex-col items-center justify-center text-center">
                       <BookOpen className="mx-auto mb-4 h-16 w-16 text-gray-300" />
-                      <h3 className="text-lg font-medium text-gray-900">
+                      <h3 className="text-foreground text-lg font-medium">
                         No courses in this section
                       </h3>
                     </div>
@@ -781,7 +785,7 @@ function CoursePageInner() {
             <DialogDescription>Select a session to enter.</DialogDescription>
           </DialogHeader>
           <div className="pt-4">
-            <div className="rounded-[14px] border border-[rgba(226,232,240,0.9)] bg-white p-6 text-[#1F2933] shadow-[0_10px_24px_rgba(15,23,42,0.16)]">
+            <div className="text-foreground rounded-[14px] border border-[rgba(226,232,240,0.9)] bg-white p-6 shadow-[0_10px_24px_rgba(15,23,42,0.16)]">
               {isLoadingSessions ? (
                 <DialogPanel className="p-6">
                   <div className="flex justify-center p-8">
@@ -808,10 +812,10 @@ function CoursePageInner() {
               ) : courseSessions.length === 0 ? (
                 <DialogPanel className="p-6">
                   <div className="py-6 text-center">
-                    <p className="text-sm font-medium text-gray-700">
+                    <p className="text-foreground text-sm font-medium">
                       No live sessions have been created yet.
                     </p>
-                    <p className="mt-1 text-xs text-gray-500">
+                    <p className="text-muted-foreground mt-1 text-xs">
                       Your tutor will start a session based on the course schedule.
                     </p>
                     {(() => {
@@ -820,14 +824,16 @@ function CoursePageInner() {
                       if (slots.length > 0) {
                         return (
                           <div className="mt-3 space-y-1.5">
-                            <p className="text-xs font-medium text-gray-600">Upcoming schedule:</p>
+                            <p className="text-muted-foreground text-xs font-medium">
+                              Upcoming schedule:
+                            </p>
                             {slots.map((slot: any, idx: number) => (
                               <div
                                 key={idx}
                                 className="mx-auto flex max-w-xs items-center justify-between rounded-md border bg-white px-3 py-1.5 text-xs"
                               >
-                                <span className="font-medium text-gray-700">{slot.day}</span>
-                                <span className="text-gray-500">
+                                <span className="text-foreground font-medium">{slot.day}</span>
+                                <span className="text-muted-foreground">
                                   {slot.time} ({slot.durationMinutes || 60} mins)
                                 </span>
                               </div>
@@ -924,8 +930,8 @@ function CourseSection({
     <section className="mx-auto w-full">
       <div className="mb-6">
         <div className="min-w-0">
-          <h2 className="text-xl font-bold text-gray-900">{title}</h2>
-          {description && <p className="mt-1 text-sm text-gray-500">{description}</p>}
+          <h2 className="text-foreground text-xl font-bold">{title}</h2>
+          {description && <p className="text-muted-foreground mt-1 text-sm">{description}</p>}
         </div>
       </div>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -953,7 +959,7 @@ function CourseSection({
               'flex h-8 w-8 items-center justify-center rounded-lg text-sm transition-colors',
               currentPage === 1
                 ? 'cursor-not-allowed text-slate-300'
-                : 'text-slate-600 hover:bg-slate-100'
+                : 'text-muted-foreground hover:bg-muted'
             )}
           >
             <ChevronLeft className="h-4 w-4" />
@@ -966,8 +972,8 @@ function CourseSection({
               className={cn(
                 'flex h-8 w-8 items-center justify-center rounded-lg text-sm font-medium transition-colors',
                 page === currentPage
-                  ? 'bg-[#2563EB] text-white'
-                  : 'text-slate-600 hover:bg-slate-100'
+                  ? 'bg-primary-500 text-white'
+                  : 'text-muted-foreground hover:bg-muted'
               )}
             >
               {page}
@@ -981,7 +987,7 @@ function CourseSection({
               'flex h-8 w-8 items-center justify-center rounded-lg text-sm transition-colors',
               currentPage === totalPages
                 ? 'cursor-not-allowed text-slate-300'
-                : 'text-slate-600 hover:bg-slate-100'
+                : 'text-muted-foreground hover:bg-muted'
             )}
           >
             <ChevronRight className="h-4 w-4" />
@@ -1058,7 +1064,7 @@ function CourseCard({
               <p className="text-xs font-medium text-slate-300">@{course.tutorHandle}</p>
             )}
             {course.subject && course.subject !== 'general' && (
-              <span className="mt-1 inline-block rounded-full bg-blue-600 px-2 py-0.5 text-[10px] font-semibold text-white">
+              <span className="bg-primary-500 mt-1 inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold text-white">
                 {course.subject}
               </span>
             )}
@@ -1067,7 +1073,7 @@ function CourseCard({
           {/* Center: Session count + Avatar */}
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-1.5 text-xs text-slate-300">
-              <Calendar className="h-3.5 w-3.5 text-slate-400" />
+              <Calendar className="text-muted-foreground h-3.5 w-3.5" />
               <span className="font-medium text-slate-200">
                 {course.remainingSessions ?? course.sessionCount ?? 0} of {course.sessionCount ?? 0}{' '}
                 session{(course.sessionCount ?? 0) === 1 ? '' : 's'} remaining
@@ -1108,8 +1114,8 @@ function CourseCard({
         </div>
 
         {/* Description — white container, clamped to 1 row */}
-        <div className="mt-3 rounded-xl border border-slate-200/10 bg-white px-3 py-2 shadow-sm">
-          <p className="line-clamp-1 text-xs leading-relaxed text-slate-700">
+        <div className="border-border/10 mt-3 rounded-xl border bg-white px-3 py-2 shadow-sm">
+          <p className="text-foreground line-clamp-1 text-xs leading-relaxed">
             {course.description || 'No description available'}
           </p>
         </div>
@@ -1123,7 +1129,7 @@ function CourseCard({
             </div>
             <Progress
               value={progressPercent}
-              className="h-1.5 bg-[rgba(255,255,255,0.1)] [&>div]:bg-blue-500"
+              className="[&>div]:bg-primary-400 h-1.5 bg-[rgba(255,255,255,0.1)]"
             />
           </div>
         )}
@@ -1155,7 +1161,7 @@ function CourseCard({
               </span>
             </button>
           ) : (
-            <p className="flex-1 text-xs font-medium text-slate-400">No schedule selected</p>
+            <p className="text-muted-foreground flex-1 text-xs font-medium">No schedule selected</p>
           )}
         </div>
       </div>

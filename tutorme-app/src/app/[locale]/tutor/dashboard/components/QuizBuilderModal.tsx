@@ -60,13 +60,13 @@ export function QuizBuilderModal({
             <TabsList className="bg-muted mb-4 grid w-full grid-cols-2 gap-1 rounded-xl border p-1">
               <TabsTrigger
                 value="edit"
-                className="rounded-lg border border-gray-400 bg-white transition-all duration-200 data-[state=active]:bg-gray-200 data-[state=active]:text-gray-900"
+                className="data-[state=active]:text-foreground rounded-lg border border-gray-400 bg-white transition-all duration-200 data-[state=active]:bg-gray-200"
               >
                 Edit
               </TabsTrigger>
               <TabsTrigger
                 value="preview"
-                className="rounded-lg border border-gray-400 bg-white transition-all duration-200 data-[state=active]:bg-gray-200 data-[state=active]:text-gray-900"
+                className="data-[state=active]:text-foreground rounded-lg border border-gray-400 bg-white transition-all duration-200 data-[state=active]:bg-gray-200"
               >
                 Preview (student view)
               </TabsTrigger>
@@ -132,7 +132,7 @@ export function QuizBuilderModal({
                 </div>
 
                 {isCourseBuilderNodeQuiz && (
-                  <div className="space-y-2 rounded-lg border bg-blue-50 p-4">
+                  <div className="bg-primary-50 space-y-2 rounded-lg border p-4">
                     <Label>Coverage</Label>
                     <Select
                       value={(data as CourseBuilderNodeQuiz).coverage}

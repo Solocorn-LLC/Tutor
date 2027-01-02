@@ -20,7 +20,7 @@ interface Props {
 export function StudentsNeedingAttentionCard({ students, loading }: Props) {
   const router = useRouter()
   return (
-    <Card className="border border-slate-200 bg-white/95 shadow-xl backdrop-blur-md">
+    <Card className="border-border border bg-white/95 shadow-xl backdrop-blur-md">
       <CardHeader>
         <CardTitle>Students Needing Attention</CardTitle>
       </CardHeader>
@@ -41,7 +41,7 @@ export function StudentsNeedingAttentionCard({ students, loading }: Props) {
             ))}
           </div>
         ) : students.length === 0 ? (
-          <p className="py-4 text-center text-sm text-gray-500">
+          <p className="text-muted-foreground py-4 text-center text-sm">
             No students need attention right now.
           </p>
         ) : (
@@ -49,21 +49,21 @@ export function StudentsNeedingAttentionCard({ students, loading }: Props) {
             {students.map(s => (
               <div
                 key={s.id}
-                className="flex items-center justify-between rounded-lg border border-slate-200 bg-white/50 p-3 shadow-sm transition-all hover:shadow-md"
+                className="border-border flex items-center justify-between rounded-lg border bg-white/50 p-3 shadow-sm transition-all hover:shadow-md"
               >
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50 font-semibold text-blue-600">
+                  <div className="bg-primary-50 text-primary-500 flex h-10 w-10 items-center justify-center rounded-full font-semibold">
                     {s.initial}
                   </div>
                   <div>
-                    <p className="font-medium text-gray-900">{s.name}</p>
-                    <p className="text-sm text-gray-500">{s.issue}</p>
+                    <p className="text-foreground font-medium">{s.name}</p>
+                    <p className="text-muted-foreground text-sm">{s.issue}</p>
                   </div>
                 </div>
                 <Button
                   size="sm"
                   variant="outline"
-                  className="border-blue-200 text-blue-600 hover:bg-blue-50"
+                  className="border-primary-200 text-primary-500 hover:bg-primary-50"
                   onClick={() => router.push(`/tutor/reports/${s.id}`)}
                 >
                   View Details

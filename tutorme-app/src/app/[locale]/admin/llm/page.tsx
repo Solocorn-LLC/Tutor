@@ -119,8 +119,8 @@ export default function LlmConfigPage() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">AI Configuration</h1>
-          <p className="text-slate-500">Manage LLM providers and routing rules</p>
+          <h1 className="text-foreground text-2xl font-bold">AI Configuration</h1>
+          <p className="text-muted-foreground">Manage LLM providers and routing rules</p>
         </div>
       </div>
 
@@ -230,8 +230,8 @@ export default function LlmConfigPage() {
               <Card className="col-span-2">
                 <CardContent className="p-12 text-center">
                   <Brain className="mx-auto h-12 w-12 text-slate-300" />
-                  <p className="mt-4 text-slate-500">No LLM providers configured</p>
-                  <p className="text-sm text-slate-400">
+                  <p className="text-muted-foreground mt-4">No LLM providers configured</p>
+                  <p className="text-muted-foreground text-sm">
                     Add a provider to start using AI features
                   </p>
                 </CardContent>
@@ -251,7 +251,7 @@ export default function LlmConfigPage() {
                             </Badge>
                           )}
                         </div>
-                        <p className="text-sm capitalize text-slate-500">
+                        <p className="text-muted-foreground text-sm capitalize">
                           {provider.providerType as string}
                         </p>
                       </div>
@@ -263,17 +263,17 @@ export default function LlmConfigPage() {
 
                     <div className="mt-4 space-y-2">
                       <div className="flex justify-between text-sm">
-                        <span className="text-slate-500">Models</span>
+                        <span className="text-muted-foreground">Models</span>
                         <span className="font-medium">
                           {(provider.models as unknown[])?.length || 0}
                         </span>
                       </div>
                       <div className="flex justify-between text-sm">
-                        <span className="text-slate-500">Priority</span>
+                        <span className="text-muted-foreground">Priority</span>
                         <span className="font-medium">{provider.priority as number}</span>
                       </div>
                       <div className="flex justify-between text-sm">
-                        <span className="text-slate-500">Routing Rules</span>
+                        <span className="text-muted-foreground">Routing Rules</span>
                         <span className="font-medium">
                           {(provider._count as Record<string, number>)?.routingRules || 0}
                         </span>
@@ -349,8 +349,8 @@ export default function LlmConfigPage() {
                   ) : rules.length === 0 ? (
                     <TableRow>
                       <TableCell colSpan={5} className="h-32 text-center">
-                        <p className="text-slate-500">No routing rules configured</p>
-                        <p className="text-sm text-slate-400">
+                        <p className="text-muted-foreground">No routing rules configured</p>
+                        <p className="text-muted-foreground text-sm">
                           Add rules to route requests to specific models
                         </p>
                       </TableCell>
@@ -363,13 +363,13 @@ export default function LlmConfigPage() {
                             <p className="font-medium">
                               {(rule.name as string) || 'Untitled Rule'}
                             </p>
-                            <p className="text-sm text-slate-500">
+                            <p className="text-muted-foreground text-sm">
                               Priority: {rule.priority as number}
                             </p>
                           </div>
                         </TableCell>
                         <TableCell>
-                          <code className="rounded bg-slate-100 px-2 py-1 text-xs">
+                          <code className="bg-muted rounded px-2 py-1 text-xs">
                             {JSON.stringify(rule.conditions)}
                           </code>
                         </TableCell>
@@ -382,8 +382,8 @@ export default function LlmConfigPage() {
                             {typeof (rule.fallbackModel as Record<string, string> | undefined)
                               ?.name === 'string' && (
                               <>
-                                <ArrowRight className="h-4 w-4 text-slate-400" />
-                                <span className="text-sm text-slate-500">
+                                <ArrowRight className="text-muted-foreground h-4 w-4" />
+                                <span className="text-muted-foreground text-sm">
                                   {(rule.fallbackModel as Record<string, string>).name}
                                 </span>
                               </>

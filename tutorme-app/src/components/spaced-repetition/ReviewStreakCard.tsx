@@ -65,12 +65,12 @@ export function ReviewStreakCard({
     if (streakDays >= 30)
       return { label: 'Unstoppable!', color: 'text-purple-600', bg: 'bg-purple-100' }
     if (streakDays >= 14)
-      return { label: 'On Fire!', color: 'text-orange-600', bg: 'bg-orange-100' }
+      return { label: 'On Fire!', color: 'text-orange-700', bg: 'bg-orange-100' }
     if (streakDays >= 7)
-      return { label: 'Heating Up!', color: 'text-yellow-600', bg: 'bg-yellow-100' }
+      return { label: 'Heating Up!', color: 'text-yellow-700', bg: 'bg-yellow-100' }
     if (streakDays >= 3)
-      return { label: 'Getting Started', color: 'text-green-600', bg: 'bg-green-100' }
-    return { label: 'Start Today!', color: 'text-gray-600', bg: 'bg-gray-100' }
+      return { label: 'Getting Started', color: 'text-green-700', bg: 'bg-green-100' }
+    return { label: 'Start Today!', color: 'text-muted-foreground', bg: 'bg-muted' }
   }
 
   const streakStatus = getStreakStatus()
@@ -139,22 +139,22 @@ export function ReviewStreakCard({
 
         {/* Stats Grid */}
         <div className="grid grid-cols-3 gap-3">
-          <div className="rounded-lg bg-gray-50 p-3 text-center">
-            <Brain className="mx-auto mb-1 h-5 w-5 text-blue-500" />
+          <div className="bg-background rounded-lg p-3 text-center">
+            <Brain className="text-primary-500 mx-auto mb-1 h-5 w-5" />
             <p className="text-xl font-bold">{totalReviews}</p>
-            <p className="text-xs text-gray-500">Total Reviews</p>
+            <p className="text-muted-foreground text-xs">Total Reviews</p>
           </div>
-          <div className="rounded-lg bg-gray-50 p-3 text-center">
+          <div className="bg-background rounded-lg p-3 text-center">
             <Calendar className="mx-auto mb-1 h-5 w-5 text-green-500" />
             <p className="text-xl font-bold">{weeklyReviews}</p>
-            <p className="text-xs text-gray-500">This Week</p>
+            <p className="text-muted-foreground text-xs">This Week</p>
           </div>
-          <div className="rounded-lg bg-gray-50 p-3 text-center">
+          <div className="bg-background rounded-lg p-3 text-center">
             <Target className="mx-auto mb-1 h-5 w-5 text-purple-500" />
             <p className="text-xl font-bold">
               {Math.round((totalReviews / (streakDays || 1)) * 10) / 10}
             </p>
-            <p className="text-xs text-gray-500">Per Day</p>
+            <p className="text-muted-foreground text-xs">Per Day</p>
           </div>
         </div>
 
@@ -176,14 +176,14 @@ export function ReviewStreakCard({
                     'group relative cursor-pointer rounded-lg p-3 text-center transition-all',
                     achievement.unlocked
                       ? 'border border-yellow-200 bg-gradient-to-br from-yellow-50 to-orange-50'
-                      : 'border border-gray-200 bg-gray-50 opacity-60'
+                      : 'border-border bg-background border opacity-60'
                   )}
                   title={achievement.description}
                 >
                   <Icon
                     className={cn(
                       'mx-auto mb-1 h-6 w-6',
-                      achievement.unlocked ? 'text-yellow-500' : 'text-gray-400'
+                      achievement.unlocked ? 'text-yellow-500' : 'text-muted-foreground'
                     )}
                   />
                   <p className="truncate text-xs font-medium">{achievement.title}</p>
@@ -194,7 +194,7 @@ export function ReviewStreakCard({
                         value={(achievement.progress / achievement.maxProgress) * 100}
                         className="h-1"
                       />
-                      <p className="mt-1 text-[10px] text-gray-400">
+                      <p className="text-muted-foreground mt-1 text-[10px]">
                         {achievement.progress}/{achievement.maxProgress}
                       </p>
                     </div>
@@ -236,13 +236,13 @@ export function ReviewStreakCard({
                       'rounded-lg p-3 text-center',
                       ach.unlocked
                         ? 'border border-yellow-200 bg-gradient-to-br from-yellow-50 to-orange-50'
-                        : 'border border-gray-200 bg-gray-50 opacity-50'
+                        : 'border-border bg-background border opacity-50'
                     )}
                   >
                     <Icon
                       className={cn(
                         'mx-auto mb-1 h-6 w-6',
-                        ach.unlocked ? 'text-yellow-500' : 'text-gray-400'
+                        ach.unlocked ? 'text-yellow-500' : 'text-muted-foreground'
                       )}
                     />
                     <p className="truncate text-xs font-medium">{ach.title}</p>

@@ -64,7 +64,7 @@ function WorkedSolution({
         <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-sky-700">
           Worked solution
         </p>
-        <p className="whitespace-pre-wrap text-sm leading-relaxed text-gray-800">{solution}</p>
+        <p className="text-foreground whitespace-pre-wrap text-sm leading-relaxed">{solution}</p>
       </div>
     )
   }
@@ -137,7 +137,7 @@ function FollowUpThread({
   }
 
   return (
-    <div className="mt-2 rounded-lg border border-gray-200 bg-gray-50 p-2.5">
+    <div className="border-border bg-background mt-2 rounded-lg border p-2.5">
       {messages.length > 0 && (
         <div className="mb-2 space-y-1.5">
           {messages.map((m, i) => (
@@ -146,7 +146,7 @@ function FollowUpThread({
                 className={`inline-block max-w-[85%] rounded-lg px-2 py-1 text-xs leading-relaxed ${
                   m.role === 'user'
                     ? 'bg-violet-100 text-violet-900'
-                    : 'border border-gray-200 bg-white text-left text-gray-800'
+                    : 'border-border text-foreground border bg-white text-left'
                 }`}
               >
                 {m.content}
@@ -170,7 +170,7 @@ function FollowUpThread({
             }}
             disabled={sending}
             placeholder="Ask about this question…"
-            className="flex-1 rounded-md border border-gray-300 px-2 py-1 text-xs text-gray-900"
+            className="text-foreground flex-1 rounded-md border border-gray-300 px-2 py-1 text-xs"
           />
           <Button
             size="sm"
@@ -276,9 +276,9 @@ export function AssessmentReviewModal({
         {/* Header */}
         <div className="flex items-start justify-between gap-3 border-b border-gray-100 p-5">
           <div className="min-w-0">
-            <h2 className="truncate text-lg font-semibold text-gray-900">{data.title}</h2>
+            <h2 className="text-foreground truncate text-lg font-semibold">{data.title}</h2>
             <div className="mt-1 flex flex-wrap items-center gap-2 text-sm">
-              <span className="text-2xl font-bold text-indigo-600">{scoreTxt}</span>
+              <span className="text-primary-500 text-2xl font-bold">{scoreTxt}</span>
               <span
                 className={`rounded-full px-2 py-0.5 text-xs font-medium ${
                   data.graded ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'
@@ -298,7 +298,7 @@ export function AssessmentReviewModal({
             type="button"
             onClick={onClose}
             aria-label="Close review"
-            className="shrink-0 rounded-md p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
+            className="hover:bg-muted hover:text-muted-foreground shrink-0 rounded-md p-1 text-gray-400 transition-colors"
           >
             <X className="h-5 w-5" />
           </button>
@@ -308,11 +308,11 @@ export function AssessmentReviewModal({
         <div className="flex-1 overflow-y-auto p-5">
           {/* Tutor feedback — the headline of the review when present */}
           {data.feedback && (
-            <div className="mb-5 rounded-xl border border-indigo-100 bg-indigo-50/60 p-4">
-              <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-indigo-700">
+            <div className="border-primary-100 bg-primary-50/60 mb-5 rounded-xl border p-4">
+              <p className="text-primary-600 mb-1 text-xs font-semibold uppercase tracking-wide">
                 Feedback from your tutor
               </p>
-              <p className="whitespace-pre-wrap text-sm leading-relaxed text-gray-800">
+              <p className="text-foreground whitespace-pre-wrap text-sm leading-relaxed">
                 {data.feedback}
               </p>
             </div>
@@ -348,9 +348,9 @@ export function AssessmentReviewModal({
               const correct = result?.correct === true
               const hint = hintById.get(String(q.id))
               return (
-                <div key={q.id} className="rounded-xl border border-gray-200 p-3.5">
+                <div key={q.id} className="border-border rounded-xl border p-3.5">
                   <div className="flex items-start justify-between gap-3">
-                    <p className="text-sm font-medium text-gray-900">
+                    <p className="text-foreground text-sm font-medium">
                       <span className="mr-1 text-gray-400">Q{i + 1}.</span>
                       {q.question}
                     </p>
@@ -360,7 +360,7 @@ export function AssessmentReviewModal({
                           Tutor review
                         </span>
                       ) : correct ? (
-                        <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-emerald-600">
+                        <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-emerald-700">
                           <CheckCircle className="h-3.5 w-3.5" /> Correct
                         </span>
                       ) : (
@@ -371,7 +371,7 @@ export function AssessmentReviewModal({
                   </div>
 
                   <div className="mt-2 space-y-1 text-sm">
-                    <p className="text-gray-700">
+                    <p className="text-foreground">
                       <span className="text-gray-400">Your answer: </span>
                       {formatAnswer(yourAnswer)}
                     </p>
@@ -394,10 +394,10 @@ export function AssessmentReviewModal({
                       <p className="mb-1 inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-violet-700">
                         <Lightbulb className="h-3 w-3" /> AI study hint
                       </p>
-                      <p className="text-sm leading-relaxed text-gray-800">{hint.explanation}</p>
+                      <p className="text-foreground text-sm leading-relaxed">{hint.explanation}</p>
                       {hint.misconception && (
                         <p className="mt-1 text-xs text-gray-500">
-                          <span className="font-medium text-gray-600">Common slip:</span>{' '}
+                          <span className="text-muted-foreground font-medium">Common slip:</span>{' '}
                           {hint.misconception}
                         </p>
                       )}
@@ -425,12 +425,12 @@ export function AssessmentReviewModal({
 
           {data.whiteboard && (
             <div className="mt-4">
-              <p className="mb-2 text-sm font-semibold text-gray-700">Your whiteboard</p>
+              <p className="text-foreground mb-2 text-sm font-semibold">Your whiteboard</p>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={data.whiteboard}
                 alt="Submitted whiteboard"
-                className="w-full rounded-md border border-gray-200 bg-white"
+                className="border-border w-full rounded-md border bg-white"
               />
             </div>
           )}

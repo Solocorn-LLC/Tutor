@@ -709,7 +709,7 @@ export default function PublicTutorPage() {
   const headerCardClass =
     'group relative overflow-hidden rounded-[20px] p-[1px] shadow-[0_14px_45px_rgba(0,0,0,0.12)] transition-all duration-200 ease-in-out hover:shadow-[0_20px_60px_rgba(0,0,0,0.16)]'
   const headerInnerClass =
-    'rounded-[20px] bg-[linear-gradient(135deg,#3B82F6_0%,#3B82F6_35%,#3B82F6_100%)] px-8 py-5 text-white'
+    'rounded-[20px] bg-gradient-to-br from-role-tutor to-role-tutor-strong px-8 py-5 text-white'
   const panelCardClass =
     'group rounded-[18px] bg-white p-5 shadow-[0_14px_45px_rgba(0,0,0,0.12)] transition-all duration-200 ease-in-out hover:shadow-[0_20px_60px_rgba(0,0,0,0.16)]'
 
@@ -840,7 +840,7 @@ export default function PublicTutorPage() {
                             <Badge
                               variant="secondary"
                               title={course.variantCategory || course.categories[0] || 'general'}
-                              className="mt-2 w-fit max-w-full border-0 bg-blue-500 text-[10px] font-semibold text-white sm:text-xs"
+                              className="bg-primary-500 mt-2 w-fit max-w-full border-0 text-[10px] font-semibold text-white sm:text-xs"
                             >
                               <span className="truncate whitespace-nowrap">
                                 {course.variantCategory || course.categories[0] || 'general'}
@@ -849,7 +849,7 @@ export default function PublicTutorPage() {
                           </div>
 
                           <div className="min-w-0 flex-1 rounded-[12px] border border-[rgba(15,23,42,0.10)] bg-white px-[18px] py-[14px]">
-                            <p className="line-clamp-3 text-sm leading-[1.45] text-slate-800">
+                            <p className="text-foreground line-clamp-3 text-sm leading-[1.45]">
                               {description || 'No description'}
                             </p>
                           </div>
@@ -902,7 +902,7 @@ export default function PublicTutorPage() {
                             variant="secondary"
                             title={`${course.variantCategory || course.categories[0] || 'general'}${course.country && course.country !== 'Global' ? ` • ${course.country}` : ''}`}
                             className={cn(
-                              'mt-2 w-fit max-w-full border-0 bg-blue-500 text-[10px] font-semibold text-white sm:text-xs',
+                              'bg-primary-500 mt-2 w-fit max-w-full border-0 text-[10px] font-semibold text-white sm:text-xs',
                               isCompact && 'mt-1.5'
                             )}
                           >
@@ -930,7 +930,7 @@ export default function PublicTutorPage() {
                           >
                             <p
                               className={cn(
-                                'line-clamp-4 text-[12px] leading-[1.3] text-slate-800',
+                                'text-foreground line-clamp-4 text-[12px] leading-[1.3]',
                                 isCompact && 'text-[11px]'
                               )}
                             >
@@ -967,9 +967,9 @@ export default function PublicTutorPage() {
                               className={cn(
                                 'text-[10px] font-semibold sm:text-xs',
                                 enrollmentStatus === 'ongoing' &&
-                                  'border-transparent bg-emerald-600 text-white',
+                                  'border-transparent bg-emerald-700 text-white',
                                 enrollmentStatus === 'active' &&
-                                  'border-transparent bg-blue-500 text-white',
+                                  'bg-primary-500 border-transparent text-white',
                                 enrollmentStatus === 'ended' &&
                                   'border-[rgba(255,255,255,0.2)] text-slate-300'
                               )}
@@ -1041,9 +1041,9 @@ export default function PublicTutorPage() {
                             className={cn(
                               'text-[10px] font-semibold sm:text-xs',
                               enrollmentStatus === 'ongoing' &&
-                                'border-transparent bg-emerald-600 text-white',
+                                'border-transparent bg-emerald-700 text-white',
                               enrollmentStatus === 'active' &&
-                                'border-transparent bg-blue-500 text-white',
+                                'bg-primary-500 border-transparent text-white',
                               enrollmentStatus === 'ended' &&
                                 'border-[rgba(255,255,255,0.2)] text-slate-300'
                             )}
@@ -1263,7 +1263,7 @@ export default function PublicTutorPage() {
                           <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                             <span
                               title={category}
-                              className="inline-flex max-w-full items-center truncate whitespace-nowrap rounded-full bg-blue-500 px-2 py-0.5 text-[10px] font-semibold text-white"
+                              className="bg-primary-500 inline-flex max-w-full items-center truncate whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-semibold text-white"
                             >
                               {category}
                             </span>
@@ -1286,7 +1286,7 @@ export default function PublicTutorPage() {
 
                       <div className="flex flex-1 flex-col justify-center">
                         <div className="h-[120px] rounded-[12px] border border-[rgba(15,23,42,0.10)] bg-white px-3 py-2">
-                          <p className="line-clamp-6 text-[12px] leading-[1.3] text-slate-800">
+                          <p className="text-foreground line-clamp-6 text-[12px] leading-[1.3]">
                             {demo.description?.trim() || 'No description'}
                           </p>
                         </div>
@@ -1367,7 +1367,7 @@ export default function PublicTutorPage() {
           ) : (
             <ChevronRight className="h-5 w-5 text-slate-500" />
           )}
-          <h3 className="text-lg font-semibold text-slate-800">{title}</h3>
+          <h3 className="text-foreground text-lg font-semibold">{title}</h3>
         </button>
         <div
           className={cn(
@@ -1377,7 +1377,7 @@ export default function PublicTutorPage() {
         >
           <div className="overflow-hidden" ref={contentRef}>
             {courses.length === 0 ? (
-              <div className="rounded-[14px] border border-[rgba(0,0,0,0.04)] bg-slate-50/50 py-12 text-center">
+              <div className="bg-background/50 rounded-[14px] border border-[rgba(0,0,0,0.04)] py-12 text-center">
                 <BookOpen className="mx-auto mb-3 h-12 w-12 text-slate-300" />
                 <p className="text-sm text-slate-500">{emptyMessage}</p>
               </div>
@@ -1425,7 +1425,7 @@ export default function PublicTutorPage() {
           ) : (
             <ChevronRight className="h-5 w-5 text-slate-500" />
           )}
-          <h3 className="text-lg font-semibold text-slate-800">{title}</h3>
+          <h3 className="text-foreground text-lg font-semibold">{title}</h3>
         </button>
         <div
           className={cn(
@@ -1435,7 +1435,7 @@ export default function PublicTutorPage() {
         >
           <div className="overflow-hidden" ref={contentRef}>
             {demoClasses.length === 0 ? (
-              <div className="rounded-[14px] border border-[rgba(0,0,0,0.04)] bg-slate-50/50 py-12 text-center">
+              <div className="bg-background/50 rounded-[14px] border border-[rgba(0,0,0,0.04)] py-12 text-center">
                 <Play className="mx-auto mb-3 h-12 w-12 text-slate-300" />
                 <p className="text-sm text-slate-500">{emptyMessage}</p>
               </div>
@@ -1560,34 +1560,34 @@ export default function PublicTutorPage() {
 
         <div className="mt-7 grid gap-5 lg:grid-cols-2 lg:grid-rows-[auto_auto]">
           <div className={cn(panelCardClass, 'flex flex-col lg:col-start-1 lg:row-start-1')}>
-            <div className="-mx-5 -mt-5 mb-4 flex h-14 items-center gap-3 rounded-t-[18px] bg-[linear-gradient(135deg,#3B82F6_0%,#3B82F6_35%,#3B82F6_100%)] px-5 text-white">
+            <div className="from-role-tutor to-role-tutor-strong -mx-5 -mt-5 mb-4 flex h-14 items-center gap-3 rounded-t-[18px] bg-gradient-to-br px-5 text-white">
               <User className="h-5 w-5" />
               <span className="text-base font-semibold">Bio</span>
             </div>
 
-            <div className="flex min-h-0 flex-1 flex-col text-[18px] text-slate-700">
+            <div className="text-foreground flex min-h-0 flex-1 flex-col text-[18px]">
               <div
-                className="flex-1 rounded-lg border border-slate-200 bg-white p-4"
+                className="border-border flex-1 rounded-lg border bg-white p-4"
                 style={{ fontFamily: "'EB Garamond', 'Garamond', 'Times New Roman', serif" }}
               >
                 {tutor.bio?.trim() ? (
                   <p className="whitespace-pre-wrap leading-relaxed">{tutor.bio}</p>
                 ) : (
                   <>
-                    <div className="font-semibold text-slate-900">
+                    <div className="text-foreground font-semibold">
                       Hi, I&apos;m {tutor.name?.split(' ')?.[0] || 'your tutor'}.
                     </div>
                     <ul className="mt-3 space-y-2 leading-relaxed">
                       <li>
-                        <span className="font-semibold text-slate-900">What I teach:</span> Core
+                        <span className="text-foreground font-semibold">What I teach:</span> Core
                         concepts + exam strategies for your target subjects.
                       </li>
                       <li>
-                        <span className="font-semibold text-slate-900">Who I help:</span> Students
+                        <span className="text-foreground font-semibold">Who I help:</span> Students
                         who want clarity, confidence, and measurable progress.
                       </li>
                       <li>
-                        <span className="font-semibold text-slate-900">How I teach:</span> Clear
+                        <span className="text-foreground font-semibold">How I teach:</span> Clear
                         explanations, practice-first sessions, and feedback you can act on.
                       </li>
                     </ul>
@@ -1598,7 +1598,7 @@ export default function PublicTutorPage() {
           </div>
 
           <div className={cn(panelCardClass, 'flex flex-col lg:col-start-2 lg:row-start-1')}>
-            <div className="-mx-5 -mt-5 mb-4 flex h-14 items-center justify-between rounded-t-[18px] bg-[linear-gradient(135deg,#3B82F6_0%,#3B82F6_35%,#3B82F6_100%)] px-5 text-white">
+            <div className="from-role-tutor to-role-tutor-strong -mx-5 -mt-5 mb-4 flex h-14 items-center justify-between rounded-t-[18px] bg-gradient-to-br px-5 text-white">
               <div className="flex items-center gap-3">
                 <Link2 className="h-5 w-5" />
                 <span className="text-base font-semibold">Connect</span>
@@ -1607,7 +1607,7 @@ export default function PublicTutorPage() {
                 <Button
                   size="sm"
                   variant="outline"
-                  className="h-8 border border-white bg-transparent text-xs text-white hover:border-blue-500 hover:bg-white hover:text-blue-500 hover:shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
+                  className="hover:border-primary-400 hover:text-primary-500 h-8 border border-white bg-transparent text-xs text-white hover:bg-white hover:shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
                   onClick={() => void handleCopyPublicUrl()}
                   disabled={!publicUrl}
                 >
@@ -1618,7 +1618,7 @@ export default function PublicTutorPage() {
                   <Button
                     size="sm"
                     variant="outline"
-                    className="h-8 border border-white bg-transparent text-xs text-white hover:border-blue-500 hover:bg-white hover:text-blue-500 hover:shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
+                    className="hover:border-primary-400 hover:text-primary-500 h-8 border border-white bg-transparent text-xs text-white hover:bg-white hover:shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
                     onClick={() => void handleSharePublicUrl()}
                   >
                     <Share2 className="mr-1.5 h-3.5 w-3.5" />
@@ -1636,7 +1636,7 @@ export default function PublicTutorPage() {
                     alt="Solocorn"
                     className="h-12 w-12 shrink-0 rounded-xl object-cover"
                   />
-                  <div className="text-lg font-semibold text-slate-900">@{tutor.username}</div>
+                  <div className="text-foreground text-lg font-semibold">@{tutor.username}</div>
                 </div>
                 <div className="flex items-center gap-3">
                   <img
@@ -1645,15 +1645,15 @@ export default function PublicTutorPage() {
                     className="h-12 w-12 shrink-0 rounded-xl object-cover"
                   />
                   <div className="min-w-0">
-                    <div className="truncate text-base font-semibold text-slate-900">
+                    <div className="text-foreground truncate text-base font-semibold">
                       Public Page
-                      <span className="ml-2 font-normal text-slate-600">{publicUrl}</span>
+                      <span className="text-muted-foreground ml-2 font-normal">{publicUrl}</span>
                     </div>
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="mt-4 rounded-2xl border border-dashed border-slate-200 p-4 text-sm text-slate-500">
+              <div className="border-border mt-4 rounded-2xl border border-dashed p-4 text-sm text-slate-500">
                 Add a username below to generate your public link.
               </div>
             )}
@@ -1709,7 +1709,7 @@ export default function PublicTutorPage() {
                       : `https://${stripAt(tutor.socialLinks.facebook)}`
                     : '—',
                   icon: Facebook,
-                  bgClass: 'bg-blue-500',
+                  bgClass: 'bg-primary-500',
                   muted: !tutor.socialLinks?.facebook,
                 },
                 {
@@ -1739,12 +1739,12 @@ export default function PublicTutorPage() {
                       />
                     </div>
                     <div className="min-w-0">
-                      <div className="truncate text-base font-semibold text-slate-900">
+                      <div className="text-foreground truncate text-base font-semibold">
                         {item.label}
                         <span
                           className={cn(
                             'ml-2 font-normal',
-                            item.muted ? 'text-slate-400' : 'text-slate-600'
+                            item.muted ? 'text-slate-400' : 'text-muted-foreground'
                           )}
                         >
                           {item.value}
@@ -1763,7 +1763,7 @@ export default function PublicTutorPage() {
               'flex flex-col lg:col-span-2 lg:col-start-1 lg:row-start-2'
             )}
           >
-            <div className="-mx-5 -mt-5 mb-4 flex h-14 items-center gap-3 rounded-t-[18px] bg-[linear-gradient(135deg,#3B82F6_0%,#3B82F6_35%,#3B82F6_100%)] px-5 text-white">
+            <div className="from-role-tutor to-role-tutor-strong -mx-5 -mt-5 mb-4 flex h-14 items-center gap-3 rounded-t-[18px] bg-gradient-to-br px-5 text-white">
               <Tags className="h-5 w-5" />
               <span className="text-base font-semibold">Categories</span>
               <span className="text-sm text-white">({tutor.specialties.length})</span>
@@ -1774,7 +1774,7 @@ export default function PublicTutorPage() {
                 tutor.specialties.map((s, i) => (
                   <span
                     key={`${s}-${i}`}
-                    className="rounded-full border border-slate-100 bg-slate-50 px-4 py-1.5 text-sm font-medium text-slate-700"
+                    className="bg-background text-foreground rounded-full border border-slate-100 px-4 py-1.5 text-sm font-medium"
                   >
                     {s}
                   </span>
@@ -1826,7 +1826,7 @@ export default function PublicTutorPage() {
                     type="search"
                     placeholder="Search course..."
                     leftIcon={<Search className="h-4 w-4 text-slate-400" />}
-                    className="h-9 w-full rounded-lg border border-slate-200 bg-white text-sm text-slate-800 placeholder:text-slate-400 focus-visible:border-slate-300 focus-visible:ring-0 focus-visible:ring-offset-0"
+                    className="border-border text-foreground h-9 w-full rounded-lg border bg-white text-sm placeholder:text-slate-400 focus-visible:border-slate-300 focus-visible:ring-0 focus-visible:ring-offset-0"
                     value={courseSearchQuery}
                     onChange={e => setCourseSearchQuery(e.target.value)}
                   />
@@ -1991,7 +1991,7 @@ export default function PublicTutorPage() {
                       setDetailsCourse(null)
                       setScheduleCourse(detailsCourse)
                     }}
-                    className="text-sm font-semibold text-blue-500"
+                    className="text-primary-500 text-sm font-semibold"
                   >
                     View schedules
                   </button>
@@ -2077,7 +2077,7 @@ export default function PublicTutorPage() {
                 >
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <div className="text-sm font-semibold text-gray-900">
+                      <div className="text-foreground text-sm font-semibold">
                         {new Date(scheduledAtMs).toLocaleString()}
                       </div>
                       <Badge variant={ui.isUiLive ? 'default' : 'secondary'}>

@@ -67,8 +67,8 @@ export const TAB_COLORS: Record<string, { bg: string; text: string; close: strin
   languages: { bg: 'bg-[#00C7BE]', text: 'text-white', close: 'text-white/60 hover:text-white' },
   professional: {
     bg: 'bg-[#FFD60A]',
-    text: 'text-slate-900',
-    close: 'text-slate-900/60 hover:text-slate-900',
+    text: 'text-foreground',
+    close: 'text-foreground/60 hover:text-foreground',
   },
   diy: { bg: 'bg-[#FF9500]', text: 'text-white', close: 'text-white/60 hover:text-white' },
 }
@@ -368,7 +368,7 @@ export function CourseCategoryPicker({
                 'inline-flex h-[30px] w-[160px] items-center justify-between rounded-sm border px-3 text-sm shadow-sm transition-all duration-200 hover:shadow-md focus:outline-none focus-visible:!shadow-none disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:shadow-none',
                 selectClass,
                 !isLight &&
-                  'disabled:border-slate-400/20 disabled:bg-slate-100/20 disabled:text-slate-400 disabled:backdrop-blur-none disabled:hover:border-slate-400/20 disabled:hover:bg-slate-100/20'
+                  'disabled:bg-muted/20 disabled:hover:bg-muted/20 disabled:border-slate-400/20 disabled:text-slate-400 disabled:backdrop-blur-none disabled:hover:border-slate-400/20'
               )}
             >
               <span className="truncate">
@@ -428,15 +428,15 @@ export function CourseCategoryPicker({
       {/* Search + selected badges */}
       <div className="mb-1 flex items-start gap-3">
         <div className="flex min-w-0 flex-1 flex-col">
-          <div className="scrollbar-hide flex h-10 min-w-0 items-center overflow-x-auto rounded-md border border-slate-200 bg-white px-6 py-1">
+          <div className="scrollbar-hide border-border flex h-10 min-w-0 items-center overflow-x-auto rounded-md border bg-white px-6 py-1">
             <div className="flex min-w-0 flex-nowrap items-center gap-2">
               {value.length === 0 && (
-                <span className="select-none text-sm text-slate-400">Select a category below</span>
+                <span className="select-none text-sm text-slate-500">Select a category below</span>
               )}
               {value.map(cat => {
                 const tabKey = examToTabKey.get(cat) || 'diy'
                 const colors = TAB_COLORS[tabKey] || {
-                  bg: 'bg-blue-50',
+                  bg: 'bg-primary-50',
                   text: 'text-[#0A84FF]',
                   close: 'text-[#0A84FF]/60 hover:text-[#0A84FF]',
                 }
@@ -466,7 +466,7 @@ export function CourseCategoryPicker({
             placeholder="Search categories..."
             value={categorySearch}
             onChange={e => setCategorySearch(e.target.value)}
-            className="h-10 border-slate-200 bg-white pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus-visible:border-slate-300 focus-visible:ring-0 focus-visible:ring-offset-0"
+            className="border-border text-foreground h-10 bg-white pl-10 text-sm placeholder:text-slate-400 focus:outline-none focus-visible:border-slate-300 focus-visible:ring-0 focus-visible:ring-offset-0"
           />
         </div>
       </div>
@@ -567,7 +567,7 @@ export function CourseCategoryPicker({
                         addCustomCategory()
                       }
                     }}
-                    className="h-10 border-slate-200 bg-white text-slate-900"
+                    className="border-border text-foreground h-10 bg-white"
                     maxLength={100}
                   />
                 </div>
@@ -576,7 +576,7 @@ export function CourseCategoryPicker({
                   size="sm"
                   onClick={addCustomCategory}
                   disabled={!customCategoryInput.trim()}
-                  className="h-10 gap-1 rounded-md border border-white bg-blue-600 text-white hover:border-blue-600 hover:bg-blue-500"
+                  className="bg-primary-500 hover:border-primary-500 hover:bg-primary-600 h-10 gap-1 rounded-md border border-white text-white"
                 >
                   <Plus className="h-4 w-4" />
                   Add

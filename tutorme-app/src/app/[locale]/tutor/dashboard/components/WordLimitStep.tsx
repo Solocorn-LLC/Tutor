@@ -55,7 +55,7 @@ export function WordLimitStep({ items, canEdit, onChange }: WordLimitStepProps) 
 
   if (textualItems.length === 0) {
     return (
-      <p className="text-[11px] leading-snug text-slate-500">
+      <p className="text-muted-foreground text-[11px] leading-snug">
         No open-ended textual questions in this assessment, so word limits do not apply.
       </p>
     )
@@ -63,7 +63,7 @@ export function WordLimitStep({ items, canEdit, onChange }: WordLimitStepProps) 
 
   return (
     <div className="space-y-2">
-      <p className="text-[11px] leading-snug text-slate-500">
+      <p className="text-muted-foreground text-[11px] leading-snug">
         Confirm or set a maximum word count for each textual response. The LLM inferred these from
         the assessment document; an uploaded answer sheet takes precedence. Leave a field blank to
         let the response grow freely.
@@ -80,13 +80,13 @@ export function WordLimitStep({ items, canEdit, onChange }: WordLimitStepProps) 
             key={item.id}
             className={cn(
               'rounded-md border bg-white p-2',
-              !hasValue ? 'border-amber-200 bg-amber-50/30' : 'border-slate-200'
+              !hasValue ? 'border-amber-200 bg-amber-50/30' : 'border-border'
             )}
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0 flex-1">
-                <p className="text-[11px] font-semibold text-slate-700">Question {label}</p>
-                <p className="truncate text-[10px] text-slate-500">{item.questionText}</p>
+                <p className="text-foreground text-[11px] font-semibold">Question {label}</p>
+                <p className="text-muted-foreground truncate text-[10px]">{item.questionText}</p>
               </div>
               <div className="flex shrink-0 items-center gap-2">
                 <input
@@ -104,15 +104,15 @@ export function WordLimitStep({ items, canEdit, onChange }: WordLimitStepProps) 
                   }}
                   placeholder="No limit"
                   className={cn(
-                    'w-20 rounded-md border p-1.5 text-right text-[11px] text-gray-900 placeholder:text-slate-400',
+                    'text-foreground placeholder:text-muted-foreground w-20 rounded-md border p-1.5 text-right text-[11px]',
                     invalid
                       ? 'border-red-300 bg-red-50'
                       : !hasValue
                         ? 'border-amber-300 bg-white'
-                        : 'border-gray-300 bg-white'
+                        : 'border-input bg-white'
                   )}
                 />
-                <span className="w-10 text-[10px] text-slate-500">words</span>
+                <span className="text-muted-foreground w-10 text-[10px]">words</span>
               </div>
             </div>
             {!hasValue && (

@@ -223,15 +223,15 @@ export default function QuizTakingPage({ params }: { params: Promise<{ id: strin
 
             {/* Stats */}
             <div className="grid grid-cols-3 gap-4 text-center">
-              <div className="rounded-lg bg-gray-50 p-4">
+              <div className="bg-background rounded-lg p-4">
                 <div className="text-2xl font-semibold">{results.score}</div>
                 <div className="text-muted-foreground text-sm">Points Earned</div>
               </div>
-              <div className="rounded-lg bg-gray-50 p-4">
+              <div className="bg-background rounded-lg p-4">
                 <div className="text-2xl font-semibold">{results.maxScore}</div>
                 <div className="text-muted-foreground text-sm">Total Points</div>
               </div>
-              <div className="rounded-lg bg-gray-50 p-4">
+              <div className="bg-background rounded-lg p-4">
                 <div className="text-2xl font-semibold">{formatTime(timeSpent)}</div>
                 <div className="text-muted-foreground text-sm">Time Spent</div>
               </div>
@@ -322,7 +322,7 @@ export default function QuizTakingPage({ params }: { params: Promise<{ id: strin
             </Alert>
 
             {previousAttempts.length > 0 && (
-              <div className="rounded-lg bg-gray-50 p-4">
+              <div className="bg-background rounded-lg p-4">
                 <h3 className="mb-2 font-medium">Previous Attempts</h3>
                 <div className="space-y-2">
                   {previousAttempts.map((attempt, idx) => (
@@ -351,7 +351,7 @@ export default function QuizTakingPage({ params }: { params: Promise<{ id: strin
 
   // Quiz taking interface
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="bg-background min-h-screen">
       {/* Header */}
       <header className="sticky top-0 z-10 border-b bg-white">
         <div className="container mx-auto px-4 py-4">
@@ -430,8 +430,8 @@ export default function QuizTakingPage({ params }: { params: Promise<{ id: strin
                         onClick={() => handleAnswer(currentQuestion.id, option)}
                         className={`w-full rounded-lg border p-4 text-left transition-all ${
                           answers[currentQuestion.id] === option
-                            ? 'border-blue-500 bg-blue-50'
-                            : 'border-gray-200 hover:border-gray-300'
+                            ? 'border-primary-400 bg-primary-50'
+                            : 'border-border hover:border-input'
                         }`}
                       >
                         <span className="text-muted-foreground mr-3 font-medium">
@@ -461,13 +461,13 @@ export default function QuizTakingPage({ params }: { params: Promise<{ id: strin
                         }}
                         className={`w-full rounded-lg border p-4 text-left transition-all ${
                           isSelected
-                            ? 'border-blue-500 bg-blue-50'
-                            : 'border-gray-200 hover:border-gray-300'
+                            ? 'border-primary-400 bg-primary-50'
+                            : 'border-border hover:border-input'
                         }`}
                       >
                         <span
                           className={`mr-3 inline-block h-5 w-5 rounded border align-middle ${
-                            isSelected ? 'border-blue-500 bg-blue-500' : 'border-gray-300'
+                            isSelected ? 'border-primary-400 bg-primary-500' : 'border-input'
                           }`}
                         >
                           {isSelected && <CheckCircle className="h-4 w-4 text-white" />}
@@ -486,7 +486,7 @@ export default function QuizTakingPage({ params }: { params: Promise<{ id: strin
                   onChange={e => handleAnswer(currentQuestion.id, e.target.value)}
                   placeholder="Type your answer here..."
                   rows={currentQuestion.type === 'essay' ? 8 : 3}
-                  className="w-full resize-none rounded-lg border p-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="focus:ring-primary-400 w-full resize-none rounded-lg border p-4 focus:outline-none focus:ring-2"
                 />
               )}
 
@@ -497,7 +497,7 @@ export default function QuizTakingPage({ params }: { params: Promise<{ id: strin
                   value={(answers[currentQuestion.id] as string) || ''}
                   onChange={e => handleAnswer(currentQuestion.id, e.target.value)}
                   placeholder="Type your answer..."
-                  className="w-full rounded-lg border p-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="focus:ring-primary-400 w-full rounded-lg border p-4 focus:outline-none focus:ring-2"
                 />
               )}
             </CardContent>
@@ -523,7 +523,7 @@ export default function QuizTakingPage({ params }: { params: Promise<{ id: strin
                 onClick={() => setCurrentQuestionIndex(idx)}
                 className={`h-2.5 w-2.5 rounded-full ${
                   idx === currentQuestionIndex
-                    ? 'bg-blue-500'
+                    ? 'bg-primary-500'
                     : answers[q.id]
                       ? 'bg-green-400'
                       : 'bg-gray-200'

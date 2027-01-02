@@ -174,7 +174,7 @@ export default function TutorNotificationsPage() {
   const getIcon = (type: string) => {
     switch (type) {
       case 'class':
-        return <Calendar className="h-5 w-5 text-blue-500" />
+        return <Calendar className="text-primary-500 h-5 w-5" />
       case 'message':
         return <MessageSquare className="h-5 w-5 text-green-500" />
       case 'enrollment':
@@ -184,7 +184,7 @@ export default function TutorNotificationsPage() {
       case 'reminder':
         return <Bell className="h-5 w-5 text-orange-500" />
       default:
-        return <Info className="h-5 w-5 text-gray-500" />
+        return <Info className="text-muted-foreground h-5 w-5" />
     }
   }
 
@@ -218,7 +218,7 @@ export default function TutorNotificationsPage() {
     return (
       <div className="px-4 py-8 sm:px-6 lg:px-8">
         <div className="flex h-64 items-center justify-center">
-          <Loader2 className="h-8 w-8 animate-spin text-blue-500" />
+          <Loader2 className="text-primary-500 h-8 w-8 animate-spin" />
         </div>
       </div>
     )
@@ -228,12 +228,12 @@ export default function TutorNotificationsPage() {
     <div className="px-4 py-8 sm:px-6 lg:px-8">
       <div className="mb-8 flex items-center justify-between">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-bold text-gray-900">
+          <h1 className="text-foreground flex items-center gap-2 text-2xl font-bold">
             <Bell className="h-6 w-6" />
             Notifications
             {unreadCount > 0 && <Badge className="bg-red-500">{unreadCount} new</Badge>}
           </h1>
-          <p className="mt-1 text-gray-600">Stay updated with your classes and students</p>
+          <p className="text-muted-foreground mt-1">Stay updated with your classes and students</p>
         </div>
         <div className="flex gap-2">
           {unreadCount > 0 && (
@@ -258,8 +258,8 @@ export default function TutorNotificationsPage() {
           {notifications.length === 0 ? (
             <div className="py-12 text-center">
               <Bell className="mx-auto mb-4 h-12 w-12 text-gray-300" />
-              <p className="text-gray-500">No notifications yet</p>
-              <p className="mt-1 text-sm text-gray-400">
+              <p className="text-muted-foreground">No notifications yet</p>
+              <p className="text-muted-foreground mt-1 text-sm">
                 Notifications will appear here when students interact with your classes
               </p>
             </div>
@@ -268,23 +268,23 @@ export default function TutorNotificationsPage() {
               const NotificationCard = (
                 <div
                   className={`flex items-start gap-4 rounded-lg border p-4 transition-colors ${
-                    notification.read ? 'bg-white' : 'border-blue-100 bg-blue-50/50'
+                    notification.read ? 'bg-white' : 'border-primary-100 bg-primary-50/50'
                   }`}
                 >
-                  <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-gray-100">
+                  <div className="bg-muted flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full">
                     {getIcon(notification.type)}
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <h4 className="font-medium text-gray-900">
+                        <h4 className="text-foreground font-medium">
                           {notification.title}
                           {!notification.read && (
-                            <span className="ml-2 inline-block h-2 w-2 rounded-full bg-blue-500" />
+                            <span className="bg-primary-500 ml-2 inline-block h-2 w-2 rounded-full" />
                           )}
                         </h4>
-                        <p className="mt-1 text-sm text-gray-600">{notification.message}</p>
-                        <p className="mt-2 text-xs text-gray-400">
+                        <p className="text-muted-foreground mt-1 text-sm">{notification.message}</p>
+                        <p className="text-muted-foreground mt-2 text-xs">
                           {formatTime(notification.createdAt)}
                         </p>
                       </div>

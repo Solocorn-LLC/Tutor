@@ -53,9 +53,9 @@ export function UpcomingClasses({ classes, bookingClassId, onBookClass }: Upcomi
       </CardHeader>
       <CardContent>
         {classes.length === 0 ? (
-          <div className="py-8 text-center text-gray-500">
+          <div className="text-muted-foreground py-8 text-center">
             <Calendar className="mx-auto mb-3 h-12 w-12 text-gray-300" />
-            <p className="font-medium text-gray-700">No upcoming classes</p>
+            <p className="text-foreground font-medium">No upcoming classes</p>
             <p className="mt-1 text-sm">View available classes to book.</p>
             <Link href="/student/courses">
               <Button className="mt-4">View classes</Button>
@@ -70,14 +70,14 @@ export function UpcomingClasses({ classes, bookingClassId, onBookClass }: Upcomi
                     <h4 className="font-medium">{cls.title}</h4>
                     {cls.isBooked && <Badge className="bg-green-100 text-green-800">Booked</Badge>}
                   </div>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-muted-foreground text-sm">
                     {cls.subject} • {formatDate(cls.startTime)}
                   </p>
-                  <div className="mt-1 flex items-center gap-2 text-xs text-gray-400">
+                  <div className="text-muted-foreground mt-1 flex items-center gap-2 text-xs">
                     <Users className="h-3 w-3" />
                     {cls.currentBookings}/{cls.maxStudents} students
                     {cls.price != null && cls.price > 0 && (
-                      <span className="font-medium text-green-600">SGD {cls.price.toFixed(2)}</span>
+                      <span className="font-medium text-green-700">SGD {cls.price.toFixed(2)}</span>
                     )}
                   </div>
                 </div>

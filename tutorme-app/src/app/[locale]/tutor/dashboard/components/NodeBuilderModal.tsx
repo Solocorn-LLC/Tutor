@@ -32,12 +32,12 @@ export function NodeBuilderModal({ isOpen, onClose, onSave, initialData }: NodeB
       <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Layers className="h-5 w-5 text-blue-500" />
+            <Layers className="text-primary-500 h-5 w-5" />
             Module Builder
           </DialogTitle>
         </DialogHeader>
         <div className="pt-4">
-          <div className="space-y-4 rounded-[14px] border border-[rgba(226,232,240,0.9)] bg-white p-6 text-[#1F2933] shadow-[0_10px_24px_rgba(15,23,42,0.16)]">
+          <div className="text-foreground space-y-4 rounded-[14px] border border-[rgba(226,232,240,0.9)] bg-white p-6 shadow-[0_10px_24px_rgba(15,23,42,0.16)]">
             <div className="space-y-2">
               <Label>Lesson Title *</Label>
               <Input

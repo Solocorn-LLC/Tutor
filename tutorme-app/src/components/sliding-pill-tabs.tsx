@@ -25,21 +25,21 @@ interface SlidingPillTabsListProps {
 
 const VARIANT_STYLES = {
   charcoal: {
-    list: 'bg-[#1F2933]',
+    list: 'bg-foreground',
     trigger:
-      'text-white/80 hover:text-white data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:!text-[#1F2933]',
+      'text-white/80 hover:text-white data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:!text-foreground',
     pill: 'bg-white shadow-sm',
   },
   gray: {
-    list: 'bg-gray-100',
+    list: 'bg-muted',
     trigger:
-      'text-gray-700 hover:bg-white hover:text-gray-900 data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:!text-white',
+      'text-foreground hover:bg-white hover:text-foreground data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:!text-white',
     pill: 'bg-gray-800',
   },
   white: {
     list: 'bg-white',
     trigger:
-      'text-gray-700 hover:bg-gray-100 data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:!text-white',
+      'text-foreground hover:bg-muted data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:!text-white',
     pill: 'bg-gradient-to-br from-role-tutor to-role-tutor-strong shadow-sm',
   },
 }
@@ -118,7 +118,7 @@ export function SlidingPillTabsList({
             {tab.label}
             {!!tab.badge && tab.badge > 0 && (
               <span
-                className="flex h-4 min-w-[16px] items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white"
+                className="flex h-4 min-w-[16px] items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white"
                 title={`${tab.badge} new submission${tab.badge === 1 ? '' : 's'}`}
               >
                 {tab.badge}

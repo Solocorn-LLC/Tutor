@@ -134,7 +134,7 @@ Format your response clearly and concisely.`
         </DialogHeader>
 
         <div className="flex-1 pt-4">
-          <div className="max-h-[420px] min-h-[300px] space-y-4 overflow-y-auto rounded-[14px] border border-[rgba(226,232,240,0.9)] bg-white p-4 text-[#1F2933] shadow-[0_10px_24px_rgba(15,23,42,0.16)]">
+          <div className="text-foreground max-h-[420px] min-h-[300px] space-y-4 overflow-y-auto rounded-[14px] border border-[rgba(226,232,240,0.9)] bg-white p-4 shadow-[0_10px_24px_rgba(15,23,42,0.16)]">
             {messages.map((msg, idx) => (
               <div
                 key={idx}
@@ -142,7 +142,7 @@ Format your response clearly and concisely.`
               >
                 <div
                   className={`max-w-[80%] rounded-lg p-3 text-sm ${
-                    msg.role === 'user' ? 'bg-blue-500 text-white' : 'bg-slate-100 text-slate-800'
+                    msg.role === 'user' ? 'bg-primary-500 text-white' : 'bg-muted text-foreground'
                   }`}
                 >
                   <div className="whitespace-pre-wrap">{msg.content}</div>
@@ -151,9 +151,9 @@ Format your response clearly and concisely.`
             ))}
             {loading && (
               <div className="flex justify-start">
-                <div className="flex items-center gap-2 rounded-lg bg-slate-100 p-3">
-                  <Loader2 className="h-4 w-4 animate-spin text-slate-600" />
-                  <span className="text-sm text-slate-600">Thinking...</span>
+                <div className="bg-muted flex items-center gap-2 rounded-lg p-3">
+                  <Loader2 className="text-muted-foreground h-4 w-4 animate-spin" />
+                  <span className="text-muted-foreground text-sm">Thinking...</span>
                 </div>
               </div>
             )}
@@ -167,7 +167,7 @@ Format your response clearly and concisely.`
               value={input}
               onChange={(e: any) => setInput(e.target.value)}
               placeholder="Ask me anything about your content or PCI instructions..."
-              className="min-h-[80px] flex-1 rounded-[14px] border border-[rgba(226,232,240,0.9)] bg-white pr-12 text-[#1F2933]"
+              className="text-foreground min-h-[80px] flex-1 rounded-[14px] border border-[rgba(226,232,240,0.9)] bg-white pr-12"
               onKeyDown={(e: any) => {
                 if (e.key === 'Enter' && !e.shiftKey) {
                   e.preventDefault()

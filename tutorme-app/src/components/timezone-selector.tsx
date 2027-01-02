@@ -189,13 +189,13 @@ export function TimezoneSelector({
       <div className="flex items-center gap-2">
         <Select value={value} onValueChange={onChange}>
           <SelectTrigger id={id} className="flex-1">
-            <Globe className="mr-2 h-4 w-4 shrink-0 text-gray-400" />
+            <Globe className="text-muted-foreground mr-2 h-4 w-4 shrink-0" />
             <SelectValue placeholder="Select timezone">{selectedLabel}</SelectValue>
           </SelectTrigger>
           <SelectContent className="max-h-[300px]">
             {TIMEZONE_GROUPS.map(group => (
               <React.Fragment key={group.region}>
-                <div className="px-2 py-1.5 text-xs font-semibold text-gray-500">
+                <div className="text-muted-foreground px-2 py-1.5 text-xs font-semibold">
                   {group.region}
                 </div>
                 {group.zones.map(tz => (
@@ -221,7 +221,7 @@ export function TimezoneSelector({
           </Button>
         )}
       </div>
-      <p className="text-xs text-gray-500">
+      <p className="text-muted-foreground text-xs">
         Times will be displayed in this timezone across the platform.
       </p>
     </div>

@@ -167,12 +167,12 @@ export default function StudentDashboardDetails() {
 
   if (status === 'loading' || loading) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="bg-background min-h-screen">
         <nav className="safe-top z-sticky sticky top-0 border-b bg-white">
           <div className="w-full px-4 sm:px-6 lg:px-8">
             <div className="flex h-16 items-center justify-between">
               <div className="h-7 w-24 animate-pulse rounded bg-gray-200" />
-              <div className="h-9 w-9 animate-pulse rounded bg-gray-100" />
+              <div className="bg-muted h-9 w-9 animate-pulse rounded" />
             </div>
           </div>
         </nav>
@@ -186,7 +186,7 @@ export default function StudentDashboardDetails() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="bg-background min-h-screen">
       <nav className="safe-top z-sticky sticky top-0 border-b bg-white">
         <div className="w-full px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 justify-between">
@@ -197,7 +197,7 @@ export default function StudentDashboardDetails() {
                 aria-label="Student dashboard"
               >
                 <span className="sr-only">Dashboard</span>
-                <span className="h-2.5 w-2.5 rounded-full bg-blue-600" aria-hidden="true" />
+                <span className="bg-primary-500 h-2.5 w-2.5 rounded-full" aria-hidden="true" />
               </Link>
             </div>
             <div className="flex items-center gap-4">

@@ -87,7 +87,7 @@ export function MyCoursesCard({ courses, onCourseRemoved }: MyCoursesCardProps) 
       <CardHeader className="pb-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <CardTitle className="flex items-center gap-2 text-lg">
-            <BookOpen className="h-5 w-5 text-blue-500" />
+            <BookOpen className="text-primary-500 h-5 w-5" />
             My courses
           </CardTitle>
           <div className="flex items-center gap-2">

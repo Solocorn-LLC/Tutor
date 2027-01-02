@@ -179,7 +179,7 @@ function PaymentPageInner() {
 
   if (showInvalid) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50 p-4">
+      <div className="bg-background flex min-h-screen items-center justify-center p-4">
         <Card className="w-full max-w-md">
           <CardHeader>
             <CardTitle>Invalid Payment Request</CardTitle>
@@ -200,7 +200,7 @@ function PaymentPageInner() {
 
   if (requestId && oneOnOneLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50 p-4">
+      <div className="bg-background flex min-h-screen items-center justify-center p-4">
         <Card className="w-full max-w-md">
           <CardContent className="pt-6">
             <div className="text-muted-foreground flex items-center gap-2 text-sm">
@@ -217,7 +217,7 @@ function PaymentPageInner() {
   const displayAmount = requestId ? String(oneOnOne?.amount ?? '0') : amount || '0'
 
   return (
-    <div className="min-h-screen bg-gray-50 px-4 py-12">
+    <div className="bg-background min-h-screen px-4 py-12">
       <div className="mx-auto max-w-md">
         <BackButton fallbackHref="../student/dashboard" className="mb-4" />
 
@@ -232,39 +232,39 @@ function PaymentPageInner() {
           <CardContent className="space-y-6">
             {/* Course or Session Info */}
             {requestId && oneOnOne ? (
-              <div className="rounded-lg bg-blue-50 p-4">
-                <p className="text-sm font-medium text-blue-600">
+              <div className="bg-primary-50 rounded-lg p-4">
+                <p className="text-primary-500 text-sm font-medium">
                   {oneOnOne.sessionCount > 1
                     ? `1-on-1 Series · ${oneOnOne.sessionCount} weekly sessions`
                     : '1-on-1 Session'}
                 </p>
-                <p className="text-lg font-semibold text-blue-900">{oneOnOne.tutorName}</p>
-                <p className="text-sm text-blue-700">
+                <p className="text-primary-800 text-lg font-semibold">{oneOnOne.tutorName}</p>
+                <p className="text-primary-600 text-sm">
                   {oneOnOne.sessionCount > 1 ? 'Starts ' : ''}
                   {new Date(oneOnOne.date).toLocaleDateString()} · {oneOnOne.startTime} -{' '}
                   {oneOnOne.endTime} ({oneOnOne.timezone})
                   {oneOnOne.sessionCount > 1 ? ', weekly' : ''}
                 </p>
                 {oneOnOne.tutorHandle && (
-                  <p className="text-xs text-blue-700">@{oneOnOne.tutorHandle}</p>
+                  <p className="text-primary-600 text-xs">@{oneOnOne.tutorHandle}</p>
                 )}
               </div>
             ) : course ? (
-              <div className="rounded-lg bg-blue-50 p-4">
-                <p className="text-sm font-medium text-blue-600">Course</p>
-                <p className="text-lg font-semibold text-blue-900">{course.name}</p>
-                <p className="text-sm text-blue-700">{course.subject}</p>
+              <div className="bg-primary-50 rounded-lg p-4">
+                <p className="text-primary-500 text-sm font-medium">Course</p>
+                <p className="text-primary-800 text-lg font-semibold">{course.name}</p>
+                <p className="text-primary-600 text-sm">{course.subject}</p>
               </div>
             ) : null}
 
             {/* Amount */}
             <div className="border-y py-6 text-center">
-              <p className="mb-1 text-sm text-gray-500">Total Amount</p>
-              <p className="text-4xl font-bold text-gray-900">
+              <p className="text-muted-foreground mb-1 text-sm">Total Amount</p>
+              <p className="text-foreground text-4xl font-bold">
                 {formatCurrency(displayAmount, displayCurrency)}
               </p>
               {requestId && (
-                <p className="mt-2 text-xs text-gray-500">
+                <p className="text-muted-foreground mt-2 text-xs">
                   Cancellations are refundable at any time, minus a 15% cancellation fee.
                 </p>
               )}
@@ -292,7 +292,7 @@ function PaymentPageInner() {
             </div>
 
             {/* Security Note */}
-            <div className="flex items-center gap-2 text-sm text-gray-500">
+            <div className="text-muted-foreground flex items-center gap-2 text-sm">
               <Lock className="h-4 w-4" />
               <span>Secure payment processing</span>
             </div>
@@ -312,7 +312,7 @@ function PaymentPageInner() {
               )}
             </Button>
 
-            <p className="text-center text-xs text-gray-400">
+            <p className="text-muted-foreground text-center text-xs">
               You will be redirected to our secure payment partner to complete the transaction.
             </p>
           </CardContent>

@@ -99,7 +99,7 @@ export function PerformanceTrendChart({
         </div>
         <div className="mt-4 flex justify-center gap-4 text-xs">
           <div className="flex items-center gap-1">
-            <div className="h-3 w-3 rounded-full bg-blue-500" />
+            <div className="bg-primary-500 h-3 w-3 rounded-full" />
             <span>{studentName || '学生成绩'}</span>
           </div>
           {showClassAverage && (

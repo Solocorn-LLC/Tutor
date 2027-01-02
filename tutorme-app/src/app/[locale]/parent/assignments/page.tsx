@@ -39,8 +39,10 @@ export default function ParentAssignmentsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold text-gray-900">Assignments</h1>
-        <p className="mt-1 text-gray-500">Track your children&apos;s assignments and due dates</p>
+        <h1 className="text-foreground text-3xl font-bold">Assignments</h1>
+        <p className="text-muted-foreground mt-1">
+          Track your children&apos;s assignments and due dates
+        </p>
       </div>
 
       <div className="grid gap-4">
@@ -55,14 +57,14 @@ export default function ParentAssignmentsPage() {
                     }`}
                   >
                     {assignment.status === 'submitted' ? (
-                      <CheckCircle className="h-5 w-5 text-green-600" />
+                      <CheckCircle className="h-5 w-5 text-green-700" />
                     ) : (
-                      <BookOpen className="h-5 w-5 text-yellow-600" />
+                      <BookOpen className="h-5 w-5 text-yellow-700" />
                     )}
                   </div>
                   <div>
                     <h3 className="font-semibold">{assignment.title}</h3>
-                    <p className="text-sm text-gray-500">
+                    <p className="text-muted-foreground text-sm">
                       {assignment.subject} • For: {assignment.student}
                     </p>
                     <div className="mt-2 flex items-center gap-2">
@@ -76,7 +78,7 @@ export default function ParentAssignmentsPage() {
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className="flex items-center gap-2 text-sm text-gray-500">
+                  <div className="text-muted-foreground flex items-center gap-2 text-sm">
                     <Clock className="h-4 w-4" />
                     Due: {assignment.dueDate}
                   </div>

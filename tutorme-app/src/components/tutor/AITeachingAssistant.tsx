@@ -146,12 +146,12 @@ Each object must match this interface:
       <CardHeader className="px-2 pb-3 pt-2">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-purple-500 to-blue-500">
+            <div className="to-primary-400 flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-purple-500">
               <Sparkles className="h-4 w-4 text-white" />
             </div>
             <div>
               <CardTitle className="text-sm font-medium">AI Teaching Assistant</CardTitle>
-              <p className="text-xs text-gray-500">Real-time insights & guidance</p>
+              <p className="text-muted-foreground text-xs">Real-time insights & guidance</p>
             </div>
           </div>
           {onClose && (
@@ -159,7 +159,7 @@ Each object must match this interface:
               variant="ghost"
               size="icon"
               onClick={onClose}
-              className="h-8 w-8 text-gray-500 hover:text-gray-900"
+              className="text-muted-foreground hover:text-foreground h-8 w-8"
             >
               <X className="h-4 w-4" />
             </Button>
@@ -175,7 +175,7 @@ Each object must match this interface:
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="px-0 text-xs text-gray-500 hover:text-gray-900"
+                  className="text-muted-foreground hover:text-foreground px-0 text-xs"
                   onClick={() => {
                     setSelectedPrompt(null)
                     setShowFollowUps(false)
@@ -184,10 +184,10 @@ Each object must match this interface:
                   ← Back to prompts
                 </Button>
 
-                <div className="rounded-lg border border-blue-200 bg-gradient-to-br from-blue-50 to-purple-50 p-4">
-                  <Badge className="mb-2 bg-blue-600">Selected Prompt</Badge>
-                  <p className="mb-2 text-sm text-gray-600">{selectedPrompt.context}</p>
-                  <p className="text-lg font-medium text-gray-800">{selectedPrompt.question}</p>
+                <div className="border-primary-200 from-primary-50 rounded-lg border bg-gradient-to-br to-purple-50 p-4">
+                  <Badge className="bg-primary-500 mb-2">Selected Prompt</Badge>
+                  <p className="text-muted-foreground mb-2 text-sm">{selectedPrompt.context}</p>
+                  <p className="text-foreground text-lg font-medium">{selectedPrompt.question}</p>
 
                   <div className="mt-4 flex gap-2">
                     {onSelectPrompt && (
@@ -203,12 +203,14 @@ Each object must match this interface:
 
                   {showFollowUps && selectedPrompt.followUps.length > 0 && (
                     <div className="mt-4 space-y-2">
-                      <p className="text-xs font-medium text-gray-500">Follow-up questions:</p>
+                      <p className="text-muted-foreground text-xs font-medium">
+                        Follow-up questions:
+                      </p>
                       {selectedPrompt.followUps.map((followUp, idx) => (
                         <button
                           key={idx}
                           onClick={() => onSelectPrompt?.(followUp)}
-                          className="w-full rounded border bg-white p-2 text-left text-sm transition-colors hover:border-blue-300"
+                          className="hover:border-primary-300 w-full rounded border bg-white p-2 text-left text-sm transition-colors"
                         >
                           {followUp}
                         </button>
@@ -228,13 +230,13 @@ Each object must match this interface:
                 </div>
 
                 <div className="mb-2 mt-4 flex items-center justify-between">
-                  <p className="text-[10px] font-bold tracking-wider text-gray-500">
+                  <p className="text-muted-foreground text-[10px] font-bold tracking-wider">
                     SUGGESTED {mode === 'poll' ? 'POLLS' : 'QUESTIONS'}
                   </p>
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="h-6 px-2 text-[10px] text-blue-600"
+                    className="text-primary-500 h-6 px-2 text-[10px]"
                     onClick={() => generatePrompts()}
                     disabled={isLoading}
                   >
@@ -248,8 +250,8 @@ Each object must match this interface:
                 </div>
 
                 {isLoading ? (
-                  <div className="flex flex-col items-center justify-center py-8 text-gray-400">
-                    <Loader2 className="mb-2 h-6 w-6 animate-spin text-blue-500" />
+                  <div className="text-muted-foreground flex flex-col items-center justify-center py-8">
+                    <Loader2 className="text-primary-500 mb-2 h-6 w-6 animate-spin" />
                     <p className="text-xs">Analyzing course content...</p>
                   </div>
                 ) : (
@@ -257,19 +259,19 @@ Each object must match this interface:
                     {socraticPrompts.map(prompt => (
                       <button
                         key={prompt.id}
-                        className="w-full rounded-lg border border-gray-200 p-3 text-left transition-all hover:border-blue-300 hover:bg-blue-50"
+                        className="border-border hover:border-primary-300 hover:bg-primary-50 w-full rounded-lg border p-3 text-left transition-all"
                         onClick={() => {
                           setSelectedPrompt(prompt)
                           setShowFollowUps(true)
                         }}
                       >
                         <div className="mb-1 flex items-center justify-between">
-                          <span className="text-xs text-gray-500">{prompt.context}</span>
+                          <span className="text-muted-foreground text-xs">{prompt.context}</span>
                           <Badge variant="outline" className="h-4 text-[10px] font-normal">
                             {prompt.difficulty}
                           </Badge>
                         </div>
-                        <p className="text-sm font-medium text-gray-800">{prompt.question}</p>
+                        <p className="text-foreground text-sm font-medium">{prompt.question}</p>
                       </button>
                     ))}
                   </div>

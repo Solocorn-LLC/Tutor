@@ -204,7 +204,7 @@ export default function QuizBuilderPage({ params }: { params: Promise<{ id: stri
   const totalPoints = questions.reduce((sum, q) => sum + (q.points || 1), 0)
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="bg-background min-h-screen">
       {/* Header */}
       <header className="sticky top-0 z-10 border-b bg-white">
         <div className="container mx-auto px-4 py-4">
@@ -656,9 +656,9 @@ function QuizAnalyticsPanel({ quizId }: { quizId: string }) {
               return (
                 <div key={range} className="flex items-center gap-4">
                   <div className="w-24 text-sm">{range.replace('-', ' - ')}%</div>
-                  <div className="h-4 flex-1 overflow-hidden rounded-full bg-gray-100">
+                  <div className="bg-muted h-4 flex-1 overflow-hidden rounded-full">
                     <div
-                      className="h-full rounded-full bg-blue-500"
+                      className="bg-primary-500 h-full rounded-full"
                       style={{ width: `${percentage}%` }}
                     />
                   </div>

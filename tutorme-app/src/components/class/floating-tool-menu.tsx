@@ -397,10 +397,10 @@ export function FloatingToolMenu({
                     className={cn(
                       'absolute flex h-12 w-12 items-center justify-center rounded-full shadow-lg transition-colors',
                       item.active
-                        ? 'border-2 border-blue-400 bg-blue-100 text-blue-600'
+                        ? 'bg-primary-100 text-primary-500 border-2 border-blue-400'
                         : item.isDestructive
                           ? 'bg-white text-rose-500 hover:bg-rose-50'
-                          : 'bg-white text-slate-700 hover:bg-slate-50'
+                          : 'text-foreground hover:bg-background bg-white'
                     )}
                     aria-label={item.label}
                     title={item.label}
@@ -429,8 +429,8 @@ export function FloatingToolMenu({
           className={cn(
             'relative z-10 flex h-16 w-16 items-center justify-center rounded-full shadow-[0_0_15px_rgba(0,0,0,0.15)] transition-colors',
             isOpen
-              ? 'bg-slate-800 text-white hover:bg-[#1F2933] hover:outline hover:outline-1 hover:outline-white'
-              : 'bg-white text-slate-800 hover:bg-slate-50',
+              ? 'hover:bg-foreground bg-slate-800 text-white hover:outline hover:outline-1 hover:outline-white'
+              : 'text-foreground hover:bg-background bg-white',
             !isOpen &&
               currentColor !== '#000000' &&
               currentTool === 'pen' &&

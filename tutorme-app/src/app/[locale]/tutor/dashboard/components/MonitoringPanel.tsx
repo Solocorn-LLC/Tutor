@@ -310,7 +310,7 @@ export function MonitoringPanel({
       case 'struggling':
         return { label: 'Struggling', cls: 'bg-red-100 text-red-700' }
       case 'idle':
-        return { label: 'Idle', cls: 'bg-slate-100 text-slate-500' }
+        return { label: 'Idle', cls: 'bg-muted text-slate-500' }
       case 'on_track':
         return { label: 'On track', cls: 'bg-emerald-100 text-emerald-700' }
       default:
@@ -375,11 +375,11 @@ export function MonitoringPanel({
   if (displayStudents.length === 0) {
     return (
       <div className="animate-in fade-in zoom-in-95 flex h-full flex-col items-center justify-center space-y-4 p-8 text-center duration-300">
-        <div className="rounded-full bg-slate-100 p-4">
+        <div className="bg-muted rounded-full p-4">
           <MonitorPlay className="h-8 w-8 text-slate-400" />
         </div>
         <div className="space-y-1">
-          <h3 className="text-lg font-semibold text-slate-900">Waiting for Students</h3>
+          <h3 className="text-foreground text-lg font-semibold">Waiting for Students</h3>
           <p className="max-w-sm text-sm text-slate-500">
             Students will appear here once they join the session and start sharing their screen.
           </p>
@@ -406,7 +406,7 @@ export function MonitoringPanel({
               value={query}
               onChange={e => setQuery(e.target.value)}
               placeholder="Search students…"
-              className="h-9 pl-8 text-sm text-slate-900"
+              className="text-foreground h-9 pl-8 text-sm"
             />
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -417,8 +417,8 @@ export function MonitoringPanel({
                 className={cn(
                   'rounded-full px-3 py-1 text-xs font-medium transition-colors',
                   statusFilter === chip.key
-                    ? 'bg-indigo-600 text-white'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    ? 'bg-primary-500 text-white'
+                    : 'bg-muted text-muted-foreground hover:bg-slate-200'
                 )}
               >
                 {chip.label}
@@ -431,7 +431,7 @@ export function MonitoringPanel({
           <select
             value={sortBy}
             onChange={e => setSortBy(e.target.value as typeof sortBy)}
-            className="h-9 rounded-md border border-slate-200 bg-white px-2 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+            className="border-border text-foreground focus:ring-primary-400/40 h-9 rounded-md border bg-white px-2 text-sm focus:outline-none focus:ring-2"
           >
             <option value="attention">Needs attention first</option>
             <option value="name">Name (A–Z)</option>
@@ -449,12 +449,12 @@ export function MonitoringPanel({
           students
         </span>
         {attentionCount > 0 && (
-          <span className="font-medium text-amber-600">{attentionCount} need attention</span>
+          <span className="font-medium text-amber-700">{attentionCount} need attention</span>
         )}
       </div>
 
       {filteredCount === 0 ? (
-        <div className="flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-slate-200 py-12 text-center">
+        <div className="border-border flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed py-12 text-center">
           <MonitorPlay className="h-6 w-6 text-slate-300" />
           <p className="text-sm text-slate-500">No students match your search or filter.</p>
         </div>
@@ -494,11 +494,11 @@ export function MonitoringPanel({
                   onToggleWhiteboardSelection?.(student.id, student.name)
                 }}
                 className={cn(
-                  'cursor-pointer overflow-hidden border-slate-200 bg-white/50 backdrop-blur-sm transition-all hover:shadow-md',
-                  isViewing && 'ring-2 ring-indigo-300'
+                  'border-border cursor-pointer overflow-hidden bg-white/50 backdrop-blur-sm transition-all hover:shadow-md',
+                  isViewing && 'ring-primary-300 ring-2'
                 )}
               >
-                <CardHeader className="border-b bg-slate-50/50 px-4 py-3">
+                <CardHeader className="bg-background/50 border-b px-4 py-3">
                   <CardTitle className="flex min-w-0 items-center justify-between gap-2 text-base">
                     <span className="flex min-w-0 items-center gap-2">
                       <span
@@ -508,7 +508,7 @@ export function MonitoringPanel({
                         )}
                         title={isOnline ? 'Online' : 'Offline'}
                       />
-                      <span className="min-w-0 truncate font-semibold text-slate-800">
+                      <span className="text-foreground min-w-0 truncate font-semibold">
                         {student.name}
                       </span>
                     </span>
@@ -526,11 +526,11 @@ export function MonitoringPanel({
                 </CardHeader>
                 <CardContent className="p-4">
                   <div className="space-y-3">
-                    <div className="space-y-1 rounded-lg bg-slate-50 p-3 text-sm">
+                    <div className="bg-background space-y-1 rounded-lg p-3 text-sm">
                       <Row
                         label="Current view"
                         value={activeTab?.replace('-', ' ') || '—'}
-                        valueClass="capitalize text-indigo-600"
+                        valueClass="capitalize text-primary-500"
                       />
                       <Row
                         label="Activity"
@@ -548,11 +548,11 @@ export function MonitoringPanel({
                       <div className="space-y-1">
                         <div className="flex items-center justify-between text-[11px] text-slate-500">
                           <span>Engagement</span>
-                          <span className="font-medium text-slate-700">
+                          <span className="text-foreground font-medium">
                             {Math.round(student.engagement)}%
                           </span>
                         </div>
-                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+                        <div className="bg-muted h-1.5 w-full overflow-hidden rounded-full">
                           <div
                             className={cn(
                               'h-full rounded-full',
@@ -576,7 +576,7 @@ export function MonitoringPanel({
                       const needsReview = compr?.needsReview ?? 0
                       const reviewNote =
                         needsReview > 0 ? (
-                          <div className="text-[11px] font-medium text-amber-600">
+                          <div className="text-[11px] font-medium text-amber-700">
                             {needsReview} answer{needsReview === 1 ? '' : 's'} need review
                           </div>
                         ) : null
@@ -592,9 +592,9 @@ export function MonitoringPanel({
                         <div className="space-y-1">
                           <div className="flex items-center justify-between text-[11px] text-slate-500">
                             <span>Understanding{compr ? ` (${compr.scored} graded)` : ''}</span>
-                            <span className="font-medium text-slate-700">{u}%</span>
+                            <span className="text-foreground font-medium">{u}%</span>
                           </div>
-                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+                          <div className="bg-muted h-1.5 w-full overflow-hidden rounded-full">
                             <div
                               className={cn(
                                 'h-full rounded-full',
@@ -623,8 +623,8 @@ export function MonitoringPanel({
                         className={cn(
                           'min-w-[110px] flex-1 gap-2',
                           isViewing
-                            ? 'bg-indigo-600 text-white hover:bg-indigo-700'
-                            : 'border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-slate-900'
+                            ? 'bg-primary-500 hover:bg-primary-600 text-white'
+                            : 'border-border text-foreground hover:bg-background hover:text-foreground'
                         )}
                       >
                         <MonitorPlay className="h-4 w-4 flex-shrink-0" />
@@ -636,7 +636,7 @@ export function MonitoringPanel({
                           setObserveId(student.id)
                         }}
                         variant="outline"
-                        className="min-w-[90px] flex-1 gap-2 border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-slate-900"
+                        className="border-border text-foreground hover:bg-background hover:text-foreground min-w-[90px] flex-1 gap-2"
                         title="Enter this student's classroom read-only"
                       >
                         <Eye className="h-4 w-4 flex-shrink-0" />
@@ -648,7 +648,7 @@ export function MonitoringPanel({
                           handleSendHelp(student.id, student.name)
                         }}
                         variant="outline"
-                        className="min-w-[80px] flex-1 gap-2 border-indigo-200 text-indigo-600 hover:bg-indigo-50 hover:text-indigo-700"
+                        className="border-primary-200 text-primary-500 hover:bg-primary-50 hover:text-primary-600 min-w-[80px] flex-1 gap-2"
                       >
                         <HandHeart className="h-4 w-4 flex-shrink-0" />
                         Help
@@ -701,9 +701,9 @@ export function MonitoringPanel({
           const done = completedTaskCount(observedStudent.id)
           const compr = comprehension[observedStudent.id]
           const metric = (label: string, value: string) => (
-            <div className="flex items-center justify-between rounded-md bg-slate-50 px-3 py-2 text-sm">
+            <div className="bg-background flex items-center justify-between rounded-md px-3 py-2 text-sm">
               <span className="text-slate-500">{label}</span>
-              <span className="font-medium text-slate-800">{value}</span>
+              <span className="text-foreground font-medium">{value}</span>
             </div>
           )
           return (
@@ -717,14 +717,14 @@ export function MonitoringPanel({
               >
                 <div className="flex items-center justify-between border-b px-4 py-3">
                   <div className="flex items-center gap-2">
-                    <Eye className="h-4 w-4 text-indigo-600" />
-                    <span className="font-semibold text-slate-900">
+                    <Eye className="text-primary-500 h-4 w-4" />
+                    <span className="text-foreground font-semibold">
                       Observing {observedStudent.name}
                     </span>
                   </div>
                   <button
                     onClick={() => setObserveId(null)}
-                    className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                    className="hover:bg-muted hover:text-foreground rounded p-1 text-slate-400"
                     aria-label="Close"
                   >
                     <X className="h-4 w-4" />
@@ -732,7 +732,7 @@ export function MonitoringPanel({
                 </div>
                 <ScrollArea className="flex-1">
                   <div className="space-y-3 p-4">
-                    <div className="rounded-md border border-indigo-100 bg-indigo-50/60 px-3 py-2 text-xs text-indigo-700">
+                    <div className="border-primary-100 bg-primary-50/60 text-primary-600 rounded-md border px-3 py-2 text-xs">
                       Read-only — the student is not notified and your view does not interfere with
                       their work.
                     </div>
@@ -759,7 +759,7 @@ export function MonitoringPanel({
                         onOpenWhiteboards?.(observedStudent.id, observedStudent.name)
                         setObserveId(null)
                       }}
-                      className="w-full gap-2 bg-indigo-600 text-white hover:bg-indigo-700"
+                      className="bg-primary-500 hover:bg-primary-600 w-full gap-2 text-white"
                     >
                       <MonitorPlay className="h-4 w-4" /> Open their board
                     </Button>
@@ -778,17 +778,17 @@ export function MonitoringPanel({
         )}
       >
         {isAIOpen && (
-          <Card className="animate-in slide-in-from-bottom-4 mb-4 flex h-[480px] w-full flex-col overflow-hidden border-indigo-100 shadow-2xl">
+          <Card className="animate-in slide-in-from-bottom-4 border-primary-100 mb-4 flex h-[480px] w-full flex-col overflow-hidden shadow-2xl">
             <CardHeader className="border-b bg-gradient-to-r from-indigo-500 to-purple-600 p-3 text-white">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 text-indigo-100" />
+                  <Sparkles className="text-primary-100 h-4 w-4" />
                   <CardTitle className="text-sm font-medium">Solocorn Assistant</CardTitle>
                 </div>
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="h-6 w-6 text-indigo-100 hover:bg-white/20 hover:text-white"
+                  className="text-primary-100 h-6 w-6 hover:bg-white/20 hover:text-white"
                   onClick={() => setIsAIOpen(false)}
                 >
                   <X className="h-4 w-4" />
@@ -797,10 +797,10 @@ export function MonitoringPanel({
             </CardHeader>
             <ScrollArea className="flex-1 p-4" ref={scrollRef}>
               <div className="flex flex-col space-y-4">
-                <div className="rounded-xl border border-slate-200 bg-white p-3">
+                <div className="border-border rounded-xl border bg-white p-3">
                   <div className="flex items-center justify-between gap-2">
                     <div className="min-w-0">
-                      <div className="text-xs font-semibold uppercase tracking-wide text-slate-600">
+                      <div className="text-muted-foreground text-xs font-semibold uppercase tracking-wide">
                         Live Transcript
                       </div>
                       <div className="mt-0.5 text-xs text-slate-500">
@@ -827,7 +827,7 @@ export function MonitoringPanel({
                       </Button>
                     </div>
                   </div>
-                  <div className="mt-3 whitespace-pre-wrap text-sm text-slate-700">
+                  <div className="text-foreground mt-3 whitespace-pre-wrap text-sm">
                     {liveSummary || 'Summary will appear here once transcript text is available.'}
                   </div>
                 </div>
@@ -847,8 +847,8 @@ export function MonitoringPanel({
                       className={cn(
                         'max-w-[85%] rounded-xl px-3 py-2 text-sm',
                         msg.role === 'user'
-                          ? 'self-end rounded-br-sm bg-indigo-100 text-indigo-900'
-                          : 'self-start rounded-bl-sm bg-slate-100 text-slate-800'
+                          ? 'bg-primary-100 text-primary-800 self-end rounded-br-sm'
+                          : 'bg-muted text-foreground self-start rounded-bl-sm'
                       )}
                     >
                       {msg.content}
@@ -856,25 +856,25 @@ export function MonitoringPanel({
                   ))
                 )}
                 {isAILoading && (
-                  <div className="self-start rounded-xl rounded-bl-sm bg-slate-100 px-3 py-2 text-slate-800">
+                  <div className="bg-muted text-foreground self-start rounded-xl rounded-bl-sm px-3 py-2">
                     <Loader2 className="h-4 w-4 animate-spin text-slate-500" />
                   </div>
                 )}
               </div>
             </ScrollArea>
-            <div className="border-t bg-slate-50 p-3">
+            <div className="bg-background border-t p-3">
               <form onSubmit={handleAIChat} className="flex gap-2">
                 <Input
                   value={aiInput}
                   onChange={e => setAiInput(e.target.value)}
                   placeholder="Ask for an analysis or a message..."
-                  className="h-9 bg-white text-sm focus-visible:ring-indigo-500"
+                  className="focus-visible:ring-primary-400 h-9 bg-white text-sm"
                   disabled={isAILoading}
                 />
                 <Button
                   type="submit"
                   size="icon"
-                  className="h-9 w-9 bg-indigo-600 hover:bg-indigo-700"
+                  className="bg-primary-500 hover:bg-primary-600 h-9 w-9"
                   disabled={isAILoading || !aiInput.trim()}
                 >
                   <Send className="h-4 w-4" />
@@ -911,7 +911,7 @@ function Row({
     <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
       <span className="flex-shrink-0 text-slate-500">{label}:</span>
       <span
-        className={cn('min-w-0 max-w-[150px] truncate font-medium text-slate-700', valueClass)}
+        className={cn('text-foreground min-w-0 max-w-[150px] truncate font-medium', valueClass)}
         title={title}
       >
         {value}

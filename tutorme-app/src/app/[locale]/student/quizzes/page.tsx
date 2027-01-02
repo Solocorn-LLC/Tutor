@@ -52,7 +52,7 @@ export default function StudentQuizzesPage() {
       case 'available':
         return <Badge className="bg-green-100 text-green-700">Available</Badge>
       case 'completed':
-        return <Badge className="bg-blue-100 text-blue-700">Completed</Badge>
+        return <Badge className="bg-primary-100 text-primary-600">Completed</Badge>
       case 'overdue':
         return <Badge className="bg-red-100 text-red-700">Overdue</Badge>
       case 'upcoming':
@@ -145,7 +145,7 @@ export default function StudentQuizzesPage() {
 
                     {/* Previous attempts */}
                     {quiz.attemptsMade > 0 && (
-                      <div className="mb-4 rounded-lg bg-gray-50 p-3">
+                      <div className="bg-background mb-4 rounded-lg p-3">
                         <div className="mb-2 flex items-center justify-between">
                           <span className="text-sm font-medium">
                             Previous Attempts: {quiz.attemptsMade}
@@ -153,7 +153,7 @@ export default function StudentQuizzesPage() {
                           {quiz.bestScore !== undefined && (
                             <span className="text-sm">
                               Best:{' '}
-                              <span className="font-bold text-green-600">{quiz.bestScore}%</span>
+                              <span className="font-bold text-green-700">{quiz.bestScore}%</span>
                             </span>
                           )}
                         </div>

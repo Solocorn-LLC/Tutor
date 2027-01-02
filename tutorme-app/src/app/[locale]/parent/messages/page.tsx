@@ -29,8 +29,8 @@ export default function ParentMessagesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold text-gray-900">Messages</h1>
-        <p className="mt-1 text-gray-500">Communicate with your children's tutors</p>
+        <h1 className="text-foreground text-3xl font-bold">Messages</h1>
+        <p className="text-muted-foreground mt-1">Communicate with your children's tutors</p>
       </div>
 
       <div className="grid h-[600px] grid-cols-1 gap-6 lg:grid-cols-3">
@@ -44,7 +44,7 @@ export default function ParentMessagesPage() {
               {conversations.map(conv => (
                 <button
                   key={conv.id}
-                  className="w-full p-4 text-left transition-colors hover:bg-gray-50"
+                  className="hover:bg-background w-full p-4 text-left transition-colors"
                 >
                   <div className="flex items-start gap-3">
                     <Avatar>
@@ -53,12 +53,12 @@ export default function ParentMessagesPage() {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between">
                         <p className="truncate font-medium">{conv.tutor}</p>
-                        <span className="text-xs text-gray-500">{conv.time}</span>
+                        <span className="text-muted-foreground text-xs">{conv.time}</span>
                       </div>
-                      <p className="text-sm text-gray-500">{conv.subject}</p>
+                      <p className="text-muted-foreground text-sm">{conv.subject}</p>
                       <p className="mt-1 truncate text-sm">{conv.lastMessage}</p>
                     </div>
-                    {conv.unread && <div className="h-2 w-2 rounded-full bg-blue-600" />}
+                    {conv.unread && <div className="bg-primary-500 h-2 w-2 rounded-full" />}
                   </div>
                 </button>
               ))}
@@ -75,7 +75,7 @@ export default function ParentMessagesPage() {
               </Avatar>
               <div>
                 <CardTitle className="text-base">Mr. Zhang</CardTitle>
-                <p className="text-sm text-gray-500">Mathematics Tutor</p>
+                <p className="text-muted-foreground text-sm">Mathematics Tutor</p>
               </div>
             </div>
           </CardHeader>
@@ -85,33 +85,33 @@ export default function ParentMessagesPage() {
                 <Avatar>
                   <AvatarFallback>Z</AvatarFallback>
                 </Avatar>
-                <div className="max-w-[70%] rounded-lg bg-gray-100 p-3">
+                <div className="bg-muted max-w-[70%] rounded-lg p-3">
                   <p className="text-sm">
                     Hello! I wanted to let you know that Emily is doing excellent in our algebra
                     lessons. She's really grasping the concepts quickly.
                   </p>
-                  <span className="mt-1 text-xs text-gray-500">2 hours ago</span>
+                  <span className="text-muted-foreground mt-1 text-xs">2 hours ago</span>
                 </div>
               </div>
               <div className="flex justify-end gap-3">
-                <div className="max-w-[70%] rounded-lg bg-blue-600 p-3 text-white">
+                <div className="bg-primary-500 max-w-[70%] rounded-lg p-3 text-white">
                   <p className="text-sm">
                     That's wonderful news! Thank you for the update. How is she doing with the
                     homework assignments?
                   </p>
-                  <span className="mt-1 text-xs text-blue-200">1 hour ago</span>
+                  <span className="mt-1 text-xs text-white/90">1 hour ago</span>
                 </div>
               </div>
               <div className="flex gap-3">
                 <Avatar>
                   <AvatarFallback>Z</AvatarFallback>
                 </Avatar>
-                <div className="max-w-[70%] rounded-lg bg-gray-100 p-3">
+                <div className="bg-muted max-w-[70%] rounded-lg p-3">
                   <p className="text-sm">
                     She's completing all her assignments on time and with great accuracy. I'm very
                     impressed with her progress!
                   </p>
-                  <span className="mt-1 text-xs text-gray-500">30 minutes ago</span>
+                  <span className="text-muted-foreground mt-1 text-xs">30 minutes ago</span>
                 </div>
               </div>
             </div>

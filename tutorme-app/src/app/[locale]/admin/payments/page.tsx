@@ -75,14 +75,14 @@ export default function AdminPaymentsPage() {
 
   if (status === 'loading' || session?.user?.role !== 'ADMIN') {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50">
-        <Loader2 className="h-8 w-8 animate-spin text-blue-500" />
+      <div className="bg-background flex min-h-screen items-center justify-center">
+        <Loader2 className="text-primary-500 h-8 w-8 animate-spin" />
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-12">
+    <div className="bg-background min-h-screen pb-12">
       <header className="safe-top sticky top-0 z-10 border-b bg-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
           <div className="flex items-center gap-4">
@@ -117,10 +117,10 @@ export default function AdminPaymentsPage() {
               <CardContent>
                 {loadingPayments ? (
                   <div className="flex justify-center py-8">
-                    <Loader2 className="h-8 w-8 animate-spin text-gray-400" />
+                    <Loader2 className="text-muted-foreground h-8 w-8 animate-spin" />
                   </div>
                 ) : payments.length === 0 ? (
-                  <p className="py-8 text-center text-gray-500">No payments</p>
+                  <p className="text-muted-foreground py-8 text-center">No payments</p>
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm">
@@ -147,10 +147,10 @@ export default function AdminPaymentsPage() {
                               </Badge>
                             </td>
                             <td className="py-2">{p.gateway}</td>
-                            <td className="py-2 text-gray-600">
+                            <td className="text-muted-foreground py-2">
                               {p.paidAt ? new Date(p.paidAt).toLocaleString() : '–'}
                             </td>
-                            <td className="py-2 text-gray-600">
+                            <td className="text-muted-foreground py-2">
                               {new Date(p.createdAt).toLocaleString()}
                             </td>
                           </tr>
@@ -171,10 +171,10 @@ export default function AdminPaymentsPage() {
               <CardContent>
                 {loadingEvents ? (
                   <div className="flex justify-center py-8">
-                    <Loader2 className="h-8 w-8 animate-spin text-gray-400" />
+                    <Loader2 className="text-muted-foreground h-8 w-8 animate-spin" />
                   </div>
                 ) : events.length === 0 ? (
-                  <p className="py-8 text-center text-gray-500">No webhook events</p>
+                  <p className="text-muted-foreground py-8 text-center">No webhook events</p>
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm">
@@ -198,7 +198,7 @@ export default function AdminPaymentsPage() {
                                 {e.processed ? 'Yes' : 'No'}
                               </Badge>
                             </td>
-                            <td className="py-2 text-gray-600">
+                            <td className="text-muted-foreground py-2">
                               {new Date(e.createdAt).toLocaleString()}
                             </td>
                           </tr>

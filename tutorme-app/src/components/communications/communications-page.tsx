@@ -168,7 +168,7 @@ export default function CommunicationsPage({ role }: CommunicationsPageProps) {
   if (notificationsLoading) {
     return (
       <div className="flex h-full w-full items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-blue-500" />
+        <Loader2 className="text-primary-500 h-8 w-8 animate-spin" />
       </div>
     )
   }
@@ -230,7 +230,7 @@ export default function CommunicationsPage({ role }: CommunicationsPageProps) {
           <TabsContent value="messaging" className="flex h-full flex-col">
             <CollapsibleCard
               title="Chat"
-              icon={<MessageSquare className="h-5 w-5 text-slate-900" />}
+              icon={<MessageSquare className="text-foreground h-5 w-5" />}
               defaultOpen
               collapsible={false}
               fillHeight
@@ -249,7 +249,7 @@ export default function CommunicationsPage({ role }: CommunicationsPageProps) {
             <TabsContent value="requests" className="flex h-full flex-col">
               <CollapsibleCard
                 title="1-on-1 Requests"
-                icon={<CalendarClock className="h-5 w-5 text-slate-900" />}
+                icon={<CalendarClock className="text-foreground h-5 w-5" />}
                 defaultOpen
                 fillHeight
                 className="flex-1"
@@ -263,7 +263,7 @@ export default function CommunicationsPage({ role }: CommunicationsPageProps) {
           <TabsContent value="notifications" className="flex h-full flex-col">
             <CollapsibleCard
               title="Notifications"
-              icon={<Bell className="h-5 w-5 text-slate-900" />}
+              icon={<Bell className="text-foreground h-5 w-5" />}
               defaultOpen
               collapsible={false}
               fillHeight

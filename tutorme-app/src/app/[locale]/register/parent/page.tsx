@@ -320,9 +320,9 @@ export default function ParentRegistrationPage() {
   ]
 
   const primaryBtnClass =
-    'flex-1 bg-white text-sm font-semibold text-[#1F2933] shadow-[0_4px_14px_rgba(0,0,0,0.15)] transition-all duration-200 hover:bg-foreground hover:text-white hover:shadow-[0_6px_20px_rgba(0,0,0,0.2)] hover:!translate-y-0 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 active:scale-[0.98]'
+    'flex-1 bg-white text-sm font-semibold text-foreground shadow-[0_4px_14px_rgba(0,0,0,0.15)] transition-all duration-200 hover:bg-foreground hover:text-white hover:shadow-[0_6px_20px_rgba(0,0,0,0.2)] hover:!translate-y-0 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 active:scale-[0.98]'
   const secondaryBtnClass =
-    'flex-1 bg-white text-sm font-semibold text-[#1F2933] shadow-[0_4px_14px_rgba(0,0,0,0.15)] transition-all duration-200 hover:bg-[#1F2933] hover:text-white hover:shadow-[0_6px_20px_rgba(0,0,0,0.2)] hover:!translate-y-0 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 active:scale-[0.98]'
+    'flex-1 bg-white text-sm font-semibold text-foreground shadow-[0_4px_14px_rgba(0,0,0,0.15)] transition-all duration-200 hover:bg-foreground hover:text-white hover:shadow-[0_6px_20px_rgba(0,0,0,0.2)] hover:!translate-y-0 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 active:scale-[0.98]'
 
   return (
     <div className="flex min-h-screen flex-col items-center bg-white px-4 pt-[120px] sm:pt-[180px]">
@@ -342,7 +342,7 @@ export default function ParentRegistrationPage() {
             {steps.map(s => (
               <div key={s.number} className="relative z-10 flex flex-col items-center">
                 <span
-                  className={`mb-2 text-[11px] font-medium ${step >= s.number ? 'text-role-parent' : 'text-gray-400'}`}
+                  className={`mb-2 text-[11px] font-medium ${step >= s.number ? 'text-role-parent' : 'text-muted-foreground'}`}
                 >
                   {s.title}
                 </span>
@@ -382,7 +382,7 @@ export default function ParentRegistrationPage() {
                         <Label className="text-xs text-white/70">First Name</Label>
                         <Input
                           className={cn(
-                            'focus-visible:ring-role-parent/40 h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400',
+                            'focus-visible:ring-role-parent/40 text-foreground h-8 border-white/10 bg-white text-sm placeholder:text-gray-400',
                             errors.firstName && 'border-red-500 focus-visible:ring-red-500/30'
                           )}
                           aria-invalid={!!errors.firstName}
@@ -403,7 +403,7 @@ export default function ParentRegistrationPage() {
                         <Label className="text-xs text-white/70">Last Name</Label>
                         <Input
                           className={cn(
-                            'focus-visible:ring-role-parent/40 h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400',
+                            'focus-visible:ring-role-parent/40 text-foreground h-8 border-white/10 bg-white text-sm placeholder:text-gray-400',
                             errors.lastName && 'border-red-500 focus-visible:ring-red-500/30'
                           )}
                           aria-invalid={!!errors.lastName}
@@ -427,7 +427,7 @@ export default function ParentRegistrationPage() {
                       <Label className="text-xs text-white/70">Email</Label>
                       <Input
                         className={cn(
-                          'focus-visible:ring-role-parent/40 h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400',
+                          'focus-visible:ring-role-parent/40 text-foreground h-8 border-white/10 bg-white text-sm placeholder:text-gray-400',
                           errors.email && 'border-red-500 focus-visible:ring-red-500/30'
                         )}
                         aria-invalid={!!errors.email}
@@ -454,7 +454,7 @@ export default function ParentRegistrationPage() {
                         <div className="relative">
                           <Input
                             className={cn(
-                              'focus-visible:ring-role-parent/40 h-8 border-white/10 bg-white pr-9 text-sm text-[#1F2933] placeholder:text-gray-400',
+                              'focus-visible:ring-role-parent/40 text-foreground h-8 border-white/10 bg-white pr-9 text-sm placeholder:text-gray-400',
                               errors.password && 'border-red-500 focus-visible:ring-red-500/30'
                             )}
                             aria-invalid={!!errors.password}
@@ -471,7 +471,7 @@ export default function ParentRegistrationPage() {
                           <button
                             type="button"
                             onClick={() => setShowPassword(prev => !prev)}
-                            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                            className="hover:text-muted-foreground absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400"
                             aria-label={showPassword ? 'Hide password' : 'Show password'}
                           >
                             {showPassword ? (
@@ -492,7 +492,7 @@ export default function ParentRegistrationPage() {
                         <div className="relative">
                           <Input
                             className={cn(
-                              'focus-visible:ring-role-parent/40 h-8 border-white/10 bg-white pr-9 text-sm text-[#1F2933] placeholder:text-gray-400',
+                              'focus-visible:ring-role-parent/40 text-foreground h-8 border-white/10 bg-white pr-9 text-sm placeholder:text-gray-400',
                               errors.confirmPassword &&
                                 'border-red-500 focus-visible:ring-red-500/30'
                             )}
@@ -510,7 +510,7 @@ export default function ParentRegistrationPage() {
                           <button
                             type="button"
                             onClick={() => setShowConfirmPassword(prev => !prev)}
-                            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                            className="hover:text-muted-foreground absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400"
                             aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
                           >
                             {showConfirmPassword ? (
@@ -536,7 +536,7 @@ export default function ParentRegistrationPage() {
                       <Label className="text-xs text-white/70">Phone Number</Label>
                       <Input
                         className={cn(
-                          'focus-visible:ring-role-parent/40 h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400',
+                          'focus-visible:ring-role-parent/40 text-foreground h-8 border-white/10 bg-white text-sm placeholder:text-gray-400',
                           errors.phoneNumber && 'border-red-500 focus-visible:ring-red-500/30'
                         )}
                         aria-invalid={!!errors.phoneNumber}
@@ -562,7 +562,7 @@ export default function ParentRegistrationPage() {
                         value={formData.relationship}
                         onValueChange={value => setFormData({ ...formData, relationship: value })}
                       >
-                        <SelectTrigger className="focus:ring-role-parent/40 h-8 w-full rounded-md border border-white/10 bg-white px-3 py-2 text-sm text-[#1F2933] shadow-sm transition-all duration-200 hover:border-slate-400/50 hover:bg-slate-50 focus:outline-none focus:ring-2">
+                        <SelectTrigger className="focus:ring-role-parent/40 text-foreground hover:bg-background h-8 w-full rounded-md border border-white/10 bg-white px-3 py-2 text-sm shadow-sm transition-all duration-200 hover:border-slate-400/50 focus:outline-none focus:ring-2">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent className="w-[var(--radix-select-trigger-width)] rounded-md border border-white/10 p-1.5 shadow-lg">
@@ -647,7 +647,7 @@ export default function ParentRegistrationPage() {
                       <div className="space-y-1">
                         <Label className="text-xs text-white/70">Child&apos;s Name</Label>
                         <Input
-                          className="focus-visible:ring-role-parent/40 h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400"
+                          className="focus-visible:ring-role-parent/40 text-foreground h-8 border-white/10 bg-white text-sm placeholder:text-gray-400"
                           value={student.name}
                           onChange={e => handleStudentChange(index, 'name', e.target.value)}
                           placeholder="Enter child's name"
@@ -660,7 +660,7 @@ export default function ParentRegistrationPage() {
                           Child&apos;s Email (optional)
                         </Label>
                         <Input
-                          className="focus-visible:ring-role-parent/40 h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400"
+                          className="focus-visible:ring-role-parent/40 text-foreground h-8 border-white/10 bg-white text-sm placeholder:text-gray-400"
                           type="email"
                           value={student.childEmail}
                           onChange={e => handleStudentChange(index, 'childEmail', e.target.value)}
@@ -677,7 +677,7 @@ export default function ParentRegistrationPage() {
                           Student ID (required - child must register first)
                         </Label>
                         <Input
-                          className="focus-visible:ring-role-parent/40 h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400"
+                          className="focus-visible:ring-role-parent/40 text-foreground h-8 border-white/10 bg-white text-sm placeholder:text-gray-400"
                           value={student.childUniqueId}
                           onChange={e =>
                             handleStudentChange(index, 'childUniqueId', e.target.value)
@@ -697,7 +697,7 @@ export default function ParentRegistrationPage() {
                           value={student.grade}
                           onValueChange={value => handleStudentChange(index, 'grade', value)}
                         >
-                          <SelectTrigger className="focus:ring-role-parent/40 h-8 w-full rounded-md border border-white/10 bg-white px-3 py-2 text-sm text-[#1F2933] shadow-sm transition-all duration-200 hover:border-slate-400/50 hover:bg-slate-50 focus:outline-none focus:ring-2">
+                          <SelectTrigger className="focus:ring-role-parent/40 text-foreground hover:bg-background h-8 w-full rounded-md border border-white/10 bg-white px-3 py-2 text-sm shadow-sm transition-all duration-200 hover:border-slate-400/50 focus:outline-none focus:ring-2">
                             <SelectValue placeholder="Select grade" />
                           </SelectTrigger>
                           <SelectContent className="w-[var(--radix-select-trigger-width)] rounded-md border border-white/10 p-1.5 shadow-lg">
@@ -782,7 +782,7 @@ export default function ParentRegistrationPage() {
                       <div className="space-y-1">
                         <Label className="text-xs text-white/70">Name</Label>
                         <Input
-                          className="focus-visible:ring-role-parent/40 h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400"
+                          className="focus-visible:ring-role-parent/40 text-foreground h-8 border-white/10 bg-white text-sm placeholder:text-gray-400"
                           value={contact.name}
                           onChange={e =>
                             handleEmergencyContactChange(index, 'name', e.target.value)
@@ -795,7 +795,7 @@ export default function ParentRegistrationPage() {
                       <div className="space-y-1">
                         <Label className="text-xs text-white/70">Relationship</Label>
                         <Input
-                          className="focus-visible:ring-role-parent/40 h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400"
+                          className="focus-visible:ring-role-parent/40 text-foreground h-8 border-white/10 bg-white text-sm placeholder:text-gray-400"
                           value={contact.relationship}
                           onChange={e =>
                             handleEmergencyContactChange(index, 'relationship', e.target.value)
@@ -808,7 +808,7 @@ export default function ParentRegistrationPage() {
                       <div className="space-y-1">
                         <Label className="text-xs text-white/70">Phone Number</Label>
                         <Input
-                          className="focus-visible:ring-role-parent/40 h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400"
+                          className="focus-visible:ring-role-parent/40 text-foreground h-8 border-white/10 bg-white text-sm placeholder:text-gray-400"
                           value={contact.phone}
                           onChange={e =>
                             handleEmergencyContactChange(index, 'phone', e.target.value)

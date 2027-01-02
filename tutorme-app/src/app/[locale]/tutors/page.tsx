@@ -100,7 +100,7 @@ export default function PublicTutorDirectoryPage() {
           ) : (
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {tutors.map(tutor => (
-                <Card key={tutor.id} className="border border-slate-200">
+                <Card key={tutor.id} className="border-border border">
                   <CardContent className="space-y-3 p-4">
                     <div className="flex items-center gap-3">
                       <Avatar className="h-12 w-12">
@@ -108,13 +108,13 @@ export default function PublicTutorDirectoryPage() {
                         <AvatarFallback>{initials(tutor.name)}</AvatarFallback>
                       </Avatar>
                       <div className="min-w-0">
-                        <p className="truncate text-base font-semibold text-slate-900">
+                        <p className="text-foreground truncate text-base font-semibold">
                           {tutor.name}
                         </p>
-                        <p className="text-sm text-slate-500">@{tutor.username}</p>
+                        <p className="text-muted-foreground text-sm">@{tutor.username}</p>
                       </div>
                     </div>
-                    <p className="line-clamp-2 text-sm text-slate-600">
+                    <p className="text-muted-foreground line-clamp-2 text-sm">
                       {tutor.bio || 'Tutor profile available.'}
                     </p>
                     <div className="flex flex-wrap gap-1">
@@ -127,7 +127,7 @@ export default function PublicTutorDirectoryPage() {
                         <Badge variant="outline">General</Badge>
                       ) : null}
                     </div>
-                    <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
+                    <div className="text-muted-foreground flex flex-wrap items-center gap-3 text-xs">
                       <span className="flex items-center gap-1">
                         <Users className="h-3 w-3" />
                         {tutor.totalEnrollments} students

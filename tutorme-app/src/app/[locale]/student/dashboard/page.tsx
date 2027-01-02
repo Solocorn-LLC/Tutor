@@ -134,7 +134,7 @@ function StudentDashboardContent() {
   if (status === 'loading' || loading) {
     return (
       <div className="flex h-full items-center justify-center" style={themeStyle}>
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-blue-600 border-t-transparent" />
+        <div className="border-primary-500 h-8 w-8 animate-spin rounded-full border-4 border-t-transparent" />
       </div>
     )
   }

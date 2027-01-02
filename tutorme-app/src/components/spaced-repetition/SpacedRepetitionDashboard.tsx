@@ -202,25 +202,25 @@ export function SpacedRepetitionDashboard({
   // Show demo button if no data
   if (!reviewData) {
     return (
-      <Card className="border-blue-200 bg-gradient-to-br from-blue-50 to-purple-50">
+      <Card className="border-primary-200 from-primary-50 bg-gradient-to-br to-purple-50">
         <CardContent className="py-12 text-center">
           <div className="mx-auto mb-4 w-fit rounded-full bg-white p-4 shadow-sm">
-            <Brain className="h-12 w-12 text-blue-500" />
+            <Brain className="text-primary-500 h-12 w-12" />
           </div>
-          <h3 className="mb-2 text-xl font-semibold text-gray-800">Spaced Repetition System</h3>
-          <p className="mx-auto mb-6 max-w-md text-gray-500">
+          <h3 className="text-foreground mb-2 text-xl font-semibold">Spaced Repetition System</h3>
+          <p className="text-muted-foreground mx-auto mb-6 max-w-md">
             Optimize your learning with scientifically-backed review scheduling. Reviews are
             scheduled based on the forgetting curve to maximize retention.
           </p>
           <Button
             size="lg"
             onClick={() => setUseMockData(true)}
-            className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+            className="from-primary-500 hover:from-primary-600 bg-gradient-to-r to-purple-600 hover:to-purple-700"
           >
             <Sparkles className="mr-2 h-5 w-5" />
             See Demo with Mock Data
           </Button>
-          <p className="mt-4 text-xs text-gray-400">
+          <p className="text-muted-foreground mt-4 text-xs">
             Start learning and completing quizzes to generate your own review schedule
           </p>
         </CardContent>
@@ -346,11 +346,11 @@ export function SpacedRepetitionDashboard({
             <CardContent className="pt-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-gray-500">Due Now</p>
+                  <p className="text-muted-foreground text-xs">Due Now</p>
                   <p
                     className={cn(
                       'text-2xl font-bold',
-                      reviewData.totalDue > 0 ? 'text-red-600' : 'text-green-600'
+                      reviewData.totalDue > 0 ? 'text-red-600' : 'text-green-700'
                     )}
                   >
                     {dueNow}
@@ -370,8 +370,8 @@ export function SpacedRepetitionDashboard({
             <CardContent className="pt-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-gray-500">This Week</p>
-                  <p className="text-2xl font-bold text-blue-600">{thisWeek}</p>
+                  <p className="text-muted-foreground text-xs">This Week</p>
+                  <p className="text-primary-500 text-2xl font-bold">{thisWeek}</p>
                 </div>
                 <CalendarDays className="h-8 w-8 text-blue-400" />
               </div>
@@ -382,8 +382,8 @@ export function SpacedRepetitionDashboard({
             <CardContent className="pt-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-gray-500">Streak</p>
-                  <p className="text-2xl font-bold text-orange-600">5</p>
+                  <p className="text-muted-foreground text-xs">Streak</p>
+                  <p className="text-2xl font-bold text-orange-700">5</p>
                 </div>
                 <Trophy className="h-8 w-8 text-orange-400" />
               </div>
@@ -394,7 +394,7 @@ export function SpacedRepetitionDashboard({
             <CardContent className="pt-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-gray-500">Subjects</p>
+                  <p className="text-muted-foreground text-xs">Subjects</p>
                   <p className="text-2xl font-bold text-purple-600">
                     {reviewData.subjectCurves?.length || 0}
                   </p>
@@ -570,11 +570,11 @@ export function SpacedRepetitionDashboard({
           <CardContent className="pt-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs text-gray-500">Due Now</p>
+                <p className="text-muted-foreground text-xs">Due Now</p>
                 <p
                   className={cn(
                     'text-2xl font-bold',
-                    reviewData.totalDue > 0 ? 'text-red-600' : 'text-green-600'
+                    reviewData.totalDue > 0 ? 'text-red-600' : 'text-green-700'
                   )}
                 >
                   {dueNow}
@@ -594,8 +594,8 @@ export function SpacedRepetitionDashboard({
           <CardContent className="pt-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs text-gray-500">This Week</p>
-                <p className="text-2xl font-bold text-blue-600">{thisWeek}</p>
+                <p className="text-muted-foreground text-xs">This Week</p>
+                <p className="text-primary-500 text-2xl font-bold">{thisWeek}</p>
               </div>
               <CalendarDays className="h-8 w-8 text-blue-400" />
             </div>
@@ -606,8 +606,8 @@ export function SpacedRepetitionDashboard({
           <CardContent className="pt-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs text-gray-500">Streak</p>
-                <p className="text-2xl font-bold text-orange-600">5</p>
+                <p className="text-muted-foreground text-xs">Streak</p>
+                <p className="text-2xl font-bold text-orange-700">5</p>
               </div>
               <Trophy className="h-8 w-8 text-orange-400" />
             </div>
@@ -618,7 +618,7 @@ export function SpacedRepetitionDashboard({
           <CardContent className="pt-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs text-gray-500">Subjects</p>
+                <p className="text-muted-foreground text-xs">Subjects</p>
                 <p className="text-2xl font-bold text-purple-600">
                   {reviewData.subjectCurves?.length || 0}
                 </p>

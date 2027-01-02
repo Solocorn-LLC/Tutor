@@ -333,7 +333,7 @@ function DraggableEvent({
       }}
       className={cn(
         'group absolute left-1 right-1 cursor-pointer overflow-hidden rounded p-2 text-xs',
-        event.color || 'bg-blue-500',
+        event.color || 'bg-primary-500',
         event.status === 'cancelled' && 'opacity-50',
         hasConflict && 'ring-2 ring-red-500'
       )}
@@ -632,7 +632,7 @@ export function InteractiveCalendar({
                 ? 'bg-emerald-500'
                 : e.status === 'ended'
                   ? 'bg-slate-400'
-                  : 'bg-blue-500',
+                  : 'bg-primary-500',
             }
           })
         )
@@ -1040,14 +1040,14 @@ export function InteractiveCalendar({
           'h-[600px]',
           embedded
             ? 'border-0 bg-transparent shadow-none'
-            : 'border border-slate-200 bg-white/95 shadow-2xl backdrop-blur-md'
+            : 'border-border border bg-white/95 shadow-2xl backdrop-blur-md'
         )}
       >
         <CardContent
           spacing={embedded ? 'none' : 'default'}
           className="flex h-full items-center justify-center"
         >
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-blue-500 border-t-transparent" />
+          <div className="border-primary-400 h-8 w-8 animate-spin rounded-full border-4 border-t-transparent" />
         </CardContent>
       </Card>
     )
@@ -1066,7 +1066,7 @@ export function InteractiveCalendar({
           'flex flex-col',
           embedded
             ? 'min-h-0 flex-1 border-0 bg-transparent shadow-none'
-            : 'h-[600px] border border-slate-200 bg-white/95 shadow-2xl backdrop-blur-md'
+            : 'border-border h-[600px] border bg-white/95 shadow-2xl backdrop-blur-md'
         )}
       >
         <CardHeader className={cn('shrink-0', embedded ? 'pb-4 pt-2' : 'pb-3')}>
@@ -1082,7 +1082,7 @@ export function InteractiveCalendar({
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="h-9 w-9 rounded-sm border border-[#374151] hover:bg-[#1F2933] hover:text-white hover:outline hover:outline-1 hover:outline-white"
+                      className="hover:bg-foreground h-9 w-9 rounded-sm border border-[#374151] hover:text-white hover:outline hover:outline-1 hover:outline-white"
                       onClick={() => navigatePeriod(-1)}
                     >
                       <ChevronLeft className="h-4 w-4" />
@@ -1093,7 +1093,7 @@ export function InteractiveCalendar({
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="h-9 w-9 rounded-sm border border-[#374151] hover:bg-[#1F2933] hover:text-white hover:outline hover:outline-1 hover:outline-white"
+                      className="hover:bg-foreground h-9 w-9 rounded-sm border border-[#374151] hover:text-white hover:outline hover:outline-1 hover:outline-white"
                       onClick={() => navigatePeriod(1)}
                     >
                       <ChevronRight className="h-4 w-4" />
@@ -1102,7 +1102,7 @@ export function InteractiveCalendar({
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="h-9 rounded-sm border border-[#374151] text-xs hover:bg-[#1F2933] hover:text-white hover:outline hover:outline-1 hover:outline-white"
+                    className="hover:bg-foreground h-9 rounded-sm border border-[#374151] text-xs hover:text-white hover:outline hover:outline-1 hover:outline-white"
                     onClick={goToToday}
                   >
                     Today
@@ -1113,7 +1113,7 @@ export function InteractiveCalendar({
                       <Button
                         variant="ghost"
                         size="sm"
-                        className="h-9 rounded-sm border border-[#374151] text-xs hover:bg-[#1F2933] hover:text-white hover:outline hover:outline-1 hover:outline-white"
+                        className="hover:bg-foreground h-9 rounded-sm border border-[#374151] text-xs hover:text-white hover:outline hover:outline-1 hover:outline-white"
                         onClick={() => setShowCalendarIntegrations(true)}
                       >
                         <RefreshCw
@@ -1128,14 +1128,14 @@ export function InteractiveCalendar({
                   )}
                   {/* Filters */}
                   <Select value={subjectFilter} onValueChange={setSubjectFilter}>
-                    <SelectTrigger className="h-9 w-40 rounded-lg border border-slate-300 bg-slate-50 text-xs text-slate-700 shadow-sm transition-all duration-200 hover:border-slate-400 hover:bg-slate-100 hover:shadow-md focus-visible:shadow-none">
+                    <SelectTrigger className="bg-background text-foreground hover:bg-muted h-9 w-40 rounded-lg border border-slate-300 text-xs shadow-sm transition-all duration-200 hover:border-slate-400 hover:shadow-md focus-visible:shadow-none">
                       <Filter className="mr-1.5 h-3.5 w-3.5 text-slate-500" />
                       <SelectValue placeholder="Filter" />
                     </SelectTrigger>
-                    <SelectContent className="w-[var(--radix-select-trigger-width)] rounded-lg border border-slate-200 !bg-white !bg-none p-1.5 !text-slate-700 shadow-lg">
+                    <SelectContent className="border-border !text-foreground w-[var(--radix-select-trigger-width)] rounded-lg border !bg-white !bg-none p-1.5 shadow-lg">
                       <SelectItem
                         value="all"
-                        className="!hover:bg-slate-100 rounded-md text-xs !text-slate-700"
+                        className="!hover:bg-muted !text-foreground rounded-md text-xs"
                       >
                         All Categories
                       </SelectItem>
@@ -1143,7 +1143,7 @@ export function InteractiveCalendar({
                         <SelectItem
                           value="__loading__"
                           disabled
-                          className="rounded-md text-xs !text-slate-700"
+                          className="!text-foreground rounded-md text-xs"
                         >
                           Loading…
                         </SelectItem>
@@ -1152,7 +1152,7 @@ export function InteractiveCalendar({
                         <SelectItem
                           key={name}
                           value={name}
-                          className="!hover:bg-slate-100 rounded-md text-xs !text-slate-700"
+                          className="!hover:bg-muted !text-foreground rounded-md text-xs"
                         >
                           {name}
                         </SelectItem>
@@ -1168,7 +1168,7 @@ export function InteractiveCalendar({
                           aria-label={`${notifications.length} upcoming sessions in the next 24 hours`}
                           className="rounded-full outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
                         >
-                          <Badge className="cursor-pointer gap-1 bg-blue-500 text-xs text-white transition-transform hover:scale-105 hover:bg-blue-600">
+                          <Badge className="bg-primary-500 hover:bg-primary-600 cursor-pointer gap-1 text-xs text-white transition-transform hover:scale-105">
                             <Clock className="h-3 w-3" />
                             {notifications.length}
                           </Badge>
@@ -1176,7 +1176,7 @@ export function InteractiveCalendar({
                       </PopoverTrigger>
                       <PopoverContent align="end" className="w-72 p-0">
                         <div className="border-b px-3 py-2">
-                          <p className="text-sm font-semibold text-slate-800">Upcoming sessions</p>
+                          <p className="text-foreground text-sm font-semibold">Upcoming sessions</p>
                           <p className="text-xs text-slate-500">
                             {notifications.length} session{notifications.length === 1 ? '' : 's'} in
                             the next 24 hours
@@ -1186,9 +1186,9 @@ export function InteractiveCalendar({
                           {notifications.map((note, idx) => (
                             <li
                               key={`${note}-${idx}`}
-                              className="flex items-start gap-2 px-3 py-2 text-sm text-slate-700"
+                              className="text-foreground flex items-start gap-2 px-3 py-2 text-sm"
                             >
-                              <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-500" />
+                              <Clock className="text-primary-500 mt-0.5 h-3.5 w-3.5 shrink-0" />
                               <span className="min-w-0 break-words">{note}</span>
                             </li>
                           ))}
@@ -1377,7 +1377,7 @@ export function InteractiveCalendar({
                     Occupied by course
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span className="inline-block h-3 w-3 rounded-sm border border-slate-200 bg-white" />
+                    <span className="border-border inline-block h-3 w-3 rounded-sm border bg-white" />
                     Blocked
                   </span>
                 </div>
@@ -1407,10 +1407,10 @@ export function InteractiveCalendar({
                         className={cn(
                           'rounded-md border px-3 py-2 text-xs font-medium transition-colors',
                           occupied
-                            ? 'cursor-not-allowed border-amber-400 bg-amber-400 text-white'
+                            ? 'cursor-not-allowed border-amber-400 bg-amber-700 text-white'
                             : slot.isAvailable
-                              ? 'border-emerald-500 bg-emerald-500 text-white hover:bg-emerald-600'
-                              : 'border-slate-200 text-slate-600 hover:border-emerald-300'
+                              ? 'border-emerald-500 bg-emerald-700 text-white hover:bg-emerald-800'
+                              : 'border-border text-muted-foreground hover:border-emerald-300'
                         )}
                       >
                         {slot.startTime}
@@ -1430,7 +1430,7 @@ export function InteractiveCalendar({
 
         {/* Event Detail Dialog */}
         <Dialog open={!!selectedEvent} onOpenChange={() => setSelectedEvent(null)}>
-          <DialogContent className="max-h-[90vh] max-w-4xl overflow-y-auto border border-slate-200 shadow-2xl">
+          <DialogContent className="border-border max-h-[90vh] max-w-4xl overflow-y-auto border shadow-2xl">
             {selectedEvent && (
               <>
                 <DialogHeader>
@@ -1470,7 +1470,7 @@ export function InteractiveCalendar({
                             ? 'bg-emerald-500'
                             : selectedEvent.status === 'completed'
                               ? 'bg-slate-400'
-                              : selectedEvent.color || 'bg-blue-500'
+                              : selectedEvent.color || 'bg-primary-500'
                         )}
                       >
                         {selectedEvent.status === 'live'
@@ -1490,7 +1490,7 @@ export function InteractiveCalendar({
                 </DialogHeader>
 
                 <div className="space-y-4 py-4">
-                  <div className="flex items-center gap-3 rounded-lg bg-gray-50 p-3">
+                  <div className="bg-background flex items-center gap-3 rounded-lg p-3">
                     <Clock className="h-5 w-5 text-gray-500" />
                     <div>
                       <p className="font-medium">
@@ -1514,7 +1514,7 @@ export function InteractiveCalendar({
                   </div>
 
                   {selectedEvent.type === 'class' && (
-                    <div className="flex items-center gap-3 rounded-lg bg-gray-50 p-3">
+                    <div className="bg-background flex items-center gap-3 rounded-lg p-3">
                       <Users className="h-5 w-5 text-gray-500" />
                       <div>
                         <p className="font-medium">
@@ -1534,7 +1534,7 @@ export function InteractiveCalendar({
 
                   {/* Course Info */}
                   {selectedEvent.courseName && (
-                    <div className="flex items-center gap-3 rounded-lg bg-gray-50 p-3">
+                    <div className="bg-background flex items-center gap-3 rounded-lg p-3">
                       <BookOpen className="h-5 w-5 text-gray-500" />
                       <div>
                         <p className="font-medium">
@@ -1677,14 +1677,14 @@ export function InteractiveCalendar({
               {getEventsForDate(selectedDate || new Date()).map((event: any) => (
                 <div
                   key={event.id}
-                  className="cursor-pointer rounded-lg border p-3 hover:bg-gray-50"
+                  className="hover:bg-background cursor-pointer rounded-lg border p-3"
                   onClick={() => {
                     setSelectedDate(null)
                     handleEventClick(event)
                   }}
                 >
                   <div className="flex items-center gap-3">
-                    <div className={cn('h-3 w-3 rounded-full', event.color || 'bg-blue-500')} />
+                    <div className={cn('h-3 w-3 rounded-full', event.color || 'bg-primary-500')} />
                     <div className="flex-1">
                       <p className="font-medium">
                         {event.courseName && (
@@ -1762,7 +1762,7 @@ export function InteractiveCalendar({
                       key={connection.id}
                       className={cn(
                         'rounded-lg border p-4 transition-colors',
-                        connection.connected ? 'border-green-200 bg-green-50/50' : 'border-gray-200'
+                        connection.connected ? 'border-green-200 bg-green-50/50' : 'border-border'
                       )}
                     >
                       <div className="flex items-center justify-between">
@@ -1770,8 +1770,8 @@ export function InteractiveCalendar({
                           <div
                             className={cn(
                               'flex h-10 w-10 items-center justify-center rounded-lg',
-                              connection.provider === 'google' && 'bg-blue-100 text-blue-500',
-                              connection.provider === 'outlook' && 'bg-blue-500 text-white',
+                              connection.provider === 'google' && 'bg-primary-100 text-primary-500',
+                              connection.provider === 'outlook' && 'bg-primary-500 text-white',
                               connection.provider === 'apple' && 'bg-gray-900 text-white'
                             )}
                           >
@@ -1788,7 +1788,7 @@ export function InteractiveCalendar({
                           <div>
                             <p className="font-medium capitalize">{connection.provider} Calendar</p>
                             {connection.connected ? (
-                              <p className="flex items-center gap-1 text-xs text-green-600">
+                              <p className="flex items-center gap-1 text-xs text-green-700">
                                 <CheckCircle2 className="h-3 w-3" />
                                 Connected{connection.email && ` • ${connection.email}`}
                               </p>
@@ -1977,7 +1977,7 @@ export function InteractiveCalendar({
 
                                 {recs.length > 0 && (
                                   <div className="mt-2 space-y-1.5">
-                                    <p className="text-xs font-medium text-gray-600">
+                                    <p className="text-muted-foreground text-xs font-medium">
                                       Suggested times:
                                     </p>
                                     {recs.map((rec, rIdx) => {
@@ -2083,7 +2083,7 @@ export function InteractiveCalendar({
                                                       ? 'bg-emerald-500'
                                                       : e.status === 'ended'
                                                         ? 'bg-slate-400'
-                                                        : 'bg-blue-500',
+                                                        : 'bg-primary-500',
                                                   }
                                                 })
                                               )
@@ -2100,7 +2100,7 @@ export function InteractiveCalendar({
                                           {rescheduling === ev.id ? (
                                             <Loader2 className="mr-1 h-3 w-3 animate-spin" />
                                           ) : (
-                                            <CheckCircle2 className="mr-1 h-3 w-3 text-green-600" />
+                                            <CheckCircle2 className="mr-1 h-3 w-3 text-green-700" />
                                           )}
                                           {recDate.toLocaleDateString('en-US', {
                                             weekday: 'short',
@@ -2141,7 +2141,7 @@ export function InteractiveCalendar({
             <div
               className={cn(
                 'rounded p-2 text-xs opacity-90 shadow-lg',
-                activeDragEvent.color || 'bg-blue-500'
+                activeDragEvent.color || 'bg-primary-500'
               )}
             >
               <p className="font-medium text-white">{activeDragEvent.title}</p>
@@ -2172,7 +2172,7 @@ function DroppableDay({
   return (
     <div
       ref={setNodeRef}
-      className={cn(className, isOver && 'bg-blue-50 ring-2 ring-inset ring-blue-400')}
+      className={cn(className, isOver && 'bg-primary-50 ring-2 ring-inset ring-blue-400')}
     >
       {children}
     </div>
@@ -2196,7 +2196,7 @@ function DroppableHour({
   })
 
   return (
-    <div ref={setNodeRef} className={cn(className, isOver && 'bg-blue-50/50')}>
+    <div ref={setNodeRef} className={cn(className, isOver && 'bg-primary-50/50')}>
       {children}
     </div>
   )
@@ -2219,7 +2219,7 @@ function MonthView({
         {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
           <div
             key={day}
-            className="flex h-10 items-center justify-center p-1.5 text-center text-xs font-medium text-gray-600"
+            className="text-muted-foreground flex h-10 items-center justify-center p-1.5 text-center text-xs font-medium"
           >
             {day}
           </div>
@@ -2239,8 +2239,8 @@ function MonthView({
               date={date || new Date()}
               className={cn(
                 'min-h-[60px] border-b border-r p-1 last:border-r-0',
-                !date && 'bg-gray-50/50',
-                date && 'cursor-pointer hover:bg-gray-50',
+                !date && 'bg-background/50',
+                date && 'hover:bg-background cursor-pointer',
                 dayOff && OFF_HOURS_HATCH
               )}
             >
@@ -2250,7 +2250,7 @@ function MonthView({
                     <div
                       className={cn(
                         'flex h-5 w-5 items-center justify-center rounded-full text-xs font-medium',
-                        isToday(date) && 'bg-blue-500 text-white'
+                        isToday(date) && 'bg-primary-500 text-white'
                       )}
                     >
                       {date.getDate()}
@@ -2258,7 +2258,7 @@ function MonthView({
                     {blockedException && (
                       <span
                         title={exReason || 'Unavailable'}
-                        className="rounded-full bg-slate-200 px-1.5 py-px text-[9px] font-medium text-slate-600"
+                        className="text-muted-foreground rounded-full bg-slate-200 px-1.5 py-px text-[9px] font-medium"
                       >
                         Off
                       </span>
@@ -2276,7 +2276,7 @@ function MonthView({
                             key={event.id}
                             className={cn(
                               'cursor-pointer truncate rounded px-1 py-0.5 text-[10px] leading-tight',
-                              event.color || 'bg-blue-100',
+                              event.color || 'bg-primary-100',
                               event.status === 'cancelled' && 'line-through opacity-50',
                               hasConflict && 'ring-1 ring-red-400'
                             )}
@@ -2328,10 +2328,10 @@ function WeekViewHeader({ currentDate }: { currentDate: Date }) {
         return (
           <div
             key={index}
-            className="flex h-10 items-center justify-center gap-1 border-r border-gray-200 p-1.5 text-center text-xs font-medium text-gray-600 last:border-r-0"
+            className="border-border text-muted-foreground flex h-10 items-center justify-center gap-1 border-r p-1.5 text-center text-xs font-medium last:border-r-0"
           >
             <span>{day.toLocaleDateString('en-US', { weekday: 'short' })}</span>
-            <span className={cn('text-xs tabular-nums', isToday && 'text-blue-500')}>
+            <span className={cn('text-xs tabular-nums', isToday && 'text-primary-500')}>
               {day.getDate()}
             </span>
           </div>
@@ -2371,7 +2371,7 @@ function WeekView({
   return (
     <div className="grid min-h-full grid-cols-[3.5rem_1fr] rounded-lg bg-white/50">
       {/* Sticky time column */}
-      <div className="sticky left-0 z-10 flex flex-col border-r border-gray-300 bg-gray-50">
+      <div className="bg-background sticky left-0 z-10 flex flex-col border-r border-gray-300">
         {hours.map(hour => (
           <div
             key={hour}
@@ -2380,7 +2380,7 @@ function WeekView({
             {formatHour(hour)}
           </div>
         ))}
-        <div className="flex-1 bg-gray-50" />
+        <div className="bg-background flex-1" />
       </div>
 
       <div className="grid grid-cols-7">
@@ -2455,16 +2455,16 @@ function DayView({
 
   return (
     <div className="grid min-h-full grid-cols-[3.5rem_1fr] rounded-lg bg-white/50">
-      <div className="sticky left-0 z-10 flex flex-col border-r border-gray-300 bg-gray-50">
+      <div className="bg-background sticky left-0 z-10 flex flex-col border-r border-gray-300">
         {hours.map(hour => (
           <div
             key={hour}
-            className="h-10 shrink-0 border-b px-1 py-1 text-right text-xs text-gray-600"
+            className="text-muted-foreground h-10 shrink-0 border-b px-1 py-1 text-right text-xs"
           >
             {formatHour(hour)}
           </div>
         ))}
-        <div className="flex-1 bg-gray-50" />
+        <div className="bg-background flex-1" />
       </div>
 
       <div className="relative flex flex-col">
@@ -2627,7 +2627,7 @@ function AvailabilityView({
           ))}
         </TabsList>
 
-        <div className="mb-2 mt-2 flex flex-wrap items-center gap-3 text-[10px] font-medium text-gray-600">
+        <div className="text-muted-foreground mb-2 mt-2 flex flex-wrap items-center gap-3 text-[10px] font-medium">
           <span className="flex items-center gap-1.5">
             <span className="inline-block h-3 w-3 rounded-sm border border-green-300 bg-green-50" />
             Available
@@ -2637,7 +2637,7 @@ function AvailabilityView({
             Occupied by course
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="inline-block h-3 w-3 rounded-sm border border-gray-200 bg-gray-50 opacity-60" />
+            <span className="border-border bg-background inline-block h-3 w-3 rounded-sm border opacity-60" />
             Blocked
           </span>
         </div>
@@ -2683,7 +2683,7 @@ function AvailabilityView({
                           ? 'cursor-not-allowed border-amber-300 bg-amber-50 text-amber-800'
                           : block.isAvailable
                             ? 'border-green-300 bg-green-50 text-green-800 hover:bg-green-100'
-                            : 'border-gray-200 bg-gray-50 text-gray-500 opacity-60 hover:opacity-100'
+                            : 'border-border bg-background text-gray-500 opacity-60 hover:opacity-100'
                       )}
                     >
                       <span className="font-medium">{block.startTime}</span>
@@ -2705,18 +2705,18 @@ function AvailabilityView({
 
       <div className="mt-4 border-t pt-4">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-medium text-gray-700">
+          <span className="text-foreground text-xs font-medium">
             {showAllDays ? 'All availability:' : `${activeDay} availability:`}
           </span>
           <button
             type="button"
             onClick={() => setShowAllDays(!showAllDays)}
-            className="text-xs text-blue-500 hover:text-blue-700"
+            className="text-primary-500 hover:text-primary-600 text-xs"
           >
             {showAllDays ? 'Show active day' : 'View all days'}
           </button>
         </div>
-        <div className="mt-2 min-h-[3rem] text-sm text-gray-600">
+        <div className="text-muted-foreground mt-2 min-h-[3rem] text-sm">
           {showAllDays ? allDaysSummary : activeDaySummary}
         </div>
       </div>

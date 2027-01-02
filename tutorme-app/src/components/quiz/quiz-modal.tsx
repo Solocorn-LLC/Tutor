@@ -228,7 +228,7 @@ export function QuizModal({
                   <span className="text-red-500">{score}%</span>
                 )}
               </div>
-              <p className="text-gray-600">
+              <p className="text-muted-foreground">
                 {score >= 80
                   ? 'Excellent work!'
                   : score >= 60
@@ -261,7 +261,7 @@ export function QuizModal({
                       )}
                       <div className="flex-1">
                         <p className="font-medium">Question {idx + 1}</p>
-                        <p className="text-sm text-gray-600">{q.question}</p>
+                        <p className="text-muted-foreground text-sm">{q.question}</p>
                       </div>
                     </div>
 
@@ -277,8 +277,8 @@ export function QuizModal({
                       />
                     ) : (
                       graded?.feedback && (
-                        <div className="ml-7 mt-2 rounded-lg border bg-gray-50 p-3">
-                          <p className="text-sm text-gray-700">{graded.feedback}</p>
+                        <div className="bg-background ml-7 mt-2 rounded-lg border p-3">
+                          <p className="text-foreground text-sm">{graded.feedback}</p>
                           {graded.explanation && (
                             <p className="mt-1 text-xs text-gray-500">{graded.explanation}</p>
                           )}
@@ -323,8 +323,8 @@ export function QuizModal({
                   onClick={() => handleAnswer(option)}
                   className={`w-full rounded-lg border p-4 text-left transition-colors ${
                     answers[currentQuestion.id] === option
-                      ? 'border-blue-500 bg-blue-50'
-                      : 'border-gray-200 hover:border-gray-300'
+                      ? 'border-primary-400 bg-primary-50'
+                      : 'border-border hover:border-gray-300'
                   }`}
                 >
                   {option}
@@ -339,7 +339,7 @@ export function QuizModal({
                 value={answers[currentQuestion.id] || ''}
                 onChange={e => handleAnswer(e.target.value)}
                 placeholder="Type your answer here..."
-                className="h-32 w-full resize-none rounded-lg border p-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="focus:ring-primary-400 h-32 w-full resize-none rounded-lg border p-4 focus:outline-none focus:ring-2"
               />
               {currentQuestion.rubric && (
                 <p className="text-sm text-gray-500">

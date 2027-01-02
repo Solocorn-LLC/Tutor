@@ -174,17 +174,17 @@ export default function BrowseTutorsPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50">
+      <div className="bg-background flex min-h-screen items-center justify-center">
         <div className="text-center">
-          <div className="mx-auto h-8 w-8 animate-spin rounded-full border-b-2 border-blue-600"></div>
-          <p className="mt-2 text-gray-600">Loading available tutors...</p>
+          <div className="border-primary-500 mx-auto h-8 w-8 animate-spin rounded-full border-b-2"></div>
+          <p className="text-muted-foreground mt-2">Loading available tutors...</p>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="bg-background min-h-screen">
       {/* Header */}
       <header className="border-b bg-white">
         <div className="container mx-auto px-4 py-8">
@@ -192,7 +192,7 @@ export default function BrowseTutorsPage() {
             <BackButton href="/student/ai-tutor" />
             <div>
               <h1 className="mb-2 text-3xl font-bold">Find an AI Tutor</h1>
-              <p className="text-gray-600">
+              <p className="text-muted-foreground">
                 Choose a subject and customize your learning experience
               </p>
             </div>
@@ -204,7 +204,7 @@ export default function BrowseTutorsPage() {
         {/* Available Now Section */}
         <div className="mb-8">
           <h2 className="mb-4 flex items-center gap-2 text-xl font-semibold">
-            <Sparkles className="h-5 w-5 text-blue-500" />
+            <Sparkles className="text-primary-500 h-5 w-5" />
             Available Now
           </h2>
 
@@ -212,7 +212,7 @@ export default function BrowseTutorsPage() {
             {subjects
               .filter(s => !s.comingSoon)
               .map(subject => (
-                <Card key={subject.id} className="border-2 border-blue-200">
+                <Card key={subject.id} className="border-primary-200 border-2">
                   <CardHeader>
                     <div className="flex items-start justify-between">
                       <div className="flex items-center gap-3">
@@ -225,8 +225,8 @@ export default function BrowseTutorsPage() {
                               <span className="text-sm font-medium">{subject.averageRating}</span>
                             </div>
                             <div className="flex items-center gap-1">
-                              <Users className="h-4 w-4 text-gray-400" />
-                              <span className="text-sm text-gray-500">
+                              <Users className="text-muted-foreground h-4 w-4" />
+                              <span className="text-muted-foreground text-sm">
                                 {subject.estimatedStudents.toLocaleString()} students
                               </span>
                             </div>
@@ -237,7 +237,7 @@ export default function BrowseTutorsPage() {
                     </div>
                   </CardHeader>
                   <CardContent>
-                    <p className="mb-4 text-gray-600">{subject.description}</p>
+                    <p className="text-muted-foreground mb-4">{subject.description}</p>
 
                     <div className="mb-4">
                       <p className="mb-2 text-sm font-medium">Topics Covered:</p>
@@ -254,7 +254,10 @@ export default function BrowseTutorsPage() {
                       <p className="mb-2 text-sm font-medium">Features:</p>
                       <ul className="space-y-1">
                         {subject.features.map((feature, idx) => (
-                          <li key={idx} className="flex items-center gap-2 text-sm text-gray-600">
+                          <li
+                            key={idx}
+                            className="text-muted-foreground flex items-center gap-2 text-sm"
+                          >
                             <Check className="h-4 w-4 text-green-500" />
                             {feature}
                           </li>
@@ -263,7 +266,7 @@ export default function BrowseTutorsPage() {
                     </div>
 
                     <div className="flex items-center justify-between">
-                      <div className="text-sm text-gray-500">
+                      <div className="text-muted-foreground text-sm">
                         <Clock className="mr-1 inline h-4 w-4" />
                         Free: 5 messages/day
                       </div>
@@ -283,7 +286,7 @@ export default function BrowseTutorsPage() {
 
         {/* Coming Soon Section */}
         <div>
-          <h2 className="mb-4 text-xl font-semibold text-gray-500">Coming Soon</h2>
+          <h2 className="text-muted-foreground mb-4 text-xl font-semibold">Coming Soon</h2>
           <div className="grid gap-4 opacity-60 md:grid-cols-3">
             {[
               { icon: '🔢', name: 'Mathematics', topics: 'Algebra, Calculus, Geometry' },
@@ -295,7 +298,7 @@ export default function BrowseTutorsPage() {
                   <div className="text-center">
                     <span className="text-4xl">{subject.icon}</span>
                     <h3 className="mt-2 font-semibold">{subject.name}</h3>
-                    <p className="text-sm text-gray-500">{subject.topics}</p>
+                    <p className="text-muted-foreground text-sm">{subject.topics}</p>
                     <Badge variant="secondary" className="mt-3">
                       Coming Soon
                     </Badge>
@@ -341,12 +344,12 @@ export default function BrowseTutorsPage() {
                       onClick={() => setPreferences(prev => ({ ...prev, teachingAge: age.value }))}
                       className={`rounded-lg border p-3 text-left transition-all ${
                         preferences.teachingAge === age.value
-                          ? 'border-blue-500 bg-blue-50'
-                          : 'border-gray-200 hover:border-gray-300'
+                          ? 'border-primary-400 bg-primary-50'
+                          : 'border-border hover:border-input'
                       }`}
                     >
                       <span className="text-sm font-medium">{age.label}</span>
-                      <p className="mt-1 text-xs text-gray-500">{age.description}</p>
+                      <p className="text-muted-foreground mt-1 text-xs">{age.description}</p>
                     </button>
                   ))}
                 </div>
@@ -367,8 +370,8 @@ export default function BrowseTutorsPage() {
                       }
                       className={`flex-1 rounded-lg border p-3 text-center transition-all ${
                         preferences.voiceGender === gender.value
-                          ? 'border-blue-500 bg-blue-50'
-                          : 'border-gray-200 hover:border-gray-300'
+                          ? 'border-primary-400 bg-primary-50'
+                          : 'border-border hover:border-input'
                       }`}
                     >
                       <span className="text-2xl">{gender.emoji}</span>
@@ -393,8 +396,8 @@ export default function BrowseTutorsPage() {
                       }
                       className={`flex-1 rounded-lg border p-3 text-center transition-all ${
                         preferences.voiceAccent === accent.value
-                          ? 'border-blue-500 bg-blue-50'
-                          : 'border-gray-200 hover:border-gray-300'
+                          ? 'border-primary-400 bg-primary-50'
+                          : 'border-border hover:border-input'
                       }`}
                     >
                       <span className="text-2xl">{accent.flag}</span>
@@ -408,14 +411,16 @@ export default function BrowseTutorsPage() {
             <TabsContent value="course" className="py-4">
               {loadingCourses ? (
                 <div className="py-8 text-center">
-                  <div className="mx-auto h-8 w-8 animate-spin rounded-full border-b-2 border-blue-600"></div>
-                  <p className="mt-2 text-gray-600">Loading courses...</p>
+                  <div className="border-primary-500 mx-auto h-8 w-8 animate-spin rounded-full border-b-2"></div>
+                  <p className="text-muted-foreground mt-2">Loading courses...</p>
                 </div>
               ) : courses.length === 0 ? (
                 <div className="py-8 text-center">
                   <BookOpen className="mx-auto mb-4 h-12 w-12 text-gray-300" />
-                  <h3 className="mb-2 text-lg font-semibold text-gray-700">No Courses Available</h3>
-                  <p className="text-sm text-gray-500">
+                  <h3 className="text-foreground mb-2 text-lg font-semibold">
+                    No Courses Available
+                  </h3>
+                  <p className="text-muted-foreground text-sm">
                     There are no courses set up yet. You can still enroll and get general English
                     tutoring.
                   </p>
@@ -429,30 +434,32 @@ export default function BrowseTutorsPage() {
                         onClick={() => setSelectedCourse(course.id)}
                         className={`w-full rounded-lg border p-4 text-left transition-all ${
                           selectedCourse === course.id
-                            ? 'border-blue-500 bg-blue-50'
-                            : 'border-gray-200 hover:border-gray-300'
+                            ? 'border-primary-400 bg-primary-50'
+                            : 'border-border hover:border-input'
                         }`}
                       >
                         <div className="flex items-start gap-3">
                           <div
                             className={`rounded-lg p-2 ${
-                              course.category === 'test_prep' ? 'bg-purple-100' : 'bg-blue-100'
+                              course.category === 'test_prep' ? 'bg-purple-100' : 'bg-primary-100'
                             }`}
                           >
                             {course.category === 'test_prep' ? (
                               <GraduationCap className="h-5 w-5 text-purple-600" />
                             ) : (
-                              <BookOpen className="h-5 w-5 text-blue-600" />
+                              <BookOpen className="text-primary-500 h-5 w-5" />
                             )}
                           </div>
                           <div className="flex-1">
                             <div className="flex items-center gap-2">
                               <h3 className="font-semibold">{course.name}</h3>
                               {selectedCourse === course.id && (
-                                <Check className="h-4 w-4 text-blue-500" />
+                                <Check className="text-primary-500 h-4 w-4" />
                               )}
                             </div>
-                            <p className="mt-1 text-sm text-gray-600">{course.description}</p>
+                            <p className="text-muted-foreground mt-1 text-sm">
+                              {course.description}
+                            </p>
                             <div className="mt-2 flex flex-wrap gap-1">
                               {course.skills?.map(skill => (
                                 <Badge
@@ -464,7 +471,7 @@ export default function BrowseTutorsPage() {
                                 </Badge>
                               ))}
                             </div>
-                            <div className="mt-2 flex items-center gap-4 text-sm text-gray-500">
+                            <div className="text-muted-foreground mt-2 flex items-center gap-4 text-sm">
                               <span>{course.modulesCount || 0} modules</span>
                               <span>{course.lessonsCount || 0} lessons</span>
                             </div>
@@ -476,8 +483,8 @@ export default function BrowseTutorsPage() {
                 </ScrollArea>
               )}
 
-              <div className="mt-4 rounded-lg bg-blue-50 p-3">
-                <p className="text-sm text-blue-700">
+              <div className="bg-primary-50 mt-4 rounded-lg p-3">
+                <p className="text-primary-600 text-sm">
                   <strong>Why choose a course?</strong> Courses provide structured learning paths
                   with organized lessons, exercises, and progress tracking. Your AI tutor will
                   follow the course to help you achieve your goals faster.

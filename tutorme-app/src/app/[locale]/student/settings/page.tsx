@@ -144,14 +144,14 @@ export default function StudentSettings() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-white">
         <div className="text-center">
-          <Loader2 className="mx-auto mb-4 h-8 w-8 animate-spin text-blue-500" />
-          <p className="text-gray-600">Loading settings...</p>
+          <Loader2 className="text-primary-500 mx-auto mb-4 h-8 w-8 animate-spin" />
+          <p className="text-muted-foreground">Loading settings...</p>
         </div>
       </div>
     )
   }
 
-  const sectionCardClass = 'border border-slate-200 bg-white shadow-[0_14px_45px_rgba(0,0,0,0.12)]'
+  const sectionCardClass = 'border border-border bg-white shadow-[0_14px_45px_rgba(0,0,0,0.12)]'
 
   const copyValue = async (kind: 'studentId' | 'accountId', value: string) => {
     if (!value) return
@@ -182,8 +182,8 @@ export default function StudentSettings() {
               onClick={() => setActiveTab('profile')}
               className={`w-full rounded-lg px-4 py-2 text-left text-sm font-medium transition-colors ${
                 activeTab === 'profile'
-                  ? 'bg-blue-50 text-blue-700'
-                  : 'text-gray-600 hover:bg-gray-100'
+                  ? 'bg-primary-50 text-primary-600'
+                  : 'text-muted-foreground hover:bg-muted'
               }`}
             >
               Profile details
@@ -192,8 +192,8 @@ export default function StudentSettings() {
               onClick={() => setActiveTab('notifications')}
               className={`w-full rounded-lg px-4 py-2 text-left text-sm font-medium transition-colors ${
                 activeTab === 'notifications'
-                  ? 'bg-blue-50 text-blue-700'
-                  : 'text-gray-600 hover:bg-gray-100'
+                  ? 'bg-primary-50 text-primary-600'
+                  : 'text-muted-foreground hover:bg-muted'
               }`}
             >
               Notifications
@@ -202,8 +202,8 @@ export default function StudentSettings() {
               onClick={() => setActiveTab('account')}
               className={`w-full rounded-lg px-4 py-2 text-left text-sm font-medium transition-colors ${
                 activeTab === 'account'
-                  ? 'bg-blue-50 text-blue-700'
-                  : 'text-gray-600 hover:bg-gray-100'
+                  ? 'bg-primary-50 text-primary-600'
+                  : 'text-muted-foreground hover:bg-muted'
               }`}
             >
               Account Security
@@ -233,7 +233,7 @@ export default function StudentSettings() {
                             className="h-full w-full object-cover"
                           />
                         ) : (
-                          <div className="flex h-full w-full items-center justify-center bg-gray-100 text-2xl font-bold text-gray-400">
+                          <div className="bg-muted text-muted-foreground flex h-full w-full items-center justify-center text-2xl font-bold">
                             {formData.name.charAt(0).toUpperCase()}
                           </div>
                         )}
@@ -247,7 +247,7 @@ export default function StudentSettings() {
                           onChange={e => setFormData({ ...formData, avatarUrl: e.target.value })}
                           className="mt-1"
                         />
-                        <p className="mt-1 text-xs text-gray-500">
+                        <p className="text-muted-foreground mt-1 text-xs">
                           Paste a direct link to an image.
                         </p>
                       </div>
@@ -258,11 +258,11 @@ export default function StudentSettings() {
                       <div className="space-y-2">
                         <Label htmlFor="name">Full Name</Label>
                         <Input id="name" value={formData.name} disabled className="bg-white" />
-                        <p className="text-xs text-gray-500">
+                        <p className="text-muted-foreground text-xs">
                           Contact{' '}
                           <a
                             href="mailto:support@solocorn.co"
-                            className="text-blue-600 hover:underline"
+                            className="text-primary-500 hover:underline"
                           >
                             support@solocorn.co
                           </a>{' '}
@@ -293,8 +293,8 @@ export default function StudentSettings() {
                               onClick={() => toggleSubject(subject.id)}
                               className={`flex items-center gap-2 rounded-lg border p-3 text-left transition-colors ${
                                 formData.subjectsOfInterest.includes(subject.id)
-                                  ? 'border-blue-500 bg-blue-50 text-blue-700'
-                                  : 'border-gray-200 hover:border-gray-300'
+                                  ? 'border-primary-400 bg-primary-50 text-primary-600'
+                                  : 'border-border hover:border-input'
                               }`}
                             >
                               <span className="text-lg">{subject.icon}</span>
@@ -363,7 +363,7 @@ export default function StudentSettings() {
                         </div>
                       </div>
                       {formData.role === 'STUDENT' && (
-                        <div className="space-y-2 rounded-md border border-blue-200 bg-blue-50 p-3">
+                        <div className="border-primary-200 bg-primary-50 space-y-2 rounded-md border p-3">
                           <Label htmlFor="studentUniqueId">Student ID (for parent linking)</Label>
                           <div className="flex items-center gap-2">
                             <Input
@@ -387,14 +387,14 @@ export default function StudentSettings() {
                               )}
                             </Button>
                           </div>
-                          <p className="text-xs text-blue-700">
+                          <p className="text-primary-600 text-xs">
                             Share this Student ID with your parent so they can link your account
                             during Parent signup.
                           </p>
                         </div>
                       )}
                       <div className="pt-4">
-                        <Button variant="outline" className="text-gray-600" disabled>
+                        <Button variant="outline" className="text-muted-foreground" disabled>
                           Change Password (Coming Soon)
                         </Button>
                       </div>

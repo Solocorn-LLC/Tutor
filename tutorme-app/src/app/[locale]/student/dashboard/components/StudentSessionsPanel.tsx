@@ -51,10 +51,10 @@ export function StudentSessionsPanel({ classes, loading }: StudentSessionsPanelP
   }, [classes])
 
   return (
-    <Card className="flex h-full flex-col overflow-hidden border border-slate-200 bg-white/95 shadow-[0_4px_14px_rgba(0,0,0,0.08)] backdrop-blur-md">
+    <Card className="border-border flex h-full flex-col overflow-hidden border bg-white/95 shadow-[0_4px_14px_rgba(0,0,0,0.08)] backdrop-blur-md">
       <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 text-lg font-semibold text-slate-900">
-          <Calendar className="h-5 w-5 text-slate-600" />
+        <CardTitle className="text-foreground flex items-center gap-2 text-lg font-semibold">
+          <Calendar className="text-muted-foreground h-5 w-5" />
           Upcoming Sessions
         </CardTitle>
       </CardHeader>
@@ -64,10 +64,10 @@ export function StudentSessionsPanel({ classes, loading }: StudentSessionsPanelP
             <p className="text-muted-foreground text-sm">Loading your sessions…</p>
           </div>
         ) : classes.length === 0 ? (
-          <div className="rounded-[14px] border border-dashed border-gray-200 bg-gray-50/60 py-10 text-center">
+          <div className="border-border bg-background/60 rounded-[14px] border border-dashed py-10 text-center">
             <BookOpen className="mx-auto mb-3 h-12 w-12 text-gray-300" />
             <p className="text-muted-foreground font-medium">There are no upcoming sessions.</p>
-            <p className="text-muted-foreground/70 mt-1 text-xs">
+            <p className="text-muted-foreground mt-1 text-xs">
               Sessions from your enrolled courses will appear here.
             </p>
           </div>
@@ -75,7 +75,7 @@ export function StudentSessionsPanel({ classes, loading }: StudentSessionsPanelP
           <div className="space-y-6">
             {groups.map(group => (
               <div key={group.date.toISOString()} className="space-y-3">
-                <h3 className="text-sm font-semibold text-slate-700">
+                <h3 className="text-foreground text-sm font-semibold">
                   {format(group.date, 'EEEE, MMMM d, yyyy')}
                 </h3>
                 <div className="space-y-3">
@@ -87,7 +87,7 @@ export function StudentSessionsPanel({ classes, loading }: StudentSessionsPanelP
                     return (
                       <div
                         key={cls.id}
-                        className="flex flex-col gap-3 rounded-[14px] border border-[rgba(0,0,0,0.04)] bg-[#FFFFFF] p-3 shadow-[0_4px_14px_rgba(0,0,0,0.08)] transition-colors hover:bg-slate-50 sm:flex-row sm:items-center sm:justify-between"
+                        className="bg-card hover:bg-background flex flex-col gap-3 rounded-[14px] border border-[rgba(0,0,0,0.04)] p-3 shadow-[0_4px_14px_rgba(0,0,0,0.08)] transition-colors sm:flex-row sm:items-center sm:justify-between"
                       >
                         {cls.tutorAvatarUrl ? (
                           <img
@@ -96,14 +96,14 @@ export function StudentSessionsPanel({ classes, loading }: StudentSessionsPanelP
                             className="h-10 w-10 shrink-0 rounded-full object-cover"
                           />
                         ) : (
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gray-200 text-xs font-semibold text-gray-500">
+                          <div className="text-muted-foreground flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gray-200 text-xs font-semibold">
                             {cls.tutorName.charAt(0).toUpperCase()}
                           </div>
                         )}
 
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-2">
-                            <h4 className="truncate font-medium text-gray-900">
+                            <h4 className="text-foreground truncate font-medium">
                               {cls.courseName || cls.title}
                             </h4>
                             <Badge
@@ -112,7 +112,7 @@ export function StudentSessionsPanel({ classes, loading }: StudentSessionsPanelP
                                 'text-[10px]',
                                 isLive
                                   ? 'animate-pulse gap-1 bg-emerald-100 text-emerald-700'
-                                  : 'bg-blue-100 text-blue-700'
+                                  : 'bg-primary-100 text-primary-600'
                               )}
                             >
                               {isLive && (
@@ -150,8 +150,11 @@ export function StudentSessionsPanel({ classes, loading }: StudentSessionsPanelP
                           </div>
                         </div>
 
-                        <div className="mx-4 hidden h-[44px] min-w-0 flex-1 flex-col justify-center rounded-md border border-slate-200 bg-white px-3 sm:flex">
-                          <ClampedTitle text={description} className="text-xs text-slate-600">
+                        <div className="border-border mx-4 hidden h-[44px] min-w-0 flex-1 flex-col justify-center rounded-md border bg-white px-3 sm:flex">
+                          <ClampedTitle
+                            text={description}
+                            className="text-muted-foreground text-xs"
+                          >
                             {description}
                           </ClampedTitle>
                         </div>
@@ -159,7 +162,7 @@ export function StudentSessionsPanel({ classes, loading }: StudentSessionsPanelP
                         {cls.sessionId ? (
                           <Button
                             size="sm"
-                            className="shrink-0 bg-emerald-600 text-white hover:bg-emerald-500"
+                            className="shrink-0 bg-emerald-700 text-white hover:bg-emerald-800"
                             onClick={() => router.push(`/call/${cls.sessionId}`)}
                           >
                             {isJoinOpen ? 'Join' : 'Enter'}

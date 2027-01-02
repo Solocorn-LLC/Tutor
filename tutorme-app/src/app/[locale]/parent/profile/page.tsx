@@ -16,8 +16,8 @@ export default function ParentProfilePage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">My Profile</h1>
-          <p className="mt-1 text-gray-500">Manage your account information</p>
+          <h1 className="text-foreground text-3xl font-bold">My Profile</h1>
+          <p className="text-muted-foreground mt-1">Manage your account information</p>
         </div>
         <Button onClick={() => setIsEditing(!isEditing)}>
           <Edit2 className="mr-2 h-4 w-4" />
@@ -30,10 +30,10 @@ export default function ParentProfilePage() {
         <Card className="md:col-span-1">
           <CardContent className="p-6 text-center">
             <Avatar className="mx-auto mb-4 h-24 w-24">
-              <AvatarFallback className="bg-blue-600 text-2xl text-white">SJ</AvatarFallback>
+              <AvatarFallback className="bg-primary-500 text-2xl text-white">SJ</AvatarFallback>
             </Avatar>
             <h2 className="text-xl font-semibold">Sarah Johnson</h2>
-            <p className="text-gray-500">Parent</p>
+            <p className="text-muted-foreground">Parent</p>
             <div className="mt-4 flex justify-center gap-2">
               <Badge variant="secondary">2 Children</Badge>
               <Badge variant="outline">Premium</Badge>
@@ -60,21 +60,21 @@ export default function ParentProfilePage() {
             <div className="space-y-2">
               <Label>Email</Label>
               <div className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-gray-400" />
+                <Mail className="text-muted-foreground h-4 w-4" />
                 <Input defaultValue="sarah.johnson@example.com" disabled={!isEditing} />
               </div>
             </div>
             <div className="space-y-2">
               <Label>Phone</Label>
               <div className="flex items-center gap-2">
-                <Phone className="h-4 w-4 text-gray-400" />
+                <Phone className="text-muted-foreground h-4 w-4" />
                 <Input defaultValue="+86 138 0000 0000" disabled={!isEditing} />
               </div>
             </div>
             <div className="space-y-2">
               <Label>Address</Label>
               <div className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-gray-400" />
+                <MapPin className="text-muted-foreground h-4 w-4" />
                 <Input defaultValue="Beijing, China" disabled={!isEditing} />
               </div>
             </div>
@@ -107,7 +107,7 @@ export default function ParentProfilePage() {
                   </Avatar>
                   <div>
                     <p className="font-medium">{child.name}</p>
-                    <p className="text-sm text-gray-500">{child.grade}</p>
+                    <p className="text-muted-foreground text-sm">{child.grade}</p>
                   </div>
                 </div>
                 <div className="flex gap-2">

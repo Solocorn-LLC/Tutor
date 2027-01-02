@@ -80,20 +80,20 @@ export function PciSpecSoFar({
   if (filledCount === 0 && !hasContext) return null
 
   return (
-    <div className="rounded-lg border border-indigo-200 bg-indigo-50/50 px-3 py-2">
-      <p className="mb-1.5 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-indigo-700">
+    <div className="border-primary-200 bg-primary-50/50 rounded-lg border px-3 py-2">
+      <p className="text-primary-600 mb-1.5 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide">
         <ListChecks className="h-3.5 w-3.5" /> Your policy so far
-        <span className="ml-auto rounded-full bg-indigo-100 px-1.5 py-0.5 text-[10px] font-medium normal-case text-indigo-700">
+        <span className="bg-primary-100 text-primary-600 ml-auto rounded-full px-1.5 py-0.5 text-[10px] font-medium normal-case">
           {filledCount} of {total}
         </span>
       </p>
       <ul className="space-y-0.5">
         {hasContext && (
           <li className="px-1 py-0.5 text-xs">
-            <span className="font-medium text-slate-600">
+            <span className="text-muted-foreground font-medium">
               {showBoard ? 'Board / Subject:' : 'Subject:'}
             </span>{' '}
-            <span className="text-slate-700">{contextValue}</span>
+            <span className="text-foreground">{contextValue}</span>
           </li>
         )}
         {PCI_SPEC_FIELDS.map(f => {
@@ -110,12 +110,17 @@ export function PciSpecSoFar({
             >
               <div className="flex items-start gap-1.5">
                 {done ? (
-                  <Check className="mt-0.5 h-3 w-3 shrink-0 text-emerald-600" />
+                  <Check className="mt-0.5 h-3 w-3 shrink-0 text-emerald-700" />
                 ) : (
-                  <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full border border-slate-300" />
+                  <span className="border-input mt-1 h-2.5 w-2.5 shrink-0 rounded-full border" />
                 )}
                 <div className="min-w-0 flex-1">
-                  <span className={cn('font-medium', done ? 'text-slate-600' : 'text-slate-400')}>
+                  <span
+                    className={cn(
+                      'font-medium',
+                      done ? 'text-muted-foreground' : 'text-muted-foreground'
+                    )}
+                  >
                     {f.label}
                   </span>
                   {isEditing ? (
@@ -129,13 +134,13 @@ export function PciSpecSoFar({
                           if (e.key === 'Escape') setEditingKey(null)
                         }}
                         aria-label={`Correct ${f.label}`}
-                        className="min-w-0 flex-1 rounded border border-indigo-300 px-1 py-0.5 text-xs text-gray-900 focus:outline-none focus:ring-1 focus:ring-indigo-400"
+                        className="border-primary-300 text-foreground min-w-0 flex-1 rounded border px-1 py-0.5 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-400"
                       />
                       <button
                         type="button"
                         onClick={() => saveEdit(f.key)}
                         title="Save correction"
-                        className="text-emerald-600 hover:text-emerald-700"
+                        className="text-emerald-700 hover:text-emerald-700"
                       >
                         <Check className="h-3.5 w-3.5" />
                       </button>
@@ -143,7 +148,7 @@ export function PciSpecSoFar({
                         type="button"
                         onClick={() => setEditingKey(null)}
                         title="Cancel"
-                        className="text-slate-400 hover:text-slate-600"
+                        className="text-muted-foreground hover:text-foreground"
                       >
                         <X className="h-3.5 w-3.5" />
                       </button>
@@ -151,21 +156,21 @@ export function PciSpecSoFar({
                   ) : done ? (
                     <>
                       {': '}
-                      <span className="text-slate-700">{value}</span>
+                      <span className="text-foreground">{value}</span>
                       {editable && onEditField && (
                         <button
                           type="button"
                           onClick={() => startEdit(f.key, value)}
                           title="Correct this"
                           aria-label={`Correct ${f.label}`}
-                          className="ml-1 inline-flex align-middle text-indigo-500 opacity-0 transition-opacity hover:text-indigo-700 group-hover:opacity-100"
+                          className="text-primary-500 hover:text-primary-600 ml-1 inline-flex align-middle opacity-0 transition-opacity group-hover:opacity-100"
                         >
                           <Pencil className="h-3 w-3" />
                         </button>
                       )}
                     </>
                   ) : (
-                    <span className="text-slate-400"> — not yet defined</span>
+                    <span className="text-muted-foreground"> — not yet defined</span>
                   )}
                 </div>
               </div>

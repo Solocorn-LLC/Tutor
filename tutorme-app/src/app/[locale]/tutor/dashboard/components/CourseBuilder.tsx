@@ -124,7 +124,7 @@ function EditableLikertItem({
 
   if (isEditing) {
     return (
-      <div className="flex h-8 items-center gap-2 rounded-md border border-blue-300 bg-white px-2">
+      <div className="border-primary-300 flex h-8 items-center gap-2 rounded-md border bg-white px-2">
         <input
           ref={inputRef}
           type="text"
@@ -132,21 +132,21 @@ function EditableLikertItem({
           onChange={e => setEditValue(e.target.value)}
           onBlur={handleSave}
           onKeyDown={handleKeyDown}
-          className="flex-1 bg-transparent text-xs text-blue-500 outline-none"
+          className="text-primary-500 flex-1 bg-transparent text-xs outline-none"
         />
       </div>
     )
   }
 
   return (
-    <div className="group flex h-8 items-center gap-2 rounded-md border border-blue-200 bg-blue-50 px-3">
+    <div className="border-primary-200 bg-primary-50 group flex h-8 items-center gap-2 rounded-md border px-3">
       <button
         type="button"
         onClick={() => {
           setEditValue(label)
           setIsEditing(true)
         }}
-        className="flex-1 text-center text-xs font-medium text-blue-500"
+        className="text-primary-500 flex-1 text-center text-xs font-medium"
       >
         {label}
       </button>
@@ -154,7 +154,7 @@ function EditableLikertItem({
         <button
           type="button"
           onClick={() => onDelete(index)}
-          className="flex h-5 w-5 items-center justify-center rounded text-blue-400 opacity-0 transition-opacity hover:bg-blue-100 hover:text-blue-500 group-hover:opacity-100"
+          className="hover:bg-primary-100 hover:text-primary-500 flex h-5 w-5 items-center justify-center rounded text-blue-400 opacity-0 transition-opacity group-hover:opacity-100"
           aria-label={`Delete ${label}`}
         >
           <X className="h-3 w-3" />
@@ -663,10 +663,10 @@ function PciGuidance({ kind }: { kind: 'task' | 'assessment' }) {
   return (
     <details
       data-pci-anchor="guidance"
-      className="group mb-3 rounded-xl border border-blue-200 bg-blue-50/70 px-3 py-2 text-xs text-blue-900"
+      className="border-primary-200 bg-primary-50/70 text-primary-800 group mb-3 rounded-xl border px-3 py-2 text-xs"
     >
       <summary className="flex cursor-pointer list-none items-center gap-1.5 font-semibold">
-        <Lightbulb className="h-3.5 w-3.5 text-blue-500" />
+        <Lightbulb className="text-primary-500 h-3.5 w-3.5" />
         What is PCI &amp; what to ask
         <span className="ml-auto text-blue-400 group-open:hidden">show</span>
         <span className="ml-auto hidden text-blue-400 group-open:inline">hide</span>
@@ -689,7 +689,7 @@ function PciGuidance({ kind }: { kind: 'task' | 'assessment' }) {
           </li>
           <li>&ldquo;One mark per valid point, maximum 4.&rdquo;</li>
         </ul>
-        <p className="text-blue-500/80">
+        <p className="text-primary-500/80">
           Flow: chat &rarr; the assistant proposes a {policyWord} &rarr; set it as your{' '}
           <b>Current marking policy</b> &rarr; it&rsquo;s saved and used when grading. The answer
           key itself comes from the DMI / an uploaded marking scheme — PCI is the <i>policy</i> on
@@ -714,7 +714,7 @@ function PciReadinessBadge({ instructions }: { instructions?: string }) {
         )}
         aria-hidden="true"
       />
-      <span className={cn('text-xs font-medium', ready ? 'text-emerald-600' : 'text-red-600')}>
+      <span className={cn('text-xs font-medium', ready ? 'text-emerald-700' : 'text-red-600')}>
         PCI
       </span>
     </span>
@@ -754,7 +754,7 @@ function ScaledSlideCanvas({
   return (
     <div
       ref={containerRef}
-      className="relative flex h-full w-full items-center justify-center overflow-hidden bg-slate-50"
+      className="bg-background relative flex h-full w-full items-center justify-center overflow-hidden"
     >
       {/* Layout box at the scaled size; the canvas itself is drawn at the full
           1100 x 620 and shrunk via transform from its top-left corner. */}
@@ -1716,7 +1716,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
               disabled={false}
               rows={1}
               className={cn(
-                'max-h-28 min-h-[44px] flex-1 resize-none rounded-xl border bg-white px-3 py-2.5 text-sm text-gray-900 focus:outline-none',
+                'text-foreground max-h-28 min-h-[44px] flex-1 resize-none rounded-xl border bg-white px-3 py-2.5 text-sm focus:outline-none',
                 mainTab === 'live' && !isTestMode
                   ? 'border-role-student focus:ring-role-student focus:ring-1'
                   : 'border-[#8B5CF6]'
@@ -1727,7 +1727,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
               onClick={sendLiveClassroomChat}
               disabled={!liveClassroomChatInput.trim()}
               title="Send"
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-blue-500 text-white transition-colors hover:bg-blue-500 disabled:opacity-40"
+              className="bg-primary-500 hover:bg-primary-600 grid h-10 w-10 shrink-0 place-items-center rounded-lg text-white transition-colors disabled:opacity-40"
             >
               <Send className="h-4 w-4" />
             </button>
@@ -1983,9 +1983,9 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                           {item.section}
                         </div>
                       )}
-                      <div className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+                      <div className="border-border rounded-lg border bg-white p-4 shadow-sm">
                         <div className="mb-2 flex items-start justify-between gap-2">
-                          <p className="text-sm font-medium text-gray-800">
+                          <p className="text-foreground text-sm font-medium">
                             {/^\s*(?:question\b|\d)/i.test(item.questionText)
                               ? item.questionText
                               : `${(item.questionLabel ?? item.questionNumber) ? `${item.questionLabel ?? item.questionNumber}. ` : ''}${item.questionText}`}
@@ -1997,7 +1997,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                               </span>
                             )}
                             {qType !== 'long' && (
-                              <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[10px] font-medium text-gray-500">
+                              <span className="bg-muted rounded-full px-2 py-0.5 text-[10px] font-medium text-gray-500">
                                 {DMI_QUESTION_TYPE_LABELS[qType]}
                               </span>
                             )}
@@ -2022,7 +2022,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
           </div>
 
           {showCompleteButton && (
-            <div className="flex items-center justify-end border-t border-gray-200 bg-white p-3">
+            <div className="border-border flex items-center justify-end border-t bg-white p-3">
               <Button
                 onClick={onComplete}
                 disabled={items.length === 0}
@@ -8009,11 +8009,11 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
 
     const getAssetIcon = (name: string) => {
       const ext = name.split('.').pop()?.toLowerCase() || ''
-      if (['doc', 'docx'].includes(ext)) return <FileText className="h-4 w-4 text-blue-500" />
+      if (['doc', 'docx'].includes(ext)) return <FileText className="text-primary-500 h-4 w-4" />
       if (['pdf'].includes(ext)) return <FileText className="h-4 w-4 text-red-600" />
       if (['xls', 'xlsx', 'csv'].includes(ext))
-        return <FileText className="h-4 w-4 text-green-600" />
-      if (['ppt', 'pptx'].includes(ext)) return <FileText className="h-4 w-4 text-orange-600" />
+        return <FileText className="h-4 w-4 text-green-700" />
+      if (['ppt', 'pptx'].includes(ext)) return <FileText className="h-4 w-4 text-orange-700" />
       if (['png', 'jpg', 'jpeg', 'gif'].includes(ext))
         return <FileText className="h-4 w-4 text-purple-600" />
       if (['mp4', 'mov', 'webm'].includes(ext))
@@ -8988,7 +8988,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
             onClick={e => e.stopPropagation()}
           >
             <button
-              className="-translate-x-[3px] text-sm font-medium text-emerald-600 hover:text-emerald-700"
+              className="-translate-x-[3px] text-sm font-medium text-emerald-700 hover:text-emerald-700"
               onClick={e => {
                 e.stopPropagation()
                 setAssetViewSearch('')
@@ -9099,7 +9099,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                   }}
                 />
                 <span
-                  className="flex items-center text-sm font-medium text-emerald-600 hover:text-emerald-700"
+                  className="flex items-center text-sm font-medium text-emerald-700 hover:text-emerald-700"
                   title="Upload Asset"
                   onClick={e => e.stopPropagation()}
                 >
@@ -9219,15 +9219,15 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
               <DialogTitle className="text-xl font-semibold">Load as...</DialogTitle>
             </DialogHeader>
             <div className="pt-4">
-              <div className="flex flex-col gap-4 rounded-[14px] border border-[rgba(226,232,240,0.9)] bg-white p-5 text-[#1F2933] shadow-[0_10px_24px_rgba(15,23,42,0.16)]">
-                <p className="text-sm font-medium text-slate-700">
+              <div className="text-foreground flex flex-col gap-4 rounded-[14px] border border-[rgba(226,232,240,0.9)] bg-white p-5 shadow-[0_10px_24px_rgba(15,23,42,0.16)]">
+                <p className="text-foreground text-sm font-medium">
                   Select how you would like to load &quot;{assetToLoad?.name}&quot;:
                 </p>
 
                 {/* Option 1: Tasks (One task per page) — hidden when loading as an assessment */}
                 {loadAsStep !== 'assessment-options' && (
                   <Button
-                    className="h-auto w-full justify-start gap-3 rounded-xl border-slate-200 bg-white py-4 shadow-sm hover:border-slate-300 hover:bg-slate-50"
+                    className="border-border hover:bg-background h-auto w-full justify-start gap-3 rounded-xl bg-white py-4 shadow-sm hover:border-slate-300"
                     variant="outline"
                     disabled={isSplittingTasks}
                     onClick={async () => {
@@ -9474,7 +9474,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                       <ListTodo className="mt-1 h-5 w-5 shrink-0 text-orange-500" />
                     )}
                     <div className="flex flex-col items-start text-left">
-                      <span className="font-semibold text-slate-900">Tasks</span>
+                      <span className="text-foreground font-semibold">Tasks</span>
                       <span className="mt-1 text-xs font-normal text-slate-500">
                         {isSplittingTasks
                           ? 'Processing and splitting PDF...'
@@ -9487,7 +9487,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                 {/* Option 2: Task + Extensions — hidden when loading as an assessment */}
                 {loadAsStep !== 'assessment-options' && (
                   <Button
-                    className="h-auto w-full justify-start gap-3 rounded-xl border-slate-200 bg-white py-4 shadow-sm hover:border-slate-300 hover:bg-slate-50"
+                    className="border-border hover:bg-background h-auto w-full justify-start gap-3 rounded-xl bg-white py-4 shadow-sm hover:border-slate-300"
                     variant="outline"
                     disabled={isSplittingTaskExtensions}
                     onClick={async () => {
@@ -9698,7 +9698,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                       <Layers2 className="mt-1 h-5 w-5 shrink-0 text-green-500" />
                     )}
                     <div className="flex flex-col items-start text-left">
-                      <span className="font-semibold text-slate-900">Task + Extensions</span>
+                      <span className="text-foreground font-semibold">Task + Extensions</span>
                       <span className="mt-1 text-xs font-normal text-slate-500">
                         {isSplittingTaskExtensions
                           ? 'Processing and splitting PDF...'
@@ -9711,13 +9711,13 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                 {/* Option 3: Assessment (whole document, never split) — hidden when loading as a task */}
                 {loadAsStep !== 'task-options' && (
                   <Button
-                    className="h-auto w-full justify-start gap-3 rounded-xl border-slate-200 bg-white py-4 shadow-sm hover:border-slate-300 hover:bg-slate-50"
+                    className="border-border hover:bg-background h-auto w-full justify-start gap-3 rounded-xl bg-white py-4 shadow-sm hover:border-slate-300"
                     variant="outline"
                     onClick={() => loadAssetAsAssessment(assetToLoad)}
                   >
                     <FileQuestion className="mt-1 h-5 w-5 shrink-0 text-purple-500" />
                     <div className="flex flex-col items-start text-left">
-                      <span className="font-semibold text-slate-900">Assessment</span>
+                      <span className="text-foreground font-semibold">Assessment</span>
                       <span className="mt-1 text-xs font-normal text-slate-500">
                         Load entire document into {loadedAssessmentId ? 'current' : 'a new'}{' '}
                         assessment
@@ -9741,7 +9741,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
             <div className="flex h-[520px] flex-col gap-4">
               {/* Modal Header — centered title and subtitle */}
               <div className="text-center">
-                <h3 className="text-lg font-bold text-gray-900">Assets</h3>
+                <h3 className="text-foreground text-lg font-bold">Assets</h3>
                 <p className="text-xs text-gray-500">
                   View, organize, and load uploaded assets available in this course.
                 </p>
@@ -9778,7 +9778,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                       />
                       <Button
                         size="sm"
-                        className="h-9 rounded-full bg-emerald-500 px-3 text-white hover:bg-emerald-600"
+                        className="h-9 rounded-full bg-emerald-700 px-3 text-white hover:bg-emerald-800"
                         onClick={() => {
                           const trimmed = newFolderName.trim()
                           if (trimmed && !computedAssetFolders.includes(trimmed)) {
@@ -9796,7 +9796,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                       <Button
                         size="sm"
                         variant="ghost"
-                        className="h-9 w-9 rounded-full p-0 text-gray-500 hover:bg-gray-100 hover:text-gray-700"
+                        className="hover:bg-muted hover:text-foreground h-9 w-9 rounded-full p-0 text-gray-500"
                         onClick={() => {
                           setNewFolderName('')
                           setIsCreatingFolder(false)
@@ -9809,7 +9809,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                     <Button
                       variant="outline"
                       size="sm"
-                      className="w-full gap-1 rounded-full border-0 bg-emerald-500 px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-white hover:text-emerald-600"
+                      className="w-full gap-1 rounded-full border-0 bg-emerald-700 px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-white hover:text-emerald-600"
                       onClick={() => setIsCreatingFolder(true)}
                     >
                       <Plus className="h-4 w-4" /> Folder
@@ -9817,7 +9817,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                   )}
                 </div>
                 <div className="relative flex-1">
-                  <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-600" />
+                  <Search className="text-muted-foreground absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2" />
                   <Input
                     placeholder="Search assets..."
                     className="h-9 rounded-full border-gray-300 bg-white pl-9 text-sm shadow-sm"
@@ -9873,7 +9873,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                               />
                               <Button
                                 size="icon"
-                                className="h-7 w-7 rounded-md bg-emerald-500 text-white hover:bg-emerald-600"
+                                className="h-7 w-7 rounded-md bg-emerald-700 text-white hover:bg-emerald-800"
                                 onClick={() => {
                                   const trimmed = editFolderName.trim()
                                   if (
@@ -9902,7 +9902,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                               <Button
                                 size="icon"
                                 variant="ghost"
-                                className="h-7 w-7 rounded-md text-gray-500 hover:bg-gray-100 hover:text-gray-700"
+                                className="hover:bg-muted hover:text-foreground h-7 w-7 rounded-md text-gray-500"
                                 onClick={() => {
                                   setEditingFolder(null)
                                   setEditFolderName('')
@@ -9916,8 +9916,8 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                               className={cn(
                                 'flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors',
                                 assetViewFolder === folder
-                                  ? 'bg-blue-50 font-medium text-blue-500'
-                                  : 'text-gray-600 hover:bg-gray-50'
+                                  ? 'bg-primary-50 text-primary-500 font-medium'
+                                  : 'text-muted-foreground hover:bg-background'
                               )}
                               onClick={() => setAssetViewFolder(folder)}
                             >
@@ -9929,7 +9929,9 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                 )}
                                 <span
                                   className={
-                                    assetViewFolder === folder ? 'text-blue-500' : 'text-gray-700'
+                                    assetViewFolder === folder
+                                      ? 'text-primary-500'
+                                      : 'text-foreground'
                                   }
                                 >
                                   {folder}
@@ -9939,7 +9941,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                 {folder !== 'All' && (
                                   <>
                                     <button
-                                      className="rounded p-0.5 text-gray-600 hover:bg-gray-100 hover:text-gray-600"
+                                      className="text-muted-foreground hover:bg-muted hover:text-foreground rounded p-0.5"
                                       onClick={e => {
                                         e.stopPropagation()
                                         setEditingFolder(folder)
@@ -9950,7 +9952,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                       <Pencil className="h-3 w-3" />
                                     </button>
                                     <button
-                                      className="rounded p-0.5 text-gray-600 hover:bg-red-50 hover:text-red-500"
+                                      className="text-muted-foreground rounded p-0.5 hover:bg-red-50 hover:text-red-500"
                                       onClick={e => {
                                         e.stopPropagation()
                                         const assetCount = courseAssets.filter(
@@ -9981,7 +9983,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                     </button>
                                   </>
                                 )}
-                                <span className="rounded-md bg-gray-100 px-1.5 py-0.5 text-[10px] font-medium text-gray-500">
+                                <span className="bg-muted rounded-md px-1.5 py-0.5 text-[10px] font-medium text-gray-500">
                                   {folder === 'All'
                                     ? courseAssets.length
                                     : courseAssets.filter(
@@ -10004,7 +10006,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                   <ScrollArea className="flex-1">
                     <div className="space-y-2">
                       {filteredViewAssets.length === 0 ? (
-                        <p className="py-8 text-center text-sm text-gray-600">
+                        <p className="text-muted-foreground py-8 text-center text-sm">
                           No assets in this folder.
                         </p>
                       ) : (
@@ -10456,7 +10458,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
       const hasFinalized = value.trim().length > 0 && (history?.length ?? 0) > 0
       const hasDraft = (thread?.messages?.length ?? 0) > 0 || !!thread?.draft
       let label = 'No PCI set'
-      let className = 'bg-slate-100 text-slate-600'
+      let className = 'bg-muted text-muted-foreground'
       if (hasFinalized) {
         label = 'PCI finalized'
         className = 'bg-emerald-100 text-emerald-700'
@@ -10465,7 +10467,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
         className = 'bg-amber-100 text-amber-700'
       } else if (value.trim()) {
         label = 'PCI set (manual)'
-        className = 'bg-blue-100 text-blue-500'
+        className = 'bg-primary-100 text-primary-500'
       }
       return (
         <span
@@ -10505,11 +10507,11 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
     const renderCurrentPci = (source: 'task' | 'assessment', value: string) => (
       <div
         data-pci-anchor="current-pci"
-        className="mb-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs"
+        className="border-border bg-background mb-2 rounded-lg border px-3 py-2 text-xs"
       >
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-slate-700">Current marking policy (PCI)</span>
+            <span className="text-foreground font-semibold">Current marking policy (PCI)</span>
             <PciStatusBadge
               value={value}
               history={source === 'task' ? taskBuilder.pciHistory : assessmentBuilder.pciHistory}
@@ -10527,7 +10529,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
               <button
                 type="button"
                 onClick={() => setCurrentPci(source, '')}
-                className="text-slate-600 hover:text-red-600"
+                className="text-muted-foreground hover:text-red-600"
               >
                 Clear
               </button>
@@ -10546,7 +10548,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                 type="button"
                 data-pci-anchor="edit-pci"
                 onClick={() => setEditingCurrentPci(v => !v)}
-                className="font-semibold text-blue-500 hover:underline"
+                className="text-primary-500 font-semibold hover:underline"
               >
                 {editingCurrentPci ? 'Done' : 'Edit'}
               </button>
@@ -10607,7 +10609,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
               readOnly={!canEdit}
               onChange={e => setCurrentPci(source, e.target.value)}
               placeholder="The marking policy used when grading… (chat below to draft one, then paste/refine it here)"
-              className="mt-1.5 min-h-[80px] w-full resize-y rounded-md border border-gray-300 p-2 text-xs text-gray-900"
+              className="text-foreground mt-1.5 min-h-[80px] w-full resize-y rounded-md border border-gray-300 p-2 text-xs"
             />
             <p className="mt-1 text-[11px] leading-snug text-slate-500">
               <span className="font-semibold">Tip:</span> put scoring specifics — correct answers,
@@ -10620,11 +10622,11 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
             </p>
           </>
         ) : value.trim() ? (
-          <p className="mt-1 max-h-40 overflow-y-auto whitespace-pre-wrap text-slate-700">
+          <p className="text-foreground mt-1 max-h-40 overflow-y-auto whitespace-pre-wrap">
             {value}
           </p>
         ) : (
-          <p className="mt-1 italic text-slate-600">
+          <p className="text-muted-foreground mt-1 italic">
             None yet — chat below to draft one, then click <b>Edit</b> to paste or type it here.
             This is what guides AI grading.
           </p>
@@ -10634,7 +10636,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
           const activeSpec = source === 'task' ? taskBuilder.pciSpec : assessmentBuilder.pciSpec
           if (!activeSpec || editingCurrentPci) return null
           return (
-            <div className="mt-2 border-t border-slate-200 pt-2">
+            <div className="border-border mt-2 border-t pt-2">
               <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
                 Structured specification
               </p>
@@ -10642,7 +10644,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                 {PCI_SPEC_FIELDS.filter(f => activeSpec[f.key]).map(f => (
                   <div key={f.key} className="grid grid-cols-[minmax(0,9rem)_1fr] gap-2">
                     <dt className="text-slate-500">{f.label}</dt>
-                    <dd className="text-slate-700">{activeSpec[f.key]}</dd>
+                    <dd className="text-foreground">{activeSpec[f.key]}</dd>
                   </div>
                 ))}
               </dl>
@@ -11010,18 +11012,18 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
       <div className="course-builder-density relative flex h-full w-full flex-col items-stretch">
         {preparingTestPreview && (
           <div className="absolute inset-0 z-50 flex items-center justify-center bg-white/60 backdrop-blur-sm">
-            <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-lg">
-              <Loader2 className="h-5 w-5 animate-spin text-blue-500" />
-              <span className="text-sm font-medium text-slate-700">Preparing task preview…</span>
+            <div className="border-border flex items-center gap-2 rounded-xl border bg-white px-4 py-3 shadow-lg">
+              <Loader2 className="text-primary-500 h-5 w-5 animate-spin" />
+              <span className="text-foreground text-sm font-medium">Preparing task preview…</span>
             </div>
           </div>
         )}
         {dmiGenerating && (
           <div className="absolute inset-0 z-[60] flex flex-col items-center justify-center bg-white/70 backdrop-blur-sm">
-            <div className="flex max-w-sm flex-col items-center gap-5 rounded-2xl border border-slate-200 bg-white p-8 shadow-xl">
-              <Loader2 className="h-8 w-8 animate-spin text-blue-500" />
+            <div className="border-border flex max-w-sm flex-col items-center gap-5 rounded-2xl border bg-white p-8 shadow-xl">
+              <Loader2 className="text-primary-500 h-8 w-8 animate-spin" />
               <div className="text-center">
-                <p className="text-base font-semibold text-slate-800">Generating DMI…</p>
+                <p className="text-foreground text-base font-semibold">Generating DMI…</p>
                 <p className="mt-1 text-sm text-slate-500">
                   This may take a minute. You can cancel to try again.
                 </p>
@@ -11031,7 +11033,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                 variant="outline"
                 size="sm"
                 onClick={handleCancelDmiGeneration}
-                className="rounded-full border-slate-300 text-slate-700 hover:bg-slate-100"
+                className="text-foreground hover:bg-muted rounded-full border-slate-300"
               >
                 Cancel
               </Button>
@@ -11041,7 +11043,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
         <Tabs
           value={mainTab}
           onValueChange={handleMainTabChange}
-          className="flex h-full w-full flex-1 flex-col bg-gray-50/50 px-0 pt-0"
+          className="bg-background/50 flex h-full w-full flex-1 flex-col px-0 pt-0"
         >
           <div
             ref={layoutRowRef}
@@ -11059,8 +11061,8 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                 'absolute top-1/2 z-50 flex h-16 -translate-y-1/2 cursor-pointer items-center justify-center rounded-r-full border border-l-0 shadow-[2px_0_8px_rgba(0,0,0,0.08)] transition-all duration-500 ease-in-out',
                 leftPanelHidden && isLeftPeeking ? 'w-10' : 'w-8 hover:w-10',
                 leftPanelHidden
-                  ? 'border-[#3B82F6]/30 bg-[linear-gradient(135deg,#3B82F6_0%,#3B82F6_35%,#3B82F6_100%)]'
-                  : 'border-[#E5E7EB] bg-white'
+                  ? 'border-primary-400/30 from-role-tutor to-role-tutor-strong bg-gradient-to-br'
+                  : 'border-border bg-white'
               )}
               style={{ left: leftPanelHidden ? 0 : leftPanelWidth }}
               onClick={() => setLeftPanelHidden(!leftPanelHidden)}
@@ -11069,7 +11071,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
               {leftPanelHidden ? (
                 <ChevronRight className="h-5 w-5 text-white" />
               ) : (
-                <ChevronLeft className="h-5 w-5 text-[#2B5FB8]" />
+                <ChevronLeft className="text-primary-500 h-5 w-5" />
               )}
             </div>
 
@@ -11094,7 +11096,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                 <Card
                   padding="none"
                   elevation="none"
-                  className="flex h-full min-h-0 flex-1 flex-col overflow-hidden rounded-[20px] rounded-b-[20px] border border-[rgba(0,0,0,0.04)] bg-[#FFFFFF]"
+                  className="bg-card flex h-full min-h-0 flex-1 flex-col overflow-hidden rounded-[20px] rounded-b-[20px] border border-[rgba(0,0,0,0.04)]"
                 >
                   <div className="from-role-tutor to-role-tutor-strong sticky top-0 z-10 flex h-9 items-center justify-center rounded-t-[20px] bg-gradient-to-br px-4 text-sm font-semibold text-white">
                     Curriculum
@@ -11104,7 +11106,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                       <Button
                         size="sm"
                         onClick={addCourseBuilderNode}
-                        className="mb-4 h-8 w-full gap-1 border border-blue-500 bg-white text-xs text-blue-500 transition-colors hover:bg-blue-500 hover:text-white"
+                        className="border-primary-400 text-primary-500 hover:bg-primary-600 mb-4 h-8 w-full gap-1 border bg-white text-xs transition-colors hover:text-white"
                       >
                         <Plus className="h-3 w-3" />
                         Lesson
@@ -11118,7 +11120,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                           placeholder="Search course..."
                           value={searchQuery}
                           onChange={e => setSearchQuery(e.target.value)}
-                          className="w-full rounded-2xl border border-[#E5E7EB] bg-white py-2.5 pl-10 pr-4 text-sm text-[#1F2933] outline-none placeholder:text-[#98A2B3] focus-visible:border-[#B8CCFF] focus-visible:ring-2 focus-visible:ring-[#DCEAFF]"
+                          className="border-border text-foreground w-full rounded-2xl border bg-white py-2.5 pl-10 pr-4 text-sm outline-none placeholder:text-[#98A2B3] focus-visible:border-[#B8CCFF] focus-visible:ring-2 focus-visible:ring-[#DCEAFF]"
                         />
                       </div>
                     )}
@@ -11137,7 +11139,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                           className={cn(
                             'flex flex-col gap-2',
                             (mainTab === 'live' || mainTab === 'test-pci') &&
-                              'overflow-hidden rounded-[20px] border border-[#E5E7EB] bg-[#FAFBFC] pb-0'
+                              'border-border overflow-hidden rounded-[20px] border bg-[#FAFBFC] pb-0'
                           )}
                         >
                           {/* Lessons (formerly nodes) - with drag sorting */}
@@ -11165,12 +11167,12 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                   <div className="group">
                                     <div
                                       className={cn(
-                                        'flex w-full cursor-pointer flex-nowrap items-center justify-between gap-3 border-b border-[#F1F5F9] px-4 py-3.5 transition-colors hover:bg-slate-50'
+                                        'hover:bg-background flex w-full cursor-pointer flex-nowrap items-center justify-between gap-3 border-b border-[#F1F5F9] px-4 py-3.5 transition-colors'
                                       )}
                                       onClick={() => toggleCourseBuilderNode(node.id)}
                                     >
                                       <div className="flex min-w-0 items-center gap-3">
-                                        <button className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F2F4F7] text-[#667085]">
+                                        <button className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F2F4F7] text-slate-500">
                                           <motion.div
                                             animate={{
                                               rotate: expandedCourseBuilderNodes.has(node.id)
@@ -11184,7 +11186,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                         </button>
                                         <div className="min-w-0">
                                           <div
-                                            className="truncate text-sm font-semibold text-[#1F2933]"
+                                            className="text-foreground truncate text-sm font-semibold"
                                             title={node.title}
                                           >
                                             {node.title}
@@ -11193,7 +11195,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                       </div>
 
                                       <div className="flex shrink-0 items-center gap-2">
-                                        <div className="flex h-7 min-w-[28px] items-center justify-center rounded-full bg-[#3B82F6] px-2 text-xs font-semibold text-white">
+                                        <div className="bg-primary-500 flex h-7 min-w-[28px] items-center justify-center rounded-full px-2 text-xs font-semibold text-white">
                                           {totalItems}
                                         </div>
                                         {mainTab !== 'builder' || !canEdit ? (
@@ -11312,14 +11314,14 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                               className="flex items-center justify-between gap-3 rounded-2xl border border-[#D5E5FF] bg-[#EEF4FF] px-3 py-1.5"
                                             >
                                               <div className="flex min-w-0 items-center gap-3">
-                                                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#DCEAFF] text-[#2B5FB8]">
+                                                <div className="text-primary-500 flex h-8 w-8 items-center justify-center rounded-xl bg-[#DCEAFF]">
                                                   <ClipboardList className="h-4 w-4" />
                                                 </div>
                                                 <div className="min-w-0">
-                                                  <div className="text-sm font-semibold text-[#2B5FB8]">
+                                                  <div className="text-primary-500 text-sm font-semibold">
                                                     Tasks
                                                   </div>
-                                                  <div className="text-[11px] text-[#667085]">
+                                                  <div className="text-[11px] text-slate-500">
                                                     {taskCount > 0
                                                       ? `${taskCount} item${taskCount > 1 ? 's' : ''}`
                                                       : 'No items yet'}
@@ -11332,7 +11334,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                   size="sm"
                                                   disabled={mainTab !== 'builder' || !canEdit}
                                                   className={cn(
-                                                    'h-6 w-6 rounded-md bg-[#2B5FB8]/10 p-0 text-[#2B5FB8] hover:bg-[#2B5FB8]/20',
+                                                    'bg-primary-500/10 text-primary-500 hover:bg-primary-500/20 h-6 w-6 rounded-md p-0',
                                                     (mainTab !== 'builder' || !canEdit) &&
                                                       'cursor-not-allowed opacity-40'
                                                   )}
@@ -11345,7 +11347,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                 </Button>
                                                 <button
                                                   type="button"
-                                                  className="flex h-6 w-6 items-center justify-center rounded-md text-[#2B5FB8] hover:bg-[#2B5FB8]/10"
+                                                  className="text-primary-500 hover:bg-primary-500/10 flex h-6 w-6 items-center justify-center rounded-md"
                                                   onClick={e => {
                                                     e.stopPropagation()
                                                     toggleSection(node.id, 'task')
@@ -11393,7 +11395,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                             ? 'border-[#4A90FF] bg-[#F2F7FF] ring-1 ring-[#4A90FF]'
                                                             : deployedTaskIds.has(task.id)
                                                               ? 'border-emerald-200 bg-emerald-500/10 hover:bg-emerald-500/15'
-                                                              : 'border-[#E7ECF3] bg-white hover:bg-[#F8FAFC]',
+                                                              : 'border-border bg-white hover:bg-[#F8FAFC]',
                                                           mainTab === 'test-pci' &&
                                                             !(
                                                               testPciSource === 'task' &&
@@ -11504,12 +11506,12 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                       >
                                                         <div className="absolute bottom-0 left-0 top-0 w-1.5 bg-[#4A90FF]" />
                                                         <DragHandle className="shrink-0" />
-                                                        <ListTodo className="h-3 w-3 shrink-0 text-[#2B5FB8]" />
+                                                        <ListTodo className="text-primary-500 h-3 w-3 shrink-0" />
                                                         {renamingItemId === task.id ? (
                                                           <Input
                                                             autoFocus
                                                             defaultValue={task.title}
-                                                            className="h-6 flex-1 text-xs font-semibold text-[#1F2933]"
+                                                            className="text-foreground h-6 flex-1 text-xs font-semibold"
                                                             onClick={e => e.stopPropagation()}
                                                             onBlur={e => {
                                                               const newTitle = e.target.value.trim()
@@ -11552,7 +11554,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                           />
                                                         ) : (
                                                           <div className="flex min-w-0 flex-1 flex-col">
-                                                            <div className="flex items-center gap-2 text-sm font-medium text-[#1F2933]">
+                                                            <div className="text-foreground flex items-center gap-2 text-sm font-medium">
                                                               <span className="min-w-0 truncate">
                                                                 {idx + 1}. {task.title}
                                                               </span>
@@ -11561,7 +11563,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                               />
                                                             </div>
                                                             {task.description && (
-                                                              <div className="mt-0.5 truncate text-[11px] text-[#667085]">
+                                                              <div className="mt-0.5 truncate text-[11px] text-slate-500">
                                                                 {task.description.slice(0, 30)}...
                                                               </div>
                                                             )}
@@ -11587,14 +11589,14 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                             {mainTab === 'live' &&
                                                               insightsProps?.onDeployTask &&
                                                               (deployedTaskIds.has(task.id) ? (
-                                                                <span className="flex h-7 items-center px-2 text-xs font-semibold text-emerald-600">
+                                                                <span className="flex h-7 items-center px-2 text-xs font-semibold text-emerald-700">
                                                                   Deployed
                                                                 </span>
                                                               ) : (
                                                                 <Button
                                                                   variant="ghost"
                                                                   size="sm"
-                                                                  className="h-7 gap-1 px-2 text-xs font-semibold text-emerald-600 hover:bg-emerald-50 hover:text-emerald-700 focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
+                                                                  className="h-7 gap-1 px-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-50 hover:text-emerald-700 focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
                                                                   onClick={e => {
                                                                     e.stopPropagation()
                                                                     setSelectedItem({
@@ -11972,7 +11974,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                         )}
                                                       </div>
                                                       {task.sourceDocument?.fileName && (
-                                                        <div className="mb-1.5 ml-6 flex min-w-0 items-center gap-1.5 rounded-lg border border-[#E7ECF3] bg-white px-2.5 py-1 text-[11px] text-slate-600">
+                                                        <div className="border-border text-muted-foreground mb-1.5 ml-6 flex min-w-0 items-center gap-1.5 rounded-lg border bg-white px-2.5 py-1 text-[11px]">
                                                           <FileText className="h-3 w-3 shrink-0 text-red-600" />
                                                           <span className="truncate">
                                                             {task.sourceDocument.fileName}
@@ -11984,7 +11986,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                       taskBuilder.extensions.length > 0 && (
                                                         <div className="mb-px ml-0 mt-px space-y-px">
                                                           <div
-                                                            className="flex cursor-pointer items-center justify-between rounded-none border-0 bg-gray-100/50 px-3 py-2 text-xs font-medium text-gray-500 shadow-inner transition-colors hover:bg-gray-100"
+                                                            className="bg-muted/50 hover:bg-muted flex cursor-pointer items-center justify-between rounded-none border-0 px-3 py-2 text-xs font-medium text-gray-500 shadow-inner transition-colors"
                                                             onClick={() =>
                                                               toggleExtensions(task.id)
                                                             }
@@ -12032,7 +12034,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                                     }}
                                                                   >
                                                                     <span className="h-1.5 w-1.5 rounded-full bg-orange-400" />
-                                                                    <span className="font-semibold text-orange-600">
+                                                                    <span className="font-semibold text-orange-700">
                                                                       {idx + 1}.{extIdx + 1}
                                                                     </span>
                                                                     <span className="text-muted-foreground flex-1 truncate">
@@ -12056,7 +12058,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                                               e.stopPropagation()
                                                                             }
                                                                           >
-                                                                            <MoreVertical className="h-5 w-5 text-slate-700" />
+                                                                            <MoreVertical className="text-foreground h-5 w-5" />
                                                                           </Button>
                                                                         </DropdownMenuTrigger>
                                                                         <DropdownMenuContent align="end">
@@ -12168,7 +12170,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                   <div className="text-sm font-semibold text-[#EC4899]">
                                                     Assessments
                                                   </div>
-                                                  <div className="text-[11px] text-[#667085]">
+                                                  <div className="text-[11px] text-slate-500">
                                                     {assessments.length > 0
                                                       ? `${assessments.length} item${assessments.length > 1 ? 's' : ''}`
                                                       : 'No items yet'}
@@ -12239,7 +12241,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                           ? 'border-[#F472B6] bg-[#FDF2F8] ring-1 ring-[#F472B6]'
                                                           : deployedTaskIds.has(hw.id)
                                                             ? 'border-emerald-200 bg-emerald-500/10 hover:bg-emerald-500/15'
-                                                            : 'border-[#E7ECF3] bg-white hover:bg-[#F8FAFC]',
+                                                            : 'border-border bg-white hover:bg-[#F8FAFC]',
                                                         mainTab === 'test-pci' &&
                                                           !(
                                                             testPciSource === 'assessment' &&
@@ -12382,7 +12384,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                         />
                                                       ) : (
                                                         <div className="flex min-w-0 flex-1 flex-col">
-                                                          <div className="flex items-center gap-2 text-sm font-medium text-[#1F2933]">
+                                                          <div className="text-foreground flex items-center gap-2 text-sm font-medium">
                                                             <span className="min-w-0 truncate">
                                                               {idx + 1}. {hw.title}
                                                             </span>
@@ -12391,7 +12393,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                             />
                                                           </div>
                                                           {hw.description && (
-                                                            <div className="mt-0.5 truncate text-[11px] text-[#667085]">
+                                                            <div className="mt-0.5 truncate text-[11px] text-slate-500">
                                                               {hw.description.slice(0, 30)}...
                                                             </div>
                                                           )}
@@ -12418,14 +12420,14 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                           {mainTab === 'live' &&
                                                             insightsProps?.onDeployTask &&
                                                             (deployedTaskIds.has(hw.id) ? (
-                                                              <span className="flex h-7 items-center px-2 text-xs font-semibold text-emerald-600">
+                                                              <span className="flex h-7 items-center px-2 text-xs font-semibold text-emerald-700">
                                                                 Deployed
                                                               </span>
                                                             ) : (
                                                               <Button
                                                                 variant="ghost"
                                                                 size="sm"
-                                                                className="h-7 gap-1 px-2 text-xs font-semibold text-emerald-600 hover:bg-emerald-50 hover:text-emerald-700 focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
+                                                                className="h-7 gap-1 px-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-50 hover:text-emerald-700 focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
                                                                 onClick={e => {
                                                                   e.stopPropagation()
                                                                   setSelectedItem({
@@ -12615,7 +12617,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                       )}
                                                     </div>
                                                     {hw.sourceDocument?.fileName && (
-                                                      <div className="mb-1.5 ml-6 flex min-w-0 items-center gap-1.5 rounded-lg border border-[#E7ECF3] bg-white px-2.5 py-1 text-[11px] text-slate-600">
+                                                      <div className="border-border text-muted-foreground mb-1.5 ml-6 flex min-w-0 items-center gap-1.5 rounded-lg border bg-white px-2.5 py-1 text-[11px]">
                                                         <FileText className="h-3 w-3 shrink-0 text-red-600" />
                                                         <span className="truncate">
                                                           {hw.sourceDocument.fileName}
@@ -12653,7 +12655,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                         <div className="text-sm font-semibold text-[#1E9E72]">
                                                           Homework
                                                         </div>
-                                                        <div className="text-[11px] text-[#667085]">
+                                                        <div className="text-[11px] text-slate-500">
                                                           {hwItems.length > 0
                                                             ? `${hwItems.length} item${hwItems.length > 1 ? 's' : ''}`
                                                             : 'No items yet'}
@@ -12708,7 +12710,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                                 ? 'border-[#2FC98F] bg-[#ECFBF4] ring-1 ring-[#2FC98F]'
                                                                 : deployedTaskIds.has(hw.id)
                                                                   ? 'border-emerald-200 bg-emerald-500/10 hover:bg-emerald-500/15'
-                                                                  : 'border-[#E7ECF3] bg-white hover:bg-[#F8FAFC]',
+                                                                  : 'border-border bg-white hover:bg-[#F8FAFC]',
                                                               mainTab === 'test-pci' &&
                                                                 !(
                                                                   testPciSource === 'assessment' &&
@@ -12786,11 +12788,11 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                               />
                                                             ) : (
                                                               <div className="flex min-w-0 flex-1 flex-col">
-                                                                <div className="flex items-center gap-2 truncate text-sm font-medium text-[#1F2933]">
+                                                                <div className="text-foreground flex items-center gap-2 truncate text-sm font-medium">
                                                                   {hwIdx + 1}. {hw.title}
                                                                 </div>
                                                                 {hw.description && (
-                                                                  <div className="mt-0.5 truncate text-[11px] text-[#667085]">
+                                                                  <div className="mt-0.5 truncate text-[11px] text-slate-500">
                                                                     {hw.description.slice(0, 30)}...
                                                                   </div>
                                                                 )}
@@ -12816,14 +12818,14 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                                 {mainTab === 'live' &&
                                                                   insightsProps?.onDeployTask &&
                                                                   (deployedTaskIds.has(hw.id) ? (
-                                                                    <span className="flex h-7 items-center px-2 text-xs font-semibold text-emerald-600">
+                                                                    <span className="flex h-7 items-center px-2 text-xs font-semibold text-emerald-700">
                                                                       Deployed
                                                                     </span>
                                                                   ) : (
                                                                     <Button
                                                                       variant="ghost"
                                                                       size="sm"
-                                                                      className="h-7 gap-1 px-2 text-xs font-semibold text-emerald-600 hover:bg-emerald-50 hover:text-emerald-700 focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
+                                                                      className="h-7 gap-1 px-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-50 hover:text-emerald-700 focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
                                                                       onClick={e => {
                                                                         e.stopPropagation()
                                                                         setSelectedItem({
@@ -13144,7 +13146,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                   <Card
                     padding="none"
                     className={cn(
-                      'flex h-full w-full min-w-0 flex-1 flex-col overflow-hidden rounded-[20px] border-0 bg-[#FFFFFF] shadow-[0_18px_45px_rgba(0,0,0,0.12),0_4px_12px_rgba(0,0,0,0.06)]'
+                      'bg-card flex h-full w-full min-w-0 flex-1 flex-col overflow-hidden rounded-[20px] border-0 shadow-[0_18px_45px_rgba(0,0,0,0.12),0_4px_12px_rgba(0,0,0,0.06)]'
                     )}
                   >
                     <div
@@ -13202,14 +13204,14 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                         onKeyDown={(e: any) => {
                                           if (e.key === 'Enter') setEditingTabId(null)
                                         }}
-                                        className="w-full rounded-xl border border-[#CFE0FF] bg-[#EEF4FF] px-3 py-2.5 text-center text-sm font-medium text-[#2B5FB8] focus:outline-none focus-visible:ring-0"
+                                        className="text-primary-500 w-full rounded-xl border border-[#CFE0FF] bg-[#EEF4FF] px-3 py-2.5 text-center text-sm font-medium focus:outline-none focus-visible:ring-0"
                                         autoFocus
                                       />
                                     ) : (
                                       <TabsTrigger
                                         value={tab.id}
                                         className={cn(
-                                          'relative flex w-full items-center justify-center truncate rounded-xl border border-[#E5E7EB] bg-white px-2 py-2.5 text-[11px] font-medium text-[#667085] transition-all data-[state=inactive]:hover:bg-slate-50 sm:text-xs',
+                                          'border-border data-[state=inactive]:hover:bg-background relative flex w-full items-center justify-center truncate rounded-xl border bg-white px-2 py-2.5 text-[11px] font-medium text-slate-500 transition-all sm:text-xs',
                                           mainTab === 'live'
                                             ? 'data-[state=active]:border-role-student data-[state=active]:bg-role-student-soft data-[state=active]:text-role-student'
                                             : 'data-[state=active]:border-[#8B5CF6] data-[state=active]:bg-[#F5F3FF] data-[state=active]:text-[#8B5CF6]'
@@ -13231,7 +13233,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                 >
                                   {tab.id === 'insights' ? (
                                     insightsProps ? (
-                                      <div className="flex h-full min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-blue-200/70 bg-gradient-to-br from-white via-slate-50 to-blue-50 p-1 shadow-[0_10px_40px_-20px_rgba(29,78,216,0.45)] ring-1 ring-blue-200/60">
+                                      <div className="border-primary-200/70 to-primary-50 ring-primary-200/60 flex h-full min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border bg-gradient-to-br from-white via-slate-50 p-1 shadow-[0_10px_40px_-20px_rgba(29,78,216,0.45)] ring-1">
                                         {/* Recording status removed from Insights tab */}
 
                                         <Tabs
@@ -13263,7 +13265,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                             value="analytics"
                                             className="flex h-full flex-1 flex-col overflow-hidden data-[state=active]:flex data-[state=inactive]:hidden"
                                           >
-                                            <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-blue-100 bg-white p-3 shadow-sm">
+                                            <div className="border-primary-100 flex h-full flex-col overflow-hidden rounded-2xl border bg-white p-3 shadow-sm">
                                               <AiAssistantPanel
                                                 mode={assistantMode}
                                                 sessionId={insightsProps.sessionId}
@@ -13309,17 +13311,17 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                             className="flex flex-1 flex-col justify-end overflow-hidden data-[state=active]:flex data-[state=inactive]:hidden"
                                           >
                                             {pollComposeMode ? (
-                                              <div className="mb-2 flex flex-1 flex-col overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-sm">
+                                              <div className="border-primary-100 mb-2 flex flex-1 flex-col overflow-hidden rounded-2xl border bg-white shadow-sm">
                                                 {/* Header with toggle */}
-                                                <div className="flex items-center justify-between border-b border-blue-100 px-4 py-2">
-                                                  <span className="flex-1 text-center text-xs font-semibold text-blue-500">
+                                                <div className="border-primary-100 flex items-center justify-between border-b px-4 py-2">
+                                                  <span className="text-primary-500 flex-1 text-center text-xs font-semibold">
                                                     New Poll
                                                   </span>
                                                   {pollResults.length > 0 && (
                                                     <button
                                                       type="button"
                                                       onClick={() => setPollComposeMode(false)}
-                                                      className="text-xs text-blue-500 hover:text-blue-600"
+                                                      className="text-primary-500 hover:text-primary-700 text-xs"
                                                     >
                                                       View Results
                                                     </button>
@@ -13331,7 +13333,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                     value={pollPrompt}
                                                     onChange={e => setPollPrompt(e.target.value)}
                                                     placeholder={getPollPlaceholder(pollOptionMode)}
-                                                    className="w-full resize-none border-0 bg-transparent text-sm text-gray-900 placeholder:text-gray-500 focus:outline-none"
+                                                    className="text-foreground w-full resize-none border-0 bg-transparent text-sm placeholder:text-gray-500 focus:outline-none"
                                                     rows={3}
                                                   />
                                                   {/* Poll options preview */}
@@ -13345,7 +13347,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                           <button
                                                             key={num}
                                                             type="button"
-                                                            className="flex h-8 items-center justify-center rounded-md border border-blue-200 bg-blue-50 text-xs font-medium text-blue-500"
+                                                            className="border-primary-200 bg-primary-50 text-primary-500 flex h-8 items-center justify-center rounded-md border text-xs font-medium"
                                                           >
                                                             {num}
                                                           </button>
@@ -13367,7 +13369,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                         <button
                                                           type="button"
                                                           onClick={addLikertLabel}
-                                                          className="flex h-8 items-center justify-center gap-1 rounded-md border border-dashed border-blue-300 bg-blue-50/50 text-xs font-medium text-blue-500 hover:bg-blue-100"
+                                                          className="border-primary-300 bg-primary-50/50 text-primary-500 hover:bg-primary-100 flex h-8 items-center justify-center gap-1 rounded-md border border-dashed text-xs font-medium"
                                                         >
                                                           <Plus className="h-3.5 w-3.5" />
                                                           Add option
@@ -13380,7 +13382,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                           <button
                                                             key={letter}
                                                             type="button"
-                                                            className="flex h-8 w-8 items-center justify-center rounded-md border border-blue-200 bg-blue-50 text-xs font-medium text-blue-500"
+                                                            className="border-primary-200 bg-primary-50 text-primary-500 flex h-8 w-8 items-center justify-center rounded-md border text-xs font-medium"
                                                           >
                                                             {letter}
                                                           </button>
@@ -13393,7 +13395,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                           <button
                                                             key={option}
                                                             type="button"
-                                                            className="flex h-8 items-center justify-center rounded-md border border-blue-200 bg-blue-50 px-4 text-xs font-medium text-blue-500"
+                                                            className="border-primary-200 bg-primary-50 text-primary-500 flex h-8 items-center justify-center rounded-md border px-4 text-xs font-medium"
                                                           >
                                                             {option}
                                                           </button>
@@ -13406,7 +13408,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                           <button
                                                             key={option}
                                                             type="button"
-                                                            className="flex h-8 items-center justify-center rounded-md border border-blue-200 bg-blue-50 px-4 text-xs font-medium text-blue-500"
+                                                            className="border-primary-200 bg-primary-50 text-primary-500 flex h-8 items-center justify-center rounded-md border px-4 text-xs font-medium"
                                                           >
                                                             {option}
                                                           </button>
@@ -13416,7 +13418,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                   </div>
                                                 </div>
                                                 {/* Bottom button row */}
-                                                <div className="relative flex items-center gap-1.5 border-t border-blue-100 px-4 py-3">
+                                                <div className="border-primary-100 relative flex items-center gap-1.5 border-t px-4 py-3">
                                                   {/* Speed Dial */}
                                                   <div className="relative">
                                                     <button
@@ -13426,7 +13428,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                       }
                                                       className={cn(
                                                         'flex h-8 w-[100px] items-center justify-center rounded-md px-2 text-xs font-medium transition-colors',
-                                                        'bg-[#3B82F6] text-white hover:bg-white hover:text-[#3B82F6] hover:ring-1 hover:ring-[#3B82F6]'
+                                                        'bg-primary-500 hover:text-primary-500 hover:ring-primary-400 text-white hover:bg-white hover:ring-1'
                                                       )}
                                                     >
                                                       {POLL_OPTION_PRESETS.find(
@@ -13439,7 +13441,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                           (preset, index) => (
                                                             <Fragment key={preset.id}>
                                                               {index > 0 && (
-                                                                <div className="h-2 w-px bg-blue-200" />
+                                                                <div className="bg-primary-200 h-2 w-px" />
                                                               )}
                                                               <button
                                                                 type="button"
@@ -13450,8 +13452,8 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                                 className={cn(
                                                                   'flex h-8 w-[100px] items-center justify-center rounded-md px-2 text-xs font-medium transition-colors',
                                                                   pollOptionMode === preset.id
-                                                                    ? 'bg-[#3B82F6] text-white'
-                                                                    : 'border border-blue-200 bg-white text-blue-500 hover:bg-blue-50'
+                                                                    ? 'bg-primary-500 text-white'
+                                                                    : 'border-primary-200 text-primary-500 hover:bg-primary-50 border bg-white'
                                                                 )}
                                                               >
                                                                 {preset.label}
@@ -13471,7 +13473,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                     }}
                                                     className={cn(
                                                       'flex h-8 flex-1 items-center justify-center rounded-md px-3 text-xs font-medium transition-colors',
-                                                      'bg-[#3B82F6] text-white hover:bg-white hover:text-[#3B82F6] hover:ring-1 hover:ring-[#3B82F6]'
+                                                      'bg-primary-500 hover:text-primary-500 hover:ring-primary-400 text-white hover:bg-white hover:ring-1'
                                                     )}
                                                   >
                                                     New
@@ -13484,14 +13486,14 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                     }}
                                                     className={cn(
                                                       'flex h-8 flex-1 items-center justify-center rounded-md px-3 text-xs font-medium transition-colors',
-                                                      'bg-[#3B82F6] text-white hover:bg-white hover:text-[#3B82F6] hover:ring-1 hover:ring-[#3B82F6]'
+                                                      'bg-primary-500 hover:text-primary-500 hover:ring-primary-400 text-white hover:bg-white hover:ring-1'
                                                     )}
                                                   >
                                                     Clear
                                                   </button>
                                                   <Button
                                                     size="sm"
-                                                    className="h-8 flex-1 rounded-md bg-[#3B82F6] px-3 text-xs text-white hover:bg-white hover:text-[#3B82F6] hover:ring-1 hover:ring-[#3B82F6] disabled:opacity-30"
+                                                    className="bg-primary-500 hover:text-primary-500 hover:ring-primary-400 h-8 flex-1 rounded-md px-3 text-xs text-white hover:bg-white hover:ring-1 disabled:opacity-30"
                                                     disabled={
                                                       !activeInsightsTaskId ||
                                                       !insightsProps.sessionId ||
@@ -13542,7 +13544,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                       }
                                                       setPollComposeMode(true)
                                                     }}
-                                                    className="flex items-center gap-1 rounded-md bg-blue-500 px-3 py-1.5 text-xs font-medium text-white hover:bg-blue-500"
+                                                    className="bg-primary-500 hover:bg-primary-600 flex items-center gap-1 rounded-md px-3 py-1.5 text-xs font-medium text-white"
                                                   >
                                                     <Send className="h-3 w-3" />
                                                     New Poll
@@ -13557,7 +13559,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                             className="flex flex-1 flex-col justify-end overflow-hidden data-[state=active]:flex data-[state=inactive]:hidden"
                                           >
                                             {showAIQuestion ? (
-                                              <div className="mb-2 flex-1 overflow-hidden rounded-2xl border border-blue-100 bg-white/60 shadow-sm backdrop-blur-md">
+                                              <div className="border-primary-100 mb-2 flex-1 overflow-hidden rounded-2xl border bg-white/60 shadow-sm backdrop-blur-md">
                                                 <AITeachingAssistant
                                                   mode="question"
                                                   currentTopic={
@@ -13586,7 +13588,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                 }
                                               />
                                             )}
-                                            <div className="mt-2 rounded-2xl border border-blue-100 bg-white p-2 shadow-sm">
+                                            <div className="border-primary-100 mt-2 rounded-2xl border bg-white p-2 shadow-sm">
                                               <div className="relative">
                                                 <MentionTextarea
                                                   mentionItems={mentionItems}
@@ -13602,10 +13604,10 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                     size="icon"
                                                     variant="ghost"
                                                     className={cn(
-                                                      'h-8 w-8 rounded-xl hover:bg-blue-100 hover:text-blue-500 disabled:opacity-30',
+                                                      'hover:bg-primary-100 hover:text-primary-500 h-8 w-8 rounded-xl disabled:opacity-30',
                                                       showAIQuestion
-                                                        ? 'bg-blue-100 text-blue-500'
-                                                        : 'text-blue-500'
+                                                        ? 'bg-primary-100 text-primary-500'
+                                                        : 'text-primary-500'
                                                     )}
                                                     title="Generate with Socratic AI"
                                                     onClick={() =>
@@ -13617,7 +13619,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                   </Button>
                                                   <Button
                                                     size="icon"
-                                                    className="h-8 w-8 rounded-xl bg-blue-500 hover:bg-blue-500 disabled:opacity-30"
+                                                    className="bg-primary-500 hover:bg-primary-600 h-8 w-8 rounded-xl disabled:opacity-30"
                                                     disabled={
                                                       !activeInsightsTaskId ||
                                                       !insightsProps.sessionId ||
@@ -13686,14 +13688,14 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                   <DialogContent className="h-[92vh] w-[94vw] max-w-none overflow-hidden p-4">
                                                     <div className="flex h-full w-full flex-col overflow-hidden">
                                                       <div className="mb-2 flex items-center justify-between">
-                                                        <div className="text-sm font-semibold text-slate-800">
+                                                        <div className="text-foreground text-sm font-semibold">
                                                           Viewing {count} student whiteboard
                                                           {count === 1 ? '' : 's'}
                                                         </div>
                                                         <Button
                                                           variant="ghost"
                                                           size="sm"
-                                                          className="h-8 text-xs text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                                                          className="text-muted-foreground hover:bg-background hover:text-foreground h-8 text-xs"
                                                           onClick={() =>
                                                             setMonitorSelectedStudents([])
                                                           }
@@ -13727,20 +13729,20 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                           return (
                                                             <div
                                                               key={s.id}
-                                                              className="flex min-h-[300px] flex-col overflow-hidden rounded-[12px] border border-slate-200 bg-white shadow-sm"
+                                                              className="border-border flex min-h-[300px] flex-col overflow-hidden rounded-[12px] border bg-white shadow-sm"
                                                             >
-                                                              <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-3 py-1.5 text-xs">
-                                                                <span className="min-w-0 truncate font-semibold text-slate-700">
+                                                              <div className="border-border bg-background flex items-center justify-between border-b px-3 py-1.5 text-xs">
+                                                                <span className="text-foreground min-w-0 truncate font-semibold">
                                                                   {s.name}
                                                                 </span>
                                                                 <div className="flex items-center gap-2">
-                                                                  <span className="text-slate-600">
+                                                                  <span className="text-muted-foreground">
                                                                     Page {pageIndex + 1}/{pageCount}
                                                                   </span>
                                                                   <Button
                                                                     variant="ghost"
                                                                     size="icon"
-                                                                    className="h-6 w-6 text-slate-500 hover:bg-white hover:text-slate-800"
+                                                                    className="hover:text-foreground h-6 w-6 text-slate-500 hover:bg-white"
                                                                     onClick={() =>
                                                                       removeMonitorStudent(s.id)
                                                                     }
@@ -14169,7 +14171,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                       .map(p => p.trim())
                                                       .filter(Boolean)
                                                       .join(
-                                                        '<div class="my-6 border-t border-dashed border-slate-200" aria-hidden="true"></div>'
+                                                        '<div class="my-6 border-t border-dashed border-border" aria-hidden="true"></div>'
                                                       )}
                                                     linkPreviews={assessmentBuilder.linkPreviews}
                                                     generatedFromText={
@@ -14217,7 +14219,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
 
                                             if (tab.id === 'student1') {
                                               return (
-                                                <div className="flex h-full min-h-0 w-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+                                                <div className="border-border flex h-full min-h-0 w-full flex-col overflow-hidden rounded-2xl border bg-white shadow-sm">
                                                   {renderAssessmentDmiForm({
                                                     showCompleteButton: true,
                                                     showResultBanner: false,
@@ -14363,7 +14365,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                                   .map(p => p.trim())
                                                                   .filter(Boolean)
                                                                   .join(
-                                                                    '<div class="my-6 border-t border-dashed border-slate-200" aria-hidden="true"></div>'
+                                                                    '<div class="my-6 border-t border-dashed border-border" aria-hidden="true"></div>'
                                                                   )
                                                               : undefined
                                                           }
@@ -14506,7 +14508,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                                 )
                                                               }
                                                               title="Debug: isolate one marking basis to see its effect (test only — never affects student grading)"
-                                                              className="rounded border border-slate-300 bg-white px-1.5 py-0.5 text-xs text-slate-700"
+                                                              className="text-foreground rounded border border-slate-300 bg-white px-1.5 py-0.5 text-xs"
                                                             >
                                                               <option value="all">All bases</option>
                                                               <option value="pci">PCI only</option>
@@ -14572,10 +14574,10 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                       {(version?.items ?? []).map(item => (
                                                         <div
                                                           key={item.id}
-                                                          className="rounded-lg border bg-gray-50 p-3"
+                                                          className="bg-background rounded-lg border p-3"
                                                         >
                                                           <div className="flex items-start justify-between gap-2">
-                                                            <p className="text-sm font-medium text-gray-900">
+                                                            <p className="text-foreground text-sm font-medium">
                                                               <span className="mr-1 text-indigo-600">
                                                                 Q
                                                                 {item.questionLabel ??
@@ -14597,7 +14599,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                                 : 'marks'}
                                                             </span>
                                                           </div>
-                                                          <p className="mt-2 whitespace-pre-wrap text-sm text-gray-600">
+                                                          <p className="text-muted-foreground mt-2 whitespace-pre-wrap text-sm">
                                                             <span className="font-medium">
                                                               Answer:
                                                             </span>{' '}
@@ -14622,7 +14624,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                                 testDmiAutoResults[ak]
                                                               const llmResult = testDmiResults[ak]
                                                               return (
-                                                                <div className="mt-2 border-t border-gray-200 pt-2">
+                                                                <div className="border-border mt-2 border-t pt-2">
                                                                   <textarea
                                                                     value={testDmiAnswers[ak] || ''}
                                                                     onChange={e =>
@@ -14634,7 +14636,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                                     rows={2}
                                                                     placeholder="Type a test answer to grade against this question…"
                                                                     aria-label={`Test answer for question ${item.questionLabel ?? item.questionNumber}`}
-                                                                    className="w-full resize-none rounded-md border border-[#8B5CF6] px-2 py-1.5 text-sm text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-1 focus:ring-[#8B5CF6]"
+                                                                    className="text-foreground w-full resize-none rounded-md border border-[#8B5CF6] px-2 py-1.5 text-sm placeholder:text-gray-500 focus:outline-none focus:ring-1 focus:ring-[#8B5CF6]"
                                                                   />
                                                                   <div className="mt-1 flex flex-wrap items-center gap-2">
                                                                     <button
@@ -14647,7 +14649,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                                         autoGradeTestDmiItem(item)
                                                                       }
                                                                       aria-label={`Auto-grade test answer for question ${item.questionLabel ?? item.questionNumber}`}
-                                                                      className="rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
+                                                                      className="rounded-md bg-emerald-700 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-800 disabled:opacity-50"
                                                                     >
                                                                       {autoResult?.loading
                                                                         ? 'Auto-grading…'
@@ -14712,7 +14714,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                                                 typeof r.pointsMax ===
                                                                                   'number' &&
                                                                                 r.pointsMax > 0 && (
-                                                                                  <span className="text-slate-600">
+                                                                                  <span className="text-muted-foreground">
                                                                                     {r.pointsEarned}
                                                                                     /{r.pointsMax}
                                                                                   </span>
@@ -14759,7 +14761,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                       {/* Show AI scores if any */}
                                       {testPciScores[tab.id]?.length > 0 && (
                                         <div className="mt-3 border-t border-gray-400 pt-3">
-                                          <p className="mb-2 text-xs font-medium text-gray-600">
+                                          <p className="text-muted-foreground mb-2 text-xs font-medium">
                                             AI Feedback:
                                           </p>
                                           {testPciScores[tab.id].map((score, idx) => (
@@ -14781,7 +14783,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                   {score.score}%
                                                 </Badge>
                                               </div>
-                                              <p className="mt-1 text-xs text-gray-600">
+                                              <p className="text-muted-foreground mt-1 text-xs">
                                                 {score.feedback}
                                               </p>
                                             </div>
@@ -14812,7 +14814,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                 testPciActiveTab === 'student1' ? (
                                   <></>
                                 ) : (
-                                  <div className="mt-1 rounded-2xl border border-[#8B5CF6]/30 bg-[#F5F3FF]/40 px-4 py-3 text-xs text-slate-600">
+                                  <div className="text-muted-foreground mt-1 rounded-2xl border border-[#8B5CF6]/30 bg-[#F5F3FF]/40 px-4 py-3 text-xs">
                                     To test grading, type a sample answer under any question above
                                     and click{' '}
                                     <span className="font-medium text-[#8B5CF6]">Grade</span> — each
@@ -14885,7 +14887,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                         <span
                                           className={cn(
                                             'inline-flex items-center gap-0.5',
-                                            ok ? 'text-emerald-600' : 'text-slate-300'
+                                            ok ? 'text-emerald-700' : 'text-slate-300'
                                           )}
                                         >
                                           {ok ? '✓' : '✗'} {children}
@@ -14900,7 +14902,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                               <select
                                                 value={known ? testPciQuestionId : ''}
                                                 onChange={e => setTestPciQuestionId(e.target.value)}
-                                                className="min-w-0 rounded-md border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700"
+                                                className="border-border text-foreground min-w-0 rounded-md border bg-white px-2 py-1 text-xs"
                                               >
                                                 <option value="">
                                                   Whole scheme (all questions)
@@ -14939,7 +14941,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                   )
                                                 }
                                                 title="Debug: isolate one marking basis to see its effect (test only — never affects student grading)"
-                                                className="rounded border border-slate-300 bg-white px-1.5 py-0.5 text-xs text-slate-700"
+                                                className="text-foreground rounded border border-slate-300 bg-white px-1.5 py-0.5 text-xs"
                                               >
                                                 <option value="all">All bases</option>
                                                 <option value="pci" disabled={!hasPci}>
@@ -14955,7 +14957,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                             </div>
                                           )}
                                           {!anyBasis && (
-                                            <span className="text-amber-600">
+                                            <span className="text-amber-700">
                                               Add a PCI, rubric, or model answer to grade.
                                             </span>
                                           )}
@@ -15029,7 +15031,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                     <Card
                       padding="none"
                       className={cn(
-                        'flex h-full w-full flex-shrink-0 flex-col overflow-hidden rounded-[20px] border-0 bg-[#FFFFFF] shadow-[0_18px_45px_rgba(0,0,0,0.12),0_4px_12px_rgba(0,0,0,0.06)]'
+                        'bg-card flex h-full w-full flex-shrink-0 flex-col overflow-hidden rounded-[20px] border-0 shadow-[0_18px_45px_rgba(0,0,0,0.12),0_4px_12px_rgba(0,0,0,0.06)]'
                       )}
                     >
                       <div
@@ -15048,13 +15050,13 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                       <CardContent className="flex h-full flex-col overflow-hidden px-4 pb-4 pt-4">
                         <div className="flex h-full w-full flex-col">
                           {/* Centered task/assessment name sub-header */}
-                          <div className="mb-4 flex w-full flex-col items-center justify-center border-b border-gray-200 pb-3">
-                            <div className="flex max-w-full items-center justify-center gap-2 text-sm font-semibold text-[#1F2933]">
-                              <span className="shrink-0 text-[#667085]">
+                          <div className="border-border mb-4 flex w-full flex-col items-center justify-center border-b pb-3">
+                            <div className="text-foreground flex max-w-full items-center justify-center gap-2 text-sm font-semibold">
+                              <span className="shrink-0 text-slate-500">
                                 {mainBuilderTab === 'task' ? 'Task Name:' : 'Assessment Name:'}
                               </span>
                               <input
-                                className="min-w-0 max-w-[260px] truncate bg-transparent text-center outline-none placeholder:text-gray-500 focus-visible:border-b focus-visible:border-blue-300"
+                                className="focus-visible:border-primary-300 min-w-0 max-w-[260px] truncate bg-transparent text-center outline-none placeholder:text-gray-500 focus-visible:border-b"
                                 placeholder={
                                   mainBuilderTab === 'task'
                                     ? 'Select or name a Task'
@@ -15116,14 +15118,14 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                       <TabsList className="mb-px grid h-[46px] w-full grid-cols-2 gap-2 rounded-xl bg-transparent p-0 shadow-none">
                                         <TabsTrigger
                                           value="content"
-                                          className="w-full rounded-xl border border-[#E5E7EB] text-sm font-medium text-[#667085] transition-all data-[state=active]:border-[#CFE0FF] data-[state=active]:bg-[#EEF4FF] data-[state=inactive]:bg-white data-[state=active]:font-medium data-[state=active]:text-[#2B5FB8] data-[state=inactive]:hover:bg-slate-50"
+                                          className="border-border data-[state=active]:text-primary-500 data-[state=inactive]:hover:bg-background w-full rounded-xl border text-sm font-medium text-slate-500 transition-all data-[state=active]:border-[#CFE0FF] data-[state=active]:bg-[#EEF4FF] data-[state=inactive]:bg-white data-[state=active]:font-medium"
                                         >
                                           <LayoutPanelTop className="mr-2 h-4 w-4 shrink-0" />
                                           Slide
                                         </TabsTrigger>
                                         <TabsTrigger
                                           value="pci"
-                                          className="w-full rounded-xl border border-[#E5E7EB] text-sm font-medium text-[#667085] transition-all data-[state=active]:border-[#CFE0FF] data-[state=active]:bg-[#EEF4FF] data-[state=inactive]:bg-white data-[state=active]:font-medium data-[state=active]:text-[#2B5FB8] data-[state=inactive]:hover:bg-slate-50"
+                                          className="border-border data-[state=active]:text-primary-500 data-[state=inactive]:hover:bg-background w-full rounded-xl border text-sm font-medium text-slate-500 transition-all data-[state=active]:border-[#CFE0FF] data-[state=active]:bg-[#EEF4FF] data-[state=inactive]:bg-white data-[state=active]:font-medium"
                                         >
                                           <Brain className="mr-2 h-4 w-4 shrink-0" />
                                           PCI
@@ -15167,9 +15169,9 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                     }}
                                                   />
                                                   {activeAudioTrack ? (
-                                                    <div className="inline-flex h-11 items-center gap-2 rounded-xl border border-slate-200/60 bg-white/90 px-3 shadow-lg backdrop-blur-md">
+                                                    <div className="border-border/60 inline-flex h-11 items-center gap-2 rounded-xl border bg-white/90 px-3 shadow-lg backdrop-blur-md">
                                                       <Headphones className="h-4 w-4 shrink-0 text-slate-500" />
-                                                      <span className="max-w-[140px] truncate text-xs font-medium text-slate-700">
+                                                      <span className="text-foreground max-w-[140px] truncate text-xs font-medium">
                                                         {activeAudioTrack.fileName}
                                                       </span>
                                                       {canEdit && (
@@ -15177,7 +15179,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                           type="button"
                                                           disabled={!canEdit}
                                                           onClick={handleRemoveTaskAudio}
-                                                          className="ml-1 flex h-5 w-5 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-red-600 disabled:opacity-50"
+                                                          className="hover:bg-muted ml-1 flex h-5 w-5 items-center justify-center rounded-full text-slate-400 hover:text-red-600 disabled:opacity-50"
                                                           aria-label="Remove audio track"
                                                         >
                                                           <X className="h-3 w-3" />
@@ -15196,7 +15198,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                       onClick={() =>
                                                         taskAudioInputRef.current?.click()
                                                       }
-                                                      className="inline-flex h-11 items-center gap-1.5 rounded-xl border border-slate-200/60 bg-white/90 px-3 text-xs font-medium text-slate-700 shadow-lg backdrop-blur-md hover:bg-white disabled:opacity-50"
+                                                      className="border-border/60 text-foreground inline-flex h-11 items-center gap-1.5 rounded-xl border bg-white/90 px-3 text-xs font-medium shadow-lg backdrop-blur-md hover:bg-white disabled:opacity-50"
                                                     >
                                                       <Headphones className="h-4 w-4" />
                                                       Upload audio
@@ -15227,7 +15229,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                     timeLimit: prev.pciSpec?.timeLimit || '',
                                                   }))
                                                 }
-                                                className="text-[11px] font-medium text-blue-600 hover:text-blue-700 disabled:opacity-50"
+                                                className="text-primary-500 hover:text-primary-600 text-[11px] font-medium disabled:opacity-50"
                                               >
                                                 Use PCI value
                                               </button>
@@ -15235,7 +15237,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                           </div>
                                         </div>
                                         <div
-                                          className="relative flex min-h-0 flex-1 overflow-hidden rounded-2xl border border-blue-200 bg-white shadow-sm"
+                                          className="border-primary-200 relative flex min-h-0 flex-1 overflow-hidden rounded-2xl border bg-white shadow-sm"
                                           onDragOver={e => e.preventDefault()}
                                           onDrop={(e: any) => {
                                             if (!canEdit) return
@@ -15393,7 +15395,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                     ))}
                                                   </div>
                                                   {activeAudioTrack && (
-                                                    <div className="flex h-1/2 flex-col justify-center border-t border-slate-200 bg-slate-50 p-4">
+                                                    <div className="border-border bg-background flex h-1/2 flex-col justify-center border-t p-4">
                                                       <AudioPlayer
                                                         track={activeAudioTrack}
                                                         className="w-full"
@@ -15413,7 +15415,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                   )}
                                                 >
                                                   <AutoTextarea
-                                                    className="h-full min-h-0 w-full flex-1 resize-none overflow-y-auto border-0 bg-transparent p-4 text-[#1F2933] focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
+                                                    className="text-foreground h-full min-h-0 w-full flex-1 resize-none overflow-y-auto border-0 bg-transparent p-4 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
                                                     style={{
                                                       fontSize: `${extractedTextFontSize}px`,
                                                     }}
@@ -15586,7 +15588,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                         'image/'
                                                       ) ? (
                                                       <div className="absolute inset-0 flex flex-col items-center justify-center bg-white p-6">
-                                                        <FileText className="mb-4 h-16 w-16 text-blue-500" />
+                                                        <FileText className="text-primary-500 mb-4 h-16 w-16" />
                                                         <a
                                                           href={
                                                             currentTaskDocument.fileKey
@@ -15595,14 +15597,14 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                           }
                                                           target="_blank"
                                                           rel="noreferrer"
-                                                          className="text-center text-sm font-medium text-blue-500 hover:underline"
+                                                          className="text-primary-500 text-center text-sm font-medium hover:underline"
                                                         >
                                                           Open {currentTaskDocument.fileName} in new
                                                           tab
                                                         </a>
                                                       </div>
                                                     ) : (
-                                                      <div className="absolute inset-0 flex flex-col items-center justify-center text-gray-600">
+                                                      <div className="text-muted-foreground absolute inset-0 flex flex-col items-center justify-center">
                                                         <FileText className="mb-4 h-16 w-16 text-gray-300" />
                                                         <p className="text-lg font-medium text-gray-500">
                                                           No document selected
@@ -15626,14 +15628,14 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                       >
                                         <div
                                           data-pci-container="task"
-                                          className="relative flex h-full min-h-0 flex-col rounded-2xl border border-blue-200 bg-white p-4 shadow-sm"
+                                          className="border-primary-200 relative flex h-full min-h-0 flex-col rounded-2xl border bg-white p-4 shadow-sm"
                                         >
                                           <div
                                             ref={taskPciScrollRef}
                                             className="min-h-0 flex-1 space-y-4 overflow-y-auto p-1"
                                           >
                                             <div className="flex items-center gap-2">
-                                              <span className="text-xs font-semibold text-slate-700">
+                                              <span className="text-foreground text-xs font-semibold">
                                                 PCI assistant
                                               </span>
                                               <PciStatusBadge
@@ -15656,8 +15658,8 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                 <div
                                                   className={`max-w-[80%] rounded-lg px-3 py-2 text-sm ${
                                                     msg.role === 'user'
-                                                      ? 'bg-blue-50 text-gray-900'
-                                                      : 'bg-gray-100 text-gray-800'
+                                                      ? 'bg-primary-50 text-foreground'
+                                                      : 'bg-muted text-foreground'
                                                   }`}
                                                 >
                                                   <div className="whitespace-pre-wrap">
@@ -15668,9 +15670,9 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                             ))}
                                             {taskPciLoading && (
                                               <div className="flex justify-start">
-                                                <div className="flex items-center gap-px rounded-lg bg-gray-100 px-px py-px text-sm">
+                                                <div className="bg-muted flex items-center gap-px rounded-lg px-px py-px text-sm">
                                                   <Loader2 className="h-4 w-4 animate-spin" />
-                                                  <span className="text-xs text-gray-600">
+                                                  <span className="text-muted-foreground text-xs">
                                                     Thinking...
                                                   </span>
                                                 </div>
@@ -15686,7 +15688,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                 </span>
                                                 <Button
                                                   size="sm"
-                                                  className="h-7 bg-emerald-600 text-white hover:bg-emerald-500"
+                                                  className="h-7 bg-emerald-700 text-white hover:bg-emerald-800"
                                                   onClick={applyTaskPciDraft}
                                                 >
                                                   Apply to PCI
@@ -15703,7 +15705,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                             />
                                             <div
                                               data-pci-anchor="chat-input"
-                                              className="mt-2 w-full rounded-2xl border border-blue-300 bg-white/90 backdrop-blur-md transition-all duration-300"
+                                              className="border-primary-300 mt-2 w-full rounded-2xl border bg-white/90 backdrop-blur-md transition-all duration-300"
                                             >
                                               <div className="relative flex w-full flex-col p-px">
                                                 <div className="flex w-full flex-col">
@@ -15777,14 +15779,14 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                       <TabsList className="mb-px grid h-[46px] w-full grid-cols-2 gap-2 rounded-xl bg-transparent p-0 shadow-none">
                                         <TabsTrigger
                                           value="content"
-                                          className="w-full rounded-xl border border-[#E5E7EB] text-sm font-medium text-[#667085] transition-all data-[state=active]:border-[#FBCFE8] data-[state=active]:bg-[#FDF2F8] data-[state=inactive]:bg-white data-[state=active]:font-medium data-[state=active]:text-[#EC4899] data-[state=inactive]:hover:bg-slate-50"
+                                          className="border-border data-[state=inactive]:hover:bg-background w-full rounded-xl border text-sm font-medium text-slate-500 transition-all data-[state=active]:border-[#FBCFE8] data-[state=active]:bg-[#FDF2F8] data-[state=inactive]:bg-white data-[state=active]:font-medium data-[state=active]:text-[#EC4899]"
                                         >
                                           <LayoutPanelTop className="mr-2 h-4 w-4 shrink-0" />
                                           Assessment
                                         </TabsTrigger>
                                         <TabsTrigger
                                           value="pci"
-                                          className="w-full rounded-xl border border-[#E5E7EB] text-sm font-medium text-[#667085] transition-all data-[state=active]:border-[#FBCFE8] data-[state=active]:bg-[#FDF2F8] data-[state=inactive]:bg-white data-[state=active]:font-medium data-[state=active]:text-[#EC4899] data-[state=inactive]:hover:bg-slate-50"
+                                          className="border-border data-[state=inactive]:hover:bg-background w-full rounded-xl border text-sm font-medium text-slate-500 transition-all data-[state=active]:border-[#FBCFE8] data-[state=active]:bg-[#FDF2F8] data-[state=inactive]:bg-white data-[state=active]:font-medium data-[state=active]:text-[#EC4899]"
                                         >
                                           <Brain className="mr-2 h-4 w-4 shrink-0" />
                                           PCI
@@ -15825,7 +15827,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                   timeLimit: prev.pciSpec?.timeLimit || '',
                                                 }))
                                               }
-                                              className="text-[11px] font-medium text-blue-600 hover:text-blue-700 disabled:opacity-50"
+                                              className="text-primary-500 hover:text-primary-600 text-[11px] font-medium disabled:opacity-50"
                                             >
                                               Use PCI value
                                             </button>
@@ -15982,7 +15984,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                 ) : currentAssessmentDocument &&
                                                   currentAssessmentDocument.fileUrl ? (
                                                   <div className="absolute inset-0 flex flex-col items-center justify-center bg-white p-6">
-                                                    <FileText className="mb-4 h-16 w-16 text-blue-500" />
+                                                    <FileText className="text-primary-500 mb-4 h-16 w-16" />
                                                     <a
                                                       href={
                                                         currentAssessmentDocument.fileKey
@@ -15991,16 +15993,16 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                       }
                                                       target="_blank"
                                                       rel="noreferrer"
-                                                      className="text-center text-sm font-medium text-blue-500 hover:underline"
+                                                      className="text-primary-500 text-center text-sm font-medium hover:underline"
                                                     >
                                                       Open {currentAssessmentDocument.fileName} in
                                                       new tab
                                                     </a>
                                                   </div>
                                                 ) : (
-                                                  <div className="flex h-full flex-col items-center justify-center text-gray-600">
+                                                  <div className="text-muted-foreground flex h-full flex-col items-center justify-center">
                                                     <FileText className="mb-4 h-16 w-16 text-gray-300" />
-                                                    <p className="text-lg font-medium text-gray-600">
+                                                    <p className="text-muted-foreground text-lg font-medium">
                                                       No document selected
                                                     </p>
                                                     <p className="mt-2 text-sm">
@@ -16075,8 +16077,8 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                   <div
                                                     className={`max-w-[75%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
                                                       isUser
-                                                        ? 'bg-blue-500 text-white'
-                                                        : 'bg-gray-100 text-gray-800'
+                                                        ? 'bg-primary-500 text-white'
+                                                        : 'bg-muted text-foreground'
                                                     }`}
                                                   >
                                                     <div className="whitespace-pre-wrap">
@@ -16084,7 +16086,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                     </div>
                                                   </div>
                                                   {isUser && (
-                                                    <div className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gray-200 text-[10px] font-semibold text-gray-600">
+                                                    <div className="text-muted-foreground flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gray-200 text-[10px] font-semibold">
                                                       {tutorAvatarUrl ? (
                                                         <NextImage
                                                           src={tutorAvatarUrl}
@@ -16108,9 +16110,9 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                 <div className="from-role-tutor to-role-tutor-strong flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-white">
                                                   <Bot className="h-4 w-4" />
                                                 </div>
-                                                <div className="flex items-center gap-2 rounded-2xl bg-gray-100 px-4 py-2.5 text-sm">
-                                                  <Loader2 className="h-4 w-4 animate-spin text-gray-600" />
-                                                  <span className="text-xs text-gray-600">
+                                                <div className="bg-muted flex items-center gap-2 rounded-2xl px-4 py-2.5 text-sm">
+                                                  <Loader2 className="text-muted-foreground h-4 w-4 animate-spin" />
+                                                  <span className="text-muted-foreground text-xs">
                                                     Thinking...
                                                   </span>
                                                 </div>
@@ -16126,7 +16128,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                 </span>
                                                 <Button
                                                   size="sm"
-                                                  className="h-7 bg-emerald-600 text-white hover:bg-emerald-500"
+                                                  className="h-7 bg-emerald-700 text-white hover:bg-emerald-800"
                                                   onClick={() =>
                                                     applyAssessmentPciDraft(
                                                       loadedAssessmentId || ''
@@ -16201,7 +16203,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                           variant="ghost"
                                                           size="sm"
                                                           data-pci-anchor="generate-dmi"
-                                                          className="h-7 rounded-full border border-gray-200 bg-white px-2.5 text-xs font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                                                          className="border-border text-muted-foreground hover:bg-background hover:text-foreground h-7 rounded-full border bg-white px-2.5 text-xs font-medium"
                                                           disabled={!canEdit || dmiGenerating}
                                                           onClick={() => {
                                                             if (!canEdit) return
@@ -16216,7 +16218,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                           variant="ghost"
                                                           size="sm"
                                                           data-pci-anchor="generate-dmi"
-                                                          className="h-7 rounded-full border border-gray-200 bg-white px-2.5 text-xs font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                                                          className="border-border text-muted-foreground hover:bg-background hover:text-foreground h-7 rounded-full border bg-white px-2.5 text-xs font-medium"
                                                           disabled={
                                                             !canEdit ||
                                                             dmiGenerating ||
@@ -16238,7 +16240,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                           variant="ghost"
                                                           size="sm"
                                                           data-pci-anchor="edit-marks"
-                                                          className="text-role-student hover:bg-role-student-soft hover:text-role-student-strong h-7 rounded-full border border-gray-200 bg-white px-2.5 text-xs font-medium"
+                                                          className="text-role-student hover:bg-role-student-soft hover:text-role-student-strong border-border h-7 rounded-full border bg-white px-2.5 text-xs font-medium"
                                                           disabled={!canEdit}
                                                           title="Set marks per question and review the AI answers"
                                                           onClick={() =>
@@ -16250,7 +16252,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                       )}
 
                                                       {assessmentDmiItems.length > 0 && (
-                                                        <span className="inline-flex h-7 items-center rounded-full border border-gray-200 bg-white px-2.5 text-xs font-medium text-gray-500">
+                                                        <span className="border-border inline-flex h-7 items-center rounded-full border bg-white px-2.5 text-xs font-medium text-gray-500">
                                                           DMI ({assessmentDmiItems.length})
                                                         </span>
                                                       )}
@@ -16312,8 +16314,8 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                     'absolute top-1/2 z-50 flex h-16 -translate-y-1/2 cursor-pointer items-center justify-center rounded-l-full border border-r-0 shadow-[-2px_0_8px_rgba(0,0,0,0.08)] transition-all duration-500 ease-in-out',
                     rightPanelHidden && isRightPeeking ? 'w-10' : 'w-8 hover:w-10',
                     rightPanelHidden
-                      ? 'border-[#3B82F6]/30 bg-[linear-gradient(135deg,#3B82F6_0%,#3B82F6_35%,#3B82F6_100%)]'
-                      : 'border-[#E5E7EB] bg-white'
+                      ? 'border-primary-400/30 from-role-tutor to-role-tutor-strong bg-gradient-to-br'
+                      : 'border-border bg-white'
                   )}
                   style={{ right: rightPanelHidden ? 0 : rightPanelWidth }}
                   onClick={() => setRightPanelHidden(!rightPanelHidden)}
@@ -16322,7 +16324,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                   {rightPanelHidden ? (
                     <ChevronLeft className="h-5 w-5 text-white" />
                   ) : (
-                    <ChevronRight className="h-5 w-5 text-[#2B5FB8]" />
+                    <ChevronRight className="text-primary-500 h-5 w-5" />
                   )}
                 </div>
 
@@ -16348,7 +16350,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                       <Card
                         padding="none"
                         elevation="none"
-                        className="flex h-full min-h-0 flex-1 flex-col overflow-hidden rounded-[20px] rounded-b-[20px] border border-[rgba(0,0,0,0.04)] bg-[#FFFFFF]"
+                        className="bg-card flex h-full min-h-0 flex-1 flex-col overflow-hidden rounded-[20px] rounded-b-[20px] border border-[rgba(0,0,0,0.04)]"
                       >
                         <div className="from-role-tutor to-role-tutor-strong sticky top-0 z-10 flex h-9 items-center justify-center rounded-t-[20px] bg-gradient-to-br px-4 text-sm font-semibold text-white">
                           Desk
@@ -16384,7 +16386,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                           </div>
                           <div className="min-h-0 flex-1 overflow-hidden p-4 pt-2">
                             {liveRightPanelTab === 'analytics' ? (
-                              <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-blue-100 bg-white p-3 shadow-sm">
+                              <div className="border-primary-100 flex h-full flex-col overflow-hidden rounded-2xl border bg-white p-3 shadow-sm">
                                 <AiAssistantPanel
                                   mode={assistantMode}
                                   sessionId={insightsProps?.sessionId}
@@ -16419,7 +16421,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                 />
                               </div>
                             ) : insightsProps ? (
-                              <div className="flex h-full min-h-0 flex-1 flex-col overflow-hidden rounded-2xl bg-blue-50 p-4 pb-4">
+                              <div className="bg-primary-50 flex h-full min-h-0 flex-1 flex-col overflow-hidden rounded-2xl p-4 pb-4">
                                 <Tabs
                                   value={deskInsightsTab}
                                   onValueChange={value =>
@@ -16468,17 +16470,17 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                     className="flex flex-1 flex-col overflow-hidden data-[state=active]:flex data-[state=inactive]:hidden"
                                   >
                                     {pollComposeMode ? (
-                                      <div className="mb-2 flex flex-1 flex-col overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-sm">
+                                      <div className="border-primary-100 mb-2 flex flex-1 flex-col overflow-hidden rounded-2xl border bg-white shadow-sm">
                                         {/* Header with toggle */}
-                                        <div className="flex items-center justify-between border-b border-blue-100 px-4 py-2">
-                                          <span className="text-xs font-semibold text-blue-500">
+                                        <div className="border-primary-100 flex items-center justify-between border-b px-4 py-2">
+                                          <span className="text-primary-500 text-xs font-semibold">
                                             New Poll
                                           </span>
                                           {pollResults.length > 0 && (
                                             <button
                                               type="button"
                                               onClick={() => setPollComposeMode(false)}
-                                              className="text-xs text-blue-500 hover:text-blue-600"
+                                              className="text-primary-500 hover:text-primary-700 text-xs"
                                             >
                                               View Results
                                             </button>
@@ -16490,7 +16492,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                             value={pollPrompt}
                                             onChange={e => setPollPrompt(e.target.value)}
                                             placeholder={getPollPlaceholder(pollOptionMode)}
-                                            className="w-full resize-none border-0 bg-transparent text-sm text-gray-900 placeholder:text-gray-500 focus:outline-none"
+                                            className="text-foreground w-full resize-none border-0 bg-transparent text-sm placeholder:text-gray-500 focus:outline-none"
                                             rows={3}
                                           />
                                           {/* Poll options preview */}
@@ -16502,7 +16504,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                     <button
                                                       key={num}
                                                       type="button"
-                                                      className="flex h-8 items-center justify-center rounded-md border border-blue-200 bg-blue-50 text-xs font-medium text-blue-500"
+                                                      className="border-primary-200 bg-primary-50 text-primary-500 flex h-8 items-center justify-center rounded-md border text-xs font-medium"
                                                     >
                                                       {num}
                                                     </button>
@@ -16525,7 +16527,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                 <button
                                                   type="button"
                                                   onClick={addLikertLabel}
-                                                  className="flex h-8 items-center justify-center gap-1 rounded-md border border-dashed border-blue-300 bg-blue-50/50 text-xs font-medium text-blue-500 hover:bg-blue-100"
+                                                  className="border-primary-300 bg-primary-50/50 text-primary-500 hover:bg-primary-100 flex h-8 items-center justify-center gap-1 rounded-md border border-dashed text-xs font-medium"
                                                 >
                                                   <Plus className="h-3.5 w-3.5" />
                                                   Add option
@@ -16538,7 +16540,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                   <button
                                                     key={letter}
                                                     type="button"
-                                                    className="flex h-8 w-8 items-center justify-center rounded-md border border-blue-200 bg-blue-50 text-xs font-medium text-blue-500"
+                                                    className="border-primary-200 bg-primary-50 text-primary-500 flex h-8 w-8 items-center justify-center rounded-md border text-xs font-medium"
                                                   >
                                                     {letter}
                                                   </button>
@@ -16551,7 +16553,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                   <button
                                                     key={option}
                                                     type="button"
-                                                    className="flex h-8 items-center justify-center rounded-md border border-blue-200 bg-blue-50 px-4 text-xs font-medium text-blue-500"
+                                                    className="border-primary-200 bg-primary-50 text-primary-500 flex h-8 items-center justify-center rounded-md border px-4 text-xs font-medium"
                                                   >
                                                     {option}
                                                   </button>
@@ -16564,7 +16566,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                   <button
                                                     key={option}
                                                     type="button"
-                                                    className="flex h-8 items-center justify-center rounded-md border border-blue-200 bg-blue-50 px-4 text-xs font-medium text-blue-500"
+                                                    className="border-primary-200 bg-primary-50 text-primary-500 flex h-8 items-center justify-center rounded-md border px-4 text-xs font-medium"
                                                   >
                                                     {option}
                                                   </button>
@@ -16574,7 +16576,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                           </div>
                                         </div>
                                         {/* Bottom button row */}
-                                        <div className="relative flex items-center gap-1.5 border-t border-blue-100 px-4 py-3">
+                                        <div className="border-primary-100 relative flex items-center gap-1.5 border-t px-4 py-3">
                                           {/* Speed Dial */}
                                           <div className="relative">
                                             <button
@@ -16582,7 +16584,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                               onClick={() => setSpeedDialOpen(!speedDialOpen)}
                                               className={cn(
                                                 'flex h-8 w-[100px] items-center justify-center rounded-md px-2 text-xs font-medium transition-colors',
-                                                'bg-[#3B82F6] text-white hover:bg-white hover:text-[#3B82F6] hover:ring-1 hover:ring-[#3B82F6]'
+                                                'bg-primary-500 hover:text-primary-500 hover:ring-primary-400 text-white hover:bg-white hover:ring-1'
                                               )}
                                             >
                                               {POLL_OPTION_PRESETS.find(
@@ -16594,7 +16596,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                 {POLL_OPTION_PRESETS.map((preset, index) => (
                                                   <Fragment key={preset.id}>
                                                     {index > 0 && (
-                                                      <div className="h-2 w-px bg-blue-200" />
+                                                      <div className="bg-primary-200 h-2 w-px" />
                                                     )}
                                                     <button
                                                       type="button"
@@ -16605,8 +16607,8 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                       className={cn(
                                                         'flex h-8 w-[100px] items-center justify-center rounded-md px-2 text-xs font-medium transition-colors',
                                                         pollOptionMode === preset.id
-                                                          ? 'bg-[#3B82F6] text-white'
-                                                          : 'border border-blue-200 bg-white text-blue-500 hover:bg-blue-50'
+                                                          ? 'bg-primary-500 text-white'
+                                                          : 'border-primary-200 text-primary-500 hover:bg-primary-50 border bg-white'
                                                       )}
                                                     >
                                                       {preset.label}
@@ -16625,7 +16627,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                             }}
                                             className={cn(
                                               'flex h-8 flex-1 items-center justify-center rounded-md px-3 text-xs font-medium transition-colors',
-                                              'bg-[#3B82F6] text-white hover:bg-white hover:text-[#3B82F6] hover:ring-1 hover:ring-[#3B82F6]'
+                                              'bg-primary-500 hover:text-primary-500 hover:ring-primary-400 text-white hover:bg-white hover:ring-1'
                                             )}
                                           >
                                             New
@@ -16638,14 +16640,14 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                             }}
                                             className={cn(
                                               'flex h-8 flex-1 items-center justify-center rounded-md px-3 text-xs font-medium transition-colors',
-                                              'bg-[#3B82F6] text-white hover:bg-white hover:text-[#3B82F6] hover:ring-1 hover:ring-[#3B82F6]'
+                                              'bg-primary-500 hover:text-primary-500 hover:ring-primary-400 text-white hover:bg-white hover:ring-1'
                                             )}
                                           >
                                             Clear
                                           </button>
                                           <Button
                                             size="sm"
-                                            className="h-8 flex-1 rounded-md bg-[#3B82F6] px-3 text-xs text-white hover:bg-white hover:text-[#3B82F6] hover:ring-1 hover:ring-[#3B82F6] disabled:opacity-30"
+                                            className="bg-primary-500 hover:text-primary-500 hover:ring-primary-400 h-8 flex-1 rounded-md px-3 text-xs text-white hover:bg-white hover:ring-1 disabled:opacity-30"
                                             disabled={
                                               !activeInsightsTaskId ||
                                               !insightsProps.sessionId ||
@@ -16670,7 +16672,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                       </div>
                                     ) : (
                                       <>
-                                        <div className="flex-1 overflow-auto rounded-2xl border border-blue-100 bg-white p-3 shadow-sm">
+                                        <div className="border-primary-100 flex-1 overflow-auto rounded-2xl border bg-white p-3 shadow-sm">
                                           <InsightsReportView
                                             type="poll"
                                             pollResults={pollResults}
@@ -16694,7 +16696,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                               }
                                               setPollComposeMode(true)
                                             }}
-                                            className="flex items-center gap-1 rounded-md bg-blue-500 px-3 py-1.5 text-xs font-medium text-white hover:bg-blue-500"
+                                            className="bg-primary-500 hover:bg-primary-600 flex items-center gap-1 rounded-md px-3 py-1.5 text-xs font-medium text-white"
                                           >
                                             <Send className="h-3 w-3" />
                                             New Poll
@@ -16707,7 +16709,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                     value="question"
                                     className="flex flex-1 flex-col overflow-hidden data-[state=active]:flex data-[state=inactive]:hidden"
                                   >
-                                    <div className="flex-1 overflow-auto rounded-2xl border border-blue-100 bg-white p-3 shadow-sm">
+                                    <div className="border-primary-100 flex-1 overflow-auto rounded-2xl border bg-white p-3 shadow-sm">
                                       <InsightsReportView
                                         type="question"
                                         questionResults={questionResults}
@@ -16721,7 +16723,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                         }
                                       />
                                     </div>
-                                    <div className="mt-2 shrink-0 rounded-2xl border border-blue-100 bg-white p-2 shadow-sm">
+                                    <div className="border-primary-100 mt-2 shrink-0 rounded-2xl border bg-white p-2 shadow-sm">
                                       <div className="relative">
                                         <MentionTextarea
                                           mentionItems={mentionItems}
@@ -16735,10 +16737,10 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                             size="icon"
                                             variant="ghost"
                                             className={cn(
-                                              'h-8 w-8 rounded-xl hover:bg-blue-100 hover:text-blue-500 disabled:opacity-30',
+                                              'hover:bg-primary-100 hover:text-primary-500 h-8 w-8 rounded-xl disabled:opacity-30',
                                               showAIQuestion
-                                                ? 'bg-blue-100 text-blue-500'
-                                                : 'text-blue-500'
+                                                ? 'bg-primary-100 text-primary-500'
+                                                : 'text-primary-500'
                                             )}
                                             title="Generate with Socratic AI"
                                             onClick={() => setShowAIQuestion(!showAIQuestion)}
@@ -16748,7 +16750,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                           </Button>
                                           <Button
                                             size="icon"
-                                            className="h-8 w-8 rounded-xl bg-blue-500 hover:bg-blue-500 disabled:opacity-30"
+                                            className="bg-primary-500 hover:bg-primary-600 h-8 w-8 rounded-xl disabled:opacity-30"
                                             disabled={
                                               !activeInsightsTaskId ||
                                               !insightsProps.sessionId ||
@@ -16913,7 +16915,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
               <DialogTitle>Import as...</DialogTitle>
             </DialogHeader>
             <div className="pt-4">
-              <div className="flex flex-col gap-3 rounded-[14px] border border-[rgba(226,232,240,0.9)] bg-white p-5 text-[#1F2933] shadow-[0_10px_24px_rgba(15,23,42,0.16)]">
+              <div className="text-foreground flex flex-col gap-3 rounded-[14px] border border-[rgba(226,232,240,0.9)] bg-white p-5 shadow-[0_10px_24px_rgba(15,23,42,0.16)]">
                 <Button
                   variant="outline"
                   className="justify-start gap-2"
@@ -17059,7 +17061,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
             </DialogHeader>
             <div className="py-2">
               <Select value={moveTarget} onValueChange={setMoveTarget}>
-                <SelectTrigger className="w-full rounded-[10px] border-gray-200 bg-white text-sm font-medium text-gray-900">
+                <SelectTrigger className="border-border text-foreground w-full rounded-[10px] bg-white text-sm font-medium">
                   <SelectValue placeholder="Select a lesson…" />
                 </SelectTrigger>
                 <SelectContent>
@@ -17203,7 +17205,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
               </DialogDescription>
             </DialogHeader>
             <div className="pt-4">
-              <div className="max-h-[400px] overflow-y-auto rounded-[14px] border border-[rgba(226,232,240,0.9)] bg-white p-4 text-[#1F2933] shadow-[0_10px_24px_rgba(15,23,42,0.16)]">
+              <div className="text-foreground max-h-[400px] overflow-y-auto rounded-[14px] border border-[rgba(226,232,240,0.9)] bg-white p-4 shadow-[0_10px_24px_rgba(15,23,42,0.16)]">
                 {taskDmiVersions.length === 0 ? (
                   <div className="text-muted-foreground py-6 text-center text-sm">
                     No DMI versions yet. Generate a DMI to create your first version.
@@ -17216,7 +17218,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                       .map(version => (
                         <div
                           key={version.id}
-                          className="flex items-center justify-between rounded-lg border bg-white p-3 hover:bg-slate-50"
+                          className="hover:bg-background flex items-center justify-between rounded-lg border bg-white p-3"
                         >
                           <div className="flex-1">
                             <div className="flex items-center gap-2">
@@ -17286,7 +17288,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
             if (!open) setDmiEditor(null)
           }}
         >
-          <DialogContent className="border border-slate-200 shadow-2xl sm:max-w-4xl">
+          <DialogContent className="border-border border shadow-2xl sm:max-w-4xl">
             {dmiEditor &&
               (() => {
                 const editItems = dmiEditor.source === 'task' ? taskDmiItems : assessmentDmiItems
@@ -17310,7 +17312,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                         Set the marks for each question and review the AI-suggested answers. Total:{' '}
                         {totalMarks} mark{totalMarks === 1 ? '' : 's'}.
                         {dmiTimeLimit && (
-                          <span className="ml-3 inline-flex items-center gap-1 rounded-full bg-orange-50 px-2 py-0.5 text-xs font-medium text-orange-600">
+                          <span className="ml-3 inline-flex items-center gap-1 rounded-full bg-orange-50 px-2 py-0.5 text-xs font-medium text-orange-700">
                             <Clock className="h-3 w-3" />
                             Time limit: {dmiTimeLimit}
                           </span>
@@ -17342,7 +17344,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                               'rounded-lg border p-3 transition-colors',
                               recentlyAddedRowIds.has(item.id)
                                 ? 'border-emerald-300 bg-emerald-50 ring-2 ring-emerald-300'
-                                : 'border-gray-200 bg-white'
+                                : 'border-border bg-white'
                             )}
                           >
                             <div className="flex items-start justify-between gap-3">
@@ -17366,11 +17368,11 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                       questionText: e.target.value,
                                     })
                                   }
-                                  className="min-h-[40px] w-full resize-y rounded-md border border-gray-300 p-2 text-sm text-gray-900 disabled:bg-gray-50"
+                                  className="text-foreground disabled:bg-background min-h-[40px] w-full resize-y rounded-md border border-gray-300 p-2 text-sm"
                                 />
                               </div>
                               <div className="flex shrink-0 items-center gap-2">
-                                <label className="flex items-center gap-1 text-xs text-gray-600">
+                                <label className="text-muted-foreground flex items-center gap-1 text-xs">
                                   Marks
                                   <input
                                     type="number"
@@ -17382,10 +17384,10 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                       const n = Math.max(1, Math.round(Number(e.target.value) || 1))
                                       applyDmiEdit(dmiEditor.source, item.id, { marks: n })
                                     }}
-                                    className="w-16 rounded-md border border-gray-300 px-2 py-1 text-sm text-gray-900"
+                                    className="text-foreground w-16 rounded-md border border-gray-300 px-2 py-1 text-sm"
                                   />
                                 </label>
-                                <label className="flex items-center gap-1 text-xs text-gray-600">
+                                <label className="text-muted-foreground flex items-center gap-1 text-xs">
                                   Word limit
                                   <input
                                     type="number"
@@ -17402,7 +17404,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                           : Math.max(1, Math.round(Number(raw) || 1))
                                       applyDmiEdit(dmiEditor.source, item.id, { wordLimit })
                                     }}
-                                    className="w-16 rounded-md border border-gray-300 px-2 py-1 text-sm text-gray-900 placeholder:text-gray-400"
+                                    className="text-foreground w-16 rounded-md border border-gray-300 px-2 py-1 text-sm placeholder:text-gray-400"
                                   />
                                 </label>
                                 <button
@@ -17410,7 +17412,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                   disabled={!canEdit}
                                   onClick={() => removeDmiItem(dmiEditor.source, item.id)}
                                   title="Remove this question"
-                                  className="rounded-md p-1 text-gray-600 transition-colors hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-50"
+                                  className="text-muted-foreground rounded-md p-1 transition-colors hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                   <Trash2 className="h-4 w-4" />
                                 </button>
@@ -17418,7 +17420,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                             </div>
                             {Array.isArray(item.options) && item.options.length > 0 && (
                               <div className="mt-2 space-y-1">
-                                <label className="block text-xs font-medium text-gray-600">
+                                <label className="text-muted-foreground block text-xs font-medium">
                                   Options
                                 </label>
                                 {item.options.map((o, i) => {
@@ -17453,8 +17455,8 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                           'flex h-6 w-6 shrink-0 items-center justify-center border text-xs font-semibold transition-colors',
                                           isMultiSelect ? 'rounded-md' : 'rounded-full',
                                           isCorrect
-                                            ? 'border-emerald-500 bg-emerald-500 text-white'
-                                            : 'border-gray-300 bg-white text-gray-600 hover:border-emerald-400 hover:text-emerald-600',
+                                            ? 'border-emerald-500 bg-emerald-700 text-white'
+                                            : 'text-muted-foreground border-gray-300 bg-white hover:border-emerald-400 hover:text-emerald-600',
                                           !canEdit && 'cursor-not-allowed opacity-60'
                                         )}
                                       >
@@ -17470,7 +17472,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                           applyDmiEdit(dmiEditor.source, item.id, { options: next })
                                         }}
                                         className={cn(
-                                          'flex-1 rounded-md border px-2 py-1 text-sm text-gray-900 disabled:bg-gray-50',
+                                          'text-foreground disabled:bg-background flex-1 rounded-md border px-2 py-1 text-sm',
                                           isCorrect
                                             ? 'border-emerald-400 bg-emerald-50/40'
                                             : 'border-gray-300'
@@ -17486,7 +17488,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                           applyDmiEdit(dmiEditor.source, item.id, { options: next })
                                         }}
                                         title="Remove this option"
-                                        className="rounded p-1 text-gray-600 transition-colors hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-50"
+                                        className="text-muted-foreground rounded p-1 transition-colors hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-50"
                                       >
                                         <Trash2 className="h-3.5 w-3.5" />
                                       </button>
@@ -17510,18 +17512,18 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                             )}
                             {item.questionType === 'table' && item.rows && item.columns ? (
                               <div className="mt-2">
-                                <label className="mb-1 block text-xs font-medium text-gray-600">
+                                <label className="text-muted-foreground mb-1 block text-xs font-medium">
                                   Answer key
                                 </label>
                                 <div className="overflow-x-auto rounded-md border border-gray-300">
                                   <table className="w-full border-collapse text-sm">
                                     <thead>
                                       <tr>
-                                        <th className="border border-gray-200 bg-gray-50 p-2"></th>
+                                        <th className="border-border bg-background border p-2"></th>
                                         {item.columns.map((col, ci) => (
                                           <th
                                             key={ci}
-                                            className="min-w-[80px] border border-gray-200 bg-gray-50 p-2 text-center font-medium text-gray-700"
+                                            className="border-border bg-background text-foreground min-w-[80px] border p-2 text-center font-medium"
                                           >
                                             {col}
                                           </th>
@@ -17572,17 +17574,17 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                         }
                                         return item.rows!.map((row, ri) => (
                                           <tr key={ri}>
-                                            <th className="border border-gray-200 bg-gray-50 p-2 text-left font-medium text-gray-700">
+                                            <th className="border-border bg-background text-foreground border p-2 text-left font-medium">
                                               {row}
                                             </th>
                                             {item.columns!.map((_, ci) => (
-                                              <td key={ci} className="border border-gray-200 p-1">
+                                              <td key={ci} className="border-border border p-1">
                                                 <input
                                                   type="text"
                                                   value={matrix[ri][ci]}
                                                   disabled={!canEdit}
                                                   onChange={e => updateCell(ri, ci, e.target.value)}
-                                                  className="focus:ring-role-student w-full min-w-[80px] rounded border-0 bg-white p-2 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-inset disabled:bg-gray-50"
+                                                  className="focus:ring-role-student text-foreground disabled:bg-background w-full min-w-[80px] rounded border-0 bg-white p-2 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-inset"
                                                   placeholder=""
                                                 />
                                               </td>
@@ -17596,7 +17598,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                               </div>
                             ) : (
                               <div className="mt-2">
-                                <label className="mb-1 block text-xs font-medium text-gray-600">
+                                <label className="text-muted-foreground mb-1 block text-xs font-medium">
                                   Answer key
                                   {hasOptions
                                     ? isMultiSelect
@@ -17613,12 +17615,12 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                       answer: e.target.value,
                                     })
                                   }
-                                  className="min-h-[44px] w-full resize-y rounded-md border border-gray-300 p-2 text-sm text-gray-900"
+                                  className="text-foreground min-h-[44px] w-full resize-y rounded-md border border-gray-300 p-2 text-sm"
                                 />
                               </div>
                             )}
                             <div className="mt-2">
-                              <label className="mb-1 block text-xs font-medium text-gray-600">
+                              <label className="text-muted-foreground mb-1 block text-xs font-medium">
                                 Accepted variants (one per line)
                               </label>
                               <textarea
@@ -17633,7 +17635,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                       .filter(Boolean),
                                   })
                                 }
-                                className="min-h-[36px] w-full resize-y rounded-md border border-gray-300 p-2 text-sm text-gray-900"
+                                className="text-foreground min-h-[36px] w-full resize-y rounded-md border border-gray-300 p-2 text-sm"
                               />
                             </div>
                             {isOpenEnded &&
@@ -17645,7 +17647,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                 return (
                                   <div className="mt-2">
                                     <div className="mb-1 flex items-center justify-between gap-2">
-                                      <label className="block text-xs font-medium text-gray-600">
+                                      <label className="text-muted-foreground block text-xs font-medium">
                                         Marking guidance{' '}
                                         {rubricRequired ? (
                                           <span className="font-semibold text-red-600">
@@ -17663,7 +17665,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                               rubric: 'Manual marking — tutor grades by hand.',
                                             })
                                           }
-                                          className="shrink-0 text-xs font-medium text-blue-500 hover:underline"
+                                          className="text-primary-500 shrink-0 text-xs font-medium hover:underline"
                                         >
                                           Manual marking only
                                         </button>
@@ -17678,7 +17680,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                           rubric: e.target.value,
                                         })
                                       }
-                                      className="min-h-[36px] w-full resize-y rounded-md border border-gray-300 p-2 text-sm text-gray-900"
+                                      className="text-foreground min-h-[36px] w-full resize-y rounded-md border border-gray-300 p-2 text-sm"
                                     />
                                   </div>
                                 )
@@ -17781,7 +17783,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
             if (!open) setDmiSpecDialog(null)
           }}
         >
-          <DialogContent className="max-w-md border border-slate-200 shadow-2xl">
+          <DialogContent className="border-border max-w-md border shadow-2xl">
             <DialogHeader className="text-center">
               <DialogTitle className="mx-auto text-center text-white">
                 Edit DMI Manually
@@ -17805,7 +17807,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                       )
                     }
                   >
-                    <SelectTrigger className="h-10 w-full rounded-[10px] border border-gray-200 bg-white text-sm font-medium text-gray-900">
+                    <SelectTrigger className="border-border text-foreground h-10 w-full rounded-[10px] border bg-white text-sm font-medium">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -17833,13 +17835,13 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                         )
                       )
                     }
-                    className="h-10 w-20 rounded-[10px] border border-gray-200 bg-white text-center text-sm font-medium text-gray-900"
+                    className="border-border text-foreground h-10 w-20 rounded-[10px] border bg-white text-center text-sm font-medium"
                   />
                   <Button
                     type="button"
                     variant="ghost"
                     size="icon"
-                    className="h-9 w-9 shrink-0 text-slate-600 hover:text-red-500"
+                    className="text-muted-foreground h-9 w-9 shrink-0 hover:text-red-500"
                     disabled={dmiSpecRows.length <= 1}
                     onClick={() => setDmiSpecRows(prev => prev.filter((_, i) => i !== idx))}
                   >
@@ -17882,7 +17884,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
             if (!open) setDmiSourceDialog(null)
           }}
         >
-          <DialogContent className="max-w-md border border-slate-200 shadow-2xl">
+          <DialogContent className="border-border max-w-md border shadow-2xl">
             <DialogHeader className="text-center">
               <DialogTitle className="mx-auto text-center text-white">
                 Which content should the DMI use?
@@ -17896,9 +17898,9 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
               <button
                 type="button"
                 onClick={handleChooseDmiDocument}
-                className="flex flex-col items-start gap-1 rounded-xl border border-slate-200 bg-white p-4 text-left shadow-sm transition-colors hover:border-indigo-300 hover:bg-indigo-50/40"
+                className="border-border flex flex-col items-start gap-1 rounded-xl border bg-white p-4 text-left shadow-sm transition-colors hover:border-indigo-300 hover:bg-indigo-50/40"
               >
-                <span className="flex items-center gap-2 font-semibold text-slate-900">
+                <span className="text-foreground flex items-center gap-2 font-semibold">
                   <FileText className="h-4 w-4 text-indigo-600" /> The attached document
                 </span>
                 <span className="text-xs text-slate-500">
@@ -17909,9 +17911,9 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
               <button
                 type="button"
                 onClick={handleChooseDmiTypedText}
-                className="flex flex-col items-start gap-1 rounded-xl border border-slate-200 bg-white p-4 text-left shadow-sm transition-colors hover:border-indigo-300 hover:bg-indigo-50/40"
+                className="border-border flex flex-col items-start gap-1 rounded-xl border bg-white p-4 text-left shadow-sm transition-colors hover:border-indigo-300 hover:bg-indigo-50/40"
               >
-                <span className="flex items-center gap-2 font-semibold text-slate-900">
+                <span className="text-foreground flex items-center gap-2 font-semibold">
                   <Type className="h-4 w-4 text-indigo-600" /> The typed text
                 </span>
                 <span className="text-xs text-slate-500">
@@ -17942,7 +17944,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
               </DialogDescription>
             </DialogHeader>
             <div className="pt-4">
-              <div className="max-h-[500px] overflow-y-auto rounded-[14px] border border-[rgba(226,232,240,0.9)] bg-white p-4 text-[#1F2933] shadow-[0_10px_24px_rgba(15,23,42,0.16)]">
+              <div className="text-foreground max-h-[500px] overflow-y-auto rounded-[14px] border border-[rgba(226,232,240,0.9)] bg-white p-4 shadow-[0_10px_24px_rgba(15,23,42,0.16)]">
                 {!previewDmiVersion || (previewDmiVersion.items?.length ?? 0) === 0 ? (
                   <div className="text-muted-foreground py-6 text-center text-sm">
                     No questions in this version.
@@ -17950,11 +17952,11 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                 ) : (
                   <div className="space-y-4">
                     {(previewDmiVersion.items ?? []).map((item, idx) => (
-                      <div key={item.id} className="rounded-lg border bg-slate-50 p-4">
-                        <div className="mb-2 text-sm font-semibold text-slate-700">
+                      <div key={item.id} className="bg-background rounded-lg border p-4">
+                        <div className="text-foreground mb-2 text-sm font-semibold">
                           Question {item.questionLabel ?? item.questionNumber}
                         </div>
-                        <div className="text-sm text-slate-800">{item.questionText}</div>
+                        <div className="text-foreground text-sm">{item.questionText}</div>
                       </div>
                     ))}
                   </div>
@@ -18018,7 +18020,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                         </button>
                       </div>
                     )}
-                    <div className="max-h-[500px] space-y-3 overflow-y-auto rounded-[14px] border border-[rgba(226,232,240,0.9)] bg-white p-4 text-[#1F2933]">
+                    <div className="text-foreground max-h-[500px] space-y-3 overflow-y-auto rounded-[14px] border border-[rgba(226,232,240,0.9)] bg-white p-4">
                       {liveDmiItems.map((item, idx) => {
                         // For mcq the answer key is a letter (A–E); map it to the
                         // option index so we can highlight the correct choice.
@@ -18027,9 +18029,9 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                             ? item.answer.trim().toUpperCase().charCodeAt(0) - 65
                             : -1
                         return (
-                          <div key={item.id || idx} className="rounded-lg border bg-slate-50 p-3">
+                          <div key={item.id || idx} className="bg-background rounded-lg border p-3">
                             <div className="flex items-start justify-between gap-2">
-                              <div className="text-sm font-medium text-slate-800">
+                              <div className="text-foreground text-sm font-medium">
                                 {(item.questionLabel ?? item.questionNumber)
                                   ? `${item.questionLabel ?? item.questionNumber}. `
                                   : ''}
@@ -18047,14 +18049,14 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                     : 'marks'}
                                 </span>
                                 {item.questionType && item.questionType !== 'long' && (
-                                  <span className="rounded-full bg-slate-200 px-2 py-0.5 text-[10px] font-medium text-slate-600">
+                                  <span className="text-muted-foreground rounded-full bg-slate-200 px-2 py-0.5 text-[10px] font-medium">
                                     {item.questionType}
                                   </span>
                                 )}
                               </div>
                             </div>
                             {Array.isArray(item.options) && item.options.length > 0 && (
-                              <ul className="mt-1.5 space-y-0.5 pl-1 text-xs text-slate-600">
+                              <ul className="text-muted-foreground mt-1.5 space-y-0.5 pl-1 text-xs">
                                 {item.options.map((o, i) => (
                                   <li
                                     key={i}
@@ -18168,13 +18170,13 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
               </DialogDescription>
             </DialogHeader>
             <div className="pt-4">
-              <div className="space-y-4 rounded-[14px] border border-[rgba(226,232,240,0.9)] bg-white p-5 text-[#1F2933] shadow-[0_10px_24px_rgba(15,23,42,0.16)]">
+              <div className="text-foreground space-y-4 rounded-[14px] border border-[rgba(226,232,240,0.9)] bg-white p-5 shadow-[0_10px_24px_rgba(15,23,42,0.16)]">
                 <Button
                   variant="outline"
                   className="h-auto w-full justify-start gap-3 px-4 py-4"
                   onClick={() => handlePptOption('extract')}
                 >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-100">
+                  <div className="bg-primary-100 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg">
                     <span className="text-lg">📄</span>
                   </div>
                   <div className="text-left">
@@ -18218,13 +18220,13 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
         >
           <DialogContent className="rounded-2xl border-orange-200 sm:max-w-md">
             <DialogHeader>
-              <DialogTitle className="flex items-center gap-2 text-orange-600">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-orange-100 text-orange-600">
+              <DialogTitle className="flex items-center gap-2 text-orange-700">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-orange-100 text-orange-700">
                   !
                 </span>
                 {alertDialog.title}
               </DialogTitle>
-              <DialogDescription className="text-base text-slate-600">
+              <DialogDescription className="text-muted-foreground text-base">
                 {alertDialog.message}
               </DialogDescription>
             </DialogHeader>

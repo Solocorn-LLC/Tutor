@@ -158,45 +158,45 @@ export default function StudentMessagesPage() {
 
   if (loading) {
     return (
-      <div className="flex h-screen w-full items-center justify-center bg-[#FFFFFF]">
-        <Loader2 className="h-8 w-8 animate-spin text-blue-500" />
+      <div className="bg-card flex h-screen w-full items-center justify-center">
+        <Loader2 className="text-primary-500 h-8 w-8 animate-spin" />
       </div>
     )
   }
 
   return (
-    <div className="flex min-h-screen w-full flex-col bg-[#FFFFFF] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="bg-card flex min-h-screen w-full flex-col px-4 py-8 sm:px-6 lg:px-8">
       <div className="mb-6 min-h-[52px] shrink-0">
-        <div className="flex h-full w-full items-center justify-between gap-2 rounded-2xl border border-[#E5E7EB] bg-white p-1.5 px-4 shadow-[0_8px_20px_rgba(0,0,0,0.08)]">
+        <div className="border-border flex h-full w-full items-center justify-between gap-2 rounded-2xl border bg-white p-1.5 px-4 shadow-[0_8px_20px_rgba(0,0,0,0.08)]">
           <div className="flex items-center gap-2">
-            <h1 className="text-sm font-bold text-slate-800">Messages</h1>
+            <h1 className="text-foreground text-sm font-bold">Messages</h1>
           </div>
         </div>
       </div>
 
       <div className="grid h-[600px] grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Conversations List */}
-        <div className="flex flex-col overflow-hidden rounded-[20px] border border-[rgba(0,0,0,0.05)] bg-[#FFFFFF] shadow-[0_8px_24px_rgba(0,0,0,0.10)] transition-shadow duration-200 hover:shadow-[0_18px_60px_rgba(0,0,0,0.14)] lg:col-span-1">
+        <div className="bg-card flex flex-col overflow-hidden rounded-[20px] border border-[rgba(0,0,0,0.05)] shadow-[0_8px_24px_rgba(0,0,0,0.10)] transition-shadow duration-200 hover:shadow-[0_18px_60px_rgba(0,0,0,0.14)] lg:col-span-1">
           <div className="p-4 pb-3">
-            <h2 className="flex items-center justify-between text-base font-bold text-slate-800">
+            <h2 className="text-foreground flex items-center justify-between text-base font-bold">
               Conversations
               {totalUnread > 0 && <Badge className="bg-red-500">{totalUnread}</Badge>}
             </h2>
             <div className="relative mt-3">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Search className="text-muted-foreground absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2" />
               <Input
                 placeholder="Search messages..."
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
-                className="border-slate-200 bg-slate-50/50 pl-9 text-sm"
+                className="border-border bg-background/50 pl-9 text-sm"
               />
             </div>
           </div>
           <div className="flex-1 overflow-hidden p-0">
             <ScrollArea className="h-full">
-              <div className="divide-y divide-slate-100">
+              <div className="divide-border divide-y">
                 {filteredConversations.length === 0 ? (
-                  <div className="p-8 text-center text-slate-500">
+                  <div className="text-muted-foreground p-8 text-center">
                     <MessageSquare className="mx-auto mb-2 h-10 w-10 text-slate-300" />
                     <p className="text-sm">No conversations yet</p>
                   </div>
@@ -206,8 +206,8 @@ export default function StudentMessagesPage() {
                       key={conv.id}
                       onClick={() => setSelectedConversation(conv)}
                       className={cn(
-                        'flex w-full items-center gap-3 p-4 text-left transition-colors hover:bg-slate-50',
-                        selectedConversation?.id === conv.id && 'bg-slate-50'
+                        'hover:bg-background flex w-full items-center gap-3 p-4 text-left transition-colors',
+                        selectedConversation?.id === conv.id && 'bg-background'
                       )}
                     >
                       <Avatar className="h-10 w-10">
@@ -217,7 +217,7 @@ export default function StudentMessagesPage() {
                       </Avatar>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between">
-                          <span className="truncate text-sm font-semibold text-slate-800">
+                          <span className="text-foreground truncate text-sm font-semibold">
                             {conv.otherParticipant.name}
                           </span>
                           {conv.unreadCount > 0 && (
@@ -226,7 +226,7 @@ export default function StudentMessagesPage() {
                             </Badge>
                           )}
                         </div>
-                        <p className="mt-0.5 truncate text-xs text-slate-500">
+                        <p className="text-muted-foreground mt-0.5 truncate text-xs">
                           {conv.lastMessage?.content || 'No messages yet'}
                         </p>
                       </div>
@@ -239,10 +239,10 @@ export default function StudentMessagesPage() {
         </div>
 
         {/* Chat Area */}
-        <div className="flex flex-col overflow-hidden rounded-[20px] border border-[rgba(0,0,0,0.05)] bg-[#FFFFFF] shadow-[0_8px_24px_rgba(0,0,0,0.10)] transition-shadow duration-200 hover:shadow-[0_18px_60px_rgba(0,0,0,0.14)] lg:col-span-2">
+        <div className="bg-card flex flex-col overflow-hidden rounded-[20px] border border-[rgba(0,0,0,0.05)] shadow-[0_8px_24px_rgba(0,0,0,0.10)] transition-shadow duration-200 hover:shadow-[0_18px_60px_rgba(0,0,0,0.14)] lg:col-span-2">
           {selectedConversation ? (
             <>
-              <div className="border-b border-slate-100 p-4">
+              <div className="border-border border-b p-4">
                 <div className="flex items-center gap-3">
                   <Avatar className="h-10 w-10">
                     <AvatarFallback className="bg-indigo-50 font-medium text-indigo-600">
@@ -250,21 +250,21 @@ export default function StudentMessagesPage() {
                     </AvatarFallback>
                   </Avatar>
                   <div>
-                    <h2 className="text-base font-bold text-slate-800">
+                    <h2 className="text-foreground text-base font-bold">
                       {selectedConversation.otherParticipant.name}
                     </h2>
-                    <p className="text-xs font-medium text-slate-500">Tutor</p>
+                    <p className="text-muted-foreground text-xs font-medium">Tutor</p>
                   </div>
                 </div>
               </div>
 
-              <div className="flex flex-1 flex-col bg-slate-50/30 p-0">
+              <div className="bg-background/30 flex flex-1 flex-col p-0">
                 <ScrollArea className="flex-1 p-4">
                   <div className="space-y-4">
                     {messages.length === 0 ? (
-                      <div className="py-12 text-center text-slate-500">
+                      <div className="text-muted-foreground py-12 text-center">
                         <MessageSquare className="mx-auto mb-3 h-12 w-12 text-slate-300" />
-                        <p className="font-medium text-slate-700">No messages yet</p>
+                        <p className="text-foreground font-medium">No messages yet</p>
                         <p className="mt-1 text-sm">Start the conversation!</p>
                       </div>
                     ) : (
@@ -281,7 +281,7 @@ export default function StudentMessagesPage() {
                                   'text-xs font-medium',
                                   isMe
                                     ? 'bg-indigo-600 text-white'
-                                    : 'border border-slate-200 bg-white text-slate-600'
+                                    : 'border-border text-muted-foreground border bg-white'
                                 )}
                               >
                                 {(msg.sender.profile?.name || 'U').charAt(0).toUpperCase()}
@@ -292,14 +292,14 @@ export default function StudentMessagesPage() {
                                 'max-w-[70%] rounded-2xl p-3.5 text-sm shadow-sm',
                                 isMe
                                   ? 'rounded-tr-sm bg-indigo-600 text-white'
-                                  : 'rounded-tl-sm border border-slate-100 bg-white text-slate-800'
+                                  : 'border-border text-foreground rounded-tl-sm border bg-white'
                               )}
                             >
                               <p className="leading-relaxed">{renderMentions(msg.content)}</p>
                               <span
                                 className={cn(
                                   'mt-1.5 block text-[10px] font-medium',
-                                  isMe ? 'text-indigo-200' : 'text-slate-400'
+                                  isMe ? 'text-indigo-200' : 'text-muted-foreground'
                                 )}
                               >
                                 {new Date(msg.createdAt).toLocaleTimeString([], {
@@ -317,7 +317,7 @@ export default function StudentMessagesPage() {
                   </div>
                 </ScrollArea>
 
-                <div className="border-t border-slate-100 bg-white p-4">
+                <div className="border-border border-t bg-white p-4">
                   <div className="flex items-center gap-2">
                     <MentionInput
                       placeholder="Type a message..."
@@ -330,7 +330,7 @@ export default function StudentMessagesPage() {
                         }
                       }}
                       disabled={sending}
-                      className="flex-1 rounded-xl border-slate-200 bg-slate-50/50"
+                      className="border-border bg-background/50 flex-1 rounded-xl"
                     />
                     <Button
                       onClick={sendMessage}
@@ -348,9 +348,9 @@ export default function StudentMessagesPage() {
               </div>
             </>
           ) : (
-            <div className="flex flex-1 flex-col items-center justify-center bg-slate-50/30 text-slate-500">
+            <div className="bg-background/30 text-muted-foreground flex flex-1 flex-col items-center justify-center">
               <MessageSquare className="mb-4 h-16 w-16 text-slate-300" />
-              <p className="text-lg font-bold text-slate-700">Select a conversation</p>
+              <p className="text-foreground text-lg font-bold">Select a conversation</p>
               <p className="mt-1 text-sm">Choose a conversation from the list to start messaging</p>
             </div>
           )}

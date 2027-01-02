@@ -108,7 +108,7 @@ export function NotesSidebar({ videoId, currentTime, onSeekToTimestamp }: NotesS
             Hide
           </Button>
         </div>
-        <p className="text-xs text-gray-500">
+        <p className="text-muted-foreground text-xs">
           {notes.length} note{notes.length !== 1 ? 's' : ''}
         </p>
       </CardHeader>
@@ -116,7 +116,7 @@ export function NotesSidebar({ videoId, currentTime, onSeekToTimestamp }: NotesS
       <CardContent className="flex flex-1 flex-col">
         {/* Add Note */}
         <div className="mb-4 space-y-2">
-          <div className="flex items-center gap-2 text-sm text-gray-500">
+          <div className="text-muted-foreground flex items-center gap-2 text-sm">
             <Clock className="h-4 w-4" />
             <span>At {formatTime(currentTime)}</span>
           </div>
@@ -137,7 +137,7 @@ export function NotesSidebar({ videoId, currentTime, onSeekToTimestamp }: NotesS
         <ScrollArea className="-mx-2 flex-1 px-2">
           <div className="space-y-3">
             {notes.length === 0 ? (
-              <div className="py-8 text-center text-gray-500">
+              <div className="text-muted-foreground py-8 text-center">
                 <BookOpen className="mx-auto mb-2 h-12 w-12 opacity-30" />
                 <p className="text-sm">No notes yet</p>
                 <p className="text-xs">Click + to add a note at the current timestamp</p>
@@ -146,12 +146,12 @@ export function NotesSidebar({ videoId, currentTime, onSeekToTimestamp }: NotesS
               notes.map(note => (
                 <div
                   key={note.id}
-                  className="group rounded-lg border p-3 transition-colors hover:border-blue-300"
+                  className="hover:border-primary-300 group rounded-lg border p-3 transition-colors"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <button
                       onClick={() => onSeekToTimestamp(note.timestamp)}
-                      className="flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-800"
+                      className="text-primary-500 hover:text-primary-700 flex items-center gap-1 text-sm font-medium"
                     >
                       <Clock className="h-3 w-3" />
                       {formatTime(note.timestamp)}
@@ -166,7 +166,7 @@ export function NotesSidebar({ videoId, currentTime, onSeekToTimestamp }: NotesS
                     </Button>
                   </div>
                   <p className="mt-1 whitespace-pre-wrap text-sm">{note.content}</p>
-                  <p className="mt-2 text-xs text-gray-400">
+                  <p className="text-muted-foreground mt-2 text-xs">
                     {note.createdAt.toLocaleDateString()}
                   </p>
                 </div>

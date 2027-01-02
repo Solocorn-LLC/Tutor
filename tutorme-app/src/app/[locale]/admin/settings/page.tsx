@@ -106,8 +106,8 @@ export default function SettingsPage() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">System Settings</h1>
-        <p className="text-slate-500">Configure platform-wide settings and preferences</p>
+        <h1 className="text-foreground text-2xl font-bold">System Settings</h1>
+        <p className="text-muted-foreground">Configure platform-wide settings and preferences</p>
       </div>
 
       {/* Settings Tabs */}
@@ -127,7 +127,7 @@ export default function SettingsPage() {
             <Card>
               <CardHeader>
                 <div className="flex items-center gap-2">
-                  <category.icon className="h-5 w-5 text-slate-500" />
+                  <category.icon className="text-muted-foreground h-5 w-5" />
                   <CardTitle>{category.label} Settings</CardTitle>
                 </div>
                 <CardDescription>
@@ -142,8 +142,8 @@ export default function SettingsPage() {
                 ) : settings.length === 0 ? (
                   <div className="py-12 text-center">
                     <Settings className="mx-auto h-12 w-12 text-slate-300" />
-                    <p className="mt-4 text-slate-500">No settings in this category</p>
-                    <p className="text-sm text-slate-400">
+                    <p className="text-muted-foreground mt-4">No settings in this category</p>
+                    <p className="text-muted-foreground text-sm">
                       Default settings will be created automatically
                     </p>
                   </div>
@@ -174,9 +174,9 @@ export default function SettingsPage() {
                         </div>
                         {typeof setting.description === 'string' &&
                           setting.description.length > 0 && (
-                            <p className="text-sm text-slate-500">{setting.description}</p>
+                            <p className="text-muted-foreground text-sm">{setting.description}</p>
                           )}
-                        <p className="text-xs text-slate-400">
+                        <p className="text-muted-foreground text-xs">
                           Type: {(setting.valueType as string) || 'string'}
                         </p>
                       </div>
@@ -205,7 +205,7 @@ export default function SettingsPage() {
       <Card className="border-yellow-200 bg-yellow-50">
         <CardContent className="p-4">
           <div className="flex items-start gap-3">
-            <AlertTriangle className="mt-0.5 h-5 w-5 text-yellow-600" />
+            <AlertTriangle className="mt-0.5 h-5 w-5 text-yellow-700" />
             <div>
               <p className="font-medium text-yellow-800">Important</p>
               <p className="text-sm text-yellow-700">

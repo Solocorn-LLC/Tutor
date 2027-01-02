@@ -180,7 +180,7 @@ export function CalendarExport({ upcomingReviews }: CalendarExportProps) {
 
         {/* Advanced Options */}
         <div className="border-t pt-3">
-          <p className="mb-3 text-sm text-gray-500">What you'll get:</p>
+          <p className="text-muted-foreground mb-3 text-sm">What you'll get:</p>
           <ul className="space-y-2 text-sm">
             <li className="flex items-center gap-2">
               <Check className="h-4 w-4 text-green-500" />

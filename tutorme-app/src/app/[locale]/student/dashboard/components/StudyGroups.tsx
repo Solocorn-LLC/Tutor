@@ -27,7 +27,7 @@ export function StudyGroups({ groups, joiningGroupId, onJoinGroup }: StudyGroups
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <CardTitle className="flex items-center gap-2 text-lg">
-            <Users className="h-5 w-5 text-blue-500" />
+            <Users className="text-primary-500 h-5 w-5" />
             Study Groups
           </CardTitle>
           <Link href="/student/study-groups">
@@ -39,9 +39,9 @@ export function StudyGroups({ groups, joiningGroupId, onJoinGroup }: StudyGroups
       </CardHeader>
       <CardContent>
         {groups.length === 0 ? (
-          <div className="py-8 text-center text-gray-500">
+          <div className="text-muted-foreground py-8 text-center">
             <Users className="mx-auto mb-3 h-12 w-12 text-gray-300" />
-            <p className="font-medium text-gray-700">No study groups yet</p>
+            <p className="text-foreground font-medium">No study groups yet</p>
             <p className="mt-1 text-sm">Join or create a group to study with others.</p>
             <Link href="/student/study-groups">
               <Button className="mt-4">Browse study groups</Button>
@@ -56,8 +56,8 @@ export function StudyGroups({ groups, joiningGroupId, onJoinGroup }: StudyGroups
               >
                 <div>
                   <h4 className="font-medium">{group.name}</h4>
-                  <p className="text-sm text-gray-500">{group.subject}</p>
-                  <p className="text-xs text-gray-400">
+                  <p className="text-muted-foreground text-sm">{group.subject}</p>
+                  <p className="text-muted-foreground text-xs">
                     {group.currentMembers}/{group.maxMembers} members
                   </p>
                 </div>

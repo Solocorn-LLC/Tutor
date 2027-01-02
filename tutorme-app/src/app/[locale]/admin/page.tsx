@@ -77,8 +77,8 @@ export default function AdminDashboard() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Dashboard</h1>
-          <p className="text-slate-500">Welcome back to the admin panel</p>
+          <h1 className="text-foreground text-2xl font-bold">Dashboard</h1>
+          <p className="text-muted-foreground">Welcome back to the admin panel</p>
         </div>
         <div className="flex flex-col gap-2 sm:items-end">
           <Tabs value={String(days)} onValueChange={v => setDays(Number(v))}>
@@ -190,8 +190,11 @@ export default function AdminDashboard() {
                             <span>{item.feature}</span>
                             <span className="font-medium">{item.usageCount}</span>
                           </div>
-                          <div className="h-2 rounded bg-slate-100">
-                            <div className="h-2 rounded bg-blue-600" style={{ width: `${pct}%` }} />
+                          <div className="bg-muted h-2 rounded">
+                            <div
+                              className="bg-primary-500 h-2 rounded"
+                              style={{ width: `${pct}%` }}
+                            />
                           </div>
                         </div>
                       )
@@ -346,11 +349,11 @@ export default function AdminDashboard() {
                       .fill(0)
                       .map((_, i) => <Skeleton key={i} className="h-12 w-full" />)
                   ) : usersData?.users?.length === 0 ? (
-                    <p className="py-4 text-center text-sm text-slate-500">No users found</p>
+                    <p className="text-muted-foreground py-4 text-center text-sm">No users found</p>
                   ) : (
                     usersData?.users?.map((user: Record<string, unknown>) => (
                       <div key={user.id as string} className="flex items-center gap-3">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100">
+                        <div className="bg-muted flex h-9 w-9 items-center justify-center rounded-full">
                           <span className="text-xs font-medium">
                             {(user.name as string)?.[0] || (user.email as string)?.[0]}
                           </span>
@@ -359,7 +362,7 @@ export default function AdminDashboard() {
                           <p className="truncate text-sm font-medium">
                             {(user.name as string) || (user.email as string)}
                           </p>
-                          <p className="text-xs text-slate-500">
+                          <p className="text-muted-foreground text-xs">
                             {new Date(user.createdAt as string).toLocaleDateString()}
                           </p>
                         </div>
@@ -405,7 +408,7 @@ export default function AdminDashboard() {
                         </div>
                         <div className="flex items-center gap-2">
                           <span className="text-sm font-medium">{item.count}</span>
-                          <span className="text-xs text-slate-500">
+                          <span className="text-muted-foreground text-xs">
                             ({Math.round((item.count / (stats?.totalUsers || 1)) * 100)}%)
                           </span>
                         </div>
@@ -425,8 +428,8 @@ export default function AdminDashboard() {
 function FunnelRow({ label, value }: { label: string; value: string | number }) {
   return (
     <div className="flex items-center justify-between rounded-md border px-3 py-2">
-      <span className="text-slate-600">{label}</span>
-      <span className="font-semibold text-slate-900">{value}</span>
+      <span className="text-muted-foreground">{label}</span>
+      <span className="text-foreground font-semibold">{value}</span>
     </div>
   )
 }
@@ -450,26 +453,28 @@ function StatCard({
   href?: string
 }) {
   const content = (
-    <Card className={href ? 'cursor-pointer transition-colors hover:border-blue-300' : ''}>
+    <Card className={href ? 'hover:border-primary-300 cursor-pointer transition-colors' : ''}>
       <CardContent className="p-6">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-sm text-slate-500">{title}</p>
+            <p className="text-muted-foreground text-sm">{title}</p>
             {isLoading ? (
               <Skeleton className="mt-2 h-8 w-24" />
             ) : (
               <p className="mt-2 text-3xl font-bold">{value?.toLocaleString() || 0}</p>
             )}
             {change !== undefined && !isLoading && (
-              <p className={`mt-1 text-xs ${change >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+              <p className={`mt-1 text-xs ${change >= 0 ? 'text-green-700' : 'text-red-600'}`}>
                 {change >= 0 ? '+' : ''}
                 {change.toFixed(1)}% from last period
               </p>
             )}
-            {subtitle && !isLoading && <p className="mt-1 text-xs text-slate-500">{subtitle}</p>}
+            {subtitle && !isLoading && (
+              <p className="text-muted-foreground mt-1 text-xs">{subtitle}</p>
+            )}
           </div>
-          <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-blue-50">
-            <Icon className="h-6 w-6 text-blue-600" />
+          <div className="bg-primary-50 flex h-12 w-12 items-center justify-center rounded-lg">
+            <Icon className="text-primary-500 h-6 w-6" />
           </div>
         </div>
       </CardContent>
@@ -493,16 +498,16 @@ function QuickActionButton({
   return (
     <Link
       href={href}
-      className="flex items-start gap-3 rounded-lg border p-4 transition-colors hover:bg-slate-50"
+      className="hover:bg-background flex items-start gap-3 rounded-lg border p-4 transition-colors"
     >
-      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50">
-        <Icon className="h-5 w-5 text-blue-600" />
+      <div className="bg-primary-50 flex h-10 w-10 items-center justify-center rounded-lg">
+        <Icon className="text-primary-500 h-5 w-5" />
       </div>
       <div className="flex-1">
         <p className="font-medium">{title}</p>
-        <p className="text-xs text-slate-500">{description}</p>
+        <p className="text-muted-foreground text-xs">{description}</p>
       </div>
-      <ArrowUpRight className="h-4 w-4 text-slate-400" />
+      <ArrowUpRight className="text-muted-foreground h-4 w-4" />
     </Link>
   )
 }
@@ -517,8 +522,8 @@ function HealthItem({
   latency: string
 }) {
   const statusColors = {
-    healthy: 'text-green-600',
-    warning: 'text-yellow-600',
+    healthy: 'text-green-700',
+    warning: 'text-yellow-700',
     error: 'text-red-600',
   }
 
@@ -529,7 +534,7 @@ function HealthItem({
         <span className="text-sm font-medium">{name}</span>
       </div>
       <div className="flex items-center gap-4">
-        <span className="text-xs text-slate-500">{latency}</span>
+        <span className="text-muted-foreground text-xs">{latency}</span>
         <Badge
           variant={
             status === 'healthy' ? 'default' : status === 'warning' ? 'secondary' : 'destructive'

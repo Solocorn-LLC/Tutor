@@ -70,7 +70,7 @@ function Stepper({ currentStep }: { currentStep: number }) {
             <span
               className={cn(
                 'mb-2 text-[11px] font-medium',
-                currentStep >= s.number ? 'text-role-student' : 'text-gray-400'
+                currentStep >= s.number ? 'text-role-student' : 'text-muted-foreground'
               )}
             >
               {s.title}
@@ -229,12 +229,12 @@ export default function StudentRegistrationPage() {
     formData.confirmPassword.length > 0 && formData.password !== formData.confirmPassword
 
   const inputClassName =
-    'h-8 border-white/10 bg-white text-sm text-[#1F2933] placeholder:text-gray-400 focus-visible:ring-0 focus-visible:ring-offset-0'
+    'h-8 border-white/10 bg-white text-sm text-foreground placeholder:text-gray-400 focus-visible:ring-0 focus-visible:ring-offset-0'
 
   const primaryBtnClass =
-    'flex-1 bg-white text-sm font-semibold text-[#1F2933] shadow-[0_4px_14px_rgba(0,0,0,0.15)] transition-all duration-200 hover:bg-[#2563EB] hover:text-white hover:shadow-[0_6px_20px_rgba(0,0,0,0.2)] focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 active:scale-[0.98]'
+    'flex-1 bg-white text-sm font-semibold text-foreground shadow-[0_4px_14px_rgba(0,0,0,0.15)] transition-all duration-200 hover:bg-primary-500 hover:text-white hover:shadow-[0_6px_20px_rgba(0,0,0,0.2)] focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 active:scale-[0.98]'
   const secondaryBtnClass =
-    'flex-1 bg-white text-sm font-semibold text-[#1F2933] shadow-[0_4px_14px_rgba(0,0,0,0.15)] transition-all duration-200 hover:bg-[#1F2933] hover:text-white hover:shadow-[0_6px_20px_rgba(0,0,0,0.2)] focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 active:scale-[0.98]'
+    'flex-1 bg-white text-sm font-semibold text-foreground shadow-[0_4px_14px_rgba(0,0,0,0.15)] transition-all duration-200 hover:bg-foreground hover:text-white hover:shadow-[0_6px_20px_rgba(0,0,0,0.2)] focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 active:scale-[0.98]'
 
   return (
     <div className="flex min-h-screen flex-col items-center bg-white px-4 pt-[120px] sm:pt-[180px]">
@@ -366,7 +366,7 @@ export default function StudentRegistrationPage() {
                         <button
                           type="button"
                           onClick={() => setShowPassword(prev => !prev)}
-                          className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700"
+                          className="hover:text-foreground absolute right-3 top-1/2 -translate-y-1/2 text-gray-500"
                           aria-label={showPassword ? 'Hide password' : 'Show password'}
                         >
                           {showPassword ? (
@@ -413,7 +413,7 @@ export default function StudentRegistrationPage() {
                         <button
                           type="button"
                           onClick={() => setShowConfirmPassword(prev => !prev)}
-                          className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700"
+                          className="hover:text-foreground absolute right-3 top-1/2 -translate-y-1/2 text-gray-500"
                           aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
                         >
                           {showConfirmPassword ? (
@@ -450,7 +450,7 @@ export default function StudentRegistrationPage() {
                           <SelectTrigger
                             aria-invalid={!!errors.region}
                             className={cn(
-                              'focus:ring-role-student/40 h-8 w-full rounded-md border border-white/10 bg-white px-3 py-2 text-sm text-[#1F2933] shadow-sm transition-all duration-200 hover:border-slate-400/50 hover:bg-slate-50 focus:outline-none focus:ring-2',
+                              'focus:ring-role-student/40 text-foreground hover:bg-background h-8 w-full rounded-md border border-white/10 bg-white px-3 py-2 text-sm shadow-sm transition-all duration-200 hover:border-slate-400/50 focus:outline-none focus:ring-2',
                               errors.region && 'border-red-500 focus:ring-red-500/40'
                             )}
                           >
@@ -492,8 +492,8 @@ export default function StudentRegistrationPage() {
                           <SelectTrigger
                             aria-invalid={!!errors.countryCode}
                             className={cn(
-                              'focus:ring-role-student/40 h-8 w-full rounded-md border border-white/10 bg-white px-3 py-2 text-sm text-[#1F2933] shadow-sm transition-all duration-200 focus:outline-none focus:ring-2 disabled:text-white disabled:opacity-100',
-                              !formData.region && 'border-slate-400/20 bg-slate-100/50',
+                              'focus:ring-role-student/40 text-foreground h-8 w-full rounded-md border border-white/10 bg-white px-3 py-2 text-sm shadow-sm transition-all duration-200 focus:outline-none focus:ring-2 disabled:text-white disabled:opacity-100',
+                              !formData.region && 'bg-muted/50 border-slate-400/20',
                               errors.countryCode && 'border-red-500 focus:ring-red-500/40'
                             )}
                           >
@@ -589,7 +589,7 @@ export default function StudentRegistrationPage() {
                 {/* Header with Avatar + Profile Name + Country */}
                 <div className="flex items-end gap-3">
                   {/* Avatar circle */}
-                  <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-white/30 bg-slate-100">
+                  <div className="bg-muted flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-white/30">
                     {formData.avatarUrl ? (
                       <img
                         src={formData.avatarUrl}
@@ -657,7 +657,7 @@ export default function StudentRegistrationPage() {
                           type="button"
                           onClick={() => setFormData(prev => ({ ...prev, avatarUrl: a.url }))}
                           className={`hover:border-role-student focus:border-role-student group relative aspect-square overflow-hidden rounded-full border-2 transition-all focus:outline-none ${
-                            selected ? 'border-role-student' : 'border-gray-200'
+                            selected ? 'border-role-student' : 'border-border'
                           }`}
                           aria-label={`Select ${a.name}`}
                         >
@@ -689,7 +689,7 @@ export default function StudentRegistrationPage() {
                 {/* Header with Avatar + Profile Name + Country + Language */}
                 <div className="flex items-end gap-3">
                   {/* Avatar circle */}
-                  <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-white/30 bg-slate-100">
+                  <div className="bg-muted flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-white/30">
                     {formData.avatarUrl ? (
                       <img
                         src={formData.avatarUrl}

@@ -140,8 +140,8 @@ export default function OneOnOneCallPage() {
     return (
       <div className="flex h-screen w-full flex-col items-center justify-center bg-slate-950 px-6 text-center text-white">
         <div className="w-full max-w-sm rounded-3xl border border-white/10 bg-white/[0.04] p-8 shadow-2xl">
-          <span className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-500/15">
-            <Video className="h-6 w-6 text-blue-300" />
+          <span className="bg-primary-400/15 mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl">
+            <Video className="text-primary-300 h-6 w-6" />
           </span>
           <h1 className="text-lg font-semibold">{lobby.title}</h1>
           <p className="mt-1 text-sm text-white/60">

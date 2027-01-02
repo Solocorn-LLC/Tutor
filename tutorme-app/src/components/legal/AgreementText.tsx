@@ -2,9 +2,9 @@ import React from 'react'
 
 export function AgreementText() {
   return (
-    <div className="space-y-6 text-sm leading-relaxed text-gray-700">
+    <div className="text-foreground space-y-6 text-sm leading-relaxed">
       <section>
-        <h3 className="mb-2 text-lg font-semibold text-gray-900">1. Terms of Service</h3>
+        <h3 className="text-foreground mb-2 text-lg font-semibold">1. Terms of Service</h3>
         <p>
           Welcome to Solocorn. By accessing our platform, you agree to comply with these terms. Our
           platform connects students with tutors for educational purposes. You are responsible for
@@ -13,7 +13,7 @@ export function AgreementText() {
       </section>
 
       <section>
-        <h3 className="mb-2 text-lg font-semibold text-gray-900">2. Privacy Policy</h3>
+        <h3 className="text-foreground mb-2 text-lg font-semibold">2. Privacy Policy</h3>
         <p>
           We value your privacy. We collect information to provide and improve our services. Your
           data, including profile information and usage logs, is stored securely. We do not sell
@@ -22,7 +22,7 @@ export function AgreementText() {
       </section>
 
       <section>
-        <h3 className="mb-2 text-lg font-semibold text-gray-900">3. Code of Conduct</h3>
+        <h3 className="text-foreground mb-2 text-lg font-semibold">3. Code of Conduct</h3>
         <p>
           <strong>Respect:</strong> Treat all tutors and students with respect. Harassment or abuse
           is strictly prohibited.

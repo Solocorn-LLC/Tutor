@@ -97,7 +97,7 @@ export function OneOnOneReviewDialog({
 
         {loading ? (
           <div className="flex justify-center py-6">
-            <Loader2 className="h-5 w-5 animate-spin text-gray-400" />
+            <Loader2 className="text-muted-foreground h-5 w-5 animate-spin" />
           </div>
         ) : (
           <div className="space-y-4 py-2">
@@ -126,7 +126,7 @@ export function OneOnOneReviewDialog({
               onChange={e => setComment(e.target.value)}
               placeholder="Share a little about your experience (optional)…"
               maxLength={1000}
-              className="min-h-[90px] w-full resize-y rounded-md border border-gray-300 p-2 text-sm text-gray-900"
+              className="border-input text-foreground min-h-[90px] w-full resize-y rounded-md border p-2 text-sm"
             />
           </div>
         )}

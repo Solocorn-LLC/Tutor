@@ -183,7 +183,7 @@ export default function StudentFavoritesPage() {
                     <div className="flex items-start gap-3 pr-8">
                       <Avatar className="h-12 w-12">
                         <AvatarImage src={resolvePublicUrl(tutor.avatarUrl)} alt={tutor.name} />
-                        <AvatarFallback className="bg-indigo-100 font-bold text-indigo-600">
+                        <AvatarFallback className="bg-primary-100 text-primary-500 font-bold">
                           {tutor.name
                             .split(' ')
                             .map(n => n[0])
@@ -308,7 +308,7 @@ export default function StudentFavoritesPage() {
                         By{' '}
                         <Link
                           href={course.tutorUsername ? `/${locale}/u/${course.tutorUsername}` : '#'}
-                          className="text-indigo-600 hover:text-indigo-800"
+                          className="text-primary-500 hover:text-primary-700"
                         >
                           {course.tutorName}
                         </Link>

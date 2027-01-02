@@ -55,8 +55,8 @@ const roles: RoleConfig[] = [
     href: '/register/tutor',
     color: 'bg-role-tutor',
     textColor: 'text-role-tutor',
-    tintBg: 'bg-blue-100/50',
-    borderColor: 'border-blue-200',
+    tintBg: 'bg-primary-100/50',
+    borderColor: 'border-primary-200',
     hoverText: 'hover:text-role-tutor',
     requiresCode: false,
   },
@@ -67,7 +67,7 @@ const roles: RoleConfig[] = [
     href: '/register/admin',
     color: 'bg-role-admin',
     textColor: 'text-role-admin',
-    tintBg: 'bg-slate-100',
+    tintBg: 'bg-muted',
     borderColor: 'border-slate-300',
     hoverText: 'hover:text-role-admin',
     requiresCode: true,
@@ -140,7 +140,7 @@ function RoleCard({ role, localePrefix }: { role: RoleConfig; localePrefix: stri
             <role.icon className="h-7 w-7" />
           </div>
           <div className="flex-1">
-            <h2 className="text-xl font-bold text-gray-800">{role.title}</h2>
+            <h2 className="text-foreground text-xl font-bold">{role.title}</h2>
           </div>
         </div>
         <AnimatePresence mode="wait" initial={false}>
@@ -161,7 +161,7 @@ function RoleCard({ role, localePrefix }: { role: RoleConfig; localePrefix: stri
                 onChange={e => setCode(e.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder="Access Code"
-                className="h-10 w-full border-0 bg-white text-center text-sm font-semibold text-gray-800 shadow-md placeholder:text-gray-400"
+                className="text-foreground h-10 w-full border-0 bg-white text-center text-sm font-semibold shadow-md placeholder:text-gray-400"
               />
             </motion.form>
           ) : (
@@ -196,7 +196,7 @@ export default function RoleSelectionPage() {
   const localePrefix = params?.locale ? `/${params.locale}` : ''
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 p-4">
+    <div className="bg-background flex min-h-screen items-center justify-center p-4">
       <div className="w-full max-w-3xl">
         {/* Header */}
         <div className="mb-8 text-center">

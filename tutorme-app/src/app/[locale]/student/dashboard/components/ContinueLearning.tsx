@@ -26,7 +26,7 @@ export function ContinueLearning({ contents }: ContinueLearningProps) {
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <CardTitle className="flex items-center gap-2 text-lg">
-            <Play className="h-5 w-5 text-blue-500" />
+            <Play className="text-primary-500 h-5 w-5" />
             Continue Learning
           </CardTitle>
           <Link href="/student/subjects/browse">
@@ -38,9 +38,9 @@ export function ContinueLearning({ contents }: ContinueLearningProps) {
       </CardHeader>
       <CardContent>
         {inProgressContent.length === 0 ? (
-          <div className="py-8 text-center text-gray-500">
+          <div className="text-muted-foreground py-8 text-center">
             <BookOpen className="mx-auto mb-3 h-12 w-12 text-gray-300" />
-            <p className="font-medium text-gray-700">No courses in progress</p>
+            <p className="text-foreground font-medium">No courses in progress</p>
             <p className="mt-1 text-sm">Browse subjects and start learning.</p>
             <Link href="/student/subjects/browse">
               <Button className="mt-4">Browse subjects</Button>
@@ -50,21 +50,21 @@ export function ContinueLearning({ contents }: ContinueLearningProps) {
           <div className="space-y-4">
             {inProgressContent.slice(0, 3).map(content => (
               <Link key={content.id} href={`/student/learn/${content.id}`}>
-                <div className="flex items-center gap-4 rounded-lg border p-3 transition-colors hover:bg-gray-50">
-                  <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-blue-100">
-                    <BookOpen className="h-6 w-6 text-blue-600" />
+                <div className="hover:bg-background flex items-center gap-4 rounded-lg border p-3 transition-colors">
+                  <div className="bg-primary-100 flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg">
+                    <BookOpen className="text-primary-500 h-6 w-6" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <h3 className="truncate font-medium">{content.topic}</h3>
-                    <p className="text-sm text-gray-500">{content.subject}</p>
+                    <p className="text-muted-foreground text-sm">{content.subject}</p>
                     <div className="mt-1 flex items-center gap-2">
                       <Progress value={content.progress} className="h-2 flex-1" />
-                      <span className="w-10 text-right text-xs text-gray-500">
+                      <span className="text-muted-foreground w-10 text-right text-xs">
                         {content.progress}%
                       </span>
                     </div>
                   </div>
-                  <ChevronRight className="h-5 w-5 text-gray-400" />
+                  <ChevronRight className="text-muted-foreground h-5 w-5" />
                 </div>
               </Link>
             ))}

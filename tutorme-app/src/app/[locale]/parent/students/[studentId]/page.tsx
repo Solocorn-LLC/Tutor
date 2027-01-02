@@ -101,7 +101,7 @@ export default function StudentDetailPage() {
   if (loading) {
     return (
       <div className="flex min-h-[300px] items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-gray-400" />
+        <Loader2 className="text-muted-foreground h-8 w-8 animate-spin" />
       </div>
     )
   }
@@ -114,7 +114,7 @@ export default function StudentDetailPage() {
             <ArrowLeft className="h-4 w-4" />
           </Link>
         </Button>
-        <p className="text-gray-500">Failed to load student information</p>
+        <p className="text-muted-foreground">Failed to load student information</p>
       </div>
     )
   }
@@ -130,7 +130,7 @@ export default function StudentDetailPage() {
           </Button>
           <div>
             <h1 className="text-2xl font-bold">{student.name}</h1>
-            <p className="text-sm text-gray-500">
+            <p className="text-muted-foreground text-sm">
               {student.email && `${student.email} · `}
               {student.relation}
               {student.level != null && ` · Level ${student.level}`}
@@ -167,7 +167,7 @@ export default function StudentDetailPage() {
             </CardHeader>
             <CardContent>
               {student.enrollments.length === 0 ? (
-                <p className="text-sm text-gray-500">No courses yet</p>
+                <p className="text-muted-foreground text-sm">No courses yet</p>
               ) : (
                 <ul className="space-y-2">
                   {student.enrollments.map(e => (
@@ -201,7 +201,9 @@ export default function StudentDetailPage() {
         </div>
       )}
 
-      {isChildRoute && <p className="text-sm text-gray-500">Use the tabs above to switch views</p>}
+      {isChildRoute && (
+        <p className="text-muted-foreground text-sm">Use the tabs above to switch views</p>
+      )}
     </div>
   )
 }

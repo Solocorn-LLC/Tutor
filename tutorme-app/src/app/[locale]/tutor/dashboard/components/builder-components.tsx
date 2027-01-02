@@ -308,12 +308,12 @@ export function ResourceImportPanel<
           )}
           {!isPdf && !source.mimeType.startsWith('image/') && (
             <div className="flex items-center gap-2 rounded border bg-white p-3">
-              <FileText className="h-5 w-5 text-blue-500" />
+              <FileText className="text-primary-500 h-5 w-5" />
               <a
                 href={source.fileUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="text-xs text-blue-500 underline"
+                className="text-primary-500 text-xs underline"
               >
                 Open {source.fileName}
               </a>
@@ -447,7 +447,7 @@ export function PreviewCard({
   const getIcon = () => {
     switch (type) {
       case 'node':
-        return <Layers className="h-4 w-4 text-blue-500" />
+        return <Layers className="text-primary-500 h-4 w-4" />
       case 'lesson':
         return <BookOpen className="h-4 w-4 text-indigo-500" />
       case 'task':
@@ -457,18 +457,18 @@ export function PreviewCard({
       case 'nodeQuiz':
         return <FileQuestion className="h-4 w-4 text-red-500" />
       default:
-        return <FileText className="h-4 w-4 text-slate-600" />
+        return <FileText className="text-muted-foreground h-4 w-4" />
     }
   }
 
   return (
-    <div className="group relative flex flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all hover:border-slate-300 hover:shadow-md">
+    <div className="border-border group relative flex flex-col rounded-xl border bg-white p-4 shadow-sm transition-all hover:border-slate-300 hover:shadow-md">
       <div className="flex items-start justify-between">
         <div className="flex items-start gap-3">
-          <div className="mt-1 rounded-lg border bg-slate-50 p-2">{getIcon()}</div>
+          <div className="bg-background mt-1 rounded-lg border p-2">{getIcon()}</div>
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
-              <h4 className="truncate font-semibold text-slate-900">{normalizedItem.title}</h4>
+              <h4 className="text-foreground truncate font-semibold">{normalizedItem.title}</h4>
               {normalizedItem.isPublished && (
                 <Badge
                   variant="secondary"
@@ -488,7 +488,7 @@ export function PreviewCard({
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon" className="h-8 w-8 text-slate-600">
+            <Button variant="ghost" size="icon" className="text-muted-foreground h-8 w-8">
               <MoreVertical className="h-4 w-4" />
             </Button>
           </DropdownMenuTrigger>
@@ -521,7 +521,7 @@ export function PreviewCard({
             <DropdownMenuItem
               onClick={togglePublish}
               disabled={publishing}
-              className={normalizedItem.isPublished ? 'text-amber-600' : 'text-emerald-600'}
+              className={normalizedItem.isPublished ? 'text-amber-700' : 'text-emerald-700'}
             >
               {normalizedItem.isPublished ? (
                 <>
@@ -547,7 +547,7 @@ export function PreviewCard({
             <TooltipProvider>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <div className="flex items-center gap-1 text-[11px] font-medium text-slate-600">
+                  <div className="text-muted-foreground flex items-center gap-1 text-[11px] font-medium">
                     <CheckCircle className="h-3 w-3 text-emerald-500" />
                     {normalizedItem.points} pts
                   </div>
@@ -560,8 +560,8 @@ export function PreviewCard({
             <TooltipProvider>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <div className="flex items-center gap-1 text-[11px] font-medium text-slate-600">
-                    <Clock className="h-3 w-3 text-slate-600" />
+                  <div className="text-muted-foreground flex items-center gap-1 text-[11px] font-medium">
+                    <Clock className="text-muted-foreground h-3 w-3" />
                     {normalizedItem.estimatedMinutes}m
                   </div>
                 </TooltipTrigger>
@@ -601,7 +601,7 @@ export function PreviewCard({
             <DialogTitle>PDF Export Preview</DialogTitle>
           </DialogHeader>
           <div className="flex flex-col gap-4">
-            <div className="aspect-[1/1.414] w-full overflow-hidden rounded-lg border bg-slate-100 shadow-inner">
+            <div className="bg-muted aspect-[1/1.414] w-full overflow-hidden rounded-lg border shadow-inner">
               {generatedPdf && (
                 <iframe src={generatedPdf.url} className="h-full w-full" title="PDF Preview" />
               )}
@@ -681,7 +681,7 @@ export function StudentPreviewModal({
                 >
                   <span className="font-medium">Q{i + 1}:</span> {qq.question.slice(0, 80)}
                   <span
-                    className={`ml-2 font-bold ${isCorrect ? 'text-green-600' : 'text-red-600'}`}
+                    className={`ml-2 font-bold ${isCorrect ? 'text-green-700' : 'text-red-600'}`}
                   >
                     {isCorrect ? '\u2713' : '\u2717'}
                   </span>
@@ -722,8 +722,8 @@ export function StudentPreviewModal({
                   className={cn(
                     'w-full rounded-lg border p-3 text-left transition-colors',
                     answers[q.id] === opt
-                      ? 'border-blue-500 bg-blue-50'
-                      : 'border-gray-200 hover:bg-gray-50'
+                      ? 'border-primary-400 bg-primary-50'
+                      : 'border-border hover:bg-background'
                   )}
                 >
                   {String.fromCharCode(65 + idx)}. {opt}
@@ -740,8 +740,8 @@ export function StudentPreviewModal({
                   className={cn(
                     'flex-1 rounded-lg border p-3 transition-colors',
                     answers[q.id] === opt
-                      ? 'border-blue-500 bg-blue-50'
-                      : 'border-gray-200 hover:bg-gray-50'
+                      ? 'border-primary-400 bg-primary-50'
+                      : 'border-border hover:bg-background'
                   )}
                 >
                   {opt}
@@ -934,7 +934,7 @@ export function ResizablePanel({
         <div
           className={cn(
             'group absolute bottom-0 left-0 top-0 z-10 flex w-1 cursor-col-resize items-center justify-center transition-all hover:w-2 hover:bg-blue-400/30',
-            isResizing && resizeDirection === 'left' && 'w-2 bg-blue-500/40'
+            isResizing && resizeDirection === 'left' && 'bg-primary-400/40 w-2'
           )}
           onMouseDown={handleResizeStart('left')}
           title="Drag left to shrink, right to expand"
@@ -969,7 +969,7 @@ export function DifficultyBadge({
     return (
       <span
         className={cn(
-          'inline-flex items-center gap-1 rounded-full border border-gray-400 bg-gray-100 text-gray-700',
+          'bg-muted text-foreground inline-flex items-center gap-1 rounded-full border border-gray-400',
           size === 'xs' ? 'px-1.5 py-0.5 text-[10px]' : 'px-2 py-1 text-xs'
         )}
       >
@@ -982,7 +982,7 @@ export function DifficultyBadge({
   if (mode === 'fixed' && fixedDifficulty) {
     const colors = {
       beginner: 'bg-green-100 text-green-700 border-green-400',
-      intermediate: 'bg-blue-100 text-blue-600 border-blue-400',
+      intermediate: 'bg-primary-100 text-primary-500 border-blue-400',
       advanced: 'bg-purple-100 text-purple-700 border-purple-400',
     }
     const icons = {
@@ -1043,7 +1043,7 @@ export function DragHandle({ className }: { className?: string }) {
       {...ctx.listeners}
       onMouseDown={ctx.onDragStart}
       className={cn(
-        'cursor-grab p-1 text-gray-600 hover:text-gray-600 active:cursor-grabbing',
+        'text-muted-foreground hover:text-foreground cursor-grab p-1 active:cursor-grabbing',
         className
       )}
     >
@@ -1096,7 +1096,7 @@ export function SortableTreeItem({
                 {...attributes}
                 {...listeners}
                 onMouseDown={onDragStart}
-                className="cursor-grab p-1 text-gray-600 hover:text-gray-600 active:cursor-grabbing"
+                className="text-muted-foreground hover:text-foreground cursor-grab p-1 active:cursor-grabbing"
               >
                 <GripVertical className="h-4 w-4" />
               </div>
@@ -1107,7 +1107,7 @@ export function SortableTreeItem({
                 {...attributes}
                 {...listeners}
                 onMouseDown={onDragStart}
-                className="cursor-grab p-1 text-gray-600 hover:text-gray-600 active:cursor-grabbing"
+                className="text-muted-foreground hover:text-foreground cursor-grab p-1 active:cursor-grabbing"
               >
                 <GripVertical className="h-4 w-4" />
               </div>
@@ -1258,7 +1258,7 @@ export function QuestionsPreview({ questions }: { questions: QuizQuestion[] }) {
               Explanation: {q.explanation}
             </p>
           )}
-          <p className="text-xs text-amber-600">Answer key hidden (instructor only)</p>
+          <p className="text-xs text-amber-700">Answer key hidden (instructor only)</p>
         </div>
       ))}
     </div>

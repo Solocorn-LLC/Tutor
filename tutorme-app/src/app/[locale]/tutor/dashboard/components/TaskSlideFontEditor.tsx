@@ -105,7 +105,7 @@ export function TaskSlideFontEditor({
   return (
     <div
       className={cn(
-        'flex flex-col items-center gap-2 rounded-xl border border-slate-200/60 bg-white/90 p-1.5 shadow-lg backdrop-blur-md',
+        'border-border/60 flex flex-col items-center gap-2 rounded-xl border bg-white/90 p-1.5 shadow-lg backdrop-blur-md',
         className
       )}
     >
@@ -114,7 +114,7 @@ export function TaskSlideFontEditor({
         <PopoverTrigger asChild>
           <button
             type="button"
-            className="h-[22px] w-[22px] rounded-full border border-slate-300 shadow-sm"
+            className="border-input h-[22px] w-[22px] rounded-full border shadow-sm"
             style={{ backgroundColor: color }}
             title="Text color"
             aria-label="Open text color picker"
@@ -124,17 +124,17 @@ export function TaskSlideFontEditor({
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <div
-                className="h-10 w-10 rounded-lg border border-slate-200 shadow-sm"
+                className="border-border h-10 w-10 rounded-lg border shadow-sm"
                 style={{ backgroundColor: pickerColor }}
               />
               <div className="flex-1">
-                <p className="text-sm font-medium text-slate-900">Color</p>
-                <p className="text-xs text-slate-500">{pickerColor.toUpperCase()}</p>
+                <p className="text-foreground text-sm font-medium">Color</p>
+                <p className="text-muted-foreground text-xs">{pickerColor.toUpperCase()}</p>
               </div>
             </div>
 
             <div className="space-y-2">
-              <Label className="text-xs text-slate-600">RGB</Label>
+              <Label className="text-muted-foreground text-xs">RGB</Label>
               <div className="flex gap-2">
                 {(['r', 'g', 'b'] as const).map(key => (
                   <div key={key} className="flex-1">
@@ -146,7 +146,7 @@ export function TaskSlideFontEditor({
                       onChange={e => handleRgbChange(key, e.target.value)}
                       className="h-8 px-2 text-center text-xs"
                     />
-                    <span className="block text-center text-[10px] uppercase text-slate-400">
+                    <span className="text-muted-foreground block text-center text-[10px] uppercase">
                       {key}
                     </span>
                   </div>
@@ -159,7 +159,7 @@ export function TaskSlideFontEditor({
             </Button>
 
             <div>
-              <Label className="text-xs text-slate-600">Swatches</Label>
+              <Label className="text-muted-foreground text-xs">Swatches</Label>
               <div className="mt-2 grid grid-cols-5 gap-2">
                 {customColors.map((swatch, i) => (
                   <button
@@ -170,7 +170,7 @@ export function TaskSlideFontEditor({
                       'h-7 w-7 rounded-full border shadow-sm transition-transform hover:scale-110',
                       swatch.toUpperCase() === color.toUpperCase()
                         ? 'border-slate-900 ring-2 ring-slate-400'
-                        : 'border-slate-200'
+                        : 'border-border'
                     )}
                     style={{ backgroundColor: swatch }}
                     aria-label={`Select color ${swatch}`}
@@ -184,7 +184,7 @@ export function TaskSlideFontEditor({
 
       {/* Font-size slider */}
       <div className="flex flex-col items-center gap-1">
-        <span className="text-[10px] font-medium text-slate-700">{fontSize}px</span>
+        <span className="text-foreground text-[10px] font-medium">{fontSize}px</span>
         <div className="relative h-24 w-3.5">
           <input
             type="range"
@@ -207,7 +207,7 @@ export function TaskSlideFontEditor({
       <button
         type="button"
         onClick={handleReset}
-        className="flex h-7 w-7 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-500 shadow-sm transition-colors hover:bg-slate-50 hover:text-slate-700"
+        className="border-input text-muted-foreground hover:bg-background hover:text-foreground flex h-7 w-7 items-center justify-center rounded-full border bg-white shadow-sm transition-colors"
         title="Reset font size and color"
         aria-label="Reset font size and color"
       >

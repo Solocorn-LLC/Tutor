@@ -3,7 +3,7 @@ export default function Loading() {
     <>
       <div className="flex min-h-screen items-center justify-center">
         <svg
-          className="h-8 w-8 animate-spin text-blue-600"
+          className="text-primary-500 h-8 w-8 animate-spin"
           xmlns="http://www.w3.org/2000/svg"
           fill="none"
           viewBox="0 0 24 24"

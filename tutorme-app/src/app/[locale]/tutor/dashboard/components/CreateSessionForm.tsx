@@ -184,7 +184,7 @@ export const CreateSessionForm = React.forwardRef<CreateSessionFormRef, CreateSe
           )}
 
           <div>
-            <Label className="text-gray-900">Class Title *</Label>
+            <Label className="text-foreground">Class Title *</Label>
             <Input
               value={form.title}
               onChange={e => {
@@ -198,7 +198,7 @@ export const CreateSessionForm = React.forwardRef<CreateSessionFormRef, CreateSe
           </div>
 
           <div>
-            <Label className="text-gray-900">Description</Label>
+            <Label className="text-foreground">Description</Label>
             <Textarea
               value={form.description}
               onChange={e => setForm({ ...form, description: e.target.value })}
@@ -209,7 +209,7 @@ export const CreateSessionForm = React.forwardRef<CreateSessionFormRef, CreateSe
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <Label className="text-gray-900">Date *</Label>
+              <Label className="text-foreground">Date *</Label>
               <Input
                 type="date"
                 value={form.date}
@@ -222,7 +222,7 @@ export const CreateSessionForm = React.forwardRef<CreateSessionFormRef, CreateSe
               />
             </div>
             <div>
-              <Label className="text-gray-900">Time *</Label>
+              <Label className="text-foreground">Time *</Label>
               <Select
                 value={form.time}
                 onValueChange={v => {
@@ -255,7 +255,7 @@ export const CreateSessionForm = React.forwardRef<CreateSessionFormRef, CreateSe
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <Label className="text-gray-900">Duration</Label>
+              <Label className="text-foreground">Duration</Label>
               <Select
                 value={form.durationMinutes.toString()}
                 onValueChange={v => setForm({ ...form, durationMinutes: parseInt(v) })}
@@ -272,7 +272,7 @@ export const CreateSessionForm = React.forwardRef<CreateSessionFormRef, CreateSe
               </Select>
             </div>
             <div>
-              <Label className="text-gray-900">Max Students</Label>
+              <Label className="text-foreground">Max Students</Label>
               <Select
                 value={form.maxStudents.toString()}
                 onValueChange={v => setForm({ ...form, maxStudents: parseInt(v) })}

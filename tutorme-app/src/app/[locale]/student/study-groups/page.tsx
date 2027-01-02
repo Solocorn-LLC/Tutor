@@ -213,17 +213,17 @@ export default function StudyGroupsPage() {
 
   if (status === 'loading' || loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50">
+      <div className="bg-background flex min-h-screen items-center justify-center">
         <div className="text-center">
-          <div className="mx-auto h-8 w-8 animate-spin rounded-full border-b-2 border-blue-600"></div>
-          <p className="mt-2 text-gray-600">Loading study groups...</p>
+          <div className="border-primary-500 mx-auto h-8 w-8 animate-spin rounded-full border-b-2"></div>
+          <p className="text-muted-foreground mt-2">Loading study groups...</p>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="bg-background min-h-screen">
       {/* Header */}
       <header className="border-b bg-white">
         <div className="container mx-auto flex items-center justify-between px-4 py-4">
@@ -244,7 +244,7 @@ export default function StudyGroupsPage() {
         <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="text-3xl font-bold">Study Groups</h2>
-            <p className="mt-1 text-gray-600">Join groups to learn together with peers</p>
+            <p className="text-muted-foreground mt-1">Join groups to learn together with peers</p>
           </div>
           <Dialog open={createDialogOpen} onOpenChange={setCreateDialogOpen}>
             <DialogTrigger asChild>
@@ -340,7 +340,7 @@ export default function StudyGroupsPage() {
             {/* Search and Filter */}
             <div className="flex flex-col gap-4 sm:flex-row">
               <div className="relative flex-1">
-                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 transform text-gray-400" />
+                <Search className="text-muted-foreground absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 transform" />
                 <Input
                   placeholder="Search groups..."
                   value={searchQuery}
@@ -380,10 +380,12 @@ export default function StudyGroupsPage() {
                     </CardHeader>
                     <CardContent className="space-y-4">
                       {group.description && (
-                        <p className="line-clamp-2 text-sm text-gray-600">{group.description}</p>
+                        <p className="text-muted-foreground line-clamp-2 text-sm">
+                          {group.description}
+                        </p>
                       )}
 
-                      <div className="space-y-2 text-sm text-gray-600">
+                      <div className="text-muted-foreground space-y-2 text-sm">
                         <div className="flex items-center gap-2">
                           <Users className="h-4 w-4" />
                           {group.currentMembers}/{group.maxMembers} members
@@ -412,12 +414,12 @@ export default function StudyGroupsPage() {
               <Card>
                 <CardContent className="pb-12 pt-12 text-center">
                   <Users className="mx-auto mb-4 h-16 w-16 text-gray-300" />
-                  <h3 className="text-lg font-semibold text-gray-600">
+                  <h3 className="text-muted-foreground text-lg font-semibold">
                     {searchQuery || subjectFilter !== 'all'
                       ? 'No groups match your search'
                       : 'No available groups'}
                   </h3>
-                  <p className="mt-1 text-gray-500">
+                  <p className="text-muted-foreground mt-1">
                     {searchQuery || subjectFilter !== 'all'
                       ? 'Try different search terms'
                       : 'Create the first study group!'}
@@ -462,10 +464,12 @@ export default function StudyGroupsPage() {
                     </CardHeader>
                     <CardContent className="space-y-4">
                       {group.description && (
-                        <p className="line-clamp-2 text-sm text-gray-600">{group.description}</p>
+                        <p className="text-muted-foreground line-clamp-2 text-sm">
+                          {group.description}
+                        </p>
                       )}
 
-                      <div className="space-y-2 text-sm text-gray-600">
+                      <div className="text-muted-foreground space-y-2 text-sm">
                         <div className="flex items-center gap-2">
                           <Users className="h-4 w-4" />
                           {group.currentMembers}/{group.maxMembers} members
@@ -500,8 +504,12 @@ export default function StudyGroupsPage() {
               <Card>
                 <CardContent className="pb-12 pt-12 text-center">
                   <Users className="mx-auto mb-4 h-16 w-16 text-gray-300" />
-                  <h3 className="text-lg font-semibold text-gray-600">Not in any groups yet</h3>
-                  <p className="mt-1 text-gray-500">Join a study group to start collaborating</p>
+                  <h3 className="text-muted-foreground text-lg font-semibold">
+                    Not in any groups yet
+                  </h3>
+                  <p className="text-muted-foreground mt-1">
+                    Join a study group to start collaborating
+                  </p>
                   <Button
                     className="mt-4"
                     onClick={() => {

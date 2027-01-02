@@ -596,8 +596,8 @@ export function CalendarBookingDialog({
           </DialogHeader>
           <div className="space-y-4 p-6 pt-0">
             <DialogPanel>
-              <p className="font-medium text-gray-900">Status: {activeRequest.status}</p>
-              <p className="mt-2 text-sm text-gray-600">
+              <p className="text-foreground font-medium">Status: {activeRequest.status}</p>
+              <p className="text-muted-foreground mt-2 text-sm">
                 {isAccepted
                   ? 'Your session is reserved pending payment. Complete payment now to secure it.'
                   : 'Please wait for the tutor to respond. You will receive a notification once they accept or reject your request.'}
@@ -673,8 +673,8 @@ export function CalendarBookingDialog({
               {/* Price info */}
               <div className="shrink-0">
                 <DialogPanel className="flex items-center gap-2">
-                  <DollarSign className="h-5 w-5 text-blue-600" />
-                  <span className="font-medium text-gray-900">
+                  <DollarSign className="text-primary-500 h-5 w-5" />
+                  <span className="text-foreground font-medium">
                     {availability?.free
                       ? 'Free session — no payment needed'
                       : `${availability?.currency} ${availability?.hourlyRate} per session (1 hour)`}
@@ -684,7 +684,7 @@ export function CalendarBookingDialog({
 
               {loading && !availability ? (
                 <div className="flex flex-1 items-center justify-center">
-                  <Loader2 className="h-8 w-8 animate-spin text-blue-500" />
+                  <Loader2 className="text-primary-500 h-8 w-8 animate-spin" />
                 </div>
               ) : (
                 <>
@@ -693,7 +693,7 @@ export function CalendarBookingDialog({
                     {/* Recurring-weeks picker — only when the tutor allows a series. */}
                     {availability?.recurringEnabled !== false && (
                       <div className="flex flex-wrap items-center gap-3">
-                        <span className="text-sm font-semibold text-[#1F2933]">
+                        <span className="text-foreground text-sm font-semibold">
                           Repeat selected slots for
                         </span>
                         <input
@@ -706,18 +706,18 @@ export function CalendarBookingDialog({
                             const v = Math.max(1, Math.min(20, Number.isNaN(val) ? 1 : val))
                             setRecurringWeeks(v)
                           }}
-                          className="border-input h-9 w-12 rounded-lg border bg-white px-1 text-center text-sm text-[#1F2933] [appearance:textfield] focus:outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                          className="border-input text-foreground h-9 w-12 rounded-lg border bg-white px-1 text-center text-sm [appearance:textfield] focus:outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                         />
-                        <span className="text-sm font-semibold text-[#1F2933]">weeks.</span>
+                        <span className="text-foreground text-sm font-semibold">weeks.</span>
                       </div>
                     )}
-                    <div className="mt-2 flex flex-wrap items-center gap-3 text-xs font-medium text-slate-600">
+                    <div className="text-muted-foreground mt-2 flex flex-wrap items-center gap-3 text-xs font-medium">
                       <span className="flex items-center gap-1">
-                        <span className="inline-block h-3 w-3 rounded-sm border border-blue-600 bg-blue-600" />
+                        <span className="border-primary-500 bg-primary-500 inline-block h-3 w-3 rounded-sm border" />
                         Selected
                       </span>
                       <span className="flex items-center gap-1">
-                        <span className="inline-block h-3 w-3 rounded-sm border border-slate-200 bg-white" />
+                        <span className="border-border inline-block h-3 w-3 rounded-sm border bg-white" />
                         Available
                       </span>
                       <span className="flex items-center gap-1">
@@ -738,12 +738,12 @@ export function CalendarBookingDialog({
                     {/* Loading overlay for week navigation */}
                     {loading && (
                       <div className="absolute inset-0 z-10 flex items-center justify-center bg-white/60 backdrop-blur-[1px]">
-                        <Loader2 className="h-8 w-8 animate-spin text-blue-500" />
+                        <Loader2 className="text-primary-500 h-8 w-8 animate-spin" />
                       </div>
                     )}
 
                     {/* Calendar header with navigation */}
-                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-t-[14px] border-b border-[rgba(209,213,219,0.85)] bg-[#1D4ED8] px-4 py-2 text-white">
+                    <div className="bg-primary flex flex-wrap items-center justify-between gap-2 rounded-t-[14px] border-b border-[rgba(209,213,219,0.85)] px-4 py-2 text-white">
                       <div className="flex items-center gap-1">
                         <Button
                           type="button"
@@ -797,7 +797,7 @@ export function CalendarBookingDialog({
 
                     {/* Day headers */}
                     <div className="grid shrink-0 grid-cols-[150px_repeat(7,_1fr)] border-b border-[rgba(209,213,219,0.85)] bg-white">
-                      <div className="flex h-12 items-center justify-center border-r border-[rgba(209,213,219,0.85)] px-2 text-center text-xs font-semibold text-slate-700">
+                      <div className="text-foreground flex h-12 items-center justify-center border-r border-[rgba(209,213,219,0.85)] px-2 text-center text-xs font-semibold">
                         Time
                       </div>
                       {DAYS.map((day, i) => {
@@ -805,7 +805,7 @@ export function CalendarBookingDialog({
                         return (
                           <div
                             key={`${day}-${d.getTime()}`}
-                            className="flex h-12 items-center justify-center border-r border-[rgba(209,213,219,0.85)] px-2 text-center text-xs font-semibold text-slate-700"
+                            className="text-foreground flex h-12 items-center justify-center border-r border-[rgba(209,213,219,0.85)] px-2 text-center text-xs font-semibold"
                           >
                             <div className="leading-tight">
                               <div>{day.slice(0, 3)}</div>
@@ -834,7 +834,7 @@ export function CalendarBookingDialog({
                           return (
                             <div key={timeStr} className="contents">
                               {/* Time label cell */}
-                              <div className="flex h-12 items-center justify-center border-b border-r border-[rgba(209,213,219,0.85)] px-2 text-center text-[11px] font-semibold text-slate-600">
+                              <div className="text-muted-foreground flex h-12 items-center justify-center border-b border-r border-[rgba(209,213,219,0.85)] px-2 text-center text-[11px] font-semibold">
                                 {displayTime}
                               </div>
                               {/* Day cells */}
@@ -849,10 +849,10 @@ export function CalendarBookingDialog({
                                 const isUnavailable = !available || inPast
 
                                 const cellClass = isSelected
-                                  ? 'bg-[#1D4ED8] font-semibold text-white'
+                                  ? 'bg-primary font-semibold text-white'
                                   : isUnavailable
                                     ? 'bg-red-500/10 text-slate-500 cursor-not-allowed'
-                                    : 'bg-white text-slate-700 hover:bg-slate-50 cursor-pointer'
+                                    : 'bg-white text-foreground hover:bg-background cursor-pointer'
 
                                 return (
                                   <div
@@ -891,11 +891,11 @@ export function CalendarBookingDialog({
                     <div className="shrink-0">
                       <DialogPanel className="flex items-center justify-between">
                         <div>
-                          <p className="font-medium text-gray-900">
+                          <p className="text-foreground font-medium">
                             {selectedSlots.length} time slot{selectedSlots.length > 1 ? 's' : ''}{' '}
                             selected
                           </p>
-                          <p className="text-sm text-gray-600">
+                          <p className="text-muted-foreground text-sm">
                             {allowMulti && recurringWeeks > 1
                               ? `Repeated for ${recurringWeeks} weeks → ${expandedSessions.length} sessions total`
                               : `${expandedSessions.length} session${expandedSessions.length > 1 ? 's' : ''} total`}
@@ -939,14 +939,14 @@ export function CalendarBookingDialog({
 
                     {/* Stats cards */}
                     <div className="mt-4 grid grid-cols-2 gap-3">
-                      <div className="flex min-h-12 items-center justify-between gap-3 rounded-[12px] border border-[rgba(226,232,240,0.9)] bg-white px-[18px] py-3 text-[#1F2933]">
-                        <span className="text-xs font-semibold uppercase tracking-wide text-slate-600">
+                      <div className="text-foreground flex min-h-12 items-center justify-between gap-3 rounded-[12px] border border-[rgba(226,232,240,0.9)] bg-white px-[18px] py-3">
+                        <span className="text-muted-foreground text-xs font-semibold uppercase tracking-wide">
                           Sessions
                         </span>
                         <span className="text-sm font-semibold">{summaryData.sessionCount}</span>
                       </div>
-                      <div className="flex min-h-12 items-center justify-between gap-3 rounded-[12px] border border-[rgba(226,232,240,0.9)] bg-white px-[18px] py-3 text-[#1F2933]">
-                        <span className="text-xs font-semibold uppercase tracking-wide text-slate-600">
+                      <div className="text-foreground flex min-h-12 items-center justify-between gap-3 rounded-[12px] border border-[rgba(226,232,240,0.9)] bg-white px-[18px] py-3">
+                        <span className="text-muted-foreground text-xs font-semibold uppercase tracking-wide">
                           Total Duration
                         </span>
                         <span className="text-sm font-semibold">{summaryData.totalHours}.0 h</span>
@@ -961,23 +961,23 @@ export function CalendarBookingDialog({
                         return (
                           <div
                             key={`${s.date}-${s.startTime}`}
-                            className="flex items-center justify-between gap-4 rounded-[12px] border border-[rgba(226,232,240,0.9)] bg-white px-[18px] py-[14px] text-[#1F2933]"
+                            className="text-foreground flex items-center justify-between gap-4 rounded-[12px] border border-[rgba(226,232,240,0.9)] bg-white px-[18px] py-[14px]"
                           >
                             <div className="flex min-w-0 items-center gap-4">
                               <div className="w-[92px] shrink-0 font-semibold">{dow}</div>
-                              <div className="min-w-0 text-sm text-slate-700">
+                              <div className="text-foreground min-w-0 text-sm">
                                 <span className="font-medium">{format(s.dateObj, 'MMM d')}</span>
                                 <span className="mx-2 text-slate-400">•</span>
                                 <span className="font-medium">
                                   {formatTimeRange(s.startTime, summaryData.durationMinutes)}
                                 </span>
                                 <span className="mx-2 text-slate-400">•</span>
-                                <span className="text-slate-600">
+                                <span className="text-muted-foreground">
                                   {summaryData.durationMinutes}m
                                 </span>
                               </div>
                             </div>
-                            <span className="shrink-0 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
+                            <span className="bg-muted text-muted-foreground shrink-0 rounded-full px-3 py-1 text-xs font-semibold">
                               Session {idx + 1}
                             </span>
                           </div>
@@ -986,9 +986,9 @@ export function CalendarBookingDialog({
                     </div>
 
                     {/* Price */}
-                    <div className="mt-4 rounded-[12px] border border-[rgba(226,232,240,0.9)] bg-white px-[18px] py-3 text-[#1F2933]">
+                    <div className="text-foreground mt-4 rounded-[12px] border border-[rgba(226,232,240,0.9)] bg-white px-[18px] py-3">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-semibold uppercase tracking-wide text-slate-600">
+                        <span className="text-muted-foreground text-xs font-semibold uppercase tracking-wide">
                           Price
                         </span>
                         <span className="text-sm font-semibold">
@@ -1032,7 +1032,7 @@ export function CalendarBookingDialog({
                         rows={3}
                         maxLength={1000}
                         placeholder="What would you like help with? e.g. preparing for Friday's calculus test."
-                        className="w-full resize-none rounded-[12px] border border-[rgba(226,232,240,0.9)] bg-white px-[18px] py-3 text-sm text-[#1F2933] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                        className="text-foreground focus:ring-primary-400/40 w-full resize-none rounded-[12px] border border-[rgba(226,232,240,0.9)] bg-white px-[18px] py-3 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2"
                       />
                       <div className="mt-1 text-right text-[11px] font-medium text-white/50">
                         {studentNotes.length}/1000

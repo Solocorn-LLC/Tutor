@@ -38,7 +38,7 @@ export function MissedClassesCard() {
           <div className="h-5 w-36 rounded bg-gray-200" />
         </CardHeader>
         <CardContent>
-          <div className="h-16 rounded bg-gray-100" />
+          <div className="bg-muted h-16 rounded" />
         </CardContent>
       </Card>
     )
@@ -66,9 +66,9 @@ export function MissedClassesCard() {
       </CardHeader>
       <CardContent>
         {sessions.length === 0 ? (
-          <div className="py-4 text-center text-gray-500">
+          <div className="text-muted-foreground py-4 text-center">
             <CheckCircle2 className="mx-auto mb-2 h-8 w-8 text-green-400" />
-            <p className="text-sm font-medium text-gray-700">All caught up!</p>
+            <p className="text-foreground text-sm font-medium">All caught up!</p>
             <p className="mt-0.5 text-xs">No missed classes this week</p>
           </div>
         ) : (
@@ -80,7 +80,7 @@ export function MissedClassesCard() {
               >
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium">{session.title}</p>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-muted-foreground text-xs">
                     {session.subject} ·{' '}
                     {new Date(session.scheduledAt).toLocaleDateString('en-US', {
                       month: 'short',

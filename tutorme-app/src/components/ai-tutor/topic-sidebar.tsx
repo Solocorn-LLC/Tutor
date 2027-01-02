@@ -173,9 +173,9 @@ export function TopicSidebar({
       case 'completed':
         return <CheckCircle2 className="h-4 w-4 text-green-500" />
       case 'in_progress':
-        return <Circle className="h-4 w-4 fill-blue-500 text-blue-500" />
+        return <Circle className="fill-primary-400 text-primary-500 h-4 w-4" />
       case 'locked':
-        return <Lock className="h-4 w-4 text-gray-400" />
+        return <Lock className="text-muted-foreground h-4 w-4" />
       default:
         return <Circle className="h-4 w-4 text-gray-300" />
     }
@@ -222,7 +222,7 @@ export function TopicSidebar({
     <Card className={cn('flex h-full flex-col', className)}>
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <div className="flex items-center gap-2">
-          <BookOpen className="h-4 w-4 text-blue-500" />
+          <BookOpen className="text-primary-500 h-4 w-4" />
           <CardTitle className="text-sm font-medium">Topics</CardTitle>
         </div>
         {onToggleCollapse && (
@@ -235,15 +235,15 @@ export function TopicSidebar({
       <CardContent className="flex-1 p-0">
         {/* Progress summary */}
         <div className="border-b px-4 pb-3">
-          <div className="flex items-center justify-between text-xs text-gray-500">
+          <div className="text-muted-foreground flex items-center justify-between text-xs">
             <span>Progress</span>
             <span>
               {topics.filter(t => t.status === 'completed').length} of {topics.length}
             </span>
           </div>
-          <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-gray-100">
+          <div className="bg-muted mt-2 h-1.5 overflow-hidden rounded-full">
             <div
-              className="h-full rounded-full bg-blue-500 transition-all"
+              className="bg-primary-500 h-full rounded-full transition-all"
               style={{
                 width: `${(topics.filter(t => t.status === 'completed').length / topics.length) * 100}%`,
               }}
@@ -253,11 +253,11 @@ export function TopicSidebar({
 
         {/* Quick filters */}
         <div className="flex gap-1 overflow-x-auto px-4 py-2">
-          <Badge variant="outline" className="cursor-pointer text-xs hover:bg-gray-50">
+          <Badge variant="outline" className="hover:bg-background cursor-pointer text-xs">
             <Zap className="mr-1 h-3 w-3" />
             Quick Start
           </Badge>
-          <Badge variant="outline" className="cursor-pointer text-xs hover:bg-gray-50">
+          <Badge variant="outline" className="hover:bg-background cursor-pointer text-xs">
             <Target className="mr-1 h-3 w-3" />
             In Progress
           </Badge>
@@ -271,10 +271,10 @@ export function TopicSidebar({
                   className={cn(
                     'flex w-full items-center gap-2 rounded-lg p-2 text-left transition-all',
                     currentTopic === topic.id
-                      ? 'border border-blue-200 bg-blue-50 shadow-sm'
+                      ? 'border-primary-200 bg-primary-50 border shadow-sm'
                       : topic.status === 'locked'
                         ? 'cursor-not-allowed opacity-50'
-                        : 'hover:bg-gray-50'
+                        : 'hover:bg-background'
                   )}
                 >
                   {/* Topic click area */}
@@ -293,12 +293,12 @@ export function TopicSidebar({
                       <p
                         className={cn(
                           'truncate text-sm font-medium',
-                          currentTopic === topic.id ? 'text-blue-700' : 'text-gray-700'
+                          currentTopic === topic.id ? 'text-primary-600' : 'text-foreground'
                         )}
                       >
                         {topic.name}
                       </p>
-                      <p className="truncate text-xs text-gray-500">{topic.description}</p>
+                      <p className="text-muted-foreground truncate text-xs">{topic.description}</p>
                     </div>
                   </button>
 
@@ -311,9 +311,9 @@ export function TopicSidebar({
                         className="rounded p-1 opacity-0 transition-opacity hover:bg-gray-200 group-hover:opacity-100"
                       >
                         {expandedTopics.includes(topic.id) ? (
-                          <ChevronDown className="h-4 w-4 text-gray-400" />
+                          <ChevronDown className="text-muted-foreground h-4 w-4" />
                         ) : (
-                          <ChevronRight className="h-4 w-4 text-gray-400" />
+                          <ChevronRight className="text-muted-foreground h-4 w-4" />
                         )}
                       </button>
                     )}
@@ -332,7 +332,7 @@ export function TopicSidebar({
                       <button
                         key={idx}
                         onClick={() => onSelectTopic(`${topic.id}_${idx}`)}
-                        className="flex w-full items-center gap-2 rounded p-1.5 pl-3 text-left text-xs text-gray-600 transition-colors hover:bg-gray-50 hover:text-blue-600"
+                        className="text-muted-foreground hover:bg-background hover:text-primary-500 flex w-full items-center gap-2 rounded p-1.5 pl-3 text-left text-xs transition-colors"
                       >
                         <div className="h-1.5 w-1.5 rounded-full bg-gray-300" />
                         <span className="truncate">{subtopic}</span>

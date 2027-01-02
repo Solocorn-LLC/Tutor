@@ -354,7 +354,7 @@ export function TeachingAssistant({
                   className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
                   <div
-                    className={`max-w-[85%] rounded-lg p-3 text-sm ${msg.role === 'user' ? 'bg-blue-600 text-white' : 'bg-slate-700 text-slate-200'}`}
+                    className={`max-w-[85%] rounded-lg p-3 text-sm ${msg.role === 'user' ? 'bg-primary-500 text-white' : 'bg-slate-700 text-slate-200'}`}
                   >
                     {msg.content}
                   </div>
@@ -447,7 +447,7 @@ export function TeachingAssistant({
               {transcript.length === 0 && (
                 <div className="py-8 text-center">
                   <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-slate-800">
-                    <FileText className="h-6 w-6 text-slate-600" />
+                    <FileText className="text-muted-foreground h-6 w-6" />
                   </div>
                   <p className="text-sm text-slate-500">Start recording to see live transcript.</p>
                 </div>

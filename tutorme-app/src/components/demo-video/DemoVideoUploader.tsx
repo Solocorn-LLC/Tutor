@@ -70,30 +70,32 @@ export function DemoVideoUploader({ sessionId, onUploaded }: DemoVideoUploaderPr
           onClick={() => inputRef.current?.click()}
           disabled={uploading}
           className={cn(
-            'flex w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 p-6 transition-colors hover:border-blue-400 hover:bg-blue-50',
+            'border-input bg-background hover:bg-primary-50 flex w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed p-6 transition-colors hover:border-blue-400',
             uploading && 'opacity-60'
           )}
         >
-          <Upload className="h-8 w-8 text-slate-400" />
-          <span className="text-sm font-medium text-slate-600">Click to upload a video</span>
-          <span className="text-xs text-slate-400">
+          <Upload className="text-muted-foreground h-8 w-8" />
+          <span className="text-muted-foreground text-sm font-medium">Click to upload a video</span>
+          <span className="text-muted-foreground text-xs">
             MP4, WebM, MOV · max {formatDemoVideoBytes(1024 * 1024 * 500)}
           </span>
         </button>
       ) : (
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
+        <div className="border-border rounded-xl border bg-white p-4">
           <div className="flex items-start gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50">
-              <Film className="h-5 w-5 text-blue-600" />
+            <div className="bg-primary-50 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg">
+              <Film className="text-primary-500 h-5 w-5" />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium text-slate-900">{selectedFile.name}</p>
-              <p className="text-xs text-slate-500">{formatDemoVideoBytes(selectedFile.size)}</p>
+              <p className="text-foreground truncate text-sm font-medium">{selectedFile.name}</p>
+              <p className="text-muted-foreground text-xs">
+                {formatDemoVideoBytes(selectedFile.size)}
+              </p>
             </div>
             <button
               onClick={() => !uploading && handleFileSelect(null)}
               disabled={uploading}
-              className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 disabled:opacity-50"
+              className="text-muted-foreground hover:bg-muted hover:text-foreground rounded p-1 disabled:opacity-50"
             >
               <X className="h-4 w-4" />
             </button>
@@ -102,7 +104,7 @@ export function DemoVideoUploader({ sessionId, onUploaded }: DemoVideoUploaderPr
           {uploading && progress > 0 && (
             <div className="mt-3 space-y-1">
               <Progress value={progress} className="h-2" />
-              <p className="text-xs text-slate-500">Uploading… {progress}%</p>
+              <p className="text-muted-foreground text-xs">Uploading… {progress}%</p>
             </div>
           )}
 
@@ -111,7 +113,7 @@ export function DemoVideoUploader({ sessionId, onUploaded }: DemoVideoUploaderPr
               size="sm"
               onClick={handleUpload}
               disabled={uploading}
-              className="bg-blue-600 text-white hover:bg-blue-700"
+              className="bg-primary-500 hover:bg-primary-600 text-white"
             >
               {uploading ? 'Uploading…' : 'Upload video'}
             </Button>
@@ -127,8 +129,8 @@ export function DemoVideoUploader({ sessionId, onUploaded }: DemoVideoUploaderPr
         </div>
       )}
 
-      <div className="flex items-start gap-2 rounded-lg bg-slate-50 p-3 text-xs text-slate-500">
-        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
+      <div className="bg-background text-muted-foreground flex items-start gap-2 rounded-lg p-3 text-xs">
+        <AlertCircle className="text-muted-foreground mt-0.5 h-4 w-4 shrink-0" />
         <span>Uploaded videos will be shown to students when they enter the demo class.</span>
       </div>
     </div>

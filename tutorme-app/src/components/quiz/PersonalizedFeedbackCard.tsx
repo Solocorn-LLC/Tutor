@@ -26,12 +26,12 @@ export function PersonalizedFeedbackCard({
   const percentage = (score / maxScore) * 100
 
   return (
-    <Card className="relative overflow-hidden border-blue-200/50 bg-gradient-to-br from-blue-50/50 to-purple-50/30">
+    <Card className="border-primary-200/50 from-primary-50/50 relative overflow-hidden bg-gradient-to-br to-purple-50/30">
       {isPersonalized && (
         <div className="absolute right-3 top-3">
           <Badge
             variant="outline"
-            className="gap-1 border-0 bg-gradient-to-r from-blue-500 to-purple-500 text-white"
+            className="from-primary-400 gap-1 border-0 bg-gradient-to-r to-purple-500 text-white"
           >
             <Sparkles className="h-3 w-3" />
             Personalized for You
@@ -43,29 +43,29 @@ export function PersonalizedFeedbackCard({
         {/* Feedback */}
         <div>
           <div className="mb-2 flex items-center gap-2">
-            <BookOpen className="h-4 w-4 text-blue-600" />
-            <h4 className="text-sm font-semibold text-gray-700">Feedback</h4>
+            <BookOpen className="text-primary-500 h-4 w-4" />
+            <h4 className="text-foreground text-sm font-semibold">Feedback</h4>
           </div>
-          <p className="text-sm leading-relaxed text-gray-800">{feedback}</p>
+          <p className="text-foreground text-sm leading-relaxed">{feedback}</p>
         </div>
 
         {/* Explanation */}
         {explanation && (
           <div>
-            <p className="text-xs leading-relaxed text-gray-600">{explanation}</p>
+            <p className="text-muted-foreground text-xs leading-relaxed">{explanation}</p>
           </div>
         )}
 
         {/* Next Steps */}
         {nextSteps.length > 0 && (
-          <div className="border-t border-blue-100 pt-2">
+          <div className="border-primary-100 border-t pt-2">
             <div className="mb-2 flex items-center gap-2">
               <Target className="h-4 w-4 text-purple-600" />
-              <h4 className="text-sm font-semibold text-gray-700">Next Steps</h4>
+              <h4 className="text-foreground text-sm font-semibold">Next Steps</h4>
             </div>
             <ul className="space-y-1.5">
               {nextSteps.map((step, idx) => (
-                <li key={idx} className="flex items-start gap-2 text-xs text-gray-700">
+                <li key={idx} className="text-foreground flex items-start gap-2 text-xs">
                   <span className="mt-0.5 font-bold text-purple-500">•</span>
                   <span>{step}</span>
                 </li>
@@ -76,10 +76,10 @@ export function PersonalizedFeedbackCard({
 
         {/* Related Struggles */}
         {relatedStruggles.length > 0 && (
-          <div className="border-t border-blue-100 pt-2">
+          <div className="border-primary-100 border-t pt-2">
             <div className="mb-2 flex items-center gap-2">
-              <TrendingUp className="h-4 w-4 text-amber-600" />
-              <h4 className="text-sm font-semibold text-gray-700">Related to Your Progress</h4>
+              <TrendingUp className="h-4 w-4 text-amber-700" />
+              <h4 className="text-foreground text-sm font-semibold">Related to Your Progress</h4>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {relatedStruggles.map((struggle, idx) => (
@@ -105,7 +105,9 @@ export function PersonalizedFeedbackCard({
         )}
         {percentage >= 70 && percentage < 85 && (
           <div className="pt-2">
-            <Badge className="border-blue-200 bg-blue-100 text-blue-700">👍 Good Work!</Badge>
+            <Badge className="border-primary-200 bg-primary-100 text-primary-600">
+              👍 Good Work!
+            </Badge>
           </div>
         )}
         {percentage < 70 && (

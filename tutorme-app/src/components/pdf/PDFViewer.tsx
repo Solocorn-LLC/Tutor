@@ -287,7 +287,7 @@ export function PDFViewer({
   }
 
   return (
-    <div className={`flex h-full w-full flex-col overflow-hidden bg-gray-100 ${className}`}>
+    <div className={`bg-muted flex h-full w-full flex-col overflow-hidden ${className}`}>
       {/* Blob URL error — file was not properly persisted */}
       {isBlobUrl && (
         <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
@@ -301,8 +301,8 @@ export function PDFViewer({
       {/* Loading state */}
       {loading && !isBlobUrl && (
         <div className="flex h-full flex-col items-center justify-center gap-3">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-blue-600" />
-          <span className="text-sm text-gray-600">Loading PDF…</span>
+          <div className="border-input h-8 w-8 animate-spin rounded-full border-4 border-t-blue-600" />
+          <span className="text-muted-foreground text-sm">Loading PDF…</span>
         </div>
       )}
 
@@ -311,15 +311,15 @@ export function PDFViewer({
         <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
           <p className="max-w-md text-sm text-red-600">Failed to load PDF: {error}</p>
           {verifying ? (
-            <p className="text-xs text-gray-500">Checking storage…</p>
+            <p className="text-muted-foreground text-xs">Checking storage…</p>
           ) : verifyResult ? (
-            <p className="max-w-md text-xs text-gray-600">
+            <p className="text-muted-foreground max-w-md text-xs">
               {verifyResult.found
                 ? `Document found in storage${verifyResult.checkedKey ? ` (${verifyResult.checkedKey})` : ''}. Try Retry.`
                 : verifyResult.reason || 'Document not found in storage.'}
             </p>
           ) : null}
-          <p className="max-w-md text-xs text-gray-500">
+          <p className="text-muted-foreground max-w-md text-xs">
             {onRestore
               ? 'Restore will try to reconnect the original file. For task pages split from a larger PDF, it will re-extract the page if the parent document is still available; otherwise you can re-attach a replacement file.'
               : 'The original file may have been deleted or its reference may be stale.'}
@@ -331,7 +331,7 @@ export function PDFViewer({
                 setLoading(true)
                 setUseFallback(false)
               }}
-              className="rounded-md bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700"
+              className="bg-primary-500 hover:bg-primary-600 rounded-md px-3 py-1.5 text-sm font-medium text-white"
             >
               Retry
             </button>
@@ -348,14 +348,14 @@ export function PDFViewer({
                   })
                 }
                 disabled={verifying}
-                className="rounded-md bg-emerald-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-60"
+                className="rounded-md bg-emerald-700 px-3 py-1.5 text-sm font-medium text-white hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 Restore
               </button>
             )}
             <button
               onClick={() => setUseFallback(true)}
-              className="rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+              className="border-input text-foreground hover:bg-background rounded-md border bg-white px-3 py-1.5 text-sm font-medium"
             >
               Open in Fallback Viewer
             </button>
@@ -413,7 +413,7 @@ export function PDFViewer({
                     onLoadSuccess={index === 0 ? onPageLoadSuccess : undefined}
                     loading={
                       <div className="flex h-[600px] w-[600px] items-center justify-center bg-white">
-                        <div className="h-6 w-6 animate-spin rounded-full border-2 border-gray-200 border-t-blue-600" />
+                        <div className="border-border h-6 w-6 animate-spin rounded-full border-2 border-t-blue-600" />
                       </div>
                     }
                   />
@@ -436,7 +436,7 @@ export function PDFViewer({
                   onLoadSuccess={onPageLoadSuccess}
                   loading={
                     <div className="flex h-[600px] w-[600px] items-center justify-center bg-white">
-                      <div className="h-6 w-6 animate-spin rounded-full border-2 border-gray-200 border-t-blue-600" />
+                      <div className="border-border h-6 w-6 animate-spin rounded-full border-2 border-t-blue-600" />
                     </div>
                   }
                 />

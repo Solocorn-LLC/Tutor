@@ -393,7 +393,7 @@ export function CommunicationCenter() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <MessageSquare className="h-5 w-5 text-blue-500" />
+            <MessageSquare className="text-primary-500 h-5 w-5" />
             <CardTitle className="text-base">Communication Center</CardTitle>
             {stats.unread > 0 && (
               <Badge variant="destructive" className="text-xs">
@@ -434,7 +434,7 @@ export function CommunicationCenter() {
         {/* Search & Filter Bar */}
         <div className="mt-3 flex gap-2">
           <div className="relative flex-1">
-            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-gray-400" />
+            <Search className="text-muted-foreground absolute left-2.5 top-2.5 h-4 w-4" />
             <Input
               placeholder="Search messages, labels, courses..."
               value={searchQuery}
@@ -500,8 +500,8 @@ export function CommunicationCenter() {
 
         {/* Bulk Actions Bar */}
         {showMultiSelect && selectedMessages.size > 0 && (
-          <div className="mt-2 flex items-center justify-between rounded-lg bg-blue-50 p-2">
-            <span className="text-sm text-blue-600">{selectedMessages.size} selected</span>
+          <div className="bg-primary-50 mt-2 flex items-center justify-between rounded-lg p-2">
+            <span className="text-primary-500 text-sm">{selectedMessages.size} selected</span>
             <div className="flex gap-1">
               <Button size="sm" variant="ghost" onClick={() => handleBulkAction('read')}>
                 <Check className="mr-1 h-4 w-4" />
@@ -530,12 +530,12 @@ export function CommunicationCenter() {
 
         {/* Typing Indicators */}
         {typingIndicators.length > 0 && (
-          <div className="mt-2 flex items-center gap-2 text-sm text-gray-500">
+          <div className="text-muted-foreground mt-2 flex items-center gap-2 text-sm">
             <div className="flex -space-x-1">
               {typingIndicators.slice(0, 3).map((t, i) => (
                 <div
                   key={i}
-                  className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-blue-100 text-xs"
+                  className="bg-primary-100 flex h-6 w-6 items-center justify-center rounded-full border-2 border-white text-xs"
                 >
                   {t.userName[0]}
                 </div>
@@ -552,7 +552,7 @@ export function CommunicationCenter() {
             {filteredMessages.length === 0 ? (
               <div className="py-8 text-center">
                 <Mail className="mx-auto mb-2 h-10 w-10 text-gray-300" />
-                <p className="text-sm text-gray-500">No messages found</p>
+                <p className="text-muted-foreground text-sm">No messages found</p>
               </div>
             ) : (
               filteredMessages.map(message => (
@@ -561,9 +561,9 @@ export function CommunicationCenter() {
                   onClick={() => !showMultiSelect && actions.setSelectedMessage(message)}
                   className={cn(
                     'relative cursor-pointer rounded-lg border p-3 transition-all hover:shadow-md',
-                    !message.isRead ? 'border-blue-200 bg-blue-50' : 'border-gray-200 bg-white',
+                    !message.isRead ? 'border-primary-200 bg-primary-50' : 'border-border bg-white',
                     message.priority === 'high' && !message.isRead && 'border-l-4 border-l-red-500',
-                    selectedMessages.has(message.id) && 'ring-2 ring-blue-500',
+                    selectedMessages.has(message.id) && 'ring-primary-400 ring-2',
                     message.isScheduled && 'border-yellow-200 bg-yellow-50'
                   )}
                 >
@@ -585,7 +585,9 @@ export function CommunicationCenter() {
                         <AvatarFallback
                           className={cn(
                             'text-xs',
-                            message.type === 'system' ? 'bg-gray-200' : 'bg-blue-100 text-blue-600'
+                            message.type === 'system'
+                              ? 'bg-gray-200'
+                              : 'bg-primary-100 text-primary-500'
                           )}
                         >
                           {message.studentName
@@ -604,7 +606,7 @@ export function CommunicationCenter() {
                           <span
                             className={cn(
                               'text-sm font-medium',
-                              !message.isRead && 'text-blue-900'
+                              !message.isRead && 'text-primary-800'
                             )}
                           >
                             {message.studentName}
@@ -630,7 +632,7 @@ export function CommunicationCenter() {
                             </Badge>
                           )}
                         </div>
-                        <span className="text-xs text-gray-400">
+                        <span className="text-muted-foreground text-xs">
                           {formatTime(message.timestamp)}
                         </span>
                       </div>
@@ -639,12 +641,12 @@ export function CommunicationCenter() {
                       <p
                         className={cn(
                           'truncate text-sm',
-                          !message.isRead ? 'font-medium text-gray-900' : 'text-gray-600'
+                          !message.isRead ? 'text-foreground font-medium' : 'text-muted-foreground'
                         )}
                       >
                         {message.subject}
                       </p>
-                      <p className="mt-0.5 truncate text-xs text-gray-500">
+                      <p className="text-muted-foreground mt-0.5 truncate text-xs">
                         {message.voiceUrl ? '🎤 Voice message' : message.content}
                       </p>
 
@@ -669,7 +671,7 @@ export function CommunicationCenter() {
 
                       {/* Attachments indicator */}
                       {message.attachments && message.attachments.length > 0 && (
-                        <div className="mt-2 flex items-center gap-1 text-xs text-gray-500">
+                        <div className="text-muted-foreground mt-2 flex items-center gap-1 text-xs">
                           <Paperclip className="h-3 w-3" />
                           {message.attachments.length} attachment(s)
                         </div>
@@ -677,7 +679,7 @@ export function CommunicationCenter() {
 
                       {/* Read receipt */}
                       {message.isRead && message.readAt && (
-                        <div className="mt-1 flex items-center gap-1 text-xs text-gray-400">
+                        <div className="text-muted-foreground mt-1 flex items-center gap-1 text-xs">
                           <CheckCheck className="h-3 w-3" />
                           Read {formatTime(message.readAt)}
                         </div>
@@ -686,7 +688,7 @@ export function CommunicationCenter() {
 
                     {/* Unread indicator */}
                     {!message.isRead && (
-                      <div className="h-2 w-2 shrink-0 rounded-full bg-blue-500" />
+                      <div className="bg-primary-500 h-2 w-2 shrink-0 rounded-full" />
                     )}
                   </div>
                 </div>
@@ -696,7 +698,7 @@ export function CommunicationCenter() {
         </ScrollArea>
 
         {/* Quick Stats Footer */}
-        <div className="flex items-center justify-between border-t bg-gray-50 p-3 text-xs text-gray-500">
+        <div className="bg-background text-muted-foreground flex items-center justify-between border-t p-3 text-xs">
           <div className="flex gap-3">
             <span>{stats.total} total</span>
             <span>•</span>
@@ -731,7 +733,7 @@ export function CommunicationCenter() {
                   <div className="flex items-center gap-3">
                     <div className="relative">
                       <Avatar className="h-12 w-12">
-                        <AvatarFallback className="bg-blue-100 text-blue-600">
+                        <AvatarFallback className="bg-primary-100 text-primary-500">
                           {selectedMessage.studentName
                             .split(' ')
                             .map(n => n[0])
@@ -742,7 +744,7 @@ export function CommunicationCenter() {
                     </div>
                     <div>
                       <DialogTitle className="text-lg">{selectedMessage.subject}</DialogTitle>
-                      <p className="text-sm text-gray-500">
+                      <p className="text-muted-foreground text-sm">
                         From: {selectedMessage.studentName} •{' '}
                         {formatTime(selectedMessage.timestamp)}
                       </p>
@@ -783,12 +785,14 @@ export function CommunicationCenter() {
               <ScrollArea className="my-4 flex-1">
                 <div className="space-y-4">
                   {/* Original message */}
-                  <div className="rounded-lg bg-gray-50 p-4">
-                    <p className="whitespace-pre-wrap text-gray-800">{selectedMessage.content}</p>
+                  <div className="bg-background rounded-lg p-4">
+                    <p className="text-foreground whitespace-pre-wrap">{selectedMessage.content}</p>
                     {selectedMessage.translatedContent && (
-                      <div className="mt-3 rounded border border-blue-200 bg-blue-50 p-3">
-                        <p className="text-sm text-blue-700">{selectedMessage.translatedContent}</p>
-                        <p className="mt-1 text-xs text-blue-500">
+                      <div className="border-primary-200 bg-primary-50 mt-3 rounded border p-3">
+                        <p className="text-primary-600 text-sm">
+                          {selectedMessage.translatedContent}
+                        </p>
+                        <p className="text-primary-500 mt-1 text-xs">
                           Translated from {selectedMessage.translatedFrom}
                         </p>
                       </div>
@@ -826,7 +830,7 @@ export function CommunicationCenter() {
                               <FileText className="h-4 w-4" />
                             )}
                             <span className="text-sm">{att.name}</span>
-                            <span className="text-xs text-gray-500">
+                            <span className="text-muted-foreground text-xs">
                               ({formatFileSize(att.size)})
                             </span>
                             <Button size="icon" variant="ghost" className="h-6 w-6">
@@ -918,7 +922,7 @@ export function CommunicationCenter() {
 
                     {showAIReplies && (
                       <div className="mb-4 space-y-2">
-                        <p className="text-xs text-gray-500">AI-suggested replies:</p>
+                        <p className="text-muted-foreground text-xs">AI-suggested replies:</p>
                         {aiReplies.map(reply => (
                           <button
                             key={reply.id}
@@ -931,7 +935,7 @@ export function CommunicationCenter() {
                                 {reply.tone}
                               </span>
                             </div>
-                            <p className="text-sm text-gray-800">{reply.text}</p>
+                            <p className="text-foreground text-sm">{reply.text}</p>
                           </button>
                         ))}
                       </div>
@@ -948,7 +952,7 @@ export function CommunicationCenter() {
                     {composeAttachments.map(att => (
                       <div
                         key={att.id}
-                        className="flex items-center gap-1 rounded bg-gray-100 p-2 text-sm"
+                        className="bg-muted flex items-center gap-1 rounded p-2 text-sm"
                       >
                         <span>{att.name}</span>
                         <Button
@@ -979,7 +983,7 @@ export function CommunicationCenter() {
                 {/* Scheduling indicator */}
                 {isScheduling && scheduledDate && (
                   <div className="flex items-center gap-3 rounded-lg bg-yellow-50 p-3">
-                    <Clock className="h-4 w-4 text-yellow-600" />
+                    <Clock className="h-4 w-4 text-yellow-700" />
                     <span className="text-yellow-700">
                       Scheduled for: {format(scheduledDate, 'PPP')} at {scheduledTime}
                     </span>
@@ -1098,7 +1102,7 @@ export function CommunicationCenter() {
                         'text-xs',
                         msg.studentName === 'You'
                           ? 'bg-green-100 text-green-700'
-                          : 'bg-blue-100 text-blue-600'
+                          : 'bg-primary-100 text-primary-500'
                       )}
                     >
                       {msg.studentName
@@ -1112,11 +1116,13 @@ export function CommunicationCenter() {
                       'max-w-[80%] rounded-lg p-3',
                       msg.studentName === 'You'
                         ? 'bg-green-100 text-green-900'
-                        : 'bg-gray-100 text-gray-900'
+                        : 'bg-muted text-foreground'
                     )}
                   >
                     <p className="text-sm">{msg.content}</p>
-                    <p className="mt-1 text-xs text-gray-500">{formatTime(msg.timestamp)}</p>
+                    <p className="text-muted-foreground mt-1 text-xs">
+                      {formatTime(msg.timestamp)}
+                    </p>
                   </div>
                 </div>
               ))}
@@ -1226,7 +1232,7 @@ export function CommunicationCenter() {
                 <button
                   key={template.id}
                   onClick={() => handleUseTemplate(template)}
-                  className="w-full rounded-lg border p-3 text-left transition-colors hover:bg-gray-50"
+                  className="hover:bg-background w-full rounded-lg border p-3 text-left transition-colors"
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-medium">{template.title}</span>
@@ -1234,7 +1240,7 @@ export function CommunicationCenter() {
                       {template.category}
                     </Badge>
                   </div>
-                  <p className="mt-1 truncate text-sm text-gray-500">{template.content}</p>
+                  <p className="text-muted-foreground mt-1 truncate text-sm">{template.content}</p>
                 </button>
               ))}
             </div>
@@ -1265,7 +1271,7 @@ export function CommunicationCenter() {
                         {qr.shortcut}
                       </Badge>
                     )}
-                    <p className="truncate text-sm text-gray-500">{qr.content}</p>
+                    <p className="text-muted-foreground truncate text-sm">{qr.content}</p>
                   </div>
                   <div className="flex gap-1">
                     <Button
@@ -1369,21 +1375,21 @@ export function CommunicationCenter() {
             </DialogTitle>
           </DialogHeader>
           <div className="grid grid-cols-2 gap-4 py-4 md:grid-cols-4">
-            <div className="rounded-lg bg-blue-50 p-4 text-center">
+            <div className="bg-primary-50 rounded-lg p-4 text-center">
               <p className="text-2xl font-bold">{stats.total}</p>
-              <p className="text-sm text-gray-600">Total Messages</p>
+              <p className="text-muted-foreground text-sm">Total Messages</p>
             </div>
             <div className="rounded-lg bg-red-50 p-4 text-center">
               <p className="text-2xl font-bold">{stats.unread}</p>
-              <p className="text-sm text-gray-600">Unread</p>
+              <p className="text-muted-foreground text-sm">Unread</p>
             </div>
             <div className="rounded-lg bg-yellow-50 p-4 text-center">
               <p className="text-2xl font-bold">{stats.unreadHighPriority}</p>
-              <p className="text-sm text-gray-600">High Priority</p>
+              <p className="text-muted-foreground text-sm">High Priority</p>
             </div>
             <div className="rounded-lg bg-green-50 p-4 text-center">
               <p className="text-2xl font-bold">{stats.responseTime}</p>
-              <p className="text-sm text-gray-600">Avg Response</p>
+              <p className="text-muted-foreground text-sm">Avg Response</p>
             </div>
           </div>
           <div className="space-y-4">
@@ -1392,9 +1398,9 @@ export function CommunicationCenter() {
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
                   <span className="w-20 text-sm">Today</span>
-                  <div className="h-4 flex-1 overflow-hidden rounded-full bg-gray-100">
+                  <div className="bg-muted h-4 flex-1 overflow-hidden rounded-full">
                     <div
-                      className="h-full rounded-full bg-blue-500"
+                      className="bg-primary-500 h-full rounded-full"
                       style={{ width: `${(stats.todayMessages / stats.total) * 100}%` }}
                     />
                   </div>
@@ -1402,7 +1408,7 @@ export function CommunicationCenter() {
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-20 text-sm">With Files</span>
-                  <div className="h-4 flex-1 overflow-hidden rounded-full bg-gray-100">
+                  <div className="bg-muted h-4 flex-1 overflow-hidden rounded-full">
                     <div
                       className="h-full rounded-full bg-purple-500"
                       style={{ width: `${(stats.withAttachments / stats.total) * 100}%` }}
@@ -1412,7 +1418,7 @@ export function CommunicationCenter() {
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-20 text-sm">Scheduled</span>
-                  <div className="h-4 flex-1 overflow-hidden rounded-full bg-gray-100">
+                  <div className="bg-muted h-4 flex-1 overflow-hidden rounded-full">
                     <div
                       className="h-full rounded-full bg-yellow-500"
                       style={{ width: `${(stats.scheduled / stats.total) * 100}%` }}

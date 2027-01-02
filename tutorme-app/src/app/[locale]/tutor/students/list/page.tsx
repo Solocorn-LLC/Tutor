@@ -44,7 +44,7 @@ export default function StudentsListPage() {
           </p>
           <div className="mt-4 rounded-lg border-2 border-dashed p-8 text-center">
             <GraduationCap className="mx-auto mb-4 h-12 w-12 text-gray-300" />
-            <p className="text-gray-500">Student details list coming soon</p>
+            <p className="text-muted-foreground">Student details list coming soon</p>
           </div>
         </CardContent>
       </Card>

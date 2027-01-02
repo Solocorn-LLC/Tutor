@@ -70,14 +70,14 @@ export function SubjectRetentionRadar({ subjects }: SubjectRetentionRadarProps) 
       case 'down':
         return <TrendingDown className="h-4 w-4 text-red-500" />
       default:
-        return <Minus className="h-4 w-4 text-gray-400" />
+        return <Minus className="text-muted-foreground h-4 w-4" />
     }
   }
 
   const getRetentionColor = (retention: number) => {
-    if (retention >= 80) return 'text-green-600'
-    if (retention >= 60) return 'text-yellow-600'
-    if (retention >= 40) return 'text-orange-600'
+    if (retention >= 80) return 'text-green-700'
+    if (retention >= 60) return 'text-yellow-700'
+    if (retention >= 40) return 'text-orange-700'
     return 'text-red-600'
   }
 
@@ -87,8 +87,10 @@ export function SubjectRetentionRadar({ subjects }: SubjectRetentionRadarProps) 
         <CardContent className="flex h-64 items-center justify-center text-center">
           <div>
             <Target className="mx-auto mb-2 h-12 w-12 text-gray-300" />
-            <p className="text-gray-500">No subject data yet</p>
-            <p className="text-sm text-gray-400">Complete some reviews to see your retention</p>
+            <p className="text-muted-foreground">No subject data yet</p>
+            <p className="text-muted-foreground text-sm">
+              Complete some reviews to see your retention
+            </p>
           </div>
         </CardContent>
       </Card>
@@ -195,7 +197,7 @@ export function SubjectRetentionRadar({ subjects }: SubjectRetentionRadarProps) 
 
             {/* Legend */}
             <div className="absolute bottom-0 left-0 right-0 flex justify-center">
-              <div className="flex items-center gap-4 text-xs text-gray-500">
+              <div className="text-muted-foreground flex items-center gap-4 text-xs">
                 <span className="flex items-center gap-1">
                   <span className="h-2 w-2 rounded-full bg-gray-300" />
                   Center: 0%
@@ -210,16 +212,16 @@ export function SubjectRetentionRadar({ subjects }: SubjectRetentionRadarProps) 
 
           {/* Stats Summary */}
           {stats && (
-            <div className="grid grid-cols-2 gap-3 rounded-lg bg-gray-50 p-3">
+            <div className="bg-background grid grid-cols-2 gap-3 rounded-lg p-3">
               <div>
-                <p className="text-xs text-gray-500">Average</p>
+                <p className="text-muted-foreground text-xs">Average</p>
                 <p className={cn('text-xl font-bold', getRetentionColor(stats.avgRetention))}>
                   {stats.avgRetention}%
                 </p>
               </div>
               <div>
-                <p className="text-xs text-gray-500">Total Reviews</p>
-                <p className="text-xl font-bold text-blue-600">{stats.totalReviews}</p>
+                <p className="text-muted-foreground text-xs">Total Reviews</p>
+                <p className="text-primary-500 text-xl font-bold">{stats.totalReviews}</p>
               </div>
             </div>
           )}
@@ -229,7 +231,7 @@ export function SubjectRetentionRadar({ subjects }: SubjectRetentionRadarProps) 
             {subjects.map(subject => (
               <div
                 key={subject.subjectId}
-                className="flex items-center justify-between rounded-lg p-2 transition-colors hover:bg-gray-50"
+                className="hover:bg-background flex items-center justify-between rounded-lg p-2 transition-colors"
               >
                 <div className="flex items-center gap-2">
                   <span

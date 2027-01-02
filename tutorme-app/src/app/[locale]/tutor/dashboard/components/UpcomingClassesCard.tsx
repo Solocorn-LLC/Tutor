@@ -168,10 +168,10 @@ function ShareDialog({ open, onOpenChange, classId, classTitle }: ShareDialogPro
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex h-[600px] flex-col overflow-hidden border border-slate-200 p-0 sm:max-w-[500px]">
+      <DialogContent className="border-border flex h-[600px] flex-col overflow-hidden border p-0 sm:max-w-[500px]">
         <DialogHeader className="p-6 pb-0">
           <DialogTitle className="flex items-center gap-2">
-            <Share2 className="h-5 w-5 text-blue-500" />
+            <Share2 className="text-primary-500 h-5 w-5" />
             Share Session
           </DialogTitle>
           <DialogDescription>
@@ -181,11 +181,11 @@ function ShareDialog({ open, onOpenChange, classId, classTitle }: ShareDialogPro
 
         <div className="flex min-h-0 flex-1 flex-col gap-4 px-6 py-4">
           <div className="relative">
-            <Users className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+            <Users className="text-muted-foreground absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Search students or groups..."
-              className="w-full rounded-lg border py-2 pl-9 pr-4 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="focus:ring-primary-400 w-full rounded-lg border py-2 pl-9 pr-4 text-sm focus:outline-none focus:ring-2"
               value={searchQuery}
               onChange={(e: any) => setSearchQuery(e.target.value)}
             />
@@ -193,22 +193,22 @@ function ShareDialog({ open, onOpenChange, classId, classTitle }: ShareDialogPro
 
           {loading ? (
             <div className="flex flex-1 flex-col items-center justify-center gap-3">
-              <Loader2 className="h-8 w-8 animate-spin text-blue-500" />
-              <p className="text-sm text-gray-500">Loading recipients...</p>
+              <Loader2 className="text-primary-500 h-8 w-8 animate-spin" />
+              <p className="text-muted-foreground text-sm">Loading recipients...</p>
             </div>
           ) : (
             <ScrollArea className="-mx-2 flex-1 px-2">
               <div className="space-y-6 pb-4">
                 {filteredGroups.length > 0 && (
                   <div className="space-y-2">
-                    <h4 className="px-1 text-xs font-semibold uppercase tracking-wider text-gray-500">
+                    <h4 className="text-muted-foreground px-1 text-xs font-semibold uppercase tracking-wider">
                       Groups
                     </h4>
                     <div className="grid gap-1">
                       {filteredGroups.map(group => (
                         <div
                           key={group.id}
-                          className="flex cursor-pointer items-center gap-3 rounded-lg p-2 transition-colors hover:bg-gray-50"
+                          className="hover:bg-background flex cursor-pointer items-center gap-3 rounded-lg p-2 transition-colors"
                           onClick={() => {
                             setSelectedGroups(prev =>
                               prev.includes(group.id)
@@ -235,14 +235,14 @@ function ShareDialog({ open, onOpenChange, classId, classTitle }: ShareDialogPro
 
                 {filteredStudents.length > 0 && (
                   <div className="space-y-2">
-                    <h4 className="px-1 text-xs font-semibold uppercase tracking-wider text-gray-500">
+                    <h4 className="text-muted-foreground px-1 text-xs font-semibold uppercase tracking-wider">
                       Students
                     </h4>
                     <div className="grid gap-1">
                       {filteredStudents.map(student => (
                         <div
                           key={student.id}
-                          className="flex cursor-pointer items-center gap-3 rounded-lg p-2 transition-colors hover:bg-gray-50"
+                          className="hover:bg-background flex cursor-pointer items-center gap-3 rounded-lg p-2 transition-colors"
                           onClick={() => {
                             setSelectedStudents(prev =>
                               prev.includes(student.id)
@@ -256,14 +256,16 @@ function ShareDialog({ open, onOpenChange, classId, classTitle }: ShareDialogPro
                             checked={selectedStudents.includes(student.id)}
                             onCheckedChange={() => {}}
                           />
-                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-100">
-                            <UserIcon className="h-4 w-4 text-blue-500" />
+                          <div className="bg-primary-100 flex h-8 w-8 shrink-0 items-center justify-center rounded-full">
+                            <UserIcon className="text-primary-500 h-4 w-4" />
                           </div>
                           <div className="min-w-0 flex-1">
                             <Label className="block cursor-pointer truncate text-sm font-medium">
                               {student.name}
                             </Label>
-                            <p className="truncate text-xs text-gray-500">{student.email}</p>
+                            <p className="text-muted-foreground truncate text-xs">
+                              {student.email}
+                            </p>
                           </div>
                         </div>
                       ))}
@@ -274,7 +276,7 @@ function ShareDialog({ open, onOpenChange, classId, classTitle }: ShareDialogPro
                 {!loading && filteredStudents.length === 0 && filteredGroups.length === 0 && (
                   <div className="py-12 text-center">
                     <Users className="mx-auto mb-3 h-12 w-12 text-gray-200" />
-                    <p className="text-sm text-gray-500">No students or groups found</p>
+                    <p className="text-muted-foreground text-sm">No students or groups found</p>
                   </div>
                 )}
               </div>
@@ -282,8 +284,8 @@ function ShareDialog({ open, onOpenChange, classId, classTitle }: ShareDialogPro
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t bg-gray-50/50 p-6">
-          <p className="text-xs text-gray-500">
+        <div className="bg-background/50 flex items-center justify-between border-t p-6">
+          <p className="text-muted-foreground text-xs">
             {selectedStudents.length + selectedGroups.length} selected
           </p>
           <div className="flex gap-2">
@@ -323,10 +325,10 @@ export function UpcomingClassesCard({
   const classesWithSessions = classes
 
   return (
-    <Card className="overflow-hidden border border-slate-200 bg-white/95 shadow-2xl backdrop-blur-md">
+    <Card className="border-border overflow-hidden border bg-white/95 shadow-2xl backdrop-blur-md">
       <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle className="flex items-center gap-2" title="Scheduled and active classes">
-          <Clock className="h-5 w-5 text-blue-500" />
+          <Clock className="text-primary-500 h-5 w-5" />
           My Sessions
         </CardTitle>
         <Link href="/tutor/classes">
@@ -353,8 +355,8 @@ export function UpcomingClassesCard({
             ))}
           </div>
         ) : classes.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-gray-300 bg-gray-50/50 px-4 py-8 text-center">
-            <p className="mb-3 text-gray-600">No upcoming classes</p>
+          <div className="border-input bg-background/50 rounded-lg border border-dashed px-4 py-8 text-center">
+            <p className="text-muted-foreground mb-3">No upcoming classes</p>
             {onCreateClassClick && (
               <Button onClick={onCreateClassClick}>
                 <Plus className="mr-2 h-4 w-4" /> Schedule a class
@@ -365,23 +367,23 @@ export function UpcomingClassesCard({
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
-                <tr className="border-b border-gray-200">
-                  <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">
+                <tr className="border-border border-b">
+                  <th className="text-muted-foreground px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider">
                     Name
                   </th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">
+                  <th className="text-muted-foreground px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider">
                     Date
                   </th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500">
+                  <th className="text-muted-foreground px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider">
                     Time
                   </th>
-                  <th className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wider text-gray-500">
+                  <th className="text-muted-foreground px-4 py-3 text-center text-xs font-semibold uppercase tracking-wider">
                     Session No.
                   </th>
-                  <th className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wider text-gray-500">
+                  <th className="text-muted-foreground px-4 py-3 text-center text-xs font-semibold uppercase tracking-wider">
                     Total
                   </th>
-                  <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-gray-500">
+                  <th className="text-muted-foreground px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider">
                     Action
                   </th>
                 </tr>
@@ -392,36 +394,36 @@ export function UpcomingClassesCard({
                   return (
                     <tr
                       key={cls.id}
-                      className="border-b border-gray-100 transition-colors hover:bg-gray-50/80"
+                      className="border-border hover:bg-background/80 border-b transition-colors"
                     >
                       <td className="px-4 py-4">
                         <div className="flex items-center gap-3">
-                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-blue-100">
-                            <BookOpen className="h-4 w-4 text-blue-500" />
+                          <div className="bg-primary-100 flex h-8 w-8 shrink-0 items-center justify-center rounded-md">
+                            <BookOpen className="text-primary-500 h-4 w-4" />
                           </div>
                           <div>
-                            <p className="text-sm font-medium text-gray-900">{cls.title}</p>
-                            <p className="text-xs text-gray-500">{cls.subject}</p>
+                            <p className="text-foreground text-sm font-medium">{cls.title}</p>
+                            <p className="text-muted-foreground text-xs">{cls.subject}</p>
                           </div>
                         </div>
                       </td>
-                      <td className="px-4 py-4 text-sm text-gray-700">
+                      <td className="text-foreground px-4 py-4 text-sm">
                         {formatDate(cls.scheduledAt)}
                       </td>
-                      <td className="px-4 py-4 text-sm text-gray-700">{time.timeRange}</td>
+                      <td className="text-foreground px-4 py-4 text-sm">{time.timeRange}</td>
                       <td className="px-4 py-4 text-center">
                         <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-indigo-100 text-sm font-medium text-indigo-700">
                           {cls.sessionNo}
                         </span>
                       </td>
-                      <td className="px-4 py-4 text-center text-sm text-gray-700">
+                      <td className="text-foreground px-4 py-4 text-center text-sm">
                         {cls.totalSessions}
                       </td>
                       <td className="px-4 py-4 text-right">
                         <Button
                           size="sm"
                           variant="outline"
-                          className="border-blue-200 text-blue-500 hover:bg-blue-50"
+                          className="border-primary-200 text-primary-500 hover:bg-primary-50"
                           onClick={() => setSelectedClass(cls)}
                         >
                           Open
@@ -438,7 +440,7 @@ export function UpcomingClassesCard({
 
         {/* Class Detail Modal */}
         <Dialog open={!!selectedClass} onOpenChange={() => setSelectedClass(null)}>
-          <DialogContent className="border border-slate-200 sm:max-w-md">
+          <DialogContent className="border-border border sm:max-w-md">
             <DialogHeader>
               <DialogTitle>{selectedClass?.title}</DialogTitle>
               <DialogDescription>{selectedClass?.subject}</DialogDescription>
@@ -446,38 +448,38 @@ export function UpcomingClassesCard({
 
             {selectedClass && (
               <div className="space-y-4 py-4">
-                <div className="flex items-center gap-3 rounded-lg bg-gray-50 p-3">
-                  <Clock className="h-5 w-5 text-gray-500" />
+                <div className="bg-background flex items-center gap-3 rounded-lg p-3">
+                  <Clock className="text-muted-foreground h-5 w-5" />
                   <div>
-                    <p className="font-medium text-gray-900">
+                    <p className="text-foreground font-medium">
                       {formatDate(selectedClass.scheduledAt)}
                     </p>
-                    <p className="text-sm text-gray-500">
+                    <p className="text-muted-foreground text-sm">
                       {formatClassTime(selectedClass.scheduledAt).formatted} •{' '}
                       {selectedClass.duration} min
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 rounded-lg bg-gray-50 p-3">
-                  <Users className="h-5 w-5 text-gray-500" />
+                <div className="bg-background flex items-center gap-3 rounded-lg p-3">
+                  <Users className="text-muted-foreground h-5 w-5" />
                   <div>
-                    <p className="font-medium text-gray-900">
+                    <p className="text-foreground font-medium">
                       {selectedClass.enrolledStudents}/{selectedClass.maxStudents} students
                     </p>
-                    <p className="text-sm text-gray-500">
+                    <p className="text-muted-foreground text-sm">
                       {selectedClass.maxStudents - selectedClass.enrolledStudents} spots remaining
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 rounded-lg bg-gray-50 p-3">
-                  <BookOpen className="h-5 w-5 text-gray-500" />
+                <div className="bg-background flex items-center gap-3 rounded-lg p-3">
+                  <BookOpen className="text-muted-foreground h-5 w-5" />
                   <div>
-                    <p className="font-medium text-gray-900">
+                    <p className="text-foreground font-medium">
                       Session {selectedClass.sessionNo || 1} of {selectedClass.totalSessions || 12}
                     </p>
-                    <p className="text-sm text-gray-500">
+                    <p className="text-muted-foreground text-sm">
                       Total Sessions: {selectedClass.totalSessions || 12}
                     </p>
                   </div>

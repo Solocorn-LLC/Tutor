@@ -103,11 +103,11 @@ export function SessionLauncher() {
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[9998] flex justify-center px-4 sm:inset-x-auto sm:right-4 sm:justify-end">
       <div className="pointer-events-auto flex w-full max-w-sm items-center gap-3 rounded-2xl border border-white/10 bg-slate-900/95 p-3 pl-4 text-white shadow-[0_16px_48px_-8px_rgba(0,0,0,0.5)] ring-1 ring-white/10 backdrop-blur">
-        <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-500/20">
+        <span className="bg-primary-400/20 relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full">
           {isLive ? (
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500/40" />
           ) : null}
-          <Video className="relative h-4 w-4 text-blue-300" />
+          <Video className="text-primary-300 relative h-4 w-4" />
         </span>
 
         <div className="min-w-0 flex-1">
@@ -120,7 +120,7 @@ export function SessionLauncher() {
             ) : isLive ? (
               <span className="font-medium text-emerald-400">● Live now</span>
             ) : joinable ? (
-              <span className="font-medium text-blue-300">Ready to join</span>
+              <span className="text-primary-300 font-medium">Ready to join</span>
             ) : (
               <>Starts in {formatCountdown(start, now)}</>
             )}
@@ -131,7 +131,7 @@ export function SessionLauncher() {
           <button
             type="button"
             onClick={pay}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-amber-500 px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-amber-400"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-amber-700 px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-amber-800"
           >
             <CreditCard className="h-4 w-4" />
             Pay to join
@@ -140,7 +140,7 @@ export function SessionLauncher() {
           <button
             type="button"
             onClick={join}
-            className="shrink-0 rounded-xl bg-blue-600 px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-500"
+            className="bg-primary-500 hover:bg-primary-600 shrink-0 rounded-xl px-3.5 py-2 text-sm font-semibold text-white transition-colors"
           >
             Join
           </button>

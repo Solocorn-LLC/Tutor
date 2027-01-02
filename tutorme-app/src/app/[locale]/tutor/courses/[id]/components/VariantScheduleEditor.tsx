@@ -473,7 +473,7 @@ export function VariantScheduleEditor({
   return (
     <div className="flex h-full flex-col">
       <Tabs value={modeTab} onValueChange={setModeTab} className="flex w-full flex-1 flex-col">
-        <TabsList className="relative grid h-auto w-full grid-cols-3 items-center rounded-xl bg-[#1F2933] p-1">
+        <TabsList className="bg-foreground relative grid h-auto w-full grid-cols-3 items-center rounded-xl p-1">
           {tabValues.map((tabValue, i) => (
             <TabsTrigger
               key={tabValue}
@@ -481,7 +481,7 @@ export function VariantScheduleEditor({
                 triggerRefs.current[i] = el
               }}
               value={tabValue}
-              className="relative z-10 rounded-lg py-1.5 text-white/80 transition-colors hover:text-white data-[state=active]:bg-transparent data-[state=active]:!text-[#1F2933] data-[state=active]:shadow-none"
+              className="data-[state=active]:!text-foreground relative z-10 rounded-lg py-1.5 text-white/80 transition-colors hover:text-white data-[state=active]:bg-transparent data-[state=active]:shadow-none"
               style={{ color: modeTab === tabValue ? '#1F2933' : undefined }}
             >
               {tabValue === 'schedule' && 'Schedule'}
@@ -515,7 +515,7 @@ export function VariantScheduleEditor({
           )}
 
           {/* Apply same schedule for N weeks + calendar indicators */}
-          <div className="flex flex-col gap-2 rounded-[14px] border border-[rgba(226,232,240,0.9)] bg-white px-5 py-4 text-[#1F2933] shadow-[0_10px_24px_rgba(15,23,42,0.16)] transition-shadow duration-200 hover:shadow-[0_14px_32px_rgba(15,23,42,0.22)]">
+          <div className="text-foreground flex flex-col gap-2 rounded-[14px] border border-[rgba(226,232,240,0.9)] bg-white px-5 py-4 shadow-[0_10px_24px_rgba(15,23,42,0.16)] transition-shadow duration-200 hover:shadow-[0_14px_32px_rgba(15,23,42,0.22)]">
             <div className="flex flex-wrap items-center gap-3">
               <span className="text-sm font-semibold">Apply same weekly schedule for</span>
               <input
@@ -528,17 +528,17 @@ export function VariantScheduleEditor({
                   const v = Math.max(1, Math.min(52, Number.isNaN(val) ? 1 : val))
                   setNumberOfWeeks(v)
                 }}
-                className="border-input h-9 w-12 rounded-lg border bg-white px-1 text-center text-sm text-[#1F2933] [appearance:textfield] focus:outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                className="border-input text-foreground h-9 w-12 rounded-lg border bg-white px-1 text-center text-sm [appearance:textfield] focus:outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
               />
               <span className="text-sm font-semibold">weeks.</span>
             </div>
-            <div className="flex flex-wrap items-center gap-3 text-[10px] font-medium text-slate-600">
+            <div className="text-muted-foreground flex flex-wrap items-center gap-3 text-[10px] font-medium">
               <span className="flex items-center gap-1">
-                <span className="inline-block h-3 w-3 rounded-sm bg-[#3B82F6]" />
+                <span className="bg-primary-500 inline-block h-3 w-3 rounded-sm" />
                 Selected
               </span>
               <span className="flex items-center gap-1">
-                <span className="inline-block h-3 w-3 rounded-sm border border-slate-200 bg-white" />
+                <span className="border-border inline-block h-3 w-3 rounded-sm border bg-white" />
                 Available
               </span>
               <span className="flex items-center gap-1">
@@ -558,7 +558,7 @@ export function VariantScheduleEditor({
               boxShadow: '0 18px 45px rgba(0,0,0,0.14), 0 6px 18px rgba(0,0,0,0.08)',
             }}
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-t-[14px] border-b border-[rgba(209,213,219,0.85)] bg-[#3B82F6] px-4 py-2 text-white">
+            <div className="bg-primary-500 flex flex-wrap items-center justify-between gap-2 rounded-t-[14px] border-b border-[rgba(209,213,219,0.85)] px-4 py-2 text-white">
               <div className="flex items-center gap-1">
                 <Button
                   type="button"
@@ -612,7 +612,7 @@ export function VariantScheduleEditor({
               </div>
             </div>
             <div className="grid grid-cols-[150px_repeat(7,_1fr)] border-b border-[rgba(209,213,219,0.85)] bg-white">
-              <div className="flex h-12 items-center justify-center border-r border-[rgba(209,213,219,0.85)] px-2 text-center text-xs font-semibold text-slate-700">
+              <div className="text-foreground flex h-12 items-center justify-center border-r border-[rgba(209,213,219,0.85)] px-2 text-center text-xs font-semibold">
                 Time
               </div>
               {DAYS.map((day, i) => {
@@ -623,7 +623,7 @@ export function VariantScheduleEditor({
                   <div
                     key={`${day}-${d.getTime()}`}
                     className={`flex h-12 items-center justify-center border-r border-[rgba(209,213,219,0.85)] px-2 text-center text-xs font-semibold ${
-                      isPastDay ? 'bg-slate-100 text-slate-400' : 'text-slate-700'
+                      isPastDay ? 'bg-muted text-slate-400' : 'text-foreground'
                     }`}
                   >
                     <div className="leading-tight">
@@ -651,7 +651,7 @@ export function VariantScheduleEditor({
                       const displayTime = `${startLabel} \u2013 ${endLabel}`
                       return (
                         <div key={timeStr} className="contents">
-                          <div className="flex h-12 items-center justify-center border-b border-r border-[rgba(209,213,219,0.85)] px-2 text-center text-[11px] font-semibold text-slate-600">
+                          <div className="text-muted-foreground flex h-12 items-center justify-center border-b border-r border-[rgba(209,213,219,0.85)] px-2 text-center text-[11px] font-semibold">
                             {displayTime}
                           </div>
                           {DAYS.map((day, dayIndex) => {
@@ -717,14 +717,14 @@ export function VariantScheduleEditor({
                               isPastDay || (!inRange && !slotStatus.available && !isCourseOccupied)
 
                             const cellClass = inRange
-                              ? 'bg-[#3B82F6] font-semibold text-white'
+                              ? 'bg-primary-500 font-semibold text-white'
                               : isPastDay
-                                ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                                ? 'bg-muted text-slate-400 cursor-not-allowed'
                                 : isCourseOccupied
                                   ? 'bg-amber-400/20 text-amber-700 cursor-not-allowed'
                                   : isUnavailable
                                     ? 'bg-red-500/10 text-slate-500 cursor-not-allowed'
-                                    : 'bg-white text-slate-700 hover:bg-slate-50 cursor-pointer'
+                                    : 'bg-white text-foreground hover:bg-background cursor-pointer'
 
                             return (
                               <div
@@ -796,14 +796,14 @@ export function VariantScheduleEditor({
 
               <div className="mt-4 space-y-3">
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="flex min-h-12 items-center justify-between gap-3 rounded-[12px] border border-[rgba(226,232,240,0.9)] bg-white px-[18px] py-3 text-[#1F2933]">
-                    <span className="text-xs font-semibold uppercase tracking-wide text-slate-600">
+                  <div className="text-foreground flex min-h-12 items-center justify-between gap-3 rounded-[12px] border border-[rgba(226,232,240,0.9)] bg-white px-[18px] py-3">
+                    <span className="text-muted-foreground text-xs font-semibold uppercase tracking-wide">
                       Sessions
                     </span>
                     <span className="text-sm font-semibold">{totalSessions}</span>
                   </div>
-                  <div className="flex min-h-12 items-center justify-between gap-3 rounded-[12px] border border-[rgba(226,232,240,0.9)] bg-white px-[18px] py-3 text-[#1F2933]">
-                    <span className="text-xs font-semibold uppercase tracking-wide text-slate-600">
+                  <div className="text-foreground flex min-h-12 items-center justify-between gap-3 rounded-[12px] border border-[rgba(226,232,240,0.9)] bg-white px-[18px] py-3">
+                    <span className="text-muted-foreground text-xs font-semibold uppercase tracking-wide">
                       Total Duration
                     </span>
                     <span className="text-sm font-semibold">{totalDurationHours} h</span>
@@ -843,18 +843,18 @@ export function VariantScheduleEditor({
                       return (
                         <div
                           key={day}
-                          className="flex items-center justify-between gap-4 rounded-[12px] border border-[rgba(226,232,240,0.9)] bg-white px-[18px] py-[14px] text-[#1F2933]"
+                          className="text-foreground flex items-center justify-between gap-4 rounded-[12px] border border-[rgba(226,232,240,0.9)] bg-white px-[18px] py-[14px]"
                         >
                           <div className="flex min-w-0 items-center gap-4">
                             <div className="w-[92px] shrink-0 font-semibold">{day}</div>
-                            <div className="min-w-0 text-sm text-slate-700">
+                            <div className="text-foreground min-w-0 text-sm">
                               <span className="font-medium">{dateLabel}</span>
                               <span className="mx-2 text-slate-400">•</span>
                               <span className="font-medium">{timeLabel}</span>
                               <span className="mx-2 text-slate-400">•</span>
-                              <span className="text-slate-600">{durationLabel}</span>
+                              <span className="text-muted-foreground">{durationLabel}</span>
                               <span className="mx-2 text-slate-400">•</span>
-                              <span className="text-slate-600">0 students</span>
+                              <span className="text-muted-foreground">0 students</span>
                               {extras > 0 ? (
                                 <span className="ml-2 text-slate-500">• +{extras} more</span>
                               ) : null}
@@ -862,7 +862,7 @@ export function VariantScheduleEditor({
                           </div>
                           <Badge
                             variant="secondary"
-                            className="shrink-0 rounded-full bg-slate-100 text-xs font-semibold text-slate-600"
+                            className="bg-muted text-muted-foreground shrink-0 rounded-full text-xs font-semibold"
                           >
                             {slots.length} session{slots.length !== 1 ? 's' : ''}
                           </Badge>

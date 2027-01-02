@@ -65,8 +65,8 @@ export function AssessmentMasteryCard() {
   if (!topics || topics.length === 0) return null
 
   return (
-    <div className="mb-8 rounded-xl border border-gray-200 bg-white p-5">
-      <h2 className="mb-3 text-sm font-semibold text-gray-900">Your topic mastery</h2>
+    <div className="border-border mb-8 rounded-xl border bg-white p-5">
+      <h2 className="text-foreground mb-3 text-sm font-semibold">Your topic mastery</h2>
       <div className="space-y-3">
         {topics.slice(0, 6).map(t => {
           const trendUp = t.delta > 4
@@ -74,11 +74,15 @@ export function AssessmentMasteryCard() {
           return (
             <div key={t.topic}>
               <div className="mb-1 flex items-center justify-between gap-2 text-sm">
-                <span className="min-w-0 truncate font-medium text-gray-800">{t.topic}</span>
-                <span className="flex shrink-0 items-center gap-2 text-gray-500">
+                <span className="text-foreground min-w-0 truncate font-medium">{t.topic}</span>
+                <span className="text-muted-foreground flex shrink-0 items-center gap-2">
                   <span
                     className={`inline-flex items-center gap-0.5 text-xs ${
-                      trendUp ? 'text-emerald-600' : trendDown ? 'text-red-500' : 'text-gray-400'
+                      trendUp
+                        ? 'text-emerald-700'
+                        : trendDown
+                          ? 'text-red-500'
+                          : 'text-muted-foreground'
                     }`}
                   >
                     {trendUp ? (
@@ -90,13 +94,13 @@ export function AssessmentMasteryCard() {
                     )}
                     {t.delta > 0 ? `+${t.delta}` : t.delta}
                   </span>
-                  <span className="font-semibold tabular-nums text-gray-700">
+                  <span className="text-foreground font-semibold tabular-nums">
                     {t.averageScore}%
                   </span>
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <div className="h-2 flex-1 overflow-hidden rounded-full bg-gray-100">
+                <div className="bg-muted h-2 flex-1 overflow-hidden rounded-full">
                   <div
                     className={`h-full rounded-full ${barColor(t.averageScore)}`}
                     style={{ width: `${Math.max(2, t.averageScore)}%` }}
@@ -107,7 +111,7 @@ export function AssessmentMasteryCard() {
                 </div>
               </div>
               {t.misconceptions.length > 0 && (
-                <p className="mt-1 text-xs text-gray-500">
+                <p className="text-muted-foreground mt-1 text-xs">
                   Recurring slips: {t.misconceptions.map(m => m.label).join(', ')}
                 </p>
               )}

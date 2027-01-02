@@ -135,10 +135,10 @@ export function AvailabilityEditor({ studentId, studentName }: AvailabilityEdito
     <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-1">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="text-sm font-semibold text-[#1F2933]">
+          <h3 className="text-foreground text-sm font-semibold">
             {studentName ? `${studentName}'s Availability` : 'Availability'}
           </h3>
-          <p className="text-xs text-gray-500">
+          <p className="text-muted-foreground text-xs">
             Your child can book any time by default. Tap an hour to block it — tutors won&apos;t be
             able to schedule 1-on-1s then.
           </p>
@@ -158,8 +158,8 @@ export function AvailabilityEditor({ studentId, studentName }: AvailabilityEdito
             className={cn(
               'rounded-lg px-3 py-1.5 text-xs font-medium transition-colors',
               selectedDay === d.idx
-                ? 'bg-orange-500 text-white'
-                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                ? 'bg-orange-700 text-white'
+                : 'bg-muted text-muted-foreground hover:bg-gray-200'
             )}
           >
             {d.short}
@@ -174,7 +174,7 @@ export function AvailabilityEditor({ studentId, studentName }: AvailabilityEdito
         </div>
       ) : (
         <div>
-          <p className="mb-2 text-xs font-medium text-gray-500">{dayLong}</p>
+          <p className="text-muted-foreground mb-2 text-xs font-medium">{dayLong}</p>
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
             {HOURS.map(h => {
               const key = slotKey(selectedDay, h)

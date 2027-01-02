@@ -360,12 +360,12 @@ export default function StudentAssignmentsPage() {
   const getTypeBadge = (type: string) => {
     const color =
       type === 'quiz'
-        ? 'bg-blue-100 text-blue-700'
+        ? 'bg-primary-100 text-primary-600'
         : type === 'assignment' || type === 'homework'
           ? 'bg-purple-100 text-purple-700'
           : type === 'project'
-            ? 'bg-blue-100 text-blue-700'
-            : 'bg-gray-100 text-gray-700'
+            ? 'bg-primary-100 text-primary-600'
+            : 'bg-muted text-foreground'
     return <Badge className={`${color} border-0 capitalize`}>{type}</Badge>
   }
 
@@ -379,7 +379,7 @@ export default function StudentAssignmentsPage() {
       return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
           <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
-            <h2 className="text-center text-lg font-bold text-gray-900">{activeTask.title}</h2>
+            <h2 className="text-foreground text-center text-lg font-bold">{activeTask.title}</h2>
             <p className="mt-1 text-center text-sm text-gray-500">How do you want to study?</p>
             <div className="mt-5 space-y-3">
               <button
@@ -387,16 +387,16 @@ export default function StudentAssignmentsPage() {
                 className="border-role-student bg-role-student-soft hover:bg-role-student/15 w-full rounded-xl border p-4 text-left transition-colors"
               >
                 <p className="text-role-student-strong font-semibold">Practice</p>
-                <p className="text-sm text-gray-600">
+                <p className="text-muted-foreground text-sm">
                   See the correct answer as you go — great for learning.
                 </p>
               </button>
               <button
                 onClick={() => setStudyMode('test')}
-                className="w-full rounded-xl border border-gray-300 bg-gray-50 p-4 text-left transition-colors hover:bg-gray-100"
+                className="bg-background hover:bg-muted w-full rounded-xl border border-gray-300 p-4 text-left transition-colors"
               >
-                <p className="font-semibold text-gray-800">Test yourself</p>
-                <p className="text-sm text-gray-600">
+                <p className="text-foreground font-semibold">Test yourself</p>
+                <p className="text-muted-foreground text-sm">
                   Answers stay hidden until you submit — check what you really know.
                 </p>
               </button>
@@ -458,11 +458,11 @@ export default function StudentAssignmentsPage() {
         />
       )}
       <div className="mb-8">
-        <h1 className="flex items-center gap-2 text-2xl font-bold text-gray-900">
+        <h1 className="text-foreground flex items-center gap-2 text-2xl font-bold">
           <ClipboardList className="h-6 w-6" />
           Assignments
         </h1>
-        <p className="mt-1 text-gray-600">Track your homework, quizzes, and projects</p>
+        <p className="text-muted-foreground mt-1">Track your homework, quizzes, and projects</p>
       </div>
 
       <AssessmentMasteryCard />
@@ -476,7 +476,7 @@ export default function StudentAssignmentsPage() {
                 <p className="text-sm text-gray-500">Total</p>
                 <p className="text-2xl font-bold">{stats.total}</p>
               </div>
-              <BookOpen className="h-8 w-8 text-blue-500" />
+              <BookOpen className="text-primary-500 h-8 w-8" />
             </div>
           </CardContent>
         </Card>
@@ -533,12 +533,12 @@ export default function StudentAssignmentsPage() {
             <TabsContent value={activeTab} className="mt-0 space-y-3">
               {loading ? (
                 <div className="flex items-center justify-center py-12">
-                  <Loader2 className="h-8 w-8 animate-spin text-blue-500" />
+                  <Loader2 className="text-primary-500 h-8 w-8 animate-spin" />
                 </div>
               ) : filtered.length === 0 ? (
                 <div className="py-12 text-center">
                   <FileQuestion className="mx-auto mb-4 h-12 w-12 text-gray-300" />
-                  <h3 className="text-lg font-medium text-gray-700">No assignments</h3>
+                  <h3 className="text-foreground text-lg font-medium">No assignments</h3>
                   <p className="mt-1 text-sm text-gray-500">
                     {activeTab === 'all'
                       ? 'No tasks have been assigned yet'
@@ -549,12 +549,12 @@ export default function StudentAssignmentsPage() {
                 filtered.map(assignment => (
                   <div
                     key={assignment.id}
-                    className="flex items-center justify-between rounded-lg border p-4 transition-colors hover:bg-gray-50"
+                    className="hover:bg-background flex items-center justify-between rounded-lg border p-4 transition-colors"
                   >
                     <div className="flex items-center gap-4">
                       {getStatusIcon(assignment.status)}
                       <div>
-                        <h3 className="font-medium text-gray-900">{assignment.title}</h3>
+                        <h3 className="text-foreground font-medium">{assignment.title}</h3>
                         <p className="line-clamp-1 text-sm text-gray-500">
                           {assignment.description}
                         </p>
@@ -600,7 +600,7 @@ export default function StudentAssignmentsPage() {
                       )}
                       {assignment.status === 'submitted' && assignment.score !== null && (
                         <span
-                          className={`text-lg font-bold ${assignment.score >= 80 ? 'text-green-600' : assignment.score >= 60 ? 'text-amber-600' : 'text-red-600'}`}
+                          className={`text-lg font-bold ${assignment.score >= 80 ? 'text-green-700' : assignment.score >= 60 ? 'text-amber-700' : 'text-red-600'}`}
                         >
                           {Math.round(assignment.score)}%
                         </span>

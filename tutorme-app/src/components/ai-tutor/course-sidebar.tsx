@@ -121,7 +121,7 @@ export function CourseSidebar({
       return <CheckCircle className="h-4 w-4 text-green-500" />
     }
     if (lesson.progress?.status === 'IN_PROGRESS') {
-      return <PlayCircle className="h-4 w-4 text-blue-500" />
+      return <PlayCircle className="text-primary-500 h-4 w-4" />
     }
     return <Circle className="h-4 w-4 text-gray-300" />
   }
@@ -135,7 +135,7 @@ export function CourseSidebar({
       case 'hard':
         return 'bg-red-100 text-red-700'
       default:
-        return 'bg-gray-100 text-gray-700'
+        return 'bg-muted text-foreground'
     }
   }
 
@@ -157,7 +157,7 @@ export function CourseSidebar({
 
         <div className="my-2 h-px w-8 bg-gray-200" />
 
-        <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-purple-100 to-blue-100">
+        <div className="to-primary-100 mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-purple-100">
           <GraduationCap className="h-5 w-5 text-purple-600" />
         </div>
 
@@ -177,7 +177,7 @@ export function CourseSidebar({
                 'flex h-8 w-8 items-center justify-center rounded-full text-xs font-medium',
                 module.lessons.some(l => l.progress?.status === 'COMPLETED')
                   ? 'bg-green-100 text-green-700'
-                  : 'bg-gray-100 text-gray-600'
+                  : 'bg-muted text-muted-foreground'
               )}
               title={module.title}
             >
@@ -192,13 +192,13 @@ export function CourseSidebar({
   if (compact) {
     return (
       <div className="space-y-3">
-        <div className="rounded-lg border bg-gradient-to-br from-purple-50 to-blue-50 p-3">
+        <div className="to-primary-50 rounded-lg border bg-gradient-to-br from-purple-50 p-3">
           <div className="flex items-center gap-2">
             <GraduationCap className="h-5 w-5 text-purple-600" />
             <span className="text-sm font-medium">{course.name}</span>
           </div>
           <Progress value={progressPercentage} className="mt-2 h-1.5" />
-          <p className="mt-1 text-xs text-gray-500">
+          <p className="text-muted-foreground mt-1 text-xs">
             {completedLessons}/{totalLessons} lessons completed
           </p>
         </div>
@@ -206,7 +206,7 @@ export function CourseSidebar({
         <div className="space-y-1">
           {course.modules.slice(0, 2).map(module => (
             <div key={module.id} className="text-sm">
-              <p className="truncate font-medium text-gray-700">{module.title}</p>
+              <p className="text-foreground truncate font-medium">{module.title}</p>
               <div className="mt-1 flex gap-1">
                 {module.skills.slice(0, 2).map(skill => (
                   <Badge key={skill} variant="secondary" className="text-xs capitalize">
@@ -224,7 +224,7 @@ export function CourseSidebar({
   return (
     <div className="flex h-full flex-col">
       {/* Course Header */}
-      <div className="border-b bg-gradient-to-br from-purple-50 to-blue-50 p-4">
+      <div className="to-primary-50 border-b bg-gradient-to-br from-purple-50 p-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <GraduationCap className="h-5 w-5 text-purple-600" />
@@ -236,16 +236,16 @@ export function CourseSidebar({
             </Button>
           )}
         </div>
-        <p className="mt-1 text-sm text-gray-600">{course.description}</p>
+        <p className="text-muted-foreground mt-1 text-sm">{course.description}</p>
 
         {/* Progress */}
         <div className="mt-3">
           <div className="mb-1 flex justify-between text-sm">
-            <span className="text-gray-600">Progress</span>
+            <span className="text-muted-foreground">Progress</span>
             <span className="font-medium">{Math.round(progressPercentage)}%</span>
           </div>
           <Progress value={progressPercentage} className="h-2" />
-          <p className="mt-1 text-xs text-gray-500">
+          <p className="text-muted-foreground mt-1 text-xs">
             {completedLessons} of {totalLessons} lessons completed
           </p>
         </div>
@@ -265,18 +265,18 @@ export function CourseSidebar({
                 {/* Module Header */}
                 <button
                   onClick={() => toggleModule(module.id)}
-                  className="flex w-full items-center gap-2 p-3 text-left transition-colors hover:bg-gray-50"
+                  className="hover:bg-background flex w-full items-center gap-2 p-3 text-left transition-colors"
                 >
                   {isExpanded ? (
-                    <ChevronDown className="h-4 w-4 text-gray-400" />
+                    <ChevronDown className="text-muted-foreground h-4 w-4" />
                   ) : (
-                    <ChevronRight className="h-4 w-4 text-gray-400" />
+                    <ChevronRight className="text-muted-foreground h-4 w-4" />
                   )}
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium">
                       Module {index + 1}: {module.title}
                     </p>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-muted-foreground text-xs">
                       {completedInModule}/{module.lessons.length} lessons • {module.estimatedHours}h
                     </p>
                   </div>
@@ -288,7 +288,7 @@ export function CourseSidebar({
                     ref={el => {
                       itemRefs.current[module.id] = el
                     }}
-                    className="border-t bg-gray-50/50"
+                    className="bg-background/50 border-t"
                   >
                     {module.lessons.map(lesson => (
                       <button
@@ -296,7 +296,7 @@ export function CourseSidebar({
                         onClick={() => onSelectLesson?.(lesson, module)}
                         className={`flex w-full items-start gap-2 p-3 text-left transition-colors hover:bg-white ${
                           currentLessonId === lesson.id
-                            ? 'border-l-2 border-blue-500 bg-blue-50'
+                            ? 'border-primary-400 bg-primary-50 border-l-2'
                             : ''
                         }`}
                       >
@@ -304,7 +304,9 @@ export function CourseSidebar({
                         <div className="min-w-0 flex-1">
                           <p className="truncate text-sm">{lesson.title}</p>
                           <div className="mt-1 flex items-center gap-2">
-                            <span className="text-xs text-gray-400">{lesson.duration} min</span>
+                            <span className="text-muted-foreground text-xs">
+                              {lesson.duration} min
+                            </span>
                             <Badge className={`text-xs ${getDifficultyColor(lesson.difficulty)}`}>
                               {lesson.difficulty}
                             </Badge>
@@ -357,12 +359,12 @@ export function CourseMiniCard({ courseId }: { courseId: string }) {
   if (!course) return null
 
   return (
-    <div className="rounded-lg border bg-gradient-to-br from-purple-50 to-blue-50 p-4">
+    <div className="to-primary-50 rounded-lg border bg-gradient-to-br from-purple-50 p-4">
       <div className="flex items-center gap-2">
         <GraduationCap className="h-5 w-5 text-purple-600" />
         <span className="font-medium">{course.name}</span>
       </div>
-      <p className="mt-1 text-sm text-gray-600">{course.modules.length} modules</p>
+      <p className="text-muted-foreground mt-1 text-sm">{course.modules.length} modules</p>
     </div>
   )
 }

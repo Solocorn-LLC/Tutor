@@ -98,7 +98,7 @@ export function SupportAiAssistant({ role }: SupportAiAssistantProps) {
 
   return (
     <div className="flex h-full min-h-0 flex-col bg-white">
-      <div className="from-role-tutor to-role-tutor-strong flex h-12 shrink-0 items-center gap-2 rounded-t-2xl border-b border-[#E5E7EB] bg-gradient-to-br px-4">
+      <div className="from-role-tutor to-role-tutor-strong border-border flex h-12 shrink-0 items-center gap-2 rounded-t-2xl border-b bg-gradient-to-br px-4">
         <Bot className="h-5 w-5 text-white" />
         <h3 className="text-sm font-semibold text-white">AI Assistant</h3>
       </div>
@@ -113,8 +113,8 @@ export function SupportAiAssistant({ role }: SupportAiAssistantProps) {
               <div
                 className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${
                   message.role === 'user'
-                    ? 'bg-blue-100 text-blue-600'
-                    : 'bg-orange-100 text-orange-600'
+                    ? 'bg-primary-100 text-primary-500'
+                    : 'bg-orange-100 text-orange-700'
                 }`}
               >
                 {message.role === 'user' ? (
@@ -126,8 +126,8 @@ export function SupportAiAssistant({ role }: SupportAiAssistantProps) {
               <div
                 className={`max-w-[80%] rounded-xl px-3 py-2 text-sm ${
                   message.role === 'user'
-                    ? 'bg-blue-600 text-white'
-                    : 'border border-slate-100 bg-white text-slate-700 shadow-sm'
+                    ? 'bg-primary-500 text-white'
+                    : 'text-foreground border border-slate-100 bg-white shadow-sm'
                 }`}
               >
                 {message.text}
@@ -144,7 +144,7 @@ export function SupportAiAssistant({ role }: SupportAiAssistantProps) {
         </div>
       </ScrollArea>
 
-      <div className="flex shrink-0 items-center gap-2 border-t border-[#E5E7EB] bg-white p-3">
+      <div className="border-border flex shrink-0 items-center gap-2 border-t bg-white p-3">
         <Input
           value={input}
           onChange={e => setInput(e.target.value)}
@@ -162,7 +162,7 @@ export function SupportAiAssistant({ role }: SupportAiAssistantProps) {
           size="icon"
           onClick={handleSend}
           disabled={!input.trim() || loading}
-          className="bg-[#2563EB] hover:bg-[#1D4ED8]"
+          className="bg-primary-500 hover:bg-primary"
         >
           {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
         </Button>

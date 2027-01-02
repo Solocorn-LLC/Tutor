@@ -78,7 +78,7 @@ function NavigationOverlay({ isVisible }: { isVisible: boolean }) {
     >
       <div className="flex flex-col items-center gap-4">
         <Loader2 className="h-10 w-10 animate-spin text-[#0057ff]" />
-        <span className="text-sm font-medium text-slate-600">Loading...</span>
+        <span className="text-muted-foreground text-sm font-medium">Loading...</span>
       </div>
     </div>
   )

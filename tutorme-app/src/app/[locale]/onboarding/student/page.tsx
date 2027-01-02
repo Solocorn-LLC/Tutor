@@ -123,12 +123,12 @@ export default function StudentOnboarding() {
 
   if (completed) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gradient-to-b from-blue-50 to-white p-4">
+      <div className="from-primary-50 flex min-h-screen items-center justify-center bg-gradient-to-b to-white p-4">
         <Card className="w-full max-w-md text-center">
           <CardContent className="pb-8 pt-8">
             <CheckCircle className="mx-auto mb-4 h-16 w-16 text-green-500" />
             <h2 className="mb-2 text-2xl font-bold">Welcome to Solocorn!</h2>
-            <p className="text-gray-600">
+            <p className="text-muted-foreground">
               Your profile is set up. Redirecting to your dashboard...
             </p>
           </CardContent>
@@ -138,7 +138,7 @@ export default function StudentOnboarding() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white px-4 py-8">
+    <div className="from-primary-50 min-h-screen bg-gradient-to-b to-white px-4 py-8">
       <div className="mx-auto max-w-2xl">
         <Card>
           <CardHeader>
@@ -154,7 +154,9 @@ export default function StudentOnboarding() {
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <h3 className="text-lg font-medium">What subjects do you want to learn?</h3>
-                  <span className="text-sm text-gray-500">{selectedSubjects.length} selected</span>
+                  <span className="text-muted-foreground text-sm">
+                    {selectedSubjects.length} selected
+                  </span>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   {SUBJECTS.map(subject => (
@@ -163,8 +165,8 @@ export default function StudentOnboarding() {
                       onClick={() => toggleSubject(subject.id)}
                       className={`rounded-lg border p-4 text-left transition-colors ${
                         selectedSubjects.includes(subject.id)
-                          ? 'border-blue-500 bg-blue-50'
-                          : 'border-gray-200 hover:border-gray-300'
+                          ? 'border-primary-400 bg-primary-50'
+                          : 'border-border hover:border-input'
                       }`}
                     >
                       <span className="mr-2 text-2xl">{subject.icon}</span>
@@ -189,10 +191,12 @@ export default function StudentOnboarding() {
               <div className="space-y-6">
                 <div>
                   <h3 className="mb-2 text-lg font-medium">Quick Assessment</h3>
-                  <p className="text-sm text-gray-600">Question {currentQuestion + 1} of 5</p>
+                  <p className="text-muted-foreground text-sm">
+                    Question {currentQuestion + 1} of 5
+                  </p>
                 </div>
 
-                <div className="rounded-lg bg-gray-50 p-6">
+                <div className="bg-background rounded-lg p-6">
                   <p className="mb-4 text-lg font-medium">
                     {DIAGNOSTIC_QUESTIONS[currentQuestion].question}
                   </p>
@@ -201,7 +205,7 @@ export default function StudentOnboarding() {
                       <button
                         key={index}
                         onClick={() => handleAnswer(index)}
-                        className="w-full rounded-lg border border-gray-200 p-3 text-left transition-colors hover:border-blue-500 hover:bg-blue-50"
+                        className="border-border hover:border-primary-400 hover:bg-primary-50 w-full rounded-lg border p-3 text-left transition-colors"
                       >
                         {option}
                       </button>
@@ -215,9 +219,9 @@ export default function StudentOnboarding() {
             {step === 2 && showResults && (
               <div className="space-y-6 text-center">
                 <h3 className="text-lg font-medium">Assessment Complete!</h3>
-                <div className="rounded-lg bg-gray-50 p-6">
-                  <p className="mb-2 text-4xl font-bold text-blue-600">{calculateScore()}/5</p>
-                  <p className="text-gray-600">
+                <div className="bg-background rounded-lg p-6">
+                  <p className="text-primary-500 mb-2 text-4xl font-bold">{calculateScore()}/5</p>
+                  <p className="text-muted-foreground">
                     {calculateScore() >= 4
                       ? 'Great job! You have a strong foundation.'
                       : calculateScore() >= 2

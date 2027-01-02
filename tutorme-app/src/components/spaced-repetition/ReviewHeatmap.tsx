@@ -85,7 +85,7 @@ export function ReviewHeatmap({
   const getLevelColor = (level: number) => {
     switch (level) {
       case 0:
-        return 'bg-gray-100'
+        return 'bg-muted'
       case 1:
         return 'bg-green-200'
       case 2:
@@ -95,7 +95,7 @@ export function ReviewHeatmap({
       case 4:
         return 'bg-green-700'
       default:
-        return 'bg-gray-100'
+        return 'bg-muted'
     }
   }
 
@@ -140,12 +140,12 @@ export function ReviewHeatmap({
               <div className="flex items-center gap-2">
                 <Flame className="h-4 w-4 text-orange-500" />
                 <span className="font-medium">{streakDays}</span>
-                <span className="text-gray-500">day streak</span>
+                <span className="text-muted-foreground">day streak</span>
               </div>
               <div className="flex items-center gap-2">
-                <Target className="h-4 w-4 text-blue-500" />
+                <Target className="text-primary-500 h-4 w-4" />
                 <span className="font-medium">{totalReviews}</span>
-                <span className="text-gray-500">total</span>
+                <span className="text-muted-foreground">total</span>
               </div>
             </div>
           </div>
@@ -159,7 +159,7 @@ export function ReviewHeatmap({
               {monthLabels.map((label, i) => (
                 <span
                   key={i}
-                  className="absolute text-xs text-gray-400"
+                  className="text-muted-foreground absolute text-xs"
                   style={{ left: `${(label.index / weeks.length) * 100}%` }}
                 >
                   {label.month}
@@ -173,7 +173,7 @@ export function ReviewHeatmap({
             {/* Day labels */}
             <div className="mr-2 flex flex-col justify-around py-1">
               {DAYS.filter((_, i) => [1, 3, 5].includes(i)).map(day => (
-                <span key={day} className="h-3 text-xs leading-3 text-gray-400">
+                <span key={day} className="text-muted-foreground h-3 text-xs leading-3">
                   {day}
                 </span>
               ))}
@@ -205,7 +205,7 @@ export function ReviewHeatmap({
           </div>
 
           {/* Legend */}
-          <div className="mt-4 flex items-center justify-between text-xs text-gray-500">
+          <div className="text-muted-foreground mt-4 flex items-center justify-between text-xs">
             <span>Less</span>
             <div className="flex gap-1">
               {[0, 1, 2, 3, 4].map(level => (
@@ -222,18 +222,18 @@ export function ReviewHeatmap({
           {/* Stats */}
           <div className="mt-4 grid grid-cols-3 gap-4 border-t pt-4">
             <div className="text-center">
-              <p className="text-2xl font-bold text-green-600">{streakDays}</p>
-              <p className="text-xs text-gray-500">Current Streak</p>
+              <p className="text-2xl font-bold text-green-700">{streakDays}</p>
+              <p className="text-muted-foreground text-xs">Current Streak</p>
             </div>
             <div className="text-center">
-              <p className="text-2xl font-bold text-blue-600">{longestStreak}</p>
-              <p className="text-xs text-gray-500">Longest Streak</p>
+              <p className="text-primary-500 text-2xl font-bold">{longestStreak}</p>
+              <p className="text-muted-foreground text-xs">Longest Streak</p>
             </div>
             <div className="text-center">
               <p className="text-2xl font-bold text-purple-600">
                 {Math.round((totalReviews / 365) * 7)}/7
               </p>
-              <p className="text-xs text-gray-500">Weekly Average</p>
+              <p className="text-muted-foreground text-xs">Weekly Average</p>
             </div>
           </div>
         </CardContent>

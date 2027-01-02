@@ -317,10 +317,10 @@ export default function EnglishTutorPage() {
 
   if (!enrollment) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50">
+      <div className="bg-background flex min-h-screen items-center justify-center">
         <div className="text-center">
-          <div className="mx-auto h-8 w-8 animate-spin rounded-full border-b-2 border-blue-600"></div>
-          <p className="mt-2 text-gray-600">Loading English Tutor...</p>
+          <div className="border-primary-500 mx-auto h-8 w-8 animate-spin rounded-full border-b-2"></div>
+          <p className="text-muted-foreground mt-2">Loading English Tutor...</p>
         </div>
       </div>
     )
@@ -330,7 +330,7 @@ export default function EnglishTutorPage() {
   const currentMood = getMood(lastAssistantMessage?.hintType)
 
   return (
-    <div className="flex min-h-screen flex-col bg-gray-50">
+    <div className="bg-background flex min-h-screen flex-col">
       {/* Header */}
       <header className="shrink-0 border-b bg-white px-4 py-3">
         <div className="mx-auto flex max-w-7xl items-center justify-between">
@@ -340,7 +340,7 @@ export default function EnglishTutorPage() {
             </Button>
             <div>
               <h1 className="font-semibold">English AI Tutor</h1>
-              <div className="flex items-center gap-2 text-sm text-gray-500">
+              <div className="text-muted-foreground flex items-center gap-2 text-sm">
                 <Badge variant="outline">{enrollment.englishLevel}</Badge>
                 <span>Age: {enrollment.teachingAge}</span>
                 <span>{enrollment.voiceGender}</span>
@@ -358,7 +358,7 @@ export default function EnglishTutorPage() {
           <div className="flex items-center gap-3">
             {/* Usage Badge */}
             <div className="hidden text-right sm:block">
-              <p className="text-xs text-gray-500">
+              <p className="text-muted-foreground text-xs">
                 {usage.remaining === -1 ? 'Unlimited' : `${usage.remaining} left`}
               </p>
             </div>
@@ -455,7 +455,7 @@ export default function EnglishTutorPage() {
               <AIAvatar isSpeaking={isSpeaking} mood={currentMood} size="md" />
               <div className="mt-4">
                 <h2 className="text-xl font-semibold">Your English Tutor</h2>
-                <p className="mt-1 text-sm text-gray-500">
+                <p className="text-muted-foreground mt-1 text-sm">
                   I'm teaching you like a {enrollment.teachingAge}-year-old with a{' '}
                   {enrollment.voiceGender} {enrollment.voiceAccent} voice.
                 </p>
@@ -492,7 +492,7 @@ export default function EnglishTutorPage() {
 
           {/* Middle: Content Area (Lesson/Learning Space) */}
           <Card className="min-h-[200px] flex-1 p-4">
-            <div className="flex h-full flex-col items-center justify-center text-center text-gray-400">
+            <div className="text-muted-foreground flex h-full flex-col items-center justify-center text-center">
               <Lightbulb className="mb-3 h-12 w-12 opacity-50" />
               <p className="text-sm">Learning Content Area</p>
               <p className="mt-1 text-xs">Interactive lessons and exercises will appear here</p>
@@ -517,7 +517,7 @@ export default function EnglishTutorPage() {
                     <div
                       className={`max-w-[80%] rounded-lg p-3 ${
                         message.role === 'user'
-                          ? 'bg-blue-500 text-white'
+                          ? 'bg-primary-500 text-white'
                           : 'border bg-white shadow-sm'
                       }`}
                     >
@@ -537,9 +537,9 @@ export default function EnglishTutorPage() {
                     <AIAvatarPlaceholder mood="thinking" size="sm" />
                     <div className="rounded-lg border bg-white p-3">
                       <div className="flex gap-1">
-                        <span className="h-2 w-2 animate-bounce rounded-full bg-blue-500" />
-                        <span className="h-2 w-2 animate-bounce rounded-full bg-blue-500 delay-100" />
-                        <span className="h-2 w-2 animate-bounce rounded-full bg-blue-500 delay-200" />
+                        <span className="bg-primary-500 h-2 w-2 animate-bounce rounded-full" />
+                        <span className="bg-primary-500 h-2 w-2 animate-bounce rounded-full delay-100" />
+                        <span className="bg-primary-500 h-2 w-2 animate-bounce rounded-full delay-200" />
                       </div>
                     </div>
                   </div>
@@ -550,7 +550,7 @@ export default function EnglishTutorPage() {
             </ScrollArea>
 
             {/* Input Area */}
-            <div className="border-t bg-gray-50 p-4">
+            <div className="bg-background border-t p-4">
               <div className="flex gap-2">
                 <Button
                   variant="outline"
@@ -577,7 +577,7 @@ export default function EnglishTutorPage() {
               </div>
 
               {usage.remaining === 0 && (
-                <p className="mt-2 text-center text-sm text-orange-600">
+                <p className="mt-2 text-center text-sm text-orange-700">
                   Daily message limit reached. Upgrade for unlimited messages.
                 </p>
               )}

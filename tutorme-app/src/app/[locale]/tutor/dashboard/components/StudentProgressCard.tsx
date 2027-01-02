@@ -101,11 +101,11 @@ export function StudentProgressCard({ students = [], loading }: StudentProgressC
 
   if (loading) {
     return (
-      <Card className="border border-slate-200 bg-white/95 shadow-xl backdrop-blur-md">
+      <Card className="border-border border bg-white/95 shadow-xl backdrop-blur-md">
         <CardContent className="p-6">
           <div className="space-y-4">
             {[1, 2, 3].map(i => (
-              <div key={i} className="h-20 animate-pulse rounded bg-gray-100" />
+              <div key={i} className="bg-muted h-20 animate-pulse rounded" />
             ))}
           </div>
         </CardContent>
@@ -114,11 +114,11 @@ export function StudentProgressCard({ students = [], loading }: StudentProgressC
   }
 
   return (
-    <Card className="border border-slate-200 bg-white/95 shadow-xl backdrop-blur-md">
+    <Card className="border-border border bg-white/95 shadow-xl backdrop-blur-md">
       <CardHeader className="space-y-3">
         <div className="flex items-center justify-between">
           <CardTitle className="flex items-center gap-2 text-base">
-            <TrendingUp className="h-5 w-5 text-blue-500" />
+            <TrendingUp className="text-primary-500 h-5 w-5" />
             Student Progress
           </CardTitle>
           {summary.riskCount > 0 && (
@@ -129,13 +129,13 @@ export function StudentProgressCard({ students = [], loading }: StudentProgressC
           )}
         </div>
         <div className="grid grid-cols-3 gap-2 text-center">
-          <div className="rounded-lg bg-blue-50 p-2">
-            <p className="text-lg font-bold text-blue-600">{summary.avgProgress}%</p>
-            <p className="text-xs text-blue-500">Avg progress</p>
+          <div className="bg-primary-50 rounded-lg p-2">
+            <p className="text-primary-500 text-lg font-bold">{summary.avgProgress}%</p>
+            <p className="text-primary-500 text-xs">Avg progress</p>
           </div>
           <div className="rounded-lg bg-green-50 p-2">
             <p className="text-lg font-bold text-green-700">{summary.avgEngagement}%</p>
-            <p className="text-xs text-green-600">Engagement</p>
+            <p className="text-xs text-green-700">Engagement</p>
           </div>
           <div className="rounded-lg bg-purple-50 p-2">
             <p className="text-lg font-bold text-purple-700">{students.length}</p>
@@ -161,7 +161,7 @@ export function StudentProgressCard({ students = [], loading }: StudentProgressC
             return (
               <div
                 key={student.id}
-                className="space-y-2 rounded-lg border border-slate-200 bg-white/50 p-3"
+                className="border-border space-y-2 rounded-lg border bg-white/50 p-3"
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="min-w-0">

@@ -56,7 +56,7 @@ export function AdminHeader({ collapsed }: AdminHeaderProps) {
         {/* Notifications */}
         <Button variant="ghost" size="icon" className="relative">
           <Bell size={20} />
-          <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[10px] font-medium text-white">
+          <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-red-600 text-[10px] font-medium text-white">
             3
           </span>
         </Button>
@@ -67,7 +67,7 @@ export function AdminHeader({ collapsed }: AdminHeaderProps) {
             <Button variant="ghost" className="flex items-center gap-2">
               <Avatar className="h-8 w-8">
                 <AvatarImage src="" />
-                <AvatarFallback className="bg-blue-100 text-sm text-blue-700">
+                <AvatarFallback className="bg-primary-100 text-primary-600 text-sm">
                   {userInitials}
                 </AvatarFallback>
               </Avatar>

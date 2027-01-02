@@ -40,8 +40,8 @@ export function TimerInput({ value, onChange, disabled }: TimerInputProps) {
   }
 
   return (
-    <div className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-2 py-1.5 shadow-sm">
-      <Timer className="h-4 w-4 text-slate-400" />
+    <div className="border-border inline-flex items-center gap-2 rounded-lg border bg-white px-2 py-1.5 shadow-sm">
+      <Timer className="text-muted-foreground h-4 w-4" />
       <div className="flex items-center gap-1">
         <input
           type="text"
@@ -55,9 +55,9 @@ export function TimerInput({ value, onChange, disabled }: TimerInputProps) {
             commit(h, minutes)
           }}
           onBlur={() => setHourValue(String(hours).padStart(2, '0'))}
-          className="h-8 w-9 rounded border border-slate-200 bg-slate-50 text-center text-xs font-medium text-slate-700 focus:border-blue-400 focus:outline-none disabled:opacity-50"
+          className="border-border bg-background text-foreground h-8 w-9 rounded border text-center text-xs font-medium focus:border-blue-400 focus:outline-none disabled:opacity-50"
         />
-        <span className="text-xs text-slate-400">:</span>
+        <span className="text-muted-foreground text-xs">:</span>
         <input
           type="text"
           inputMode="numeric"
@@ -70,10 +70,10 @@ export function TimerInput({ value, onChange, disabled }: TimerInputProps) {
             commit(hours, m)
           }}
           onBlur={() => setMinuteValue(String(minutes).padStart(2, '0'))}
-          className="h-8 w-9 rounded border border-slate-200 bg-slate-50 text-center text-xs font-medium text-slate-700 focus:border-blue-400 focus:outline-none disabled:opacity-50"
+          className="border-border bg-background text-foreground h-8 w-9 rounded border text-center text-xs font-medium focus:border-blue-400 focus:outline-none disabled:opacity-50"
         />
       </div>
-      <span className="text-[11px] text-slate-400">HH:MM</span>
+      <span className="text-muted-foreground text-[11px]">HH:MM</span>
     </div>
   )
 }

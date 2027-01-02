@@ -66,7 +66,7 @@ function formatFileSize(bytes: number): string {
 function getResourceIcon(type: string) {
   switch (type) {
     case 'document':
-      return <FileText className="h-8 w-8 text-blue-500" />
+      return <FileText className="text-primary-500 h-8 w-8" />
     case 'image':
       return <Image className="h-8 w-8 text-green-500" />
     case 'spreadsheet':
@@ -74,7 +74,7 @@ function getResourceIcon(type: string) {
     case 'video':
       return <Video className="h-8 w-8 text-red-500" />
     default:
-      return <File className="h-8 w-8 text-gray-500" />
+      return <File className="text-muted-foreground h-8 w-8" />
   }
 }
 
@@ -303,11 +303,11 @@ export default function TutorResourcesPage() {
     <div className="w-full px-4 py-8 sm:px-6 lg:px-8">
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-bold text-gray-900">
+          <h1 className="text-foreground flex items-center gap-2 text-2xl font-bold">
             <FolderOpen className="h-6 w-6" />
             Resources
           </h1>
-          <p className="mt-1 text-gray-600">Manage your teaching materials and documents</p>
+          <p className="text-muted-foreground mt-1">Manage your teaching materials and documents</p>
         </div>
         <Button onClick={() => setUploadDialogOpen(true)}>
           <Plus className="mr-2 h-4 w-4" />
@@ -318,7 +318,7 @@ export default function TutorResourcesPage() {
       <Card className="mb-6">
         <CardContent className="pt-6">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
+            <Search className="text-muted-foreground absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2" />
             <Input
               placeholder="Search resources..."
               value={searchQuery}
@@ -345,10 +345,10 @@ export default function TutorResourcesPage() {
         <Card>
           <CardContent className="py-12 text-center">
             <FolderOpen className="mx-auto mb-4 h-12 w-12 text-gray-300" />
-            <h3 className="mb-2 text-lg font-medium text-gray-700">
+            <h3 className="text-foreground mb-2 text-lg font-medium">
               {searchQuery ? 'No resources found' : 'No resources yet'}
             </h3>
-            <p className="mb-4 text-gray-500">
+            <p className="text-muted-foreground mb-4">
               {searchQuery
                 ? 'Try adjusting your search'
                 : 'Upload your first teaching resource to get started'}
@@ -395,10 +395,12 @@ export default function TutorResourcesPage() {
                   {resource.name}
                 </h3>
                 {resource.description && (
-                  <p className="mt-1 line-clamp-2 text-sm text-gray-500">{resource.description}</p>
+                  <p className="text-muted-foreground mt-1 line-clamp-2 text-sm">
+                    {resource.description}
+                  </p>
                 )}
                 <div className="mt-3 flex items-center justify-between">
-                  <p className="text-sm text-gray-500">{formatFileSize(resource.size)}</p>
+                  <p className="text-muted-foreground text-sm">{formatFileSize(resource.size)}</p>
                   {resource.tags.length > 0 && (
                     <div className="flex gap-1">
                       {resource.tags.slice(0, 2).map((tag, i) => (
@@ -423,8 +425,8 @@ export default function TutorResourcesPage() {
             onClick={() => setUploadDialogOpen(true)}
           >
             <CardContent className="flex h-full min-h-[160px] flex-col items-center justify-center p-4">
-              <Plus className="mb-2 h-10 w-10 text-gray-400" />
-              <p className="font-medium text-gray-500">Upload New</p>
+              <Plus className="text-muted-foreground mb-2 h-10 w-10" />
+              <p className="text-muted-foreground font-medium">Upload New</p>
             </CardContent>
           </Card>
         </div>
@@ -450,25 +452,25 @@ export default function TutorResourcesPage() {
                 onClick={() => setShareMode('all')}
                 className={`flex flex-col items-center gap-2 rounded-lg border-2 p-4 transition-colors ${
                   shareMode === 'all'
-                    ? 'border-blue-500 bg-blue-50'
-                    : 'border-gray-200 hover:bg-gray-50'
+                    ? 'border-primary-400 bg-primary-50'
+                    : 'border-border hover:bg-background'
                 }`}
               >
-                <Users className="h-6 w-6 text-blue-500" />
+                <Users className="text-primary-500 h-6 w-6" />
                 <span className="text-sm font-medium">All My Students</span>
-                <span className="text-xs text-gray-500">All enrolled students</span>
+                <span className="text-muted-foreground text-xs">All enrolled students</span>
               </button>
               <button
                 onClick={() => setShareMode('specific')}
                 className={`flex flex-col items-center gap-2 rounded-lg border-2 p-4 transition-colors ${
                   shareMode === 'specific'
-                    ? 'border-blue-500 bg-blue-50'
-                    : 'border-gray-200 hover:bg-gray-50'
+                    ? 'border-primary-400 bg-primary-50'
+                    : 'border-border hover:bg-background'
                 }`}
               >
                 <Lock className="h-6 w-6 text-purple-600" />
                 <span className="text-sm font-medium">Specific Students</span>
-                <span className="text-xs text-gray-500">Coming soon</span>
+                <span className="text-muted-foreground text-xs">Coming soon</span>
               </button>
             </div>
 
@@ -523,11 +525,11 @@ export default function TutorResourcesPage() {
               />
               <div
                 onClick={() => fileInputRef.current?.click()}
-                className="cursor-pointer rounded-lg border-2 border-dashed p-6 text-center transition-colors hover:bg-gray-50"
+                className="hover:bg-background cursor-pointer rounded-lg border-2 border-dashed p-6 text-center transition-colors"
               >
                 {selectedFile ? (
                   <div className="flex items-center justify-center gap-2">
-                    <FileText className="h-5 w-5 text-blue-500" />
+                    <FileText className="text-primary-500 h-5 w-5" />
                     <span className="font-medium">{selectedFile.name}</span>
                     <button
                       onClick={e => {
@@ -541,9 +543,9 @@ export default function TutorResourcesPage() {
                   </div>
                 ) : (
                   <>
-                    <Plus className="mx-auto mb-2 h-8 w-8 text-gray-400" />
-                    <p className="text-sm text-gray-500">Click to select a file</p>
-                    <p className="mt-1 text-xs text-gray-400">Max size: 100MB</p>
+                    <Plus className="text-muted-foreground mx-auto mb-2 h-8 w-8" />
+                    <p className="text-muted-foreground text-sm">Click to select a file</p>
+                    <p className="text-muted-foreground mt-1 text-xs">Max size: 100MB</p>
                   </>
                 )}
               </div>
@@ -593,7 +595,7 @@ export default function TutorResourcesPage() {
                 id="isPublic"
                 checked={uploadForm.isPublic}
                 onChange={e => setUploadForm(prev => ({ ...prev, isPublic: e.target.checked }))}
-                className="rounded border-gray-300"
+                className="border-input rounded"
               />
               <Label htmlFor="isPublic" className="cursor-pointer text-sm">
                 Make this resource public to students

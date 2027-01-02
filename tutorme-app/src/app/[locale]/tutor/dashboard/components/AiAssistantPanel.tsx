@@ -280,7 +280,7 @@ export function AiAssistantPanel({
       {/* Chat messages — scrollable area */}
       <div className="min-h-0 flex-1 overflow-y-auto rounded-xl bg-white/80 p-3 shadow-sm">
         {displayMessages.length === 0 && !isBusy ? (
-          <p className="text-sm text-gray-400">Ask the AI Assistant anything.</p>
+          <p className="text-muted-foreground text-sm">Ask the AI Assistant anything.</p>
         ) : (
           <div className="space-y-3">
             <AnimatePresence initial={false}>
@@ -300,7 +300,9 @@ export function AiAssistantPanel({
                     transition={{ duration: 0.35, ease: 'easeOut' }}
                     style={{ originY: 1 }}
                     className={`max-w-[80%] whitespace-pre-line rounded-lg px-3 py-2 text-sm ${
-                      m.role === 'user' ? 'bg-blue-50 text-blue-900' : 'bg-gray-50 text-gray-900'
+                      m.role === 'user'
+                        ? 'bg-primary-50 text-primary-800'
+                        : 'bg-background text-foreground'
                     }`}
                   >
                     {m.text}
@@ -309,7 +311,7 @@ export function AiAssistantPanel({
               ))}
             </AnimatePresence>
             {isLoading && (
-              <div className="flex items-center gap-2 text-xs text-gray-400">
+              <div className="text-muted-foreground flex items-center gap-2 text-xs">
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 AI Assistant is thinking…
               </div>
@@ -337,7 +339,7 @@ export function AiAssistantPanel({
           />
           <Button
             size="icon"
-            className="absolute bottom-2 right-2 h-8 w-8 rounded-lg bg-blue-500 text-white hover:bg-blue-600 disabled:opacity-50"
+            className="bg-primary-500 hover:bg-primary-600 absolute bottom-2 right-2 h-8 w-8 rounded-lg text-white disabled:opacity-50"
             onClick={handleSend}
             disabled={isBusy || !input.trim()}
           >

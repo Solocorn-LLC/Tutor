@@ -878,10 +878,10 @@ function TutorDashboardContent() {
               value="liveDemos"
               className="mt-0 flex min-h-0 flex-1 flex-col overflow-hidden"
             >
-              <Card className="flex h-full flex-col overflow-hidden border border-slate-200 bg-white/95 shadow-2xl backdrop-blur-md">
+              <Card className="border-border flex h-full flex-col overflow-hidden border bg-white/95 shadow-2xl backdrop-blur-md">
                 <CardHeader className="pb-3">
-                  <CardTitle className="flex items-center gap-2 text-lg font-semibold text-slate-900">
-                    <Calendar className="h-5 w-5 text-slate-600" />
+                  <CardTitle className="text-foreground flex items-center gap-2 text-lg font-semibold">
+                    <Calendar className="text-muted-foreground h-5 w-5" />
                     Classes
                     <span className="text-muted-foreground text-sm font-normal">
                       Demo classes you have created
@@ -935,7 +935,7 @@ function TutorDashboardContent() {
                             </div>
                           </div>
                           <div className="h-10 w-[480px] self-center rounded-md bg-white px-3 py-2">
-                            <p className="line-clamp-1 text-xs text-gray-700">
+                            <p className="text-foreground line-clamp-1 text-xs">
                               {demo.description || 'No description'}
                             </p>
                           </div>
@@ -1004,7 +1004,7 @@ function TutorDashboardContent() {
             setCancelModalOpen(open)
           }}
         >
-          <DialogContent className="max-w-2xl border border-slate-200 shadow-2xl">
+          <DialogContent className="border-border max-w-2xl border shadow-2xl">
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2 text-white">
                 <Calendar className="text-primary h-5 w-5" />
@@ -1094,7 +1094,7 @@ function TutorDashboardContent() {
                         >
                           <div className="min-w-0 flex-1 space-y-1">
                             <div className="flex flex-wrap items-center gap-2">
-                              <p className="truncate font-medium text-gray-900">
+                              <p className="text-foreground truncate font-medium">
                                 {sessionsCourseMeta?.name || session.title || 'Untitled Session'}
                               </p>
                               <Badge

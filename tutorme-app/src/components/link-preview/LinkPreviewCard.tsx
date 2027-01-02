@@ -137,7 +137,7 @@ export function LinkPreviewCard({
       {/* Header / drag handle */}
       <div
         className={cn(
-          'flex items-center gap-2 border-b border-slate-100 bg-slate-50 px-3 py-2',
+          'border-border bg-background flex items-center gap-2 border-b px-3 py-2',
           !readOnly && 'cursor-grab active:cursor-grabbing'
         )}
         onMouseDown={handleMouseDownDrag}
@@ -152,9 +152,12 @@ export function LinkPreviewCard({
             }}
           />
         ) : (
-          <FileText className="h-4 w-4 flex-shrink-0 text-slate-400" />
+          <FileText className="text-muted-foreground h-4 w-4 flex-shrink-0" />
         )}
-        <span className="min-w-0 flex-1 truncate text-xs font-medium text-slate-600" title={title}>
+        <span
+          className="text-muted-foreground min-w-0 flex-1 truncate text-xs font-medium"
+          title={title}
+        >
           {item.siteName || item.url}
         </span>
         <div className="flex items-center gap-1">
@@ -162,7 +165,7 @@ export function LinkPreviewCard({
             href={item.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-5 w-5 items-center justify-center rounded text-slate-400 hover:bg-slate-200 hover:text-slate-600"
+            className="text-muted-foreground hover:text-foreground flex h-5 w-5 items-center justify-center rounded hover:bg-slate-200"
             title="Open link"
             onMouseDown={e => e.stopPropagation()}
           >
@@ -172,7 +175,7 @@ export function LinkPreviewCard({
             <button
               type="button"
               onClick={onRemove}
-              className="flex h-5 w-5 items-center justify-center rounded text-slate-400 hover:bg-red-100 hover:text-red-600"
+              className="text-muted-foreground flex h-5 w-5 items-center justify-center rounded hover:bg-red-100 hover:text-red-600"
               title="Remove preview"
               onMouseDown={e => e.stopPropagation()}
             >
@@ -200,7 +203,7 @@ export function LinkPreviewCard({
       >
         {hasImage && imageHeight > 40 && (
           <div
-            className="relative w-full flex-shrink-0 overflow-hidden bg-slate-100"
+            className="bg-muted relative w-full flex-shrink-0 overflow-hidden"
             style={{ height: imageHeight }}
           >
             <img
@@ -214,14 +217,14 @@ export function LinkPreviewCard({
           </div>
         )}
         <div className="flex min-h-0 flex-1 flex-col p-3">
-          <h4 className="line-clamp-2 text-sm font-semibold text-slate-800" title={title}>
+          <h4 className="text-foreground line-clamp-2 text-sm font-semibold" title={title}>
             {title}
           </h4>
           {item.description ? (
-            <p className="mt-1 line-clamp-3 text-xs text-slate-500">{item.description}</p>
+            <p className="text-muted-foreground mt-1 line-clamp-3 text-xs">{item.description}</p>
           ) : null}
           {item.isFile && item.fileType ? (
-            <span className="mt-auto inline-flex w-fit items-center rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-medium text-blue-600">
+            <span className="bg-primary-50 text-primary-500 mt-auto inline-flex w-fit items-center rounded-full px-2 py-0.5 text-[10px] font-medium">
               {item.fileType}
             </span>
           ) : null}

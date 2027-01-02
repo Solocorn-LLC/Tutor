@@ -199,10 +199,10 @@ export default function TutorOnboarding() {
       <div key={category.id} className="space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <BookOpen className="h-4 w-4 text-[#1D4ED8]" />
-            <h4 className="font-semibold text-gray-900">{category.label}</h4>
+            <BookOpen className="text-primary h-4 w-4" />
+            <h4 className="text-foreground font-semibold">{category.label}</h4>
             {selectedCount > 0 && (
-              <Badge variant="secondary" className="bg-[#1D4ED8]/20 text-xs text-[#1F2933]">
+              <Badge variant="secondary" className="bg-primary/20 text-foreground text-xs">
                 {selectedCount}
               </Badge>
             )}
@@ -212,7 +212,7 @@ export default function TutorOnboarding() {
               variant="ghost"
               size="sm"
               onClick={() => selectAllInCategory(category.exams)}
-              className="h-7 text-xs text-[#1D4ED8] hover:text-[#1e40af]"
+              className="text-primary h-7 text-xs hover:text-[#1e40af]"
             >
               All
             </Button>
@@ -220,7 +220,7 @@ export default function TutorOnboarding() {
               variant="ghost"
               size="sm"
               onClick={() => clearAllInCategory(category.exams)}
-              className="h-7 text-xs text-gray-500 hover:text-gray-700"
+              className="hover:text-foreground h-7 text-xs text-gray-500"
             >
               Clear
             </Button>
@@ -234,8 +234,8 @@ export default function TutorOnboarding() {
               className={cn(
                 'flex cursor-pointer items-center gap-2 rounded-md p-2 transition-colors',
                 selectedCategories.includes(exam)
-                  ? 'border border-[#1D4ED8]/30 bg-[#1D4ED8]/10'
-                  : 'border border-transparent hover:bg-gray-50'
+                  ? 'border-primary/30 bg-primary/10 border'
+                  : 'hover:bg-background border border-transparent'
               )}
             >
               <Checkbox
@@ -245,7 +245,9 @@ export default function TutorOnboarding() {
               <span
                 className={cn(
                   'text-sm',
-                  selectedCategories.includes(exam) ? 'font-medium text-[#1F2933]' : 'text-gray-700'
+                  selectedCategories.includes(exam)
+                    ? 'text-foreground font-medium'
+                    : 'text-foreground'
                 )}
               >
                 {exam}
@@ -307,7 +309,7 @@ export default function TutorOnboarding() {
           <CardContent className="pb-8 pt-8">
             <CheckCircle className="mx-auto mb-4 h-16 w-16 text-green-500" />
             <h2 className="mb-2 text-2xl font-bold">Welcome to Solocorn!</h2>
-            <p className="text-gray-600">
+            <p className="text-muted-foreground">
               Your tutor profile is set up. Redirecting to your dashboard...
             </p>
           </CardContent>
@@ -370,10 +372,10 @@ export default function TutorOnboarding() {
               <div className="space-y-6">
                 {/* Header */}
                 <div className="mb-6 text-center">
-                  <h3 className="mb-2 text-xl font-bold text-[#1F2933]">
+                  <h3 className="text-foreground mb-2 text-xl font-bold">
                     Select Your Teaching Areas
                   </h3>
-                  <p className="text-gray-600">
+                  <p className="text-muted-foreground">
                     Select your regions, countries, and the categories you teach.
                   </p>
                 </div>
@@ -385,14 +387,14 @@ export default function TutorOnboarding() {
                       {/* Region Selection */}
                       <div className="space-y-2">
                         <Label className="flex items-center gap-2 text-sm font-medium">
-                          <Globe className="h-4 w-4 text-[#1D4ED8]" />
+                          <Globe className="text-primary h-4 w-4" />
                           Regions
                         </Label>
                         <div className="scrollbar-no-arrows max-h-[150px] overflow-y-auto rounded-md border p-2">
                           {REGIONS.map(region => (
                             <label
                               key={region.id}
-                              className="flex cursor-pointer items-center gap-2 rounded p-1.5 hover:bg-gray-50"
+                              className="hover:bg-background flex cursor-pointer items-center gap-2 rounded p-1.5"
                             >
                               <Checkbox
                                 checked={selectedRegions.includes(region.id)}
@@ -418,7 +420,7 @@ export default function TutorOnboarding() {
                             availableCountries.map(country => (
                               <label
                                 key={country.code}
-                                className="flex cursor-pointer items-center gap-2 rounded p-1.5 hover:bg-gray-50"
+                                className="hover:bg-background flex cursor-pointer items-center gap-2 rounded p-1.5"
                               >
                                 <Checkbox
                                   checked={selectedCountries.includes(country.code)}
@@ -437,7 +439,7 @@ export default function TutorOnboarding() {
                     {selectedCategories.length > 0 && (
                       <div className="mt-3 flex items-center gap-2 border-t pt-3">
                         <Check className="h-4 w-4 text-green-500" />
-                        <span className="text-sm text-gray-600">
+                        <span className="text-muted-foreground text-sm">
                           {selectedCategories.length} categor
                           {selectedCategories.length === 1 ? 'y' : 'ies'} selected
                         </span>
@@ -555,7 +557,7 @@ export default function TutorOnboarding() {
                     <Card>
                       <CardHeader className="pb-2">
                         <CardTitle className="flex items-center gap-2 text-base">
-                          <Plus className="h-4 w-4 text-[#1D4ED8]" />
+                          <Plus className="text-primary h-4 w-4" />
                           Your Own Category
                         </CardTitle>
                         <CardDescription className="text-xs">
@@ -588,7 +590,7 @@ export default function TutorOnboarding() {
                     <Card className="flex h-[300px] flex-col">
                       <CardHeader className="pb-2">
                         <CardTitle className="flex items-center gap-2 text-base">
-                          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#1D4ED8] text-xs text-white">
+                          <span className="bg-primary flex h-6 w-6 items-center justify-center rounded-full text-xs text-white">
                             {selectedCategories.length}
                           </span>
                           Selected
@@ -606,7 +608,7 @@ export default function TutorOnboarding() {
                               <Badge
                                 key={cat}
                                 variant="secondary"
-                                className="cursor-pointer bg-[#1D4ED8]/20 pr-1 text-[#1F2933] hover:bg-[#1D4ED8]/30"
+                                className="bg-primary/20 text-foreground hover:bg-primary/30 cursor-pointer pr-1"
                               >
                                 {cat}
                                 <button
@@ -655,7 +657,9 @@ export default function TutorOnboarding() {
             {step === 3 && (
               <div className="space-y-4">
                 <h3 className="text-lg font-medium">When are you available?</h3>
-                <p className="text-sm text-gray-600">Select your preferred teaching hours</p>
+                <p className="text-muted-foreground text-sm">
+                  Select your preferred teaching hours
+                </p>
 
                 <div className="scrollbar-no-arrows max-h-96 space-y-4 overflow-y-auto">
                   {DAYS.map(day => (
@@ -668,8 +672,8 @@ export default function TutorOnboarding() {
                             onClick={() => toggleTimeSlot(day, time)}
                             className={`rounded border px-3 py-1 text-sm transition-colors ${
                               availability[day]?.includes(time)
-                                ? 'border-green-500 bg-green-500 text-white'
-                                : 'border-gray-200 hover:border-green-300'
+                                ? 'border-green-500 bg-green-700 text-white'
+                                : 'border-border hover:border-green-300'
                             }`}
                           >
                             {time}
@@ -696,14 +700,14 @@ export default function TutorOnboarding() {
               <div className="space-y-6">
                 <div>
                   <h3 className="text-lg font-medium">Set Your Hourly Rate</h3>
-                  <p className="text-sm text-gray-600">
+                  <p className="text-muted-foreground text-sm">
                     Students will pay this rate for 1-on-1 sessions
                   </p>
                 </div>
 
-                <div className="rounded-lg bg-gray-50 p-6">
+                <div className="bg-background rounded-lg p-6">
                   <div className="mb-4 flex items-center gap-2">
-                    <DollarSign className="h-6 w-6 text-gray-600" />
+                    <DollarSign className="text-muted-foreground h-6 w-6" />
                     <Input
                       type="number"
                       placeholder="50"
@@ -711,12 +715,12 @@ export default function TutorOnboarding() {
                       onChange={e => setHourlyRate(e.target.value)}
                       className="text-2xl font-bold"
                     />
-                    <span className="text-gray-600">/ hour</span>
+                    <span className="text-muted-foreground">/ hour</span>
                   </div>
 
                   <div className="text-sm text-gray-500">
                     <p>Platform fee: 20%</p>
-                    <p className="font-medium text-gray-700">
+                    <p className="text-foreground font-medium">
                       You receive: $
                       {hourlyRate ? (parseFloat(hourlyRate) * 0.8).toFixed(2) : '0.00'} / hour
                     </p>

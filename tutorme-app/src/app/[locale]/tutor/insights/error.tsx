@@ -22,17 +22,17 @@ export default function InsightsError({
   }, [error])
 
   return (
-    <div className="flex min-h-screen w-full flex-col items-center justify-center gap-4 bg-gray-50 p-6 text-center">
-      <p className="text-base font-semibold text-slate-800">
+    <div className="bg-background flex min-h-screen w-full flex-col items-center justify-center gap-4 p-6 text-center">
+      <p className="text-foreground text-base font-semibold">
         Something went wrong loading the insights builder.
       </p>
-      <p className="max-w-md text-sm text-slate-500">
+      <p className="text-muted-foreground max-w-md text-sm">
         {error?.message || 'An unexpected error occurred.'}
       </p>
       <div className="flex gap-2">
         <button
           onClick={reset}
-          className="rounded-md bg-blue-500 px-4 py-2 text-sm font-medium text-white hover:bg-blue-600"
+          className="bg-primary-500 hover:bg-primary-600 rounded-md px-4 py-2 text-sm font-medium text-white"
         >
           Try again
         </button>
@@ -40,7 +40,7 @@ export default function InsightsError({
           onClick={() => {
             window.location.href = '/tutor/dashboard'
           }}
-          className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          className="border-input text-foreground hover:bg-background rounded-md border bg-white px-4 py-2 text-sm font-medium"
         >
           Back to dashboard
         </button>

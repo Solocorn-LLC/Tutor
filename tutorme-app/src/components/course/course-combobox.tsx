@@ -81,16 +81,16 @@ export function CourseCombobox({
         type="button"
         disabled={disabled}
         onClick={() => setOpen(o => !o)}
-        className="focus:border-role-student flex w-full items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-left text-sm text-gray-900 hover:border-gray-300 focus:outline-none disabled:opacity-60"
+        className="focus:border-role-student border-border text-foreground hover:border-input flex w-full items-center gap-2 rounded-lg border bg-white px-3 py-2 text-left text-sm focus:outline-none disabled:opacity-60"
       >
-        <BookOpen className="h-4 w-4 shrink-0 text-gray-400" />
+        <BookOpen className="text-muted-foreground h-4 w-4 shrink-0" />
         {selected ? (
           <>
             <span className="min-w-0 flex-1 truncate">{selected.name}</span>
             {badge(selected.isPublished)}
           </>
         ) : (
-          <span className="min-w-0 flex-1 truncate text-gray-400">{placeholder}</span>
+          <span className="text-muted-foreground min-w-0 flex-1 truncate">{placeholder}</span>
         )}
         {allowClear && selected ? (
           <span
@@ -107,32 +107,34 @@ export function CourseCombobox({
                 onChange(null)
               }
             }}
-            className="rounded p-0.5 text-gray-400 hover:bg-gray-100 hover:text-gray-700"
+            className="text-muted-foreground hover:bg-muted hover:text-foreground rounded p-0.5"
           >
             <X className="h-3.5 w-3.5" />
           </span>
         ) : (
-          <ChevronsUpDown className="h-3.5 w-3.5 shrink-0 text-gray-400" />
+          <ChevronsUpDown className="text-muted-foreground h-3.5 w-3.5 shrink-0" />
         )}
       </button>
 
       {open ? (
-        <div className="absolute z-50 mt-1 w-full overflow-hidden rounded-lg border border-gray-200 bg-white shadow-xl">
+        <div className="border-border absolute z-50 mt-1 w-full overflow-hidden rounded-lg border bg-white shadow-xl">
           <div className="relative border-b p-2">
-            <Search className="pointer-events-none absolute left-4 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gray-400" />
+            <Search className="text-muted-foreground pointer-events-none absolute left-4 top-1/2 h-3.5 w-3.5 -translate-y-1/2" />
             <input
               autoFocus
               value={query}
               onChange={e => setQuery(e.target.value)}
               placeholder="Search courses…"
-              className="focus:border-role-student w-full rounded-md border border-gray-200 bg-white py-1.5 pl-8 pr-2 text-xs text-gray-900 placeholder:text-gray-400 focus:outline-none"
+              className="focus:border-role-student border-border text-foreground placeholder:text-muted-foreground w-full rounded-md border bg-white py-1.5 pl-8 pr-2 text-xs focus:outline-none"
             />
           </div>
           <ul className="max-h-56 overflow-y-auto p-1">
             {loading ? (
-              <li className="px-3 py-6 text-center text-xs text-gray-400">Loading courses…</li>
+              <li className="text-muted-foreground px-3 py-6 text-center text-xs">
+                Loading courses…
+              </li>
             ) : filtered.length === 0 ? (
-              <li className="px-3 py-6 text-center text-xs text-gray-400">
+              <li className="text-muted-foreground px-3 py-6 text-center text-xs">
                 {options.length === 0 ? 'No courses yet.' : `No courses match “${query}”.`}
               </li>
             ) : (
@@ -146,8 +148,10 @@ export function CourseCombobox({
                       setQuery('')
                     }}
                     className={
-                      'flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-sm hover:bg-gray-50 ' +
-                      (o.id === value ? 'bg-gray-50 font-medium text-gray-900' : 'text-gray-700')
+                      'hover:bg-background flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-sm ' +
+                      (o.id === value
+                        ? 'bg-background text-foreground font-medium'
+                        : 'text-foreground')
                     }
                   >
                     {o.id === value ? (

@@ -162,9 +162,9 @@ export function ForgettingCurveGraph({
 
   // Get retention status color
   const getRetentionColor = (retention: number) => {
-    if (retention >= 80) return 'text-green-600'
-    if (retention >= 60) return 'text-yellow-600'
-    if (retention >= 40) return 'text-orange-600'
+    if (retention >= 80) return 'text-green-700'
+    if (retention >= 60) return 'text-yellow-700'
+    if (retention >= 40) return 'text-orange-700'
     return 'text-red-600'
   }
 
@@ -224,7 +224,7 @@ export function ForgettingCurveGraph({
         <CardContent className="space-y-4">
           {/* Legend */}
           <div className="flex flex-wrap items-center gap-3 text-sm">
-            <span className="text-gray-500">Subjects:</span>
+            <span className="text-muted-foreground">Subjects:</span>
             {subjectCurves.map(subject => (
               <button
                 key={subject.subjectId}
@@ -236,10 +236,10 @@ export function ForgettingCurveGraph({
                 className={cn(
                   'flex items-center gap-1.5 rounded-full px-2 py-1 transition-all',
                   hoveredSubject === subject.subjectId
-                    ? 'bg-gray-100 ring-2 ring-offset-1'
+                    ? 'bg-muted ring-2 ring-offset-1'
                     : hoveredSubject
                       ? 'opacity-40'
-                      : 'hover:bg-gray-50'
+                      : 'hover:bg-background'
                 )}
                 style={
                   {
@@ -256,7 +256,7 @@ export function ForgettingCurveGraph({
               </button>
             ))}
             {subjectCurves.length === 0 && (
-              <span className="italic text-gray-400">No subjects with review data</span>
+              <span className="text-muted-foreground italic">No subjects with review data</span>
             )}
           </div>
 
@@ -444,7 +444,9 @@ export function ForgettingCurveGraph({
                   <span className="text-sm font-medium">{selectedNode.subject.subjectName}</span>
                 </div>
                 <p className="text-sm font-medium">{selectedNode.point.contentTitle}</p>
-                <p className="mb-2 text-xs text-gray-500">{formatDate(selectedNode.point.date)}</p>
+                <p className="text-muted-foreground mb-2 text-xs">
+                  {formatDate(selectedNode.point.date)}
+                </p>
                 <div className="flex items-center justify-between">
                   {getRetentionBadge(selectedNode.point.retention)}
                   {selectedNode.point.contentId && (
@@ -517,7 +519,7 @@ export function ForgettingCurveGraph({
               {upcomingReviews.slice(0, overdueReviews.length > 0 ? 2 : 4).map(review => (
                 <div
                   key={review.id}
-                  className="flex items-center justify-between rounded-lg bg-gray-50 p-3"
+                  className="bg-background flex items-center justify-between rounded-lg p-3"
                 >
                   <div className="flex items-center gap-3">
                     <div
@@ -526,7 +528,7 @@ export function ForgettingCurveGraph({
                     />
                     <div>
                       <p className="text-sm font-medium">{review.contentTitle}</p>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-muted-foreground text-xs">
                         {review.daysUntilDue === 0
                           ? 'Due today'
                           : `In ${review.daysUntilDue} day${review.daysUntilDue !== 1 ? 's' : ''}`}
@@ -567,15 +569,15 @@ export function ForgettingCurveGraph({
             subjectCurves.length === 0 && (
               <div className="py-8 text-center">
                 <Brain className="mx-auto mb-3 h-12 w-12 text-gray-300" />
-                <h4 className="font-medium text-gray-700">No reviews scheduled yet</h4>
-                <p className="mt-1 text-sm text-gray-500">
+                <h4 className="text-foreground font-medium">No reviews scheduled yet</h4>
+                <p className="text-muted-foreground mt-1 text-sm">
                   Start learning and complete quizzes to build your review schedule
                 </p>
               </div>
             )}
 
           {/* Info footer */}
-          <div className="flex items-center justify-between border-t pt-2 text-xs text-gray-500">
+          <div className="text-muted-foreground flex items-center justify-between border-t pt-2 text-xs">
             <div className="flex items-center gap-4">
               <span className="flex items-center gap-1">
                 <TrendingDown className="h-3 w-3" />

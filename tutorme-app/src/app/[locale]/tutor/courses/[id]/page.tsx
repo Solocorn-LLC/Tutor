@@ -373,7 +373,7 @@ export default function TutorCoursePage() {
 
   if (loading || !course) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50">
+      <div className="bg-background flex min-h-screen items-center justify-center">
         <p className="text-muted-foreground">Loading course…</p>
       </div>
     )
@@ -431,7 +431,7 @@ export default function TutorCoursePage() {
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <div className="panel-header-icon">
-                    <BookOpen className="h-5 w-5 text-slate-900" />
+                    <BookOpen className="text-foreground h-5 w-5" />
                   </div>
                   <div>
                     <div className="panel-header-title">Course Information</div>
@@ -455,10 +455,10 @@ export default function TutorCoursePage() {
                   transition={{ duration: 0.25, ease: [0.4, 0, 0.2, 1] }}
                   className="overflow-hidden"
                 >
-                  <CardContent spacing="default" className="space-y-8 bg-white text-slate-900">
+                  <CardContent spacing="default" className="text-foreground space-y-8 bg-white">
                     <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                       <div className="form-group space-y-2">
-                        <Label className="form-label font-semibold text-slate-700">
+                        <Label className="form-label text-foreground font-semibold">
                           Course Name
                         </Label>
                         <Input
@@ -466,9 +466,9 @@ export default function TutorCoursePage() {
                           onChange={e => setCourseName(e.target.value)}
                           placeholder="Course name"
                           disabled={course?.isPublished}
-                          className="bg-white disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"
+                          className="disabled:bg-muted disabled:text-muted-foreground bg-white disabled:cursor-not-allowed"
                         />
-                        <div className="mt-3 space-y-1 text-sm text-slate-700">
+                        <div className="text-foreground mt-3 space-y-1 text-sm">
                           <div className="flex items-center gap-3">
                             <span className="font-semibold">Category</span>
                             <span>{selectedCategories[0] || 'Uncategorized'}</span>
@@ -490,7 +490,7 @@ export default function TutorCoursePage() {
 
                       <div className="form-group space-y-2">
                         <div className="flex items-center justify-between">
-                          <Label className="form-label font-semibold text-slate-700">
+                          <Label className="form-label text-foreground font-semibold">
                             Course Description
                           </Label>
                           <span
@@ -498,7 +498,7 @@ export default function TutorCoursePage() {
                               'text-xs',
                               description.length > 200
                                 ? 'font-medium text-red-500'
-                                : 'text-slate-400'
+                                : 'text-muted-foreground'
                             )}
                           >
                             {description.length}/200
@@ -516,32 +516,32 @@ export default function TutorCoursePage() {
                           rows={2}
                           maxLength={200}
                           disabled={course?.isPublished}
-                          className="h-full min-h-[80px] resize-none bg-white text-slate-900 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"
+                          className="text-foreground disabled:bg-muted disabled:text-muted-foreground h-full min-h-[80px] resize-none bg-white disabled:cursor-not-allowed"
                         />
                       </div>
                     </div>
 
                     <div>
                       <div className="mb-3">
-                        <h2 className="text-sm font-semibold text-slate-800">
+                        <h2 className="text-foreground text-sm font-semibold">
                           Publish to countries
                         </h2>
-                        <p className="mt-0.5 text-xs text-slate-500">
+                        <p className="text-muted-foreground mt-0.5 text-xs">
                           Select the countries to publish this course to — each becomes its own
                           variant. Global publishes worldwide; specific countries create local
                           variants.
                         </p>
                       </div>
-                      <div className="space-y-4 rounded-xl border border-slate-100 bg-white p-4 text-slate-900">
+                      <div className="border-border text-foreground space-y-4 rounded-xl border bg-white p-4">
                         <div className="grid gap-4 sm:grid-cols-[220px_1fr]">
                           <div className="space-y-2">
-                            <Label className="text-xs font-semibold text-slate-700">Region</Label>
+                            <Label className="text-foreground text-xs font-semibold">Region</Label>
                             <Select
                               value={selectedRegion}
                               onValueChange={handleRegionChange}
                               disabled={course?.isPublished}
                             >
-                              <SelectTrigger className="bg-white disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500">
+                              <SelectTrigger className="disabled:bg-muted disabled:text-muted-foreground bg-white disabled:cursor-not-allowed">
                                 <SelectValue placeholder="Select a region" />
                               </SelectTrigger>
                               <SelectContent>
@@ -554,11 +554,11 @@ export default function TutorCoursePage() {
                             </Select>
                           </div>
                           <div className="space-y-2">
-                            <Label className="text-xs font-semibold text-slate-700">
+                            <Label className="text-foreground text-xs font-semibold">
                               Countries
                             </Label>
                             <div className="flex flex-wrap gap-x-6 gap-y-2 pt-1">
-                              <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-700">
+                              <label className="text-foreground flex cursor-pointer items-center gap-2 text-sm">
                                 <Checkbox
                                   checked={selectedCountryCodes.includes('GL')}
                                   onCheckedChange={() => toggleCountry('GL')}
@@ -571,7 +571,7 @@ export default function TutorCoursePage() {
                                 .map(c => (
                                   <label
                                     key={c.code}
-                                    className="flex cursor-pointer items-center gap-2 text-sm text-slate-700"
+                                    className="text-foreground flex cursor-pointer items-center gap-2 text-sm"
                                   >
                                     <Checkbox
                                       checked={selectedCountryCodes.includes(c.code)}
@@ -584,9 +584,9 @@ export default function TutorCoursePage() {
                             </div>
                           </div>
                         </div>
-                        <p className="text-xs text-slate-500">
+                        <p className="text-muted-foreground text-xs">
                           Publishing to:{' '}
-                          <span className="font-medium text-slate-700">
+                          <span className="text-foreground font-medium">
                             {selectedCountryCodes.map(countryLabel).join(', ')}
                           </span>
                         </p>
@@ -620,7 +620,10 @@ export default function TutorCoursePage() {
               padding="none"
               className="overflow-hidden rounded-[16px] bg-white"
             >
-              <CardContent spacing="default" className="py-12 text-center text-sm text-slate-500">
+              <CardContent
+                spacing="default"
+                className="text-muted-foreground py-12 text-center text-sm"
+              >
                 This course has no category yet. Set one from the course builder (Edit Course) to
                 generate a schedulable variant.
               </CardContent>
@@ -646,7 +649,7 @@ export default function TutorCoursePage() {
                   ? 'Published course details cannot be edited'
                   : 'Save draft settings only — does not publish or show cards'
               }
-              className="from-role-tutor to-role-tutor-strong h-11 w-full rounded-full border-2 border-transparent bg-gradient-to-r px-8 text-white shadow-[0_6px_16px_rgba(37,99,235,0.16),0_2px_4px_rgba(0,0,0,0.08)] transition-all duration-200 ease-in-out hover:translate-y-0 hover:border-[#3B82F6] hover:bg-white hover:text-[#3B82F6] hover:shadow-[0_8px_18px_rgba(37,99,235,0.18)] hover:[background-image:none] active:bg-gradient-to-r active:from-[#3B82F6] active:to-[#1e40af] active:shadow-[0_4px_10px_rgba(37,99,235,0.16)] disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none sm:w-[220px]"
+              className="from-role-tutor to-role-tutor-strong hover:border-primary-400 hover:text-primary-500 active:from-primary-400 h-11 w-full rounded-full border-2 border-transparent bg-gradient-to-r px-8 text-white shadow-[0_6px_16px_rgba(37,99,235,0.16),0_2px_4px_rgba(0,0,0,0.08)] transition-all duration-200 ease-in-out hover:translate-y-0 hover:bg-white hover:shadow-[0_8px_18px_rgba(37,99,235,0.18)] hover:[background-image:none] active:bg-gradient-to-r active:to-[#1e40af] active:shadow-[0_4px_10px_rgba(37,99,235,0.16)] disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none sm:w-[220px]"
             >
               {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
               {saving ? 'Saving…' : course?.isPublished ? 'Published' : 'Save Draft'}

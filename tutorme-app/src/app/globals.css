@@ -211,8 +211,8 @@
 
   /* One accent per role. White text on any of these is at least 4.5:1.
      Red is reserved for errors, so no role uses it. */
-  --role-student: 17 88% 40%; /* #C2410C */
-  --role-student-strong: 17 88% 34%;
+  --role-student: 20 95% 41%; /* #CC4705 */
+  --role-student-strong: 17 88% 38%; /* #B63C0C */
   --role-student-soft: 27 100% 96%;
   --role-tutor: 221 83% 53%; /* #2563EB */
   --role-tutor-strong: 224 76% 48%; /* #1D4ED8 */

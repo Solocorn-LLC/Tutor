@@ -33,8 +33,8 @@ export default function ParentCoursePage() {
   if (isLoading) {
     return (
       <div className="flex min-h-[300px] items-center justify-center">
-        <div className="h-10 w-10 animate-spin rounded-full border-4 border-blue-600 border-t-transparent" />
-        <span className="ml-3 text-gray-500">Loading course details...</span>
+        <div className="border-primary-500 h-10 w-10 animate-spin rounded-full border-4 border-t-transparent" />
+        <span className="text-muted-foreground ml-3">Loading course details...</span>
       </div>
     )
   }
@@ -53,7 +53,7 @@ export default function ParentCoursePage() {
   if (!courseData) {
     return (
       <div className="flex min-h-[300px] items-center justify-center">
-        <p className="text-gray-500">Course not found</p>
+        <p className="text-muted-foreground">Course not found</p>
       </div>
     )
   }

@@ -103,7 +103,7 @@ export function TutorPendingRescheduleBanner() {
           <Button
             size="sm"
             variant="ghost"
-            className="shrink-0 text-slate-600 hover:bg-slate-100 hover:text-slate-800"
+            className="text-muted-foreground hover:bg-muted hover:text-foreground shrink-0"
             disabled={busy[p.proposalId]}
             onClick={() => cancel(p)}
           >

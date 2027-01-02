@@ -156,7 +156,7 @@ export default function StudentReportPage() {
       case 'struggling':
         return 'bg-red-100 text-red-700'
       default:
-        return 'bg-gray-100 text-gray-700'
+        return 'bg-muted text-foreground'
     }
   }
 
@@ -175,20 +175,20 @@ export default function StudentReportPage() {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50">
-        <Loader2 className="h-8 w-8 animate-spin text-blue-500" />
+      <div className="bg-background flex min-h-screen items-center justify-center">
+        <Loader2 className="text-primary-500 h-8 w-8 animate-spin" />
       </div>
     )
   }
 
   if (!reportData) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50">
+      <div className="bg-background flex min-h-screen items-center justify-center">
         <Card className="max-w-md">
           <CardContent className="pt-6 text-center">
             <AlertCircle className="mx-auto mb-4 h-12 w-12 text-red-500" />
             <h2 className="mb-2 text-xl font-bold">Report Not Found</h2>
-            <p className="mb-4 text-gray-500">Unable to load student report data</p>
+            <p className="text-muted-foreground mb-4">Unable to load student report data</p>
             <Link href="/tutor/reports">
               <Button>Back to Reports</Button>
             </Link>
@@ -201,7 +201,7 @@ export default function StudentReportPage() {
   const { studentInfo, overallMetrics, charts, strengths, weaknesses, recommendations } = reportData
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
+    <div className="bg-background min-h-screen p-6">
       <div className="w-full">
         {/* Header */}
         <div className="mb-6 flex items-center justify-between">
@@ -213,7 +213,7 @@ export default function StudentReportPage() {
             </Link>
             <div>
               <h1 className="text-2xl font-bold">Student Report</h1>
-              <p className="text-gray-500">Detailed performance analysis</p>
+              <p className="text-muted-foreground">Detailed performance analysis</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -230,7 +230,7 @@ export default function StudentReportPage() {
                   Export as PDF
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => handleExportReport('csv')} className="gap-2">
-                  <FileText className="h-4 w-4 text-blue-500" />
+                  <FileText className="text-primary-500 h-4 w-4" />
                   Export as CSV
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -243,7 +243,7 @@ export default function StudentReportPage() {
           <CardContent className="pt-6">
             <div className="flex items-center gap-6">
               <Avatar className="h-24 w-24">
-                <AvatarFallback className="bg-blue-100 text-2xl text-blue-600">
+                <AvatarFallback className="bg-primary-100 text-primary-500 text-2xl">
                   {studentInfo.name
                     ?.split(' ')
                     .map(n => n[0])
@@ -259,7 +259,7 @@ export default function StudentReportPage() {
                     {getClusterLabel(studentInfo.cluster)}
                   </Badge>
                 </div>
-                <div className="flex items-center gap-6 text-sm text-gray-500">
+                <div className="text-muted-foreground flex items-center gap-6 text-sm">
                   <span className="flex items-center gap-1">
                     <Target className="h-4 w-4" />
                     Learning Pace: {studentInfo.pace}
@@ -272,20 +272,22 @@ export default function StudentReportPage() {
               </div>
               <div className="flex items-center gap-8">
                 <div className="text-center">
-                  <p className="text-3xl font-bold text-blue-500">{overallMetrics.averageScore}%</p>
-                  <p className="text-sm text-gray-500">Average Score</p>
+                  <p className="text-primary-500 text-3xl font-bold">
+                    {overallMetrics.averageScore}%
+                  </p>
+                  <p className="text-muted-foreground text-sm">Average Score</p>
                 </div>
                 <div className="text-center">
-                  <p className="text-3xl font-bold text-green-600">
+                  <p className="text-3xl font-bold text-green-700">
                     {overallMetrics.completionRate}%
                   </p>
-                  <p className="text-sm text-gray-500">Completion</p>
+                  <p className="text-muted-foreground text-sm">Completion</p>
                 </div>
                 <div className="text-center">
                   <p className="text-3xl font-bold text-purple-600">
                     {overallMetrics.engagementScore}%
                   </p>
-                  <p className="text-sm text-gray-500">Engagement</p>
+                  <p className="text-muted-foreground text-sm">Engagement</p>
                 </div>
               </div>
             </div>
@@ -320,10 +322,10 @@ export default function StudentReportPage() {
                 <CardContent className="pt-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm text-gray-500">Total Tasks</p>
+                      <p className="text-muted-foreground text-sm">Total Tasks</p>
                       <p className="text-3xl font-bold">{overallMetrics.totalTasks}</p>
                     </div>
-                    <BookOpen className="h-8 w-8 text-blue-500" />
+                    <BookOpen className="text-primary-500 h-8 w-8" />
                   </div>
                 </CardContent>
               </Card>
@@ -331,7 +333,7 @@ export default function StudentReportPage() {
                 <CardContent className="pt-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm text-gray-500">Completed</p>
+                      <p className="text-muted-foreground text-sm">Completed</p>
                       <p className="text-3xl font-bold">{overallMetrics.completedTasks}</p>
                     </div>
                     <Award className="h-8 w-8 text-green-500" />
@@ -342,7 +344,7 @@ export default function StudentReportPage() {
                 <CardContent className="pt-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm text-gray-500">Participation</p>
+                      <p className="text-muted-foreground text-sm">Participation</p>
                       <p className="text-3xl font-bold">{overallMetrics.participationRate}%</p>
                     </div>
                     <TrendingUp className="h-8 w-8 text-purple-500" />
@@ -353,7 +355,7 @@ export default function StudentReportPage() {
                 <CardContent className="pt-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm text-gray-500">Attendance</p>
+                      <p className="text-muted-foreground text-sm">Attendance</p>
                       <p className="text-3xl font-bold">{overallMetrics.attendanceRate}%</p>
                     </div>
                     <Calendar className="h-8 w-8 text-orange-500" />
@@ -441,7 +443,7 @@ export default function StudentReportPage() {
                           </li>
                         ))
                       ) : (
-                        <li className="text-sm text-gray-500">
+                        <li className="text-muted-foreground text-sm">
                           No specific strengths identified yet
                         </li>
                       )}
@@ -461,7 +463,9 @@ export default function StudentReportPage() {
                           </li>
                         ))
                       ) : (
-                        <li className="text-sm text-gray-500">No specific weaknesses identified</li>
+                        <li className="text-muted-foreground text-sm">
+                          No specific weaknesses identified
+                        </li>
                       )}
                     </ul>
                   </div>
@@ -485,12 +489,15 @@ export default function StudentReportPage() {
               <CardContent>
                 <div className="space-y-4">
                   {recommendations.map((rec, index) => (
-                    <div key={index} className="flex items-start gap-4 rounded-lg bg-blue-50 p-4">
-                      <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-blue-100 font-medium text-blue-600">
+                    <div
+                      key={index}
+                      className="bg-primary-50 flex items-start gap-4 rounded-lg p-4"
+                    >
+                      <div className="bg-primary-100 text-primary-500 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full font-medium">
                         {index + 1}
                       </div>
                       <div>
-                        <p className="text-gray-800">{rec}</p>
+                        <p className="text-foreground">{rec}</p>
                       </div>
                     </div>
                   ))}
@@ -509,15 +516,15 @@ export default function StudentReportPage() {
                 <CardContent>
                   <ul className="space-y-3">
                     <li className="flex items-center gap-2 text-sm">
-                      <FileText className="h-4 w-4 text-gray-400" />
+                      <FileText className="text-muted-foreground h-4 w-4" />
                       <span>Review materials for {weaknesses[0] || 'core concepts'}</span>
                     </li>
                     <li className="flex items-center gap-2 text-sm">
-                      <Target className="h-4 w-4 text-gray-400" />
+                      <Target className="text-muted-foreground h-4 w-4" />
                       <span>Practice exercises at {studentInfo.pace} pace</span>
                     </li>
                     <li className="flex items-center gap-2 text-sm">
-                      <TrendingUp className="h-4 w-4 text-gray-400" />
+                      <TrendingUp className="text-muted-foreground h-4 w-4" />
                       <span>Advanced challenges in {strengths[0] || 'strong areas'}</span>
                     </li>
                   </ul>
@@ -534,19 +541,19 @@ export default function StudentReportPage() {
                 <CardContent>
                   <ul className="space-y-3">
                     <li className="flex items-center gap-2 text-sm">
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-100 text-xs text-blue-600">
+                      <span className="bg-primary-100 text-primary-500 flex h-6 w-6 items-center justify-center rounded-full text-xs">
                         1
                       </span>
                       <span>Complete pending assignments</span>
                     </li>
                     <li className="flex items-center gap-2 text-sm">
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-100 text-xs text-blue-600">
+                      <span className="bg-primary-100 text-primary-500 flex h-6 w-6 items-center justify-center rounded-full text-xs">
                         2
                       </span>
                       <span>Schedule class session for weak areas</span>
                     </li>
                     <li className="flex items-center gap-2 text-sm">
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-100 text-xs text-blue-600">
+                      <span className="bg-primary-100 text-primary-500 flex h-6 w-6 items-center justify-center rounded-full text-xs">
                         3
                       </span>
                       <span>Join study group for peer learning</span>
@@ -573,7 +580,7 @@ export default function StudentReportPage() {
               <CardContent>
                 {reportData.questionLevel && reportData.questionLevel.bySource.length > 0 ? (
                   <div className="space-y-6">
-                    <div className="flex gap-4 text-sm text-gray-600">
+                    <div className="text-muted-foreground flex gap-4 text-sm">
                       <span>
                         Total: {reportData.questionLevel.totalCorrect}/
                         {reportData.questionLevel.totalQuestions} correct
@@ -587,7 +594,7 @@ export default function StudentReportPage() {
                     <div className="overflow-x-auto">
                       <table className="w-full border-collapse text-sm">
                         <thead>
-                          <tr className="border-b bg-gray-50">
+                          <tr className="bg-background border-b">
                             <th className="p-3 text-left font-medium">Source</th>
                             <th className="p-3 text-left font-medium">Question ID</th>
                             <th className="p-3 text-left font-medium">Result</th>
@@ -600,14 +607,14 @@ export default function StudentReportPage() {
                             src.questions.map(q => (
                               <tr
                                 key={`${src.sourceId}-${q.questionId}`}
-                                className="border-b hover:bg-gray-50"
+                                className="hover:bg-background border-b"
                               >
                                 <td className="p-3">
                                   <span className="font-medium">
                                     {src.sourceType === 'quiz' ? 'Quiz' : 'Task'}
                                   </span>
                                   <span
-                                    className="ml-1 inline-block max-w-[120px] truncate align-bottom text-gray-500"
+                                    className="text-muted-foreground ml-1 inline-block max-w-[120px] truncate align-bottom"
                                     title={src.sourceId}
                                   >
                                     {src.sourceId}
@@ -616,7 +623,7 @@ export default function StudentReportPage() {
                                 <td className="p-3 font-mono text-xs">{q.questionId}</td>
                                 <td className="p-3">
                                   {q.correct ? (
-                                    <span className="font-medium text-green-600">Correct</span>
+                                    <span className="font-medium text-green-700">Correct</span>
                                   ) : (
                                     <span className="font-medium text-red-600">Incorrect</span>
                                   )}
@@ -624,7 +631,7 @@ export default function StudentReportPage() {
                                 <td className="p-3">
                                   {q.pointsEarned}/{q.pointsMax}
                                 </td>
-                                <td className="p-3 text-gray-500">
+                                <td className="text-muted-foreground p-3">
                                   {new Date(q.completedAt).toLocaleDateString()}
                                 </td>
                               </tr>
@@ -635,7 +642,7 @@ export default function StudentReportPage() {
                     </div>
                   </div>
                 ) : (
-                  <p className="py-8 text-center text-gray-500">
+                  <p className="text-muted-foreground py-8 text-center">
                     No per-question data yet. Data appears when students complete quizzes or tasks
                     that record question-level results.
                   </p>

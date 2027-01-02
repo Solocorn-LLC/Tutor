@@ -233,7 +233,7 @@ export function ClassroomDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto border border-slate-200 shadow-2xl">
+      <DialogContent className="border-border max-h-[90vh] max-w-2xl overflow-y-auto border shadow-2xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-white">
             <Presentation className="text-primary h-5 w-5" />
@@ -294,7 +294,7 @@ export function ClassroomDialog({
           ) : (
             <div className="space-y-5">
               {/* Featured session card */}
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div className="border-border rounded-2xl border bg-white p-5 shadow-sm">
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
                   {isFeaturedFocused ? 'Selected session' : 'Next session'}
                 </p>
@@ -302,7 +302,7 @@ export function ClassroomDialog({
                   <p className="mt-3 text-sm text-slate-500">No upcoming sessions scheduled.</p>
                 ) : (
                   <>
-                    <h2 className="mt-1 text-lg font-semibold text-slate-900">
+                    <h2 className="text-foreground mt-1 text-lg font-semibold">
                       {featuredSession.title}
                     </h2>
                     <div className="mt-1 flex items-center gap-1.5 text-sm text-slate-500">
@@ -316,7 +316,7 @@ export function ClassroomDialog({
                           Live now
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-2 text-2xl font-bold tabular-nums text-slate-900">
+                        <span className="text-foreground inline-flex items-center gap-2 text-2xl font-bold tabular-nums">
                           <Clock className="h-5 w-5 text-slate-400" />
                           {msUntilStart != null && msUntilStart > 0
                             ? countdownLabel(msUntilStart)
@@ -335,10 +335,10 @@ export function ClassroomDialog({
                         className={cn(
                           'transition-all duration-200',
                           featuredSession.status === 'ended'
-                            ? 'border border-blue-600 bg-blue-600 text-white hover:bg-white hover:text-blue-600'
+                            ? 'border-primary-500 bg-primary-500 hover:text-primary-500 border text-white hover:bg-white'
                             : isFeaturedJoinOpen
                               ? ''
-                              : 'border border-emerald-500 bg-emerald-500 text-white hover:bg-white hover:text-emerald-500'
+                              : 'border border-emerald-500 bg-emerald-700 text-white hover:bg-white hover:text-emerald-500'
                         )}
                       >
                         {startingSessionId === featuredSession.id ? (
@@ -405,7 +405,7 @@ export function ClassroomDialog({
                             <p
                               className={cn(
                                 'truncate font-medium',
-                                isHighlighted ? 'text-white' : 'text-gray-900'
+                                isHighlighted ? 'text-white' : 'text-foreground'
                               )}
                             >
                               {session.title}
@@ -480,7 +480,7 @@ export function ClassroomDialog({
                           ) : isEnded ? (
                             <Button
                               size="sm"
-                              className="h-7 border border-blue-600 bg-blue-600 px-2 py-1 text-xs font-medium text-white transition-all duration-200 hover:bg-white hover:text-blue-600"
+                              className="border-primary-500 bg-primary-500 hover:text-primary-500 h-7 border px-2 py-1 text-xs font-medium text-white transition-all duration-200 hover:bg-white"
                               onClick={e => {
                                 e.stopPropagation()
                                 goToSession(session.id)

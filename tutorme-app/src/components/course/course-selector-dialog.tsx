@@ -406,8 +406,8 @@ export function CourseSelectorDialog({
         <div className="flex h-[520px] flex-col gap-4">
           {/* Header */}
           <div className="text-center">
-            <h3 className="text-lg font-bold text-gray-900">Courses</h3>
-            <p className="text-xs text-gray-500">Select a course to edit</p>
+            <h3 className="text-foreground text-lg font-bold">Courses</h3>
+            <p className="text-muted-foreground text-xs">Select a course to edit</p>
           </div>
 
           {/* Toolbar */}
@@ -418,7 +418,7 @@ export function CourseSelectorDialog({
                   <Input
                     autoFocus
                     placeholder="Folder name..."
-                    className="h-9 flex-1 rounded-full border-gray-300 bg-white text-sm shadow-sm"
+                    className="border-input h-9 flex-1 rounded-full bg-white text-sm shadow-sm"
                     value={newFolderName}
                     onChange={e => setNewFolderName(e.target.value)}
                     onKeyDown={e => {
@@ -431,7 +431,7 @@ export function CourseSelectorDialog({
                   />
                   <Button
                     size="sm"
-                    className="h-9 rounded-full bg-blue-600 px-3 text-white hover:bg-blue-700"
+                    className="bg-primary-500 hover:bg-primary-600 h-9 rounded-full px-3 text-white"
                     onClick={handleCreateFolder}
                   >
                     <Check className="h-4 w-4" />
@@ -439,7 +439,7 @@ export function CourseSelectorDialog({
                   <Button
                     size="sm"
                     variant="ghost"
-                    className="h-9 w-9 rounded-full p-0 text-gray-500 hover:bg-gray-100 hover:text-gray-700"
+                    className="text-muted-foreground hover:bg-muted hover:text-foreground h-9 w-9 rounded-full p-0"
                     onClick={() => {
                       setNewFolderName('')
                       setIsCreatingFolder(false)
@@ -452,7 +452,7 @@ export function CourseSelectorDialog({
                 <Button
                   variant="outline"
                   size="sm"
-                  className="w-full gap-1 rounded-full border-0 bg-blue-600 px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-700"
+                  className="bg-primary-500 hover:bg-primary-600 w-full gap-1 rounded-full border-0 px-5 py-2 text-sm font-semibold text-white shadow-sm"
                   onClick={() => setIsCreatingFolder(true)}
                 >
                   <Plus className="h-4 w-4" /> Folder
@@ -472,7 +472,7 @@ export function CourseSelectorDialog({
                     onClick={() => setTab(mode.value)}
                     className={cn(
                       'relative z-10 flex flex-1 items-center justify-center rounded-full px-2 text-xs font-medium transition-colors',
-                      tab === mode.value ? 'text-blue-600' : 'text-white/80 hover:text-white'
+                      tab === mode.value ? 'text-primary-500' : 'text-white/80 hover:text-white'
                     )}
                   >
                     {mode.label}
@@ -497,7 +497,9 @@ export function CourseSelectorDialog({
               <ScrollArea className="flex-1">
                 <div className="space-y-1">
                   {loadingFolders ? (
-                    <div className="py-4 text-center text-xs text-gray-500">Loading folders...</div>
+                    <div className="text-muted-foreground py-4 text-center text-xs">
+                      Loading folders...
+                    </div>
                   ) : (
                     folders.map(folder => (
                       <div key={folder}>
@@ -505,7 +507,7 @@ export function CourseSelectorDialog({
                           <div className="flex items-center gap-1 px-2 py-1.5">
                             <Input
                               autoFocus
-                              className="h-7 flex-1 rounded-md border-gray-300 bg-white text-sm"
+                              className="border-input h-7 flex-1 rounded-md bg-white text-sm"
                               value={editFolderName}
                               onChange={e => setEditFolderName(e.target.value)}
                               onKeyDown={e => {
@@ -518,7 +520,7 @@ export function CourseSelectorDialog({
                             />
                             <Button
                               size="icon"
-                              className="h-7 w-7 rounded-md bg-emerald-500 text-white hover:bg-emerald-600"
+                              className="h-7 w-7 rounded-md bg-emerald-700 text-white hover:bg-emerald-800"
                               onClick={() => handleRenameFolder(folder)}
                             >
                               <Check className="h-3.5 w-3.5" />
@@ -526,7 +528,7 @@ export function CourseSelectorDialog({
                             <Button
                               size="icon"
                               variant="ghost"
-                              className="h-7 w-7 rounded-md text-gray-500 hover:bg-gray-100 hover:text-gray-700"
+                              className="text-muted-foreground hover:bg-muted hover:text-foreground h-7 w-7 rounded-md"
                               onClick={() => {
                                 setEditingFolder(null)
                                 setEditFolderName('')
@@ -540,8 +542,8 @@ export function CourseSelectorDialog({
                             className={cn(
                               'flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors',
                               selectedFolder === folder
-                                ? 'bg-blue-50 font-medium text-blue-600'
-                                : 'text-gray-600 hover:bg-gray-50'
+                                ? 'bg-primary-50 text-primary-500 font-medium'
+                                : 'text-muted-foreground hover:bg-background'
                             )}
                             onClick={() => setSelectedFolder(folder)}
                           >
@@ -553,7 +555,7 @@ export function CourseSelectorDialog({
                               )}
                               <span
                                 className={
-                                  selectedFolder === folder ? 'text-blue-600' : 'text-gray-700'
+                                  selectedFolder === folder ? 'text-primary-500' : 'text-foreground'
                                 }
                               >
                                 {folder}
@@ -563,7 +565,7 @@ export function CourseSelectorDialog({
                               {customFolders.some(f => f.name === folder) && (
                                 <>
                                   <button
-                                    className="rounded p-0.5 text-gray-600 hover:bg-gray-100 hover:text-gray-600"
+                                    className="text-muted-foreground hover:bg-muted hover:text-foreground rounded p-0.5"
                                     onClick={e => {
                                       e.stopPropagation()
                                       setEditingFolder(folder)
@@ -574,7 +576,7 @@ export function CourseSelectorDialog({
                                     <Pencil className="h-3 w-3" />
                                   </button>
                                   <button
-                                    className="rounded p-0.5 text-gray-600 hover:bg-red-50 hover:text-red-500"
+                                    className="text-muted-foreground rounded p-0.5 hover:bg-red-50 hover:text-red-500"
                                     onClick={e => {
                                       e.stopPropagation()
                                       handleDeleteFolder(folder)
@@ -585,7 +587,7 @@ export function CourseSelectorDialog({
                                   </button>
                                 </>
                               )}
-                              <span className="rounded-md bg-gray-100 px-1.5 py-0.5 text-[10px] font-medium text-gray-500">
+                              <span className="bg-muted text-muted-foreground rounded-md px-1.5 py-0.5 text-[10px] font-medium">
                                 {folderCount(folder)}
                               </span>
                             </span>
@@ -604,11 +606,11 @@ export function CourseSelectorDialog({
                 <div className="space-y-2">
                   {isDemoMode ? (
                     loadingDemoClasses ? (
-                      <p className="py-8 text-center text-sm text-gray-600">
+                      <p className="text-muted-foreground py-8 text-center text-sm">
                         Loading demo classes…
                       </p>
                     ) : filteredDemoClasses.length === 0 ? (
-                      <p className="py-8 text-center text-sm text-gray-600">
+                      <p className="text-muted-foreground py-8 text-center text-sm">
                         No demo classes in this folder.
                       </p>
                     ) : (
@@ -648,7 +650,7 @@ export function CourseSelectorDialog({
                             <div className="flex shrink-0 items-center gap-2">
                               <Button
                                 size="sm"
-                                className="h-7 gap-1 rounded-md bg-white px-3 text-xs font-semibold text-emerald-600 hover:bg-white/90"
+                                className="h-7 gap-1 rounded-md bg-white px-3 text-xs font-semibold text-emerald-700 hover:bg-white/90"
                                 onClick={() => handleSelectDemoClass(demo.id)}
                               >
                                 <Edit3 className="h-3 w-3" />
@@ -660,7 +662,7 @@ export function CourseSelectorDialog({
                       })
                     )
                   ) : filteredCourses.length === 0 ? (
-                    <p className="py-8 text-center text-sm text-gray-600">
+                    <p className="text-muted-foreground py-8 text-center text-sm">
                       No courses in this folder.
                     </p>
                   ) : (
@@ -673,8 +675,8 @@ export function CourseSelectorDialog({
                           className={cn(
                             'flex items-center justify-between rounded-xl px-4 py-3 transition-colors',
                             isActive
-                              ? 'bg-blue-500/70 hover:bg-blue-500/80'
-                              : 'bg-blue-500/50 hover:bg-blue-500/60'
+                              ? 'bg-primary-400/70 hover:bg-primary-400/80'
+                              : 'bg-primary-400/50 hover:bg-primary-400/60'
                           )}
                         >
                           <div className="mr-3 flex flex-1 items-center gap-3 overflow-hidden">
@@ -707,7 +709,7 @@ export function CourseSelectorDialog({
                             </span>
                             <Button
                               size="sm"
-                              className="h-7 gap-1 rounded-md bg-white px-3 text-xs font-semibold text-blue-600 hover:bg-white/90"
+                              className="text-primary-500 h-7 gap-1 rounded-md bg-white px-3 text-xs font-semibold hover:bg-white/90"
                               onClick={() => handleSelect(course.id)}
                             >
                               <Edit3 className="h-3 w-3" />

@@ -97,7 +97,7 @@ export default function TutorSessionInsightsPage() {
   if (loading) {
     return (
       <div className="flex h-full flex-col items-center justify-center bg-white">
-        <p className="text-[#7F7C77]">Loading session insights…</p>
+        <p className="text-muted-foreground">Loading session insights…</p>
       </div>
     )
   }
@@ -105,10 +105,10 @@ export default function TutorSessionInsightsPage() {
   if (!data) {
     return (
       <div className="flex h-full flex-col items-center justify-center gap-4 bg-white">
-        <p className="text-[#7F7C77]">Session not found.</p>
+        <p className="text-muted-foreground">Session not found.</p>
         <Button
           onClick={() => router.push('/tutor/classes')}
-          className="bg-[#3B82F6] text-white hover:brightness-105"
+          className="bg-primary-500 text-white hover:brightness-105"
         >
           Back to Classes
         </Button>
@@ -130,21 +130,21 @@ export default function TutorSessionInsightsPage() {
     <div className="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_18px_60px_rgba(0,0,0,0.16)] ring-1 ring-black/5">
       <div className="h-full overflow-y-auto p-4 lg:p-6">
         <div className="space-y-6">
-          <Card className="rounded-lg border border-[#E5E7EB] bg-[linear-gradient(145deg,#ECEFF3_0%,#D6DBE3_40%,#C9D0DA_60%,#EEF2F6_100%)] p-4 shadow-[0_10px_30px_rgba(15,23,42,0.08)] ring-1 ring-white/40">
+          <Card className="border-border rounded-lg border bg-[linear-gradient(145deg,#ECEFF3_0%,#D6DBE3_40%,#C9D0DA_60%,#EEF2F6_100%)] p-4 shadow-[0_10px_30px_rgba(15,23,42,0.08)] ring-1 ring-white/40">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-4">
                 <button
                   onClick={() => router.push('/tutor/classes')}
-                  className="h-9 w-9 rounded-full p-0 text-[#344054] transition-colors hover:bg-gray-100"
+                  className="text-foreground hover:bg-muted h-9 w-9 rounded-full p-0 transition-colors"
                   aria-label="Back to Sessions"
                 >
                   <ArrowLeft className="mx-auto h-5 w-5" />
                 </button>
                 <div>
-                  <h1 className="text-2xl font-bold tracking-tight text-[#344054]">
+                  <h1 className="text-foreground text-2xl font-bold tracking-tight">
                     {session.courseName || session.title || 'Untitled Session'}
                   </h1>
-                  <p className="mt-1 text-sm text-[#7F7C77]">
+                  <p className="text-muted-foreground mt-1 text-sm">
                     {[
                       session.scheduleName || (session.courseName ? 'One-time session' : null),
                       scheduledDate,
@@ -158,8 +158,8 @@ export default function TutorSessionInsightsPage() {
                 variant={session.status === 'ended' ? 'secondary' : 'default'}
                 className={
                   session.status === 'ended'
-                    ? 'bg-[#D6DBE3] text-[#7F7C77]'
-                    : 'bg-[#3B82F6] text-white'
+                    ? 'text-muted-foreground bg-[#D6DBE3]'
+                    : 'bg-primary-500 text-white'
                 }
               >
                 {session.status === 'ended' ? 'Ended' : session.status}
@@ -168,78 +168,80 @@ export default function TutorSessionInsightsPage() {
           </Card>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <Card className="rounded-lg border border-[#E5E7EB] bg-[rgba(255,255,255,0.75)] shadow-sm ring-1 ring-white/40 transition-all duration-200 hover:bg-[rgba(255,255,255,0.92)]">
+            <Card className="border-border rounded-lg border bg-[rgba(255,255,255,0.75)] shadow-sm ring-1 ring-white/40 transition-all duration-200 hover:bg-[rgba(255,255,255,0.92)]">
               <CardHeader className="pb-2">
-                <CardTitle className="flex items-center gap-2 text-sm font-semibold text-[#7F7C77]">
-                  <Users className="h-4 w-4 text-[#3B82F6]" />
+                <CardTitle className="text-muted-foreground flex items-center gap-2 text-sm font-semibold">
+                  <Users className="text-primary-500 h-4 w-4" />
                   Attendance
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-2xl font-bold text-[#344054]">{metrics.totalStudents}</p>
-                <p className="mt-1 text-xs font-medium text-[#7F7C77]">
+                <p className="text-foreground text-2xl font-bold">{metrics.totalStudents}</p>
+                <p className="text-muted-foreground mt-1 text-xs font-medium">
                   {metrics.activeStudents} joined live
                 </p>
               </CardContent>
             </Card>
 
-            <Card className="rounded-lg border border-[#E5E7EB] bg-[rgba(255,255,255,0.75)] shadow-sm ring-1 ring-white/40 transition-all duration-200 hover:bg-[rgba(255,255,255,0.92)]">
+            <Card className="border-border rounded-lg border bg-[rgba(255,255,255,0.75)] shadow-sm ring-1 ring-white/40 transition-all duration-200 hover:bg-[rgba(255,255,255,0.92)]">
               <CardHeader className="pb-2">
-                <CardTitle className="flex items-center gap-2 text-sm font-semibold text-[#7F7C77]">
+                <CardTitle className="text-muted-foreground flex items-center gap-2 text-sm font-semibold">
                   <CheckCircle className="h-4 w-4 text-[#2DBE8A]" />
                   Task Completion Rate
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-2xl font-bold text-[#344054]">
+                <p className="text-foreground text-2xl font-bold">
                   {metrics.totalStudents > 0 && metrics.homeworkAssigned > 0
                     ? `${Math.round((metrics.assetsDeployed / metrics.homeworkAssigned) * 100)}%`
                     : 'N/A'}
                 </p>
-                <p className="mt-1 text-xs font-medium text-[#7F7C77]">
+                <p className="text-muted-foreground mt-1 text-xs font-medium">
                   {metrics.assetsDeployed} of {metrics.homeworkAssigned} tasks completed
                 </p>
               </CardContent>
             </Card>
 
-            <Card className="rounded-lg border border-[#E5E7EB] bg-[rgba(255,255,255,0.75)] shadow-sm ring-1 ring-white/40 transition-all duration-200 hover:bg-[rgba(255,255,255,0.92)]">
+            <Card className="border-border rounded-lg border bg-[rgba(255,255,255,0.75)] shadow-sm ring-1 ring-white/40 transition-all duration-200 hover:bg-[rgba(255,255,255,0.92)]">
               <CardHeader className="pb-2">
-                <CardTitle className="flex items-center gap-2 text-sm font-semibold text-[#7F7C77]">
+                <CardTitle className="text-muted-foreground flex items-center gap-2 text-sm font-semibold">
                   <BookOpen className="text-role-student h-4 w-4" />
                   Homework Assigned
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-2xl font-bold text-[#344054]">{metrics.homeworkAssigned}</p>
-                <p className="mt-1 text-xs font-medium text-[#7F7C77]">
+                <p className="text-foreground text-2xl font-bold">{metrics.homeworkAssigned}</p>
+                <p className="text-muted-foreground mt-1 text-xs font-medium">
                   Tasks &amp; assessments deployed
                 </p>
               </CardContent>
             </Card>
 
-            <Card className="rounded-lg border border-[#E5E7EB] bg-[rgba(255,255,255,0.75)] shadow-sm ring-1 ring-white/40 transition-all duration-200 hover:bg-[rgba(255,255,255,0.92)]">
+            <Card className="border-border rounded-lg border bg-[rgba(255,255,255,0.75)] shadow-sm ring-1 ring-white/40 transition-all duration-200 hover:bg-[rgba(255,255,255,0.92)]">
               <CardHeader className="pb-2">
-                <CardTitle className="flex items-center gap-2 text-sm font-semibold text-[#7F7C77]">
-                  <Clock className="h-4 w-4 text-[#3B82F6]" />
+                <CardTitle className="text-muted-foreground flex items-center gap-2 text-sm font-semibold">
+                  <Clock className="text-primary-500 h-4 w-4" />
                   Duration
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-2xl font-bold text-[#344054]">{metrics.classDuration}m</p>
-                <p className="mt-1 text-xs font-medium text-[#7F7C77]">Session length</p>
+                <p className="text-foreground text-2xl font-bold">{metrics.classDuration}m</p>
+                <p className="text-muted-foreground mt-1 text-xs font-medium">Session length</p>
               </CardContent>
             </Card>
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2">
-            <Card className="flex h-full flex-col rounded-lg border border-[#E5E7EB] bg-white shadow-sm ring-1 ring-black/5">
-              <CardHeader className="rounded-t-lg border-b border-[#E5E7EB] bg-[linear-gradient(145deg,#EEF4FF_0%,#E4EDFF_60%,#F5F9FF_100%)]">
-                <CardTitle className="text-base font-semibold text-[#3B82F6]">AI Summary</CardTitle>
+            <Card className="border-border flex h-full flex-col rounded-lg border bg-white shadow-sm ring-1 ring-black/5">
+              <CardHeader className="border-border rounded-t-lg border-b bg-[linear-gradient(145deg,#EEF4FF_0%,#E4EDFF_60%,#F5F9FF_100%)]">
+                <CardTitle className="text-primary-500 text-base font-semibold">
+                  AI Summary
+                </CardTitle>
               </CardHeader>
               <CardContent className="flex-1 pt-4">
                 {session.summary ? (
                   <div className="space-y-4">
-                    <div className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-4 text-sm leading-relaxed text-[#3F3D39]">
+                    <div className="border-border text-foreground rounded-lg border bg-[#F9FAFB] p-4 text-sm leading-relaxed">
                       <p className="whitespace-pre-wrap">{session.summary}</p>
                     </div>
                     {session.summaryJson?.sessionMeta && (
@@ -263,7 +265,7 @@ export default function TutorSessionInsightsPage() {
                   </div>
                 ) : (
                   <div className="flex h-full min-h-[120px] items-center justify-center">
-                    <p className="text-sm italic text-[#7F7C77]">
+                    <p className="text-muted-foreground text-sm italic">
                       No summary available for this session.
                     </p>
                   </div>
@@ -271,16 +273,16 @@ export default function TutorSessionInsightsPage() {
               </CardContent>
             </Card>
 
-            <Card className="flex h-full flex-col rounded-lg border border-[#E5E7EB] bg-white shadow-sm ring-1 ring-black/5">
-              <CardHeader className="rounded-t-lg border-b border-[#E5E7EB] bg-[linear-gradient(145deg,#ECEFF3_0%,#D6DBE3_40%,#C9D0DA_60%,#EEF2F6_100%)]">
-                <CardTitle className="text-base font-semibold text-[#344054]">
+            <Card className="border-border flex h-full flex-col rounded-lg border bg-white shadow-sm ring-1 ring-black/5">
+              <CardHeader className="border-border rounded-t-lg border-b bg-[linear-gradient(145deg,#ECEFF3_0%,#D6DBE3_40%,#C9D0DA_60%,#EEF2F6_100%)]">
+                <CardTitle className="text-foreground text-base font-semibold">
                   Attendance List
                 </CardTitle>
               </CardHeader>
               <CardContent className="flex-1 overflow-hidden p-0 pt-0">
                 {students.length === 0 ? (
                   <div className="flex min-h-[120px] items-center justify-center p-6">
-                    <p className="text-sm italic text-[#7F7C77]">
+                    <p className="text-muted-foreground text-sm italic">
                       No students attended this session.
                     </p>
                   </div>
@@ -297,15 +299,15 @@ export default function TutorSessionInsightsPage() {
                               student.status === 'online' ? 'bg-[#2DBE8A]' : 'bg-[#C7CDD4]'
                             }`}
                           />
-                          <span className="text-sm font-semibold text-[#344054]">
+                          <span className="text-foreground text-sm font-semibold">
                             {student.name}
                           </span>
                         </div>
                         <div className="flex items-center gap-3 text-xs font-medium">
-                          <span className="rounded-md border border-[#E5E7EB] bg-white px-2 py-1 text-[#3F3D39]">
+                          <span className="border-border text-foreground rounded-md border bg-white px-2 py-1">
                             Score: {student.engagementScore}
                           </span>
-                          <span className="rounded-md border border-[#E5E7EB] bg-white px-2 py-1 text-[#3F3D39]">
+                          <span className="border-border text-foreground rounded-md border bg-white px-2 py-1">
                             Msgs: {student.chatMessages}
                           </span>
                         </div>

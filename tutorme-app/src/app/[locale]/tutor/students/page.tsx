@@ -37,14 +37,14 @@ export default function StudentsPage() {
   return (
     <div className="w-full px-4 py-8 sm:px-6 lg:px-8">
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-gray-900">Students</h1>
-        <p className="mt-1 text-gray-600">Manage your students and view their progress</p>
+        <h1 className="text-foreground text-2xl font-bold">Students</h1>
+        <p className="text-muted-foreground mt-1">Manage your students and view their progress</p>
       </div>
 
       <Card className="mb-6">
         <CardContent className="pt-6">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
+            <Search className="text-muted-foreground absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2" />
             <Input
               placeholder="Search students by name or email..."
               value={searchQuery}
@@ -70,10 +70,10 @@ export default function StudentsPage() {
         <Card>
           <CardContent className="py-12 text-center">
             <Users className="mx-auto mb-4 h-12 w-12 text-gray-300" />
-            <h3 className="mb-2 text-lg font-medium text-gray-700">
+            <h3 className="text-foreground mb-2 text-lg font-medium">
               {searchQuery ? 'No students found' : 'No students yet'}
             </h3>
-            <p className="text-gray-500">
+            <p className="text-muted-foreground">
               {searchQuery
                 ? 'Try adjusting your search query'
                 : 'Students will appear here when they enroll in your sessions'}
@@ -87,15 +87,15 @@ export default function StudentsPage() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-100">
-                      <Users className="h-6 w-6 text-blue-500" />
+                    <div className="bg-primary-100 flex h-12 w-12 items-center justify-center rounded-full">
+                      <Users className="text-primary-500 h-6 w-6" />
                     </div>
                     <div>
-                      <h3 className="font-medium text-gray-900">{student.name}</h3>
-                      <p className="text-sm text-gray-500">{student.email}</p>
+                      <h3 className="text-foreground font-medium">{student.name}</h3>
+                      <p className="text-muted-foreground text-sm">{student.email}</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-4 text-sm text-gray-500">
+                  <div className="text-muted-foreground flex items-center gap-4 text-sm">
                     <div className="flex items-center gap-1">
                       <BookOpen className="h-4 w-4" />
                       <span>{student.courseCount} courses</span>

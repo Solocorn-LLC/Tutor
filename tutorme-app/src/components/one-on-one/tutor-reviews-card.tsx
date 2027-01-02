@@ -72,20 +72,20 @@ export function TutorReviewsCard({ className }: { className?: string }) {
     <CollapsibleCard
       className={className}
       title="Your 1-on-1 Reviews"
-      icon={<Star className="h-5 w-5 text-slate-900" />}
+      icon={<Star className="text-foreground h-5 w-5" />}
       defaultOpen
     >
       <div className="space-y-4 p-6">
         {/* Summary */}
-        <div className="flex items-center justify-between rounded-[12px] border bg-slate-50 p-4">
+        <div className="bg-background flex items-center justify-between rounded-[12px] border p-4">
           <div>
-            <p className="text-sm font-medium text-slate-700">Average rating</p>
-            <p className="text-xs text-slate-500">
+            <p className="text-foreground text-sm font-medium">Average rating</p>
+            <p className="text-muted-foreground text-xs">
               Across {data?.reviewCount ?? 0} review{(data?.reviewCount ?? 0) === 1 ? '' : 's'}
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-2xl font-bold tabular-nums text-slate-900">
+            <span className="text-foreground text-2xl font-bold tabular-nums">
               {(data?.averageRating ?? 0).toFixed(1)}
             </span>
             <Stars value={data?.averageRating ?? 0} />
@@ -95,10 +95,10 @@ export function TutorReviewsCard({ className }: { className?: string }) {
         {/* Recent sessions */}
         {loading ? (
           <div className="flex justify-center py-8">
-            <Loader2 className="h-5 w-5 animate-spin text-slate-400" />
+            <Loader2 className="text-muted-foreground h-5 w-5 animate-spin" />
           </div>
         ) : !data || data.sessions.length === 0 ? (
-          <div className="rounded-[12px] border border-dashed py-8 text-center text-sm text-slate-500">
+          <div className="text-muted-foreground rounded-[12px] border border-dashed py-8 text-center text-sm">
             No completed 1-on-1 sessions yet. Reviews and attendance will show up here.
           </div>
         ) : (
@@ -107,10 +107,10 @@ export function TutorReviewsCard({ className }: { className?: string }) {
               <li key={s.requestId} className="rounded-[12px] border p-3">
                 <div className="flex items-center justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold capitalize text-slate-900">
+                    <p className="text-foreground truncate text-sm font-semibold capitalize">
                       {s.studentName}
                     </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-muted-foreground text-xs">
                       {dateLabel(s.date)}
                       {s.startTime ? ` · ${s.startTime}` : ''}
                     </p>
@@ -119,7 +119,7 @@ export function TutorReviewsCard({ className }: { className?: string }) {
                     className={cn(
                       'inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold',
                       s.attended
-                        ? 'bg-emerald-500/10 text-emerald-600'
+                        ? 'bg-emerald-500/10 text-emerald-700'
                         : 'bg-rose-500/10 text-rose-600'
                     )}
                   >
@@ -139,8 +139,8 @@ export function TutorReviewsCard({ className }: { className?: string }) {
                   <div className="mt-2 border-t pt-2">
                     <Stars value={s.rating} />
                     {s.comment ? (
-                      <p className="mt-1 flex gap-1.5 text-xs text-slate-600">
-                        <MessageSquare className="mt-0.5 h-3 w-3 shrink-0 text-slate-400" />
+                      <p className="text-muted-foreground mt-1 flex gap-1.5 text-xs">
+                        <MessageSquare className="text-muted-foreground mt-0.5 h-3 w-3 shrink-0" />
                         <span className="italic">“{s.comment}”</span>
                       </p>
                     ) : null}

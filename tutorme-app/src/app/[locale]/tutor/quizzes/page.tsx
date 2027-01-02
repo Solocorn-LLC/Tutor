@@ -48,7 +48,7 @@ const QUIZ_TYPES: { value: QuizType; label: string }[] = [
 ]
 
 const QUIZ_STATUSES: { value: QuizStatus; label: string; color: string }[] = [
-  { value: 'draft', label: 'Draft', color: 'bg-gray-100 text-gray-700' },
+  { value: 'draft', label: 'Draft', color: 'bg-muted text-foreground' },
   { value: 'published', label: 'Published', color: 'bg-green-100 text-green-700' },
   { value: 'archived', label: 'Archived', color: 'bg-red-100 text-red-700' },
   { value: 'closed', label: 'Closed', color: 'bg-orange-100 text-orange-700' },
@@ -176,7 +176,7 @@ export default function QuizzesPage() {
 
   const getStatusBadge = (status: string) => {
     const s = QUIZ_STATUSES.find(s => s.value === status)
-    return <Badge className={s?.color || 'bg-gray-100'}>{s?.label || status}</Badge>
+    return <Badge className={s?.color || 'bg-muted'}>{s?.label || status}</Badge>
   }
 
   const getTypeLabel = (type: string) => {

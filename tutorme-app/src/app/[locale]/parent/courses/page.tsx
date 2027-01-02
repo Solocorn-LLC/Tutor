@@ -38,7 +38,7 @@ export default function ParentCoursesPage() {
   if (isLoading) {
     return (
       <div className="flex min-h-[300px] items-center justify-center">
-        <div className="h-10 w-10 animate-spin rounded-full border-4 border-blue-600 border-t-transparent" />
+        <div className="border-primary-500 h-10 w-10 animate-spin rounded-full border-4 border-t-transparent" />
       </div>
     )
   }
@@ -57,12 +57,14 @@ export default function ParentCoursesPage() {
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">Shared Courses</h1>
-      <p className="text-gray-500">Courses shared with you by tutors. Click to view details.</p>
+      <p className="text-muted-foreground">
+        Courses shared with you by tutors. Click to view details.
+      </p>
 
       {courses.length === 0 ? (
         <Card>
           <CardContent className="pt-6">
-            <p className="py-8 text-center text-gray-500">
+            <p className="text-muted-foreground py-8 text-center">
               No courses have been shared with you yet. When a tutor shares a course, it will appear
               here.
             </p>
@@ -76,16 +78,16 @@ export default function ParentCoursesPage() {
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex-1">
                     <h3 className="text-lg font-semibold">{c.name}</h3>
-                    <p className="mt-1 text-sm text-gray-500">
+                    <p className="text-muted-foreground mt-1 text-sm">
                       {c.description ?? 'No description'}
                     </p>
-                    <div className="mt-2 flex items-center gap-4 text-sm text-gray-600">
+                    <div className="text-muted-foreground mt-2 flex items-center gap-4 text-sm">
                       <span>By {c.tutorName}</span>
                       <span className="capitalize">{c.subject}</span>
                       {c.estimatedHours > 0 && <span>{c.estimatedHours}h</span>}
                     </div>
                     {c.sharedMessage && (
-                      <p className="mt-2 text-sm italic text-gray-600">
+                      <p className="text-muted-foreground mt-2 text-sm italic">
                         &quot;{c.sharedMessage}&quot;
                       </p>
                     )}

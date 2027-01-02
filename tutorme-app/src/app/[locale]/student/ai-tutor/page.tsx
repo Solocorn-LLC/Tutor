@@ -7,20 +7,20 @@ import { Sparkles } from 'lucide-react'
 
 export default function AITutorHubPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
+    <div className="bg-background flex min-h-screen items-center justify-center px-4">
       <Card className="w-full max-w-2xl border border-dashed">
         <CardHeader>
           <CardTitle className="text-2xl">AI Tutor — Coming Soon</CardTitle>
         </CardHeader>
-        <CardContent className="space-y-4 text-gray-700">
+        <CardContent className="text-foreground space-y-4">
           <div className="flex items-start gap-3">
-            <Sparkles className="h-6 w-6 text-blue-600" />
+            <Sparkles className="text-primary-500 h-6 w-6" />
             <p>
               AI Tutor will provide Socratic-style guidance, personalized practice prompts, and
               instant feedback while keeping you on track with your learning goals.
             </p>
           </div>
-          <ul className="list-inside list-disc text-sm text-gray-600">
+          <ul className="text-muted-foreground list-inside list-disc text-sm">
             <li>Step-by-step hints without giving away the answer.</li>
             <li>Adaptive practice based on your strengths and gaps.</li>
             <li>Session summaries you can review anytime.</li>

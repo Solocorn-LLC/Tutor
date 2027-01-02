@@ -75,7 +75,7 @@ export default function NotificationsPanel({
   const getIcon = (type: string) => {
     switch (type) {
       case 'class':
-        return <Calendar className="h-4 w-4 text-blue-500" />
+        return <Calendar className="text-primary-500 h-4 w-4" />
       case 'assignment':
         return <BookOpen className="h-4 w-4 text-amber-500" />
       case 'achievement':
@@ -89,7 +89,7 @@ export default function NotificationsPanel({
       case 'reminder':
         return <Bell className="h-4 w-4 text-orange-500" />
       default:
-        return <Info className="h-4 w-4 text-slate-500" />
+        return <Info className="text-muted-foreground h-4 w-4" />
     }
   }
 
@@ -105,8 +105,8 @@ export default function NotificationsPanel({
     () => (
       <div className="flex flex-col items-center justify-center py-10 text-center">
         <Inbox className="mb-2 h-8 w-8 text-slate-300" />
-        <p className="text-sm font-medium text-slate-600">No notifications yet</p>
-        <p className="max-w-xs text-[11px] text-slate-400">
+        <p className="text-muted-foreground text-sm font-medium">No notifications yet</p>
+        <p className="text-muted-foreground max-w-xs text-[11px]">
           {role === 'student'
             ? 'Class updates and messages will appear here'
             : 'Student activity and class updates will appear here'}
@@ -121,7 +121,7 @@ export default function NotificationsPanel({
       <div className="scrollbar-hide flex h-full min-h-0 flex-1 overflow-y-auto px-4 pb-4">
         {loading ? (
           <div className="flex items-center justify-center py-10">
-            <Loader2 className="h-6 w-6 animate-spin text-slate-400" />
+            <Loader2 className="text-muted-foreground h-6 w-6 animate-spin" />
           </div>
         ) : notifications.length === 0 ? (
           EmptyState
@@ -132,35 +132,38 @@ export default function NotificationsPanel({
                 <div
                   className={cn(
                     'border-border/20 flex w-full items-start gap-3 rounded-xl border p-3 shadow-sm transition-colors',
-                    notification.read ? 'bg-white' : 'bg-blue-50/40'
+                    notification.read ? 'bg-white' : 'bg-primary-50/40'
                   )}
                 >
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100">
+                  <div className="bg-muted flex h-8 w-8 shrink-0 items-center justify-center rounded-full">
                     {getIcon(notification.type)}
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <p className="flex items-center gap-1.5 text-xs font-semibold text-slate-900">
+                        <p className="text-foreground flex items-center gap-1.5 text-xs font-semibold">
                           <span className="truncate">{notification.title}</span>
                           {!notification.read && (
-                            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500" />
+                            <span className="bg-primary-500 h-1.5 w-1.5 shrink-0 rounded-full" />
                           )}
                         </p>
-                        <p className="mt-0.5 text-[11px] leading-tight text-slate-600">
+                        <p className="text-muted-foreground mt-0.5 text-[11px] leading-tight">
                           {notification.message}
                         </p>
                         {(notification.courseName || notification.tutorName) && (
-                          <p className="mt-0.5 text-[11px] text-slate-500">
+                          <p className="text-muted-foreground mt-0.5 text-[11px]">
                             {notification.courseName}
                             {notification.courseName && notification.tutorName && ' • '}
                             {notification.tutorName}
                             {notification.tutorName && notification.tutorUsername && (
-                              <span className="text-slate-400"> @{notification.tutorUsername}</span>
+                              <span className="text-muted-foreground">
+                                {' '}
+                                @{notification.tutorUsername}
+                              </span>
                             )}
                           </p>
                         )}
-                        <p className="mt-0.5 text-[10px] text-slate-400">
+                        <p className="text-muted-foreground mt-0.5 text-[10px]">
                           {formatTime(notification.createdAt)}
                         </p>
                       </div>
@@ -169,7 +172,7 @@ export default function NotificationsPanel({
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-7 w-7 text-slate-500 hover:text-green-600"
+                            className="text-muted-foreground h-7 w-7 hover:text-green-600"
                             onClick={e => {
                               e.preventDefault()
                               e.stopPropagation()
@@ -217,7 +220,7 @@ export default function NotificationsPanel({
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="h-7 w-7 text-slate-500 hover:text-red-600"
+                          className="text-muted-foreground h-7 w-7 hover:text-red-600"
                           onClick={e => {
                             e.preventDefault()
                             e.stopPropagation()

@@ -106,9 +106,9 @@ export function TaskDocumentCard({
   // The actual document view (or a clear "unavailable" notice instead of a
   // silently blank frame). Shared by both modes so the fallback is consistent.
   const viewer = !hasDocument ? null : !loadable ? (
-    <div className="flex h-full flex-col items-center justify-center gap-2 rounded-lg border bg-slate-50 p-4 text-center">
-      <FileText className="h-8 w-8 text-slate-400" />
-      <p className="text-sm text-slate-500">
+    <div className="bg-background flex h-full flex-col items-center justify-center gap-2 rounded-lg border p-4 text-center">
+      <FileText className="text-muted-foreground h-8 w-8" />
+      <p className="text-muted-foreground text-sm">
         This document is unavailable. Ask your tutor to re-deploy it.
       </p>
     </div>
@@ -121,14 +121,14 @@ export function TaskDocumentCard({
       className="h-full w-full"
     />
   ) : isImage ? (
-    <div className="flex h-full items-center justify-center bg-slate-50 p-2">
+    <div className="bg-background flex h-full items-center justify-center p-2">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={url} alt={name} className="max-h-full max-w-full object-contain" />
     </div>
   ) : (
     <div className="flex h-full flex-col items-center justify-center gap-2">
-      <FileText className="h-8 w-8 text-blue-600" />
-      <a href={url} target="_blank" rel="noreferrer" className="text-sm text-blue-600 underline">
+      <FileText className="text-primary-500 h-8 w-8" />
+      <a href={url} target="_blank" rel="noreferrer" className="text-primary-500 text-sm underline">
         Open document
       </a>
     </div>
@@ -164,14 +164,14 @@ export function TaskDocumentCard({
             )}
           >
             <FileText className={cn('h-4 w-4 shrink-0', styles.icon)} />
-            <span className="min-w-0 flex-1 truncate text-sm font-medium text-gray-800">
+            <span className="text-foreground min-w-0 flex-1 truncate text-sm font-medium">
               {name}
             </span>
-            <span className="text-xs text-gray-500">{open ? 'Hide' : 'Click to view'}</span>
+            <span className="text-muted-foreground text-xs">{open ? 'Hide' : 'Click to view'}</span>
             {open ? (
-              <ChevronDown className="h-4 w-4 shrink-0 text-gray-400" />
+              <ChevronDown className="text-muted-foreground h-4 w-4 shrink-0" />
             ) : (
-              <ChevronRight className="h-4 w-4 shrink-0 text-gray-400" />
+              <ChevronRight className="text-muted-foreground h-4 w-4 shrink-0" />
             )}
           </button>
           {open && (
@@ -210,9 +210,9 @@ function GeneratedTextViewer({
 
   if (!htmlContent?.trim()) {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-2 rounded-lg border bg-slate-50 p-4 text-center">
-        <FileText className="h-8 w-8 text-slate-400" />
-        <p className="text-sm text-slate-500">This document has no content.</p>
+      <div className="bg-background flex h-full flex-col items-center justify-center gap-2 rounded-lg border p-4 text-center">
+        <FileText className="text-muted-foreground h-8 w-8" />
+        <p className="text-muted-foreground text-sm">This document has no content.</p>
       </div>
     )
   }

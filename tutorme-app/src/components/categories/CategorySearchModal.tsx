@@ -206,8 +206,8 @@ export function CategorySearchModal({
     languages: { bg: 'bg-[#00C7BE]', text: 'text-white', close: 'text-white/60 hover:text-white' },
     professional: {
       bg: 'bg-[#FFD60A]',
-      text: 'text-slate-900',
-      close: 'text-slate-900/60 hover:text-slate-900',
+      text: 'text-foreground',
+      close: 'text-foreground/60 hover:text-foreground',
     },
   }
 
@@ -364,7 +364,7 @@ export function CategorySearchModal({
               <div className="flex min-w-0 flex-1 flex-col">
                 <div
                   ref={badgeScrollRef}
-                  className="scrollbar-hide flex h-10 min-w-0 items-center overflow-x-auto rounded-md border border-slate-200 bg-white px-6 py-1"
+                  className="scrollbar-hide border-border flex h-10 min-w-0 items-center overflow-x-auto rounded-md border bg-white px-6 py-1"
                 >
                   <div className="flex min-w-0 flex-nowrap items-center gap-2">
                     {selectedCategories.length === 0 && (
@@ -374,7 +374,7 @@ export function CategorySearchModal({
                     )}
                     {selectedCategories.flatMap(cat => {
                       const colors = TAB_COLORS[examToTabKey.get(cat) || ''] || {
-                        bg: 'bg-blue-50',
+                        bg: 'bg-primary-50',
                         text: 'text-[#0A84FF]',
                         close: 'text-[#0A84FF]/60 hover:text-[#0A84FF]',
                       }
@@ -459,7 +459,7 @@ export function CategorySearchModal({
                 className={`h-10 shrink-0 px-5 text-sm focus:outline-none focus-visible:!shadow-none ${
                   selectedCategories.length === 0
                     ? 'rounded-md border border-white bg-white/10 text-white shadow-md backdrop-blur-sm disabled:opacity-50'
-                    : 'rounded-md border !border-white bg-blue-700 text-white hover:!border-blue-700 hover:bg-blue-600'
+                    : 'bg-primary-600 hover:!border-primary-600 hover:bg-primary-500 rounded-md border !border-white text-white'
                 }`}
               >
                 Search
@@ -495,7 +495,7 @@ export function CategorySearchModal({
                   <button
                     type="button"
                     disabled={!selectedRegion}
-                    className="inline-flex h-[30px] w-[160px] items-center justify-between rounded-sm border border-slate-700/25 bg-white/30 px-3 text-sm text-white shadow-sm backdrop-blur-sm transition-all duration-200 hover:border-slate-700/50 hover:bg-white/60 hover:shadow-md focus:outline-none focus-visible:!shadow-none disabled:cursor-not-allowed disabled:border-slate-400/20 disabled:bg-slate-100/20 disabled:text-slate-400 disabled:opacity-50 disabled:backdrop-blur-none disabled:hover:border-slate-400/20 disabled:hover:bg-slate-100/20 disabled:hover:shadow-none"
+                    className="disabled:bg-muted/20 disabled:hover:bg-muted/20 inline-flex h-[30px] w-[160px] items-center justify-between rounded-sm border border-slate-700/25 bg-white/30 px-3 text-sm text-white shadow-sm backdrop-blur-sm transition-all duration-200 hover:border-slate-700/50 hover:bg-white/60 hover:shadow-md focus:outline-none focus-visible:!shadow-none disabled:cursor-not-allowed disabled:border-slate-400/20 disabled:text-slate-400 disabled:opacity-50 disabled:backdrop-blur-none disabled:hover:border-slate-400/20 disabled:hover:shadow-none"
                   >
                     <span className="truncate">
                       {selectedCountries.length > 0
@@ -620,7 +620,7 @@ export function CategorySearchModal({
                     placeholder="Search categories..."
                     value={categorySearch}
                     onChange={e => setCategorySearch(e.target.value)}
-                    className="h-[34px] border-slate-200 bg-white pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus-visible:border-slate-300 focus-visible:ring-0 focus-visible:ring-offset-0"
+                    className="border-border text-foreground h-[34px] bg-white pl-10 text-sm placeholder:text-slate-400 focus:outline-none focus-visible:border-slate-300 focus-visible:ring-0 focus-visible:ring-offset-0"
                   />
                 </div>
               </div>

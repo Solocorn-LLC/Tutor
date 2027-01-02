@@ -58,26 +58,26 @@ export function UpcomingSessionCard({
   const description = session.description?.trim() || 'No description'
 
   return (
-    <div className="flex flex-col gap-3 rounded-xl border border-l-4 border-slate-200 border-l-[#3B82F6] bg-white p-4 text-slate-900 shadow-sm transition-all duration-200 hover:shadow-md sm:flex-row sm:items-center sm:justify-between">
+    <div className="border-border text-foreground flex flex-col gap-3 rounded-xl border border-l-4 border-l-[#3B82F6] bg-white p-4 shadow-sm transition-all duration-200 hover:shadow-md sm:flex-row sm:items-center sm:justify-between">
       <div className="flex min-w-0 flex-1 items-start gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[#3B82F6]">
+        <div className="bg-primary-50 text-primary-500 flex h-10 w-10 shrink-0 items-center justify-center rounded-full">
           <BookOpen className="h-5 w-5" />
         </div>
         <div className="min-w-0 flex-1 space-y-2">
           <div className="flex flex-wrap items-center gap-2">
             <Badge
               variant="outline"
-              className="border-blue-200 bg-blue-50 text-[10px] uppercase tracking-wide text-[#3B82F6]"
+              className="border-primary-200 bg-primary-50 text-primary-500 text-[10px] uppercase tracking-wide"
             >
               Course Session
             </Badge>
-            <span className="truncate text-sm font-semibold text-slate-900">{course.name}</span>
-            <span className="rounded-full border border-slate-200 bg-slate-100 px-2 py-0.5 text-[10px] text-slate-600">
+            <span className="text-foreground truncate text-sm font-semibold">{course.name}</span>
+            <span className="border-border bg-muted text-muted-foreground rounded-full border px-2 py-0.5 text-[10px]">
               {course.variantCategory || course.categories?.[0] || 'General'}
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
+          <div className="text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
             <span className="flex items-center gap-1 leading-none">
               <Calendar className="h-3 w-3 -translate-y-px" />
               {session.scheduledAt
@@ -106,8 +106,8 @@ export function UpcomingSessionCard({
         </div>
       </div>
 
-      <div className="mx-4 hidden h-[44px] min-w-0 flex-1 flex-col justify-center rounded-md border border-slate-200 bg-slate-50 px-3 sm:flex">
-        <ClampedTitle text={description} className="text-xs text-slate-600">
+      <div className="border-border bg-background mx-4 hidden h-[44px] min-w-0 flex-1 flex-col justify-center rounded-md border px-3 sm:flex">
+        <ClampedTitle text={description} className="text-muted-foreground text-xs">
           {description}
         </ClampedTitle>
       </div>
@@ -118,7 +118,7 @@ export function UpcomingSessionCard({
             variant="outline"
             size="sm"
             onClick={() => onOpenSchedule(course)}
-            className="border-slate-300 bg-white text-slate-700 transition-all duration-200 hover:bg-slate-50 hover:text-slate-900"
+            className="border-input text-foreground hover:bg-background hover:text-foreground bg-white transition-all duration-200"
           >
             <CalendarClock className="mr-1 h-3 w-3 -translate-y-px" />
             Schedule
@@ -135,7 +135,7 @@ export function UpcomingSessionCard({
                 ? 'You left this session; it is still running for students'
                 : 'Open classroom'
           }
-          className="min-w-[110px] justify-center whitespace-nowrap rounded-md border border-emerald-500 bg-emerald-500 text-white transition-all duration-200 hover:bg-emerald-600 hover:text-white"
+          className="min-w-[110px] justify-center whitespace-nowrap rounded-md border border-emerald-500 bg-emerald-700 text-white transition-all duration-200 hover:bg-emerald-800 hover:text-white"
         >
           <MonitorPlay className="mr-1 h-3 w-3 -translate-y-px" />
           {isCurrentlyInSession ? 'Join now' : isJoinOpen ? 'Rejoin' : 'Classroom'}

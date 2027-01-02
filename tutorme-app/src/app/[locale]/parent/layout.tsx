@@ -86,7 +86,7 @@ function SidebarContent({
       <nav className="flex-1 space-y-6 overflow-y-auto p-4">
         {navigation.map(section => (
           <div key={section.section}>
-            <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-400">
+            <h3 className="text-muted-foreground mb-2 text-xs font-semibold uppercase tracking-wider">
               {section.section}
             </h3>
             <ul className="space-y-1">
@@ -101,13 +101,13 @@ function SidebarContent({
                         'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
                         isActive
                           ? 'bg-role-parent-soft text-role-parent'
-                          : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
+                          : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                       )}
                     >
                       <item.icon className="h-4 w-4" />
                       {item.name}
                       {item.name === 'Notifications' && unreadCount > 0 && (
-                        <span className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1.5 text-xs text-white">
+                        <span className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1.5 text-xs text-white">
                           {unreadCount > 99 ? '99+' : unreadCount}
                         </span>
                       )}
@@ -124,7 +124,7 @@ function SidebarContent({
       <div className="border-t p-4">
         <Button
           variant="ghost"
-          className="w-full justify-start gap-3 text-gray-600"
+          className="text-muted-foreground w-full justify-start gap-3"
           onClick={() => signOut({ callbackUrl: '/' })}
         >
           <LogOut className="h-4 w-4" />
@@ -141,7 +141,7 @@ export default function ParentLayout({ children }: { children: React.ReactNode }
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="bg-background min-h-screen">
       {/* Mobile Header */}
       <header className="sticky top-0 z-50 flex h-16 items-center justify-between border-b bg-white px-4 lg:hidden">
         <Link href="/parent/dashboard" className="text-role-parent text-lg font-bold">

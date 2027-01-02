@@ -153,9 +153,9 @@ const THEMES: Record<
       primary: '#0ea5e9',
       secondary: '#6366f1',
       accent: '#ec4899',
-      bg: 'from-slate-950 via-blue-950 to-slate-900',
-      surface: 'bg-blue-950/60',
-      text: 'text-blue-50',
+      bg: 'from-slate-950 via-primary-900 to-slate-900',
+      surface: 'bg-primary-900/60',
+      text: 'text-primary-50',
       muted: 'text-blue-400/70',
     },
   },
@@ -991,7 +991,7 @@ function HowItWorksDocumentCard({
         download={doc.filename}
         target="_blank"
         rel="noopener noreferrer"
-        className="group flex w-36 items-center gap-3 overflow-hidden rounded-lg border border-blue-400/30 bg-gradient-to-br from-blue-500/25 to-blue-900/35 p-2 transition-colors hover:from-blue-500/35 hover:to-blue-900/45"
+        className="from-primary-400/25 to-primary-800/35 hover:from-primary-400/35 hover:to-primary-800/45 group flex w-36 items-center gap-3 overflow-hidden rounded-lg border border-blue-400/30 bg-gradient-to-br p-2 transition-colors"
       >
         {cardBody}
       </a>
@@ -1002,7 +1002,7 @@ function HowItWorksDocumentCard({
     <button
       type="button"
       onClick={() => onRequest?.(doc.title)}
-      className="group flex w-36 items-center gap-3 overflow-hidden rounded-lg border border-blue-400/30 bg-gradient-to-br from-blue-500/25 to-blue-900/35 p-2 transition-colors hover:from-blue-500/35 hover:to-blue-900/45"
+      className="from-primary-400/25 to-primary-800/35 hover:from-primary-400/35 hover:to-primary-800/45 group flex w-36 items-center gap-3 overflow-hidden rounded-lg border border-blue-400/30 bg-gradient-to-br p-2 transition-colors"
     >
       {cardBody}
     </button>
@@ -1456,8 +1456,8 @@ const FuturisticBackground = ({ theme, mode }: { theme: ColorTheme; mode: ThemeM
         : 'from-emerald-50 via-white to-emerald-100',
     ocean:
       mode === 'dark'
-        ? 'from-slate-950 via-blue-950 to-slate-900'
-        : 'from-sky-50 via-white to-blue-100',
+        ? 'from-slate-950 via-primary-900 to-slate-900'
+        : 'from-sky-50 via-white to-primary-100',
     sunset:
       mode === 'dark'
         ? 'from-orange-950 via-red-950 to-slate-900'
@@ -1471,11 +1471,11 @@ const FuturisticBackground = ({ theme, mode }: { theme: ColorTheme; mode: ThemeM
   const orbColors = {
     emerald:
       mode === 'dark'
-        ? ['bg-emerald-500/20', 'bg-blue-500/20', 'bg-purple-500/10']
+        ? ['bg-emerald-500/20', 'bg-primary-400/20', 'bg-purple-500/10']
         : ['bg-emerald-400/30', 'bg-blue-400/30', 'bg-purple-400/20'],
     ocean:
       mode === 'dark'
-        ? ['bg-sky-500/20', 'bg-indigo-500/20', 'bg-blue-500/10']
+        ? ['bg-sky-500/20', 'bg-indigo-500/20', 'bg-primary-400/10']
         : ['bg-sky-400/30', 'bg-indigo-400/30', 'bg-blue-400/20'],
     sunset:
       mode === 'dark'
@@ -1744,7 +1744,7 @@ const CountdownTimer = () => {
             <div className="text-3xl font-bold tabular-nums leading-none text-white md:text-4xl">
               {unit.value.toString().padStart(2, '0')}
             </div>
-            <div className="mt-1 text-[9px] uppercase tracking-wider text-white/60 md:text-[10px]">
+            <div className="mt-1 text-[9px] uppercase tracking-wider text-white/90 md:text-[10px]">
               {unit.label}
             </div>
           </div>
@@ -2343,7 +2343,7 @@ const Panel2SearchResults = ({ query, onClearAll }: { query: string; onClearAll:
     setPage: (next: number) => void
   }) => (
     <div className="w-full">
-      <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-600">
+      <div className="text-muted-foreground mb-2 flex items-center gap-2 text-sm font-semibold">
         <span className="text-slate-500">{icon}</span>
         <span>{title}</span>
       </div>
@@ -2362,7 +2362,7 @@ const Panel2SearchResults = ({ query, onClearAll }: { query: string; onClearAll:
 
         if (!isLoading && items.length === 0) {
           return (
-            <div className="flex h-[240px] w-full items-center justify-center text-center text-sm font-medium text-slate-600">
+            <div className="text-muted-foreground flex h-[240px] w-full items-center justify-center text-center text-sm font-medium">
               Unfortunately, your search turned up no results.
             </div>
           )
@@ -2458,7 +2458,7 @@ const Panel2SearchResults = ({ query, onClearAll }: { query: string; onClearAll:
               setSelectedCountryCode('')
             }}
           >
-            <SelectTrigger className="h-10 w-[212px] rounded-lg border border-slate-700/25 bg-white/30 text-slate-700 shadow-[0_4px_12px_rgba(0,0,0,0.15)] backdrop-blur-sm transition-all duration-200 hover:-translate-y-[1px] hover:border-slate-700/50 hover:bg-white/60 hover:shadow-[0_6px_16px_rgba(0,0,0,0.20)] focus:outline-none focus-visible:!shadow-none focus-visible:outline-none disabled:border-slate-400/20 disabled:bg-slate-100/20 disabled:text-slate-400 disabled:backdrop-blur-none disabled:hover:translate-y-0 disabled:hover:border-slate-400/20 disabled:hover:bg-slate-100/20 disabled:hover:shadow-[0_4px_12px_rgba(0,0,0,0.15)]">
+            <SelectTrigger className="text-foreground disabled:bg-muted/20 disabled:hover:bg-muted/20 h-10 w-[212px] rounded-lg border border-slate-700/25 bg-white/30 shadow-[0_4px_12px_rgba(0,0,0,0.15)] backdrop-blur-sm transition-all duration-200 hover:-translate-y-[1px] hover:border-slate-700/50 hover:bg-white/60 hover:shadow-[0_6px_16px_rgba(0,0,0,0.20)] focus:outline-none focus-visible:!shadow-none focus-visible:outline-none disabled:border-slate-400/20 disabled:text-slate-400 disabled:backdrop-blur-none disabled:hover:translate-y-0 disabled:hover:border-slate-400/20 disabled:hover:shadow-[0_4px_12px_rgba(0,0,0,0.15)]">
               <SelectValue placeholder="Region" />
             </SelectTrigger>
             <SelectContent className="w-[var(--radix-select-trigger-width)] rounded-lg border border-slate-700/25 bg-white/30 bg-none p-1.5 shadow-lg backdrop-blur-xl">
@@ -2466,7 +2466,7 @@ const Panel2SearchResults = ({ query, onClearAll }: { query: string; onClearAll:
                 <SelectItem
                   key={region.id}
                   value={region.id}
-                  className="mx-1.5 rounded-md text-slate-700 hover:bg-slate-100/50 focus:text-slate-900 focus:outline-none"
+                  className="text-foreground hover:bg-muted/50 focus:text-foreground mx-1.5 rounded-md focus:outline-none"
                 >
                   {region.name}
                 </SelectItem>
@@ -2479,7 +2479,7 @@ const Panel2SearchResults = ({ query, onClearAll }: { query: string; onClearAll:
             onValueChange={setSelectedCountryCode}
             disabled={!selectedRegion || selectedRegion === 'global'}
           >
-            <SelectTrigger className="h-10 w-[212px] rounded-lg border border-slate-700/25 bg-white/30 text-slate-700 shadow-[0_4px_12px_rgba(0,0,0,0.15)] backdrop-blur-sm transition-all duration-200 hover:-translate-y-[1px] hover:border-slate-700/50 hover:bg-white/60 hover:shadow-[0_6px_16px_rgba(0,0,0,0.20)] focus:outline-none focus-visible:!shadow-none focus-visible:outline-none disabled:border-slate-400/20 disabled:bg-slate-100/20 disabled:text-slate-400 disabled:backdrop-blur-none disabled:hover:translate-y-0 disabled:hover:border-slate-400/20 disabled:hover:bg-slate-100/20 disabled:hover:shadow-[0_4px_12px_rgba(0,0,0,0.15)]">
+            <SelectTrigger className="text-foreground disabled:bg-muted/20 disabled:hover:bg-muted/20 h-10 w-[212px] rounded-lg border border-slate-700/25 bg-white/30 shadow-[0_4px_12px_rgba(0,0,0,0.15)] backdrop-blur-sm transition-all duration-200 hover:-translate-y-[1px] hover:border-slate-700/50 hover:bg-white/60 hover:shadow-[0_6px_16px_rgba(0,0,0,0.20)] focus:outline-none focus-visible:!shadow-none focus-visible:outline-none disabled:border-slate-400/20 disabled:text-slate-400 disabled:backdrop-blur-none disabled:hover:translate-y-0 disabled:hover:border-slate-400/20 disabled:hover:shadow-[0_4px_12px_rgba(0,0,0,0.15)]">
               <SelectValue placeholder="Country" />
             </SelectTrigger>
             <SelectContent className="w-[var(--radix-select-trigger-width)] rounded-lg border border-slate-700/25 bg-white/30 bg-none p-1.5 shadow-lg backdrop-blur-xl">
@@ -2487,7 +2487,7 @@ const Panel2SearchResults = ({ query, onClearAll }: { query: string; onClearAll:
                 <SelectItem
                   key={country.code}
                   value={country.code}
-                  className="mx-1.5 rounded-md text-slate-700 hover:bg-slate-100/50 focus:text-slate-900 focus:outline-none"
+                  className="text-foreground hover:bg-muted/50 focus:text-foreground mx-1.5 rounded-md focus:outline-none"
                 >
                   {country.name}
                 </SelectItem>
@@ -2503,7 +2503,7 @@ const Panel2SearchResults = ({ query, onClearAll }: { query: string; onClearAll:
               onClearAll()
             }}
             className={cn(
-              'inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-700/25 bg-white/30 text-slate-700 shadow-[0_4px_12px_rgba(0,0,0,0.15)] backdrop-blur-sm transition-all duration-200 hover:-translate-y-[1px] hover:border-slate-700/50 hover:bg-white/60 hover:shadow-[0_6px_16px_rgba(0,0,0,0.20)] disabled:opacity-50',
+              'text-foreground inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-700/25 bg-white/30 shadow-[0_4px_12px_rgba(0,0,0,0.15)] backdrop-blur-sm transition-all duration-200 hover:-translate-y-[1px] hover:border-slate-700/50 hover:bg-white/60 hover:shadow-[0_6px_16px_rgba(0,0,0,0.20)] disabled:opacity-50',
               !showReset && 'pointer-events-none invisible opacity-0',
               showReset && 'visible opacity-100'
             )}
@@ -2551,23 +2551,23 @@ const Panel2SearchResults = ({ query, onClearAll }: { query: string; onClearAll:
             <DialogTitle className="text-lg">{selectedCourse?.name}</DialogTitle>
           </DialogHeader>
           <div className="flex-1 space-y-2 p-3 pt-0">
-            <DialogPanel variant="default" className="border-slate-200 bg-white p-3 text-[#1F2933]">
+            <DialogPanel variant="default" className="border-border text-foreground bg-white p-3">
               <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
                 <div className="space-y-0.5">
-                  <div className="text-xs font-medium text-[#1F2933]/70">Category</div>
-                  <div className="text-sm font-semibold text-[#1F2933]">
+                  <div className="text-foreground/70 text-xs font-medium">Category</div>
+                  <div className="text-foreground text-sm font-semibold">
                     {selectedCourse?.categories?.[0] || 'general'}
                   </div>
                 </div>
                 <div className="space-y-0.5">
-                  <div className="text-xs font-medium text-[#1F2933]/70">Sessions</div>
-                  <div className="text-sm font-semibold text-[#1F2933]">
+                  <div className="text-foreground/70 text-xs font-medium">Sessions</div>
+                  <div className="text-foreground text-sm font-semibold">
                     {selectedCourse?.lessonCount ?? 0} sessions
                   </div>
                 </div>
                 <div className="space-y-0.5">
-                  <div className="text-xs font-medium text-[#1F2933]/70">Price</div>
-                  <div className="text-sm font-semibold text-[#1F2933]">
+                  <div className="text-foreground/70 text-xs font-medium">Price</div>
+                  <div className="text-foreground text-sm font-semibold">
                     {selectedCourse?.isFree
                       ? 'Free'
                       : selectedCourse?.price != null
@@ -2576,8 +2576,8 @@ const Panel2SearchResults = ({ query, onClearAll }: { query: string; onClearAll:
                   </div>
                 </div>
                 <div className="space-y-0.5">
-                  <div className="text-xs font-medium text-[#1F2933]/70">Cost per Session</div>
-                  <div className="text-sm font-semibold text-[#1F2933]">
+                  <div className="text-foreground/70 text-xs font-medium">Cost per Session</div>
+                  <div className="text-foreground text-sm font-semibold">
                     {selectedCourse?.isFree
                       ? 'Free'
                       : selectedCourse?.price != null && selectedCourse?.lessonCount
@@ -2586,8 +2586,8 @@ const Panel2SearchResults = ({ query, onClearAll }: { query: string; onClearAll:
                   </div>
                 </div>
                 <div className="space-y-0.5">
-                  <div className="text-xs font-medium text-[#1F2933]/70">Starts</div>
-                  <div className="text-sm font-semibold text-[#1F2933]">
+                  <div className="text-foreground/70 text-xs font-medium">Starts</div>
+                  <div className="text-foreground text-sm font-semibold">
                     {selectedCourse?.startDate
                       ? new Date(selectedCourse.startDate).toLocaleDateString()
                       : 'TBA'}
@@ -2595,10 +2595,10 @@ const Panel2SearchResults = ({ query, onClearAll }: { query: string; onClearAll:
                 </div>
               </div>
               <div className="flex items-center justify-center py-2">
-                <MoreHorizontal className="h-4 w-4 text-[#1F2933]/60" />
+                <MoreHorizontal className="text-foreground/60 h-4 w-4" />
               </div>
               <div className="space-y-0.5">
-                <div className="text-xs font-medium text-[#1F2933]/70">Schedule</div>
+                <div className="text-foreground/70 text-xs font-medium">Schedule</div>
                 {selectedCourse?.id ? (
                   <button
                     type="button"
@@ -2607,30 +2607,30 @@ const Panel2SearchResults = ({ query, onClearAll }: { query: string; onClearAll:
                       setSelectedCourse(null)
                       setScheduleCourse({ id: selectedCourse.id, name: selectedCourse.name })
                     }}
-                    className="text-sm font-semibold text-blue-600 hover:underline"
+                    className="text-primary-500 text-sm font-semibold hover:underline"
                   >
                     View schedules
                   </button>
                 ) : (
-                  <div className="text-sm font-semibold text-[#1F2933]">
+                  <div className="text-foreground text-sm font-semibold">
                     Schedule to be announced
                   </div>
                 )}
               </div>
             </DialogPanel>
-            <DialogPanel variant="default" className="border-slate-200 bg-white p-3 text-[#1F2933]">
-              <h3 className="mb-2 text-sm font-semibold text-[#1F2933]">About this course</h3>
-              <p className="whitespace-pre-wrap text-sm leading-snug text-[#1F2933]/80">
+            <DialogPanel variant="default" className="border-border text-foreground bg-white p-3">
+              <h3 className="text-foreground mb-2 text-sm font-semibold">About this course</h3>
+              <p className="text-foreground/80 whitespace-pre-wrap text-sm leading-snug">
                 {selectedCourse?.description || 'More details will be available soon.'}
               </p>
             </DialogPanel>
-            <DialogPanel variant="default" className="border-slate-200 bg-white p-3 text-[#1F2933]">
+            <DialogPanel variant="default" className="border-border text-foreground bg-white p-3">
               <div className="grid grid-cols-[auto_1fr] gap-3">
                 {/* Left column: heading + photo + name */}
                 <div className="flex flex-col gap-2">
-                  <h3 className="text-sm font-semibold text-[#1F2933]">About the tutor</h3>
+                  <h3 className="text-foreground text-sm font-semibold">About the tutor</h3>
                   <div className="flex items-start gap-3">
-                    <div className="h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-[#1F2933]/20 bg-slate-100">
+                    <div className="bg-muted h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-[#1F2933]/20">
                       {selectedCourse?.tutor?.avatarUrl ? (
                         <img
                           src={selectedCourse.tutor.avatarUrl}
@@ -2638,16 +2638,16 @@ const Panel2SearchResults = ({ query, onClearAll }: { query: string; onClearAll:
                           className="h-full w-full object-cover"
                         />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center text-[#1F2933]/60">
+                        <div className="text-foreground/60 flex h-full w-full items-center justify-center">
                           <User className="h-5 w-5" />
                         </div>
                       )}
                     </div>
                     <div className="min-w-[140px] shrink-0">
-                      <div className="text-sm font-semibold text-[#1F2933]">
+                      <div className="text-foreground text-sm font-semibold">
                         {selectedCourse?.tutor?.name || 'Anonymous Tutor'}
                       </div>
-                      <div className="text-xs text-[#1F2933]/70">
+                      <div className="text-foreground/70 text-xs">
                         @{selectedCourse?.tutor?.username || 'tutor'}
                       </div>
                     </div>
@@ -2658,21 +2658,21 @@ const Panel2SearchResults = ({ query, onClearAll }: { query: string; onClearAll:
                 {selectedCourse?.tutor?.bio && (
                   <div className="hidden self-stretch md:block">
                     <div className="h-full rounded-lg border border-slate-300 bg-white px-2 py-1">
-                      <p className="line-clamp-5 text-xs leading-snug text-[#1F2933]">
+                      <p className="text-foreground line-clamp-5 text-xs leading-snug">
                         {selectedCourse.tutor.bio}
                       </p>
                     </div>
                   </div>
                 )}
               </div>
-              <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-[#1F2933]/70">
+              <div className="text-foreground/70 mt-2 flex flex-wrap items-center gap-2 text-xs">
                 {selectedCourse?.tutor?.createdAt && (
                   <>
                     <div className="flex items-center gap-1">
-                      <CalendarDays className="h-3.5 w-3.5 text-[#1F2933]/60" />
+                      <CalendarDays className="text-foreground/60 h-3.5 w-3.5" />
                       <span>
                         Tutor Since{' '}
-                        <span className="font-semibold text-[#1F2933]">
+                        <span className="text-foreground font-semibold">
                           {new Date(selectedCourse.tutor.createdAt).toLocaleDateString('en-US', {
                             month: '2-digit',
                             day: '2-digit',
@@ -2681,29 +2681,29 @@ const Panel2SearchResults = ({ query, onClearAll }: { query: string; onClearAll:
                         </span>
                       </span>
                     </div>
-                    <div className="h-3.5 w-px bg-[#1F2933]/20" />
+                    <div className="bg-foreground/20 h-3.5 w-px" />
                   </>
                 )}
                 <div className="flex items-center gap-1">
-                  <BookOpen className="h-3.5 w-3.5 text-[#1F2933]/60" />
+                  <BookOpen className="text-foreground/60 h-3.5 w-3.5" />
                   <span>
                     Active Courses{' '}
-                    <span className="font-semibold text-[#1F2933]">
+                    <span className="text-foreground font-semibold">
                       {selectedCourse?.tutor?.activeCourses ?? 0}
                     </span>
                   </span>
                 </div>
-                <div className="h-3.5 w-px bg-[#1F2933]/20" />
+                <div className="bg-foreground/20 h-3.5 w-px" />
                 <div className="flex items-center gap-1">
-                  <Globe className="h-3.5 w-3.5 text-[#1F2933]/60" />
+                  <Globe className="text-foreground/60 h-3.5 w-3.5" />
                   <span>
                     Country{' '}
-                    <span className="font-semibold text-[#1F2933]">
+                    <span className="text-foreground font-semibold">
                       {selectedCourse?.tutor?.country || '—'}
                     </span>
                   </span>
                 </div>
-                <div className="h-3.5 w-px bg-[#1F2933]/20" />
+                <div className="bg-foreground/20 h-3.5 w-px" />
                 <div className="flex items-center gap-1">
                   <CheckCircle className="h-3.5 w-3.5 text-emerald-500" />
                   <span className="font-semibold text-emerald-500">Verified</span>
@@ -2712,9 +2712,9 @@ const Panel2SearchResults = ({ query, onClearAll }: { query: string; onClearAll:
             </DialogPanel>
             <DialogPanel
               variant="default"
-              className="flex min-h-[120px] items-center justify-center border-slate-200 bg-white p-3 text-[#1F2933]"
+              className="border-border text-foreground flex min-h-[120px] items-center justify-center bg-white p-3"
             >
-              <span className="text-sm font-medium text-[#1F2933]/90">
+              <span className="text-foreground/90 text-sm font-medium">
                 Course Videos and Documents
               </span>
             </DialogPanel>
@@ -2756,7 +2756,7 @@ const Panel2SearchResults = ({ query, onClearAll }: { query: string; onClearAll:
 
 const BlankTutorCard = ({ theme, mode }: { theme: ColorTheme; mode: ThemeMode }) => {
   const themeColors = {
-    emerald: 'from-emerald-500/10 to-blue-500/10 border-emerald-500/20',
+    emerald: 'from-emerald-500/10 to-primary-400/10 border-emerald-500/20',
     ocean: 'from-sky-500/10 to-indigo-500/10 border-sky-500/20',
     sunset: 'from-amber-500/10 to-rose-500/10 border-amber-500/20',
     galaxy: 'from-purple-500/10 to-pink-500/10 border-purple-500/20',
@@ -3020,7 +3020,7 @@ const ComingSoonModal = ({
         value={formData.name}
         onChange={e => setFormData({ ...formData, name: e.target.value })}
         required
-        className={`w-full border ${mode === 'dark' ? 'border-white/10 bg-white/5 text-white placeholder:text-zinc-500' : 'border-black/10 bg-black/5 text-zinc-900 placeholder:text-zinc-500'}`}
+        className={`w-full border ${mode === 'dark' ? 'border-white/10 bg-white/5 text-white placeholder:text-zinc-500' : 'text-foreground border-black/10 bg-black/5 placeholder:text-zinc-500'}`}
       />
       <Input
         type="email"
@@ -3028,7 +3028,7 @@ const ComingSoonModal = ({
         value={formData.email}
         onChange={e => setFormData({ ...formData, email: e.target.value })}
         required
-        className={`w-full border ${mode === 'dark' ? 'border-white/10 bg-white/5 text-white placeholder:text-zinc-500' : 'border-black/10 bg-black/5 text-zinc-900 placeholder:text-zinc-500'}`}
+        className={`w-full border ${mode === 'dark' ? 'border-white/10 bg-white/5 text-white placeholder:text-zinc-500' : 'text-foreground border-black/10 bg-black/5 placeholder:text-zinc-500'}`}
       />
       <textarea
         placeholder="Tell us about your tutoring (500 characters max)"
@@ -3036,10 +3036,10 @@ const ComingSoonModal = ({
         onChange={e => setFormData({ ...formData, about: e.target.value.slice(0, 500) })}
         required
         rows={3}
-        className={`w-full resize-none rounded-lg border px-3 py-2 text-sm ${mode === 'dark' ? 'border-white/10 bg-white/5 text-white placeholder:text-zinc-500' : 'border-black/10 bg-black/5 text-zinc-900 placeholder:text-zinc-500'}`}
+        className={`w-full resize-none rounded-lg border px-3 py-2 text-sm ${mode === 'dark' ? 'border-white/10 bg-white/5 text-white placeholder:text-zinc-500' : 'text-foreground border-black/10 bg-black/5 placeholder:text-zinc-500'}`}
       />
       <div
-        className={`mb-1 text-xs font-medium ${mode === 'dark' ? 'text-zinc-400' : 'text-zinc-600'}`}
+        className={`mb-1 text-xs font-medium ${mode === 'dark' ? 'text-zinc-400' : 'text-muted-foreground'}`}
       >
         Social Media (optional)
       </div>
@@ -3048,28 +3048,28 @@ const ComingSoonModal = ({
         placeholder="YouTube username"
         value={formData.youtube}
         onChange={e => setFormData({ ...formData, youtube: e.target.value })}
-        className={`w-full border ${mode === 'dark' ? 'border-white/10 bg-white/5 text-white placeholder:text-zinc-500' : 'border-black/10 bg-black/5 text-zinc-900 placeholder:text-zinc-500'}`}
+        className={`w-full border ${mode === 'dark' ? 'border-white/10 bg-white/5 text-white placeholder:text-zinc-500' : 'text-foreground border-black/10 bg-black/5 placeholder:text-zinc-500'}`}
       />
       <Input
         type="text"
         placeholder="Instagram username"
         value={formData.instagram}
         onChange={e => setFormData({ ...formData, instagram: e.target.value })}
-        className={`w-full border ${mode === 'dark' ? 'border-white/10 bg-white/5 text-white placeholder:text-zinc-500' : 'border-black/10 bg-black/5 text-zinc-900 placeholder:text-zinc-500'}`}
+        className={`w-full border ${mode === 'dark' ? 'border-white/10 bg-white/5 text-white placeholder:text-zinc-500' : 'text-foreground border-black/10 bg-black/5 placeholder:text-zinc-500'}`}
       />
       <Input
         type="text"
         placeholder="TikTok username"
         value={formData.tiktok}
         onChange={e => setFormData({ ...formData, tiktok: e.target.value })}
-        className={`w-full border ${mode === 'dark' ? 'border-white/10 bg-white/5 text-white placeholder:text-zinc-500' : 'border-black/10 bg-black/5 text-zinc-900 placeholder:text-zinc-500'}`}
+        className={`w-full border ${mode === 'dark' ? 'border-white/10 bg-white/5 text-white placeholder:text-zinc-500' : 'text-foreground border-black/10 bg-black/5 placeholder:text-zinc-500'}`}
       />
       <Input
         type="text"
         placeholder="Facebook username"
         value={formData.facebook}
         onChange={e => setFormData({ ...formData, facebook: e.target.value })}
-        className={`w-full border ${mode === 'dark' ? 'border-white/10 bg-white/5 text-white placeholder:text-zinc-500' : 'border-black/10 bg-black/5 text-zinc-900 placeholder:text-zinc-500'}`}
+        className={`w-full border ${mode === 'dark' ? 'border-white/10 bg-white/5 text-white placeholder:text-zinc-500' : 'text-foreground border-black/10 bg-black/5 placeholder:text-zinc-500'}`}
       />
       {error && <p className="text-center text-sm text-red-500">{error}</p>}
       <Button
@@ -3085,7 +3085,9 @@ const ComingSoonModal = ({
   // Academy form content
   const renderAcademyForm = () => (
     <>
-      <h3 className={`mb-4 text-xl font-bold ${mode === 'dark' ? 'text-white' : 'text-zinc-900'}`}>
+      <h3
+        className={`mb-4 text-xl font-bold ${mode === 'dark' ? 'text-white' : 'text-foreground'}`}
+      >
         Solocorn Academy
       </h3>
       <Input
@@ -3094,7 +3096,7 @@ const ComingSoonModal = ({
         value={formData.name}
         onChange={e => setFormData({ ...formData, name: e.target.value })}
         required
-        className={`w-full border ${mode === 'dark' ? 'border-white/10 bg-white/5 text-white placeholder:text-zinc-500' : 'border-black/10 bg-black/5 text-zinc-900 placeholder:text-zinc-500'}`}
+        className={`w-full border ${mode === 'dark' ? 'border-white/10 bg-white/5 text-white placeholder:text-zinc-500' : 'text-foreground border-black/10 bg-black/5 placeholder:text-zinc-500'}`}
       />
       <Input
         type="email"
@@ -3102,7 +3104,7 @@ const ComingSoonModal = ({
         value={formData.email}
         onChange={e => setFormData({ ...formData, email: e.target.value })}
         required
-        className={`w-full border ${mode === 'dark' ? 'border-white/10 bg-white/5 text-white placeholder:text-zinc-500' : 'border-black/10 bg-black/5 text-zinc-900 placeholder:text-zinc-500'}`}
+        className={`w-full border ${mode === 'dark' ? 'border-white/10 bg-white/5 text-white placeholder:text-zinc-500' : 'text-foreground border-black/10 bg-black/5 placeholder:text-zinc-500'}`}
       />
       <textarea
         placeholder="Tell us about your academy"
@@ -3110,14 +3112,14 @@ const ComingSoonModal = ({
         onChange={e => setFormData({ ...formData, about: e.target.value })}
         required
         rows={3}
-        className={`w-full resize-none rounded-lg border px-3 py-2 text-sm ${mode === 'dark' ? 'border-white/10 bg-white/5 text-white placeholder:text-zinc-500' : 'border-black/10 bg-black/5 text-zinc-900 placeholder:text-zinc-500'}`}
+        className={`w-full resize-none rounded-lg border px-3 py-2 text-sm ${mode === 'dark' ? 'border-white/10 bg-white/5 text-white placeholder:text-zinc-500' : 'text-foreground border-black/10 bg-black/5 placeholder:text-zinc-500'}`}
       />
       <Input
         type="text"
         placeholder="Social media (optional)"
         value={formData.socialMedia}
         onChange={e => setFormData({ ...formData, socialMedia: e.target.value })}
-        className={`w-full border ${mode === 'dark' ? 'border-white/10 bg-white/5 text-white placeholder:text-zinc-500' : 'border-black/10 bg-black/5 text-zinc-900 placeholder:text-zinc-500'}`}
+        className={`w-full border ${mode === 'dark' ? 'border-white/10 bg-white/5 text-white placeholder:text-zinc-500' : 'text-foreground border-black/10 bg-black/5 placeholder:text-zinc-500'}`}
       />
       <p className={`text-xs ${mode === 'dark' ? 'text-zinc-500' : 'text-zinc-500'}`}>
         Unsubscribe at anytime
@@ -3142,7 +3144,7 @@ const ComingSoonModal = ({
         value={formData.name}
         onChange={e => setFormData({ ...formData, name: e.target.value })}
         required
-        className={`w-full border ${mode === 'dark' ? 'border-white/10 bg-white/5 text-white placeholder:text-zinc-500' : 'border-black/10 bg-black/5 text-zinc-900 placeholder:text-zinc-500'}`}
+        className={`w-full border ${mode === 'dark' ? 'border-white/10 bg-white/5 text-white placeholder:text-zinc-500' : 'text-foreground border-black/10 bg-black/5 placeholder:text-zinc-500'}`}
       />
       <Input
         type="text"
@@ -3150,7 +3152,7 @@ const ComingSoonModal = ({
         value={formData.school}
         onChange={e => setFormData({ ...formData, school: e.target.value })}
         required
-        className={`w-full border ${mode === 'dark' ? 'border-white/10 bg-white/5 text-white placeholder:text-zinc-500' : 'border-black/10 bg-black/5 text-zinc-900 placeholder:text-zinc-500'}`}
+        className={`w-full border ${mode === 'dark' ? 'border-white/10 bg-white/5 text-white placeholder:text-zinc-500' : 'text-foreground border-black/10 bg-black/5 placeholder:text-zinc-500'}`}
       />
       <Input
         type="email"
@@ -3158,14 +3160,14 @@ const ComingSoonModal = ({
         value={formData.email}
         onChange={e => setFormData({ ...formData, email: e.target.value })}
         required
-        className={`w-full border ${mode === 'dark' ? 'border-white/10 bg-white/5 text-white placeholder:text-zinc-500' : 'border-black/10 bg-black/5 text-zinc-900 placeholder:text-zinc-500'}`}
+        className={`w-full border ${mode === 'dark' ? 'border-white/10 bg-white/5 text-white placeholder:text-zinc-500' : 'text-foreground border-black/10 bg-black/5 placeholder:text-zinc-500'}`}
       />
       <Input
         type="text"
         placeholder="Website"
         value={formData.website}
         onChange={e => setFormData({ ...formData, website: e.target.value })}
-        className={`w-full border ${mode === 'dark' ? 'border-white/10 bg-white/5 text-white placeholder:text-zinc-500' : 'border-black/10 bg-black/5 text-zinc-900 placeholder:text-zinc-500'}`}
+        className={`w-full border ${mode === 'dark' ? 'border-white/10 bg-white/5 text-white placeholder:text-zinc-500' : 'text-foreground border-black/10 bg-black/5 placeholder:text-zinc-500'}`}
       />
       <textarea
         placeholder="Message (500 characters max)"
@@ -3173,7 +3175,7 @@ const ComingSoonModal = ({
         onChange={e => setFormData({ ...formData, message: e.target.value.slice(0, 500) })}
         required
         rows={3}
-        className={`w-full resize-none rounded-lg border px-3 py-2 text-sm ${mode === 'dark' ? 'border-white/10 bg-white/5 text-white placeholder:text-zinc-500' : 'border-black/10 bg-black/5 text-zinc-900 placeholder:text-zinc-500'}`}
+        className={`w-full resize-none rounded-lg border px-3 py-2 text-sm ${mode === 'dark' ? 'border-white/10 bg-white/5 text-white placeholder:text-zinc-500' : 'text-foreground border-black/10 bg-black/5 placeholder:text-zinc-500'}`}
       />
       {error && <p className="text-center text-sm text-red-500">{error}</p>}
       <Button
@@ -3203,7 +3205,7 @@ const ComingSoonModal = ({
     return (
       <div className="flex items-center gap-2">
         {icon}
-        <div className="flex flex-1 items-center overflow-hidden rounded-lg border border-gray-200 bg-white px-2.5 py-1.5">
+        <div className="border-border flex flex-1 items-center overflow-hidden rounded-lg border bg-white px-2.5 py-1.5">
           <span className="select-none text-xs text-gray-500">{prefix}</span>
           <input
             type="text"
@@ -3216,7 +3218,7 @@ const ComingSoonModal = ({
               )
             }
             placeholder={placeholder || ''}
-            className="ml-1.5 flex-1 bg-transparent text-xs text-slate-900 outline-none placeholder:text-slate-400"
+            className="text-foreground ml-1.5 flex-1 bg-transparent text-xs outline-none placeholder:text-slate-400"
           />
         </div>
       </div>
@@ -3235,7 +3237,7 @@ const ComingSoonModal = ({
         value={formData.name}
         onChange={e => setFormData({ ...formData, name: e.target.value })}
         required
-        className="h-8 w-full border-gray-200 bg-white px-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus-visible:border-gray-200 focus-visible:ring-0 focus-visible:ring-offset-0"
+        className="border-border text-foreground focus-visible:border-border h-8 w-full bg-white px-2.5 text-xs placeholder:text-slate-400 focus-visible:ring-0 focus-visible:ring-offset-0"
       />
       <Input
         type="email"
@@ -3243,7 +3245,7 @@ const ComingSoonModal = ({
         value={formData.email}
         onChange={e => setFormData({ ...formData, email: e.target.value })}
         required
-        className="h-8 w-full border-gray-200 bg-white px-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus-visible:border-gray-200 focus-visible:ring-0 focus-visible:ring-offset-0"
+        className="border-border text-foreground focus-visible:border-border h-8 w-full bg-white px-2.5 text-xs placeholder:text-slate-400 focus-visible:ring-0 focus-visible:ring-offset-0"
       />
       <div>
         <textarea
@@ -3252,7 +3254,7 @@ const ComingSoonModal = ({
           onChange={e => setFormData({ ...formData, about: e.target.value.slice(0, 400) })}
           required
           rows={3}
-          className="w-full resize-none rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs text-slate-900 outline-none placeholder:text-slate-400"
+          className="border-border text-foreground w-full resize-none rounded-lg border bg-white px-2.5 py-1.5 text-xs outline-none placeholder:text-slate-400"
         />
         <div className="mt-1 text-right text-[10px] text-zinc-400">{formData.about.length}/400</div>
       </div>
@@ -3306,7 +3308,7 @@ const ComingSoonModal = ({
         />
         <SocialField
           icon={
-            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-blue-600">
+            <div className="bg-primary-500 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg">
               <Facebook className="h-4 w-4 text-white" />
             </div>
           }
@@ -3341,7 +3343,7 @@ const ComingSoonModal = ({
       {error && <p className="text-center text-sm text-red-400">{error}</p>}
       <Button
         type="submit"
-        className="w-full rounded-lg bg-emerald-500 py-2 text-sm font-semibold text-white transition-all hover:bg-white hover:text-emerald-500"
+        className="w-full rounded-lg bg-emerald-700 py-2 text-sm font-semibold text-white transition-all hover:bg-white hover:text-emerald-500"
       >
         Send
       </Button>
@@ -3381,7 +3383,7 @@ const ComingSoonModal = ({
                   ? 'text-gray-400 hover:bg-white/10 hover:text-white'
                   : mode === 'dark'
                     ? 'text-zinc-400 hover:text-white'
-                    : 'text-zinc-600 hover:text-black'
+                    : 'text-muted-foreground hover:text-black'
               }`}
             >
               <X className={type === 'register' ? 'h-3 w-3' : 'h-5 w-5'} />
@@ -3418,13 +3420,15 @@ const ComingSoonModal = ({
                   />
                 </div>
                 <h3
-                  className={`mb-2 text-xl font-bold ${type === 'register' || mode === 'dark' ? 'text-white' : 'text-zinc-900'}`}
+                  className={`mb-2 text-xl font-bold ${type === 'register' || mode === 'dark' ? 'text-white' : 'text-foreground'}`}
                 >
                   {t('thankYou')}
                 </h3>
                 <p
                   className={
-                    type === 'register' || mode === 'dark' ? 'text-zinc-400' : 'text-zinc-600'
+                    type === 'register' || mode === 'dark'
+                      ? 'text-zinc-400'
+                      : 'text-muted-foreground'
                   }
                 >
                   {type === 'register'
@@ -3433,7 +3437,7 @@ const ComingSoonModal = ({
                 </p>
                 <Button
                   onClick={onClose}
-                  className={`mt-6 ${type === 'register' || mode === 'dark' ? 'bg-white/10 text-white hover:bg-white/20' : 'bg-black/10 text-zinc-900 hover:bg-black/20'}`}
+                  className={`mt-6 ${type === 'register' || mode === 'dark' ? 'bg-white/10 text-white hover:bg-white/20' : 'text-foreground bg-black/10 hover:bg-black/20'}`}
                 >
                   {t('close')}
                 </Button>
@@ -3571,12 +3575,14 @@ const ActionCard = ({
           <Icon className={`h-6 w-6 ${themeColors[theme].icon}`} />
         </div>
         <h3
-          className={`mb-3 text-2xl font-bold ${mode === 'dark' ? 'text-white' : 'text-zinc-900'}`}
+          className={`mb-3 text-2xl font-bold ${mode === 'dark' ? 'text-white' : 'text-foreground'}`}
         >
           {title}
         </h3>
         {copy && (
-          <p className={`leading-relaxed ${mode === 'dark' ? 'text-zinc-400' : 'text-zinc-600'}`}>
+          <p
+            className={`leading-relaxed ${mode === 'dark' ? 'text-zinc-400' : 'text-muted-foreground'}`}
+          >
             {copy}
           </p>
         )}
@@ -3724,7 +3730,7 @@ const ContactModal = ({
                     value={formData.name}
                     onChange={e => setFormData({ ...formData, name: e.target.value })}
                     required
-                    className="w-full border-gray-200 bg-white text-slate-900"
+                    className="border-border text-foreground w-full bg-white"
                   />
                 </div>
                 <div>
@@ -3734,7 +3740,7 @@ const ContactModal = ({
                     value={formData.email}
                     onChange={e => setFormData({ ...formData, email: e.target.value })}
                     required
-                    className="w-full border-gray-200 bg-white text-slate-900"
+                    className="border-border text-foreground w-full bg-white"
                   />
                 </div>
                 <div>
@@ -3744,14 +3750,14 @@ const ContactModal = ({
                     onChange={e => setFormData({ ...formData, message: e.target.value })}
                     required
                     rows={4}
-                    className="w-full resize-none rounded-lg border border-gray-200 bg-white px-3 py-2 text-slate-900"
+                    className="border-border text-foreground w-full resize-none rounded-lg border bg-white px-3 py-2"
                   />
                 </div>
                 {error && <p className="text-center text-sm text-red-400">{error}</p>}
                 <Button
                   type="submit"
                   disabled={loading}
-                  className="w-full rounded-xl bg-emerald-500 py-3 font-semibold text-white transition-all hover:bg-white hover:text-emerald-500 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="w-full rounded-xl bg-emerald-700 py-3 font-semibold text-white transition-all hover:bg-white hover:text-emerald-500 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {loading ? 'Sending...' : 'Send Message'}
                 </Button>
@@ -3802,17 +3808,17 @@ const PrivacyPolicyModal = ({
         >
           <button
             onClick={onClose}
-            className={`absolute right-4 top-4 p-2 transition-colors ${mode === 'dark' ? 'text-zinc-400 hover:text-white' : 'text-zinc-600 hover:text-black'}`}
+            className={`absolute right-4 top-4 p-2 transition-colors ${mode === 'dark' ? 'text-zinc-400 hover:text-white' : 'text-muted-foreground hover:text-black'}`}
           >
             <X className="h-5 w-5" />
           </button>
           <h2
-            className={`mb-6 text-2xl font-bold ${mode === 'dark' ? 'text-white' : 'text-zinc-900'}`}
+            className={`mb-6 text-2xl font-bold ${mode === 'dark' ? 'text-white' : 'text-foreground'}`}
           >
             Privacy Policy
           </h2>
           <div
-            className={`space-y-4 text-sm ${mode === 'dark' ? 'text-zinc-300' : 'text-zinc-700'}`}
+            className={`space-y-4 text-sm ${mode === 'dark' ? 'text-zinc-300' : 'text-foreground'}`}
           >
             <p>Last updated: March 2025</p>
             <h3 className="mt-4 font-semibold">1. Information We Collect</h3>
@@ -3875,17 +3881,17 @@ const TermsOfServiceModal = ({
         >
           <button
             onClick={onClose}
-            className={`absolute right-4 top-4 p-2 transition-colors ${mode === 'dark' ? 'text-zinc-400 hover:text-white' : 'text-zinc-600 hover:text-black'}`}
+            className={`absolute right-4 top-4 p-2 transition-colors ${mode === 'dark' ? 'text-zinc-400 hover:text-white' : 'text-muted-foreground hover:text-black'}`}
           >
             <X className="h-5 w-5" />
           </button>
           <h2
-            className={`mb-6 text-2xl font-bold ${mode === 'dark' ? 'text-white' : 'text-zinc-900'}`}
+            className={`mb-6 text-2xl font-bold ${mode === 'dark' ? 'text-white' : 'text-foreground'}`}
           >
             Terms of Service
           </h2>
           <div
-            className={`space-y-4 text-sm ${mode === 'dark' ? 'text-zinc-300' : 'text-zinc-700'}`}
+            className={`space-y-4 text-sm ${mode === 'dark' ? 'text-zinc-300' : 'text-foreground'}`}
           >
             <p>Last updated: March 2025</p>
             <h3 className="mt-4 font-semibold">1. Acceptance of Terms</h3>
@@ -4085,8 +4091,8 @@ const CategorySearchModal = ({
     languages: { bg: 'bg-[#00C7BE]', text: 'text-white', close: 'text-white/60 hover:text-white' },
     professional: {
       bg: 'bg-[#FFD60A]',
-      text: 'text-slate-900',
-      close: 'text-slate-900/60 hover:text-slate-900',
+      text: 'text-foreground',
+      close: 'text-foreground/60 hover:text-foreground',
     },
   }
   const UNIVERSITY_TO_COUNTRY = useMemo(() => {
@@ -4238,7 +4244,7 @@ const CategorySearchModal = ({
               <div className="flex min-w-0 flex-1 flex-col">
                 <div
                   ref={badgeScrollRef}
-                  className="scrollbar-hide flex h-10 min-w-0 items-center overflow-x-auto rounded-md border border-slate-200 bg-white px-6 py-1"
+                  className="scrollbar-hide border-border flex h-10 min-w-0 items-center overflow-x-auto rounded-md border bg-white px-6 py-1"
                 >
                   <div className="flex min-w-0 flex-nowrap items-center gap-2">
                     {selectedCategories.length === 0 && (
@@ -4248,7 +4254,7 @@ const CategorySearchModal = ({
                     )}
                     {selectedCategories.flatMap(cat => {
                       const colors = TAB_COLORS[examToTabKey.get(cat) || ''] || {
-                        bg: 'bg-blue-50',
+                        bg: 'bg-primary-50',
                         text: 'text-[#0A84FF]',
                         close: 'text-[#0A84FF]/60 hover:text-[#0A84FF]',
                       }
@@ -4333,7 +4339,7 @@ const CategorySearchModal = ({
                 className={`h-10 shrink-0 px-5 text-sm focus:outline-none focus-visible:!shadow-none ${
                   selectedCategories.length === 0
                     ? 'rounded-md border border-white bg-white/10 text-white shadow-md backdrop-blur-sm disabled:opacity-50'
-                    : 'rounded-md border !border-white bg-blue-700 text-white hover:!border-blue-700 hover:bg-blue-600'
+                    : 'bg-primary-600 hover:!border-primary-600 hover:bg-primary-500 rounded-md border !border-white text-white'
                 }`}
               >
                 Search
@@ -4369,7 +4375,7 @@ const CategorySearchModal = ({
                   <button
                     type="button"
                     disabled={!selectedRegion}
-                    className="inline-flex h-[30px] w-[160px] items-center justify-between rounded-sm border border-slate-700/25 bg-white/30 px-3 text-sm text-white shadow-sm backdrop-blur-sm transition-all duration-200 hover:border-slate-700/50 hover:bg-white/60 hover:shadow-md focus:outline-none focus-visible:!shadow-none disabled:cursor-not-allowed disabled:border-slate-400/20 disabled:bg-slate-100/20 disabled:text-slate-400 disabled:opacity-50 disabled:backdrop-blur-none disabled:hover:border-slate-400/20 disabled:hover:bg-slate-100/20 disabled:hover:shadow-none"
+                    className="disabled:bg-muted/20 disabled:hover:bg-muted/20 inline-flex h-[30px] w-[160px] items-center justify-between rounded-sm border border-slate-700/25 bg-white/30 px-3 text-sm text-white shadow-sm backdrop-blur-sm transition-all duration-200 hover:border-slate-700/50 hover:bg-white/60 hover:shadow-md focus:outline-none focus-visible:!shadow-none disabled:cursor-not-allowed disabled:border-slate-400/20 disabled:text-slate-400 disabled:opacity-50 disabled:backdrop-blur-none disabled:hover:border-slate-400/20 disabled:hover:shadow-none"
                   >
                     <span className="truncate">
                       {selectedCountries.length > 0
@@ -4495,7 +4501,7 @@ const CategorySearchModal = ({
                     placeholder={t('searchCategories')}
                     value={categorySearch}
                     onChange={e => setCategorySearch(e.target.value)}
-                    className="h-[34px] border-slate-200 bg-white pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus-visible:border-slate-300 focus-visible:ring-0 focus-visible:ring-offset-0"
+                    className="border-border text-foreground h-[34px] bg-white pl-10 text-sm placeholder:text-slate-400 focus:outline-none focus-visible:border-slate-300 focus-visible:ring-0 focus-visible:ring-offset-0"
                   />
                 </div>
               </div>
@@ -5019,7 +5025,9 @@ export default function LandingPage() {
   }
 
   return (
-    <div className={`relative min-h-screen ${mode === 'dark' ? 'text-zinc-100' : 'text-zinc-900'}`}>
+    <div
+      className={`relative min-h-screen ${mode === 'dark' ? 'text-zinc-100' : 'text-foreground'}`}
+    >
       <ComingSoonModal
         isOpen={modalType !== null}
         onClose={() => setModalType(null)}
@@ -5153,12 +5161,12 @@ export default function LandingPage() {
             className="pointer-events-none absolute inset-0 h-full w-full object-cover"
           />
           {/* Gradient overlay for readability */}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-blue-900/25 via-blue-800/30 to-blue-950/45" />
+          <div className="from-primary-800/25 via-primary-700/30 to-primary-900/45 pointer-events-none absolute inset-0 bg-gradient-to-br" />
         </div>
       )}
 
       <motion.main initial={motionFadeIn} animate={motionFadeIn} className="relative">
-        <section className="snap-panel relative h-screen snap-start overflow-hidden bg-[#3B82F6]">
+        <section className="snap-panel bg-primary-500 relative h-screen snap-start overflow-hidden">
           <header className="relative z-10 flex items-center justify-between px-8 pt-8">
             <div className="flex items-center gap-3">
               <img src="/solocornlogo.png" alt="Solocorn" className="h-9 w-9" />
@@ -5226,7 +5234,7 @@ export default function LandingPage() {
                         }
                       }
                     }}
-                    className="ml-4 flex-1 bg-transparent text-sm text-slate-700 outline-none placeholder:text-slate-400 focus:outline-none focus-visible:shadow-none focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
+                    className="text-foreground ml-4 flex-1 bg-transparent text-sm outline-none placeholder:text-slate-400 focus:outline-none focus-visible:shadow-none focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
                   />
                   <button
                     type="button"
@@ -5278,7 +5286,7 @@ export default function LandingPage() {
                   exit={{ opacity: 0, y: 20 }}
                   transition={{ delay: 0.5, duration: 0.6 }}
                 >
-                  <div className="w-[300px] rounded-2xl border border-white/20 bg-white/10 px-6 py-5 shadow-lg sm:w-[360px] md:w-[400px] md:px-8 md:py-6">
+                  <div className="w-[300px] rounded-2xl border border-white/20 bg-black/15 px-6 py-5 shadow-lg sm:w-[360px] md:w-[400px] md:px-8 md:py-6">
                     <div className="mb-4 flex items-center justify-between">
                       <div className="flex items-center gap-2 text-white/90">
                         <Users className="h-4 w-4" />
@@ -5296,7 +5304,7 @@ export default function LandingPage() {
                     <div className="mb-3">
                       <CountdownTimer />
                     </div>
-                    <div className="text-center text-sm font-medium text-white/70">
+                    <div className="text-center text-sm font-medium text-white/90">
                       Until Launch
                     </div>
                   </div>

@@ -32,7 +32,7 @@ Blue is the main action color everywhere. Each role has one accent. Red is for e
 
 | Role accent | Hex | Tailwind class |
 |------|-----|--------------|
-| Student | `#C2410C` | `role-student` |
+| Student | `#CC4705` | `role-student` |
 | Tutor | `#2563EB` | `role-tutor` |
 | Parent | `#047857` | `role-parent` |
 | Admin | `#334155` | `role-admin` |

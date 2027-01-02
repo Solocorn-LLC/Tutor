@@ -122,15 +122,15 @@ export function SmartReviewQueue({
       case 'medium':
         return 'bg-yellow-100 text-yellow-700 border-yellow-200'
       default:
-        return 'bg-blue-100 text-blue-700 border-blue-200'
+        return 'bg-primary-100 text-primary-600 border-primary-200'
     }
   }
 
   // Get retention color
   const getRetentionColor = (retention: number) => {
-    if (retention >= 80) return 'text-green-600'
-    if (retention >= 60) return 'text-yellow-600'
-    if (retention >= 40) return 'text-orange-600'
+    if (retention >= 80) return 'text-green-700'
+    if (retention >= 60) return 'text-yellow-700'
+    if (retention >= 40) return 'text-orange-700'
     return 'text-red-600'
   }
 
@@ -192,7 +192,7 @@ export function SmartReviewQueue({
         </div>
 
         {/* Summary Bar */}
-        <div className="mt-2 flex items-center justify-between text-sm text-gray-500">
+        <div className="text-muted-foreground mt-2 flex items-center justify-between text-sm">
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1">
               <Clock className="h-4 w-4" />
@@ -216,7 +216,7 @@ export function SmartReviewQueue({
       <CardContent className="space-y-3">
         {/* Batch Actions */}
         {isBatchMode && (
-          <div className="flex items-center justify-between rounded-lg bg-gray-50 p-3">
+          <div className="bg-background flex items-center justify-between rounded-lg p-3">
             <div className="flex items-center gap-3">
               <Checkbox
                 checked={selectedReviews.size === sortedReviews.length}
@@ -248,7 +248,7 @@ export function SmartReviewQueue({
                 'flex items-center gap-3 rounded-lg border p-3 transition-all',
                 review.daysOverdue > 0
                   ? 'border-red-200 bg-red-50'
-                  : 'border-gray-200 bg-white hover:border-gray-300',
+                  : 'border-border hover:border-input bg-white',
                 index === 0 && !isBatchMode && 'ring-2 ring-yellow-400 ring-offset-1'
               )}
             >
@@ -276,7 +276,7 @@ export function SmartReviewQueue({
                     {review.priority}
                   </Badge>
                 </div>
-                <div className="mt-1 flex items-center gap-3 text-xs text-gray-500">
+                <div className="text-muted-foreground mt-1 flex items-center gap-3 text-xs">
                   <span>{review.subjectName}</span>
                   <span>•</span>
                   <span className="flex items-center gap-1">

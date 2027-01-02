@@ -58,11 +58,11 @@ export default function AgreementPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 p-4">
+    <div className="bg-background flex min-h-screen items-center justify-center p-4">
       <Card className="w-full max-w-2xl shadow-lg">
         <CardHeader className="text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-blue-100">
-            <ShieldCheck className="h-6 w-6 text-blue-600" />
+          <div className="bg-primary-100 mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full">
+            <ShieldCheck className="text-primary-500 h-6 w-6" />
           </div>
           <CardTitle className="text-2xl">Terms of Service Update</CardTitle>
           <CardDescription>

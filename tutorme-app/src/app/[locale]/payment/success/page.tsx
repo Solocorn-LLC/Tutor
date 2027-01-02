@@ -14,7 +14,7 @@ function PaymentSuccessContent() {
   const isCourse = type === 'course'
 
   return (
-    <div className="safe-top safe-bottom flex min-h-screen items-center justify-center bg-gray-50 p-4">
+    <div className="safe-top safe-bottom bg-background flex min-h-screen items-center justify-center p-4">
       <div className="w-full max-w-md">
         <BackButton
           fallbackHref={isCourse ? '/student/courses' : '/student/classes'}
@@ -24,18 +24,18 @@ function PaymentSuccessContent() {
           <CardHeader>
             <div className="flex items-center gap-3">
               <div className="rounded-full bg-green-100 p-2">
-                <CheckCircle className="h-10 w-10 text-green-600" />
+                <CheckCircle className="h-10 w-10 text-green-700" />
               </div>
               <div>
                 <CardTitle className="text-xl">Payment successful</CardTitle>
-                <p className="mt-0.5 text-sm text-gray-500">
+                <p className="text-muted-foreground mt-0.5 text-sm">
                   {isCourse ? "You're enrolled in the course" : 'Your booking is confirmed'}
                 </p>
               </div>
             </div>
           </CardHeader>
           <CardContent className="space-y-4">
-            <p className="text-gray-600">
+            <p className="text-muted-foreground">
               {isCourse
                 ? 'Thank you for your payment. You will receive a confirmation email shortly. You can access the course from your dashboard.'
                 : 'Thank you for your payment. You will receive a confirmation email shortly. Your spot in the class is now reserved.'}
@@ -72,7 +72,7 @@ export default function PaymentSuccessPage() {
   return (
     <Suspense
       fallback={
-        <div className="safe-top safe-bottom flex min-h-screen items-center justify-center bg-gray-50 p-4">
+        <div className="safe-top safe-bottom bg-background flex min-h-screen items-center justify-center p-4">
           <Card className="w-full max-w-md">
             <CardContent className="pt-6">
               <p className="text-muted-foreground text-sm">Loading...</p>
