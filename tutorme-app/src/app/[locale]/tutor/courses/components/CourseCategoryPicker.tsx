@@ -84,7 +84,17 @@ const BOARD_DATASETS: Record<string, ExamCategory[]> = {
   professional: PROFESSIONAL_CATEGORIES,
 }
 
-function CategoryHeading({ config, label }: { config: CategoryTabConfig; label: string }) {
+type PickerTone = 'light' | 'dark'
+
+function CategoryHeading({
+  config,
+  label,
+  tone,
+}: {
+  config: CategoryTabConfig
+  label: string
+  tone: PickerTone
+}) {
   const Icon = config.icon
   return (
     <div className="flex items-center gap-2">
@@ -94,7 +104,7 @@ function CategoryHeading({ config, label }: { config: CategoryTabConfig; label: 
       />
       <h4
         className="flex items-center gap-2 text-[14px] font-medium"
-        style={{ color: config.color || 'white' }}
+        style={{ color: tone === 'light' ? 'hsl(var(--foreground))' : config.color || 'white' }}
       >
         {label}
       </h4>
@@ -110,6 +120,8 @@ export interface CourseCategoryPickerProps {
   /** Tutor id used to scope custom categories in localStorage. */
   storageUserId?: string
   className?: string
+  /** Surface the picker sits on: 'dark' for the glass dialogs, 'light' for pages. */
+  tone?: PickerTone
 }
 
 export function CourseCategoryPicker({
@@ -117,7 +129,18 @@ export function CourseCategoryPicker({
   onChange,
   storageUserId,
   className,
+  tone = 'dark',
 }: CourseCategoryPickerProps) {
+  const isLight = tone === 'light'
+  const itemClass = isLight ? 'text-foreground hover:bg-muted' : 'text-white/90 hover:bg-white/10'
+  const hintClass = isLight ? 'text-muted-foreground' : 'text-white/70'
+  const radioBorder = isLight ? 'hsl(var(--muted-foreground))' : 'rgba(255,255,255,0.5)'
+  const selectClass = isLight
+    ? 'border-input bg-card text-foreground hover:bg-muted'
+    : 'border-slate-700/25 bg-white/30 text-white backdrop-blur-sm hover:border-slate-700/50 hover:bg-white/60'
+  const menuClass = isLight
+    ? 'border-border bg-popover text-popover-foreground'
+    : 'border-slate-700/25 bg-white/30 text-white backdrop-blur-xl'
   const [selectedRegion, setSelectedRegion] = useState('')
   const [selectedCountryCode, setSelectedCountryCode] = useState('')
   const [categoryTab, setCategoryTab] = useState('global')
@@ -250,7 +273,10 @@ export function CourseCategoryPicker({
   const renderExam = (exam: string, opts?: { multi?: boolean; color?: string }) => (
     <label
       key={exam}
-      className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-[13px] text-white/90 transition-colors hover:bg-white/10"
+      className={cn(
+        'flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-[13px] transition-colors',
+        itemClass
+      )}
     >
       <div className="relative flex h-3.5 w-3.5 shrink-0 items-center justify-center">
         <input
@@ -262,7 +288,7 @@ export function CourseCategoryPicker({
           style={{
             borderColor: (opts?.multi ? value.includes(exam) : value[0] === exam)
               ? opts?.color || '#4F46E5'
-              : 'rgba(255,255,255,0.5)',
+              : radioBorder,
             backgroundColor: (opts?.multi ? value.includes(exam) : value[0] === exam)
               ? opts?.color || '#4F46E5'
               : 'transparent',
@@ -283,7 +309,7 @@ export function CourseCategoryPicker({
       <div ref={opts?.contentRef} className="space-y-6">
         {cats.filter(categoryMatchesSearch).map(category => (
           <div key={`${tabValue}-${category.id}`} className="space-y-4">
-            <CategoryHeading config={config!} label={category.label} />
+            <CategoryHeading config={config!} label={category.label} tone={tone} />
             <div className="grid grid-cols-1 gap-3 md:grid-cols-3 lg:grid-cols-4">
               {category.exams
                 .filter(matchesSearch)
@@ -308,15 +334,25 @@ export function CourseCategoryPicker({
             setSelectedCountryCode('')
           }}
         >
-          <SelectTrigger className="h-[30px] w-[160px] rounded-sm border border-slate-700/25 bg-white/30 text-sm text-white shadow-sm backdrop-blur-sm transition-all duration-200 hover:border-slate-700/50 hover:bg-white/60 hover:shadow-md focus:outline-none focus-visible:!shadow-none focus-visible:outline-none">
+          <SelectTrigger
+            className={cn(
+              'h-[30px] w-[160px] rounded-sm border text-sm shadow-sm transition-all duration-200 hover:shadow-md focus:outline-none focus-visible:!shadow-none focus-visible:outline-none',
+              selectClass
+            )}
+          >
             <SelectValue placeholder="Region" />
           </SelectTrigger>
-          <SelectContent className="w-[var(--radix-select-trigger-width)] rounded-lg border border-slate-700/25 bg-white/30 bg-none p-1.5 shadow-lg backdrop-blur-xl">
+          <SelectContent
+            className={cn(
+              'w-[var(--radix-select-trigger-width)] rounded-lg border bg-none p-1.5 shadow-lg',
+              menuClass
+            )}
+          >
             {REGIONS.filter(r => r.id !== 'global').map(region => (
               <SelectItem
                 key={region.id}
                 value={region.id}
-                className="mx-1.5 rounded-md text-white"
+                className={cn('mx-1.5 rounded-md', !isLight && 'text-white')}
               >
                 {region.name}
               </SelectItem>
@@ -328,7 +364,12 @@ export function CourseCategoryPicker({
             <button
               type="button"
               disabled={!selectedRegion}
-              className="inline-flex h-[30px] w-[160px] items-center justify-between rounded-sm border border-slate-700/25 bg-white/30 px-3 text-sm text-white shadow-sm backdrop-blur-sm transition-all duration-200 hover:border-slate-700/50 hover:bg-white/60 hover:shadow-md focus:outline-none focus-visible:!shadow-none disabled:cursor-not-allowed disabled:border-slate-400/20 disabled:bg-slate-100/20 disabled:text-slate-400 disabled:opacity-50 disabled:backdrop-blur-none disabled:hover:border-slate-400/20 disabled:hover:bg-slate-100/20 disabled:hover:shadow-none"
+              className={cn(
+                'inline-flex h-[30px] w-[160px] items-center justify-between rounded-sm border px-3 text-sm shadow-sm transition-all duration-200 hover:shadow-md focus:outline-none focus-visible:!shadow-none disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:shadow-none',
+                selectClass,
+                !isLight &&
+                  'disabled:border-slate-400/20 disabled:bg-slate-100/20 disabled:text-slate-400 disabled:backdrop-blur-none disabled:hover:border-slate-400/20 disabled:hover:bg-slate-100/20'
+              )}
             >
               <span className="truncate">
                 {selectedCountryCode
@@ -351,7 +392,7 @@ export function CourseCategoryPicker({
             </button>
           </PopoverTrigger>
           <PopoverContent
-            className="w-[160px] rounded-lg border border-slate-700/25 bg-white/30 p-1.5 text-white shadow-lg backdrop-blur-xl"
+            className={cn('w-[160px] rounded-lg border p-1.5 shadow-lg', menuClass)}
             align="start"
           >
             <div className="flex flex-col gap-1">
@@ -359,14 +400,21 @@ export function CourseCategoryPicker({
                 <button
                   key={country.code}
                   onClick={() => setSelectedCountryCode(country.code)}
-                  className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm text-white hover:bg-white/40"
+                  className={cn(
+                    'flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm',
+                    isLight ? 'hover:bg-muted' : 'text-white hover:bg-white/40'
+                  )}
                 >
                   <div
                     className={cn(
                       'h-4 w-4 rounded-full border-2 transition-colors',
                       selectedCountryCode === country.code
-                        ? 'border-white bg-white'
-                        : 'border-white/50 bg-transparent'
+                        ? isLight
+                          ? 'border-primary bg-primary'
+                          : 'border-white bg-white'
+                        : isLight
+                          ? 'border-muted-foreground bg-transparent'
+                          : 'border-white/50 bg-transparent'
                     )}
                   />
                   <span>{country.name}</span>
@@ -443,7 +491,13 @@ export function CourseCategoryPicker({
                     'rounded-none border-b-2 border-transparent px-2 py-2 text-[14px] font-medium text-slate-500 data-[state=active]:border-white data-[state=active]:bg-transparent data-[state=active]:text-indigo-600 data-[state=active]:shadow-none'
                   )}
                   style={{
-                    color: isActive ? config.color : config.color + '80',
+                    color: isLight
+                      ? isActive
+                        ? 'hsl(var(--foreground))'
+                        : 'hsl(var(--muted-foreground))'
+                      : isActive
+                        ? config.color
+                        : config.color + '80',
                     borderBottomColor: isActive ? config.color : 'transparent',
                   }}
                 >
@@ -457,7 +511,8 @@ export function CourseCategoryPicker({
 
         <div
           className={cn(
-            'scrollbar-no-arrows flex flex-col overscroll-contain border-t border-white/10 pb-4 pt-2',
+            'scrollbar-no-arrows flex flex-col overscroll-contain border-t pb-4 pt-2',
+            isLight ? 'border-border' : 'border-white/10',
             categoryTab === 'global' ? 'overflow-hidden' : 'overflow-y-auto'
           )}
           style={{ height: globalContentHeight, maxHeight: globalContentHeight }}
@@ -476,7 +531,7 @@ export function CourseCategoryPicker({
             {nationalExams.length === 0 ? (
               <div className="py-12 text-center">
                 <Flag className="mx-auto mb-3 h-12 w-12 text-slate-300" />
-                <p className="text-sm text-white/70">
+                <p className={cn('text-sm', hintClass)}>
                   Select a region or country to see national exams.
                 </p>
               </div>
@@ -490,7 +545,7 @@ export function CourseCategoryPicker({
             {filteredUniversityCategories.length === 0 ? (
               <div className="py-12 text-center">
                 <GraduationCap className="mx-auto mb-3 h-12 w-12 text-slate-300" />
-                <p className="text-sm text-white/70">Select a country to see universities</p>
+                <p className={cn('text-sm', hintClass)}>Select a country to see universities</p>
               </div>
             ) : (
               renderCategoryList(filteredUniversityCategories, 'universities')
@@ -531,17 +586,24 @@ export function CourseCategoryPicker({
               {customCategories.length === 0 ? (
                 <div className="py-8 text-center">
                   <Wrench className="mx-auto mb-3 h-12 w-12 text-slate-300" />
-                  <p className="text-white/70">No custom categories yet.</p>
-                  <p className="text-sm text-white/50">Create your own category above.</p>
+                  <p className={hintClass}>No custom categories yet.</p>
+                  <p className={cn('text-sm', hintClass)}>Create your own category above.</p>
                 </div>
               ) : (
                 <div className="space-y-3">
-                  <CategoryHeading config={getTabConfig('diy')!} label="Your Custom Categories" />
+                  <CategoryHeading
+                    config={getTabConfig('diy')!}
+                    label="Your Custom Categories"
+                    tone={tone}
+                  />
                   <div className="grid grid-cols-1 gap-3 md:grid-cols-3 lg:grid-cols-4">
                     {customCategories.filter(matchesSearch).map(exam => (
                       <label
                         key={exam}
-                        className="group flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-[13px] text-white/90 transition-colors hover:bg-white/10"
+                        className={cn(
+                          'group flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-[13px] transition-colors',
+                          itemClass
+                        )}
                       >
                         <div className="relative flex h-3.5 w-3.5 shrink-0 items-center justify-center">
                           <input
@@ -551,7 +613,7 @@ export function CourseCategoryPicker({
                             onChange={() => selectCategory(exam)}
                             className="h-3.5 w-3.5 appearance-none rounded-full border border-white/50 transition-colors"
                             style={{
-                              borderColor: value[0] === exam ? '#FF9500' : 'rgba(255,255,255,0.5)',
+                              borderColor: value[0] === exam ? '#FF9500' : radioBorder,
                               backgroundColor: value[0] === exam ? '#FF9500' : 'transparent',
                             }}
                           />
@@ -563,7 +625,12 @@ export function CourseCategoryPicker({
                             e.preventDefault()
                             removeCustomCategory(exam)
                           }}
-                          className="text-white/40 opacity-0 transition-opacity hover:text-red-400 group-hover:opacity-100"
+                          className={cn(
+                            'opacity-0 transition-opacity group-hover:opacity-100',
+                            isLight
+                              ? 'text-muted-foreground hover:text-destructive'
+                              : 'text-white/40 hover:text-red-400'
+                          )}
                           aria-label={`Remove ${exam}`}
                         >
                           <X className="h-4 w-4" />

@@ -140,7 +140,7 @@ export function DrawingPad({ value, onChange, onInteract, className = '' }: Draw
 
   const toolBtn = (active: boolean) =>
     `rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
-      active ? 'bg-[#F17623] text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+      active ? 'bg-role-student text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
     }`
 
   return (

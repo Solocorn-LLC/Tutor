@@ -82,7 +82,11 @@ export function SessionCalendarPanel({
   const [pillStyle, setPillStyle] = useState({ left: 0, width: 0 })
   const _activeIndex = tabs.findIndex(tab => tab.value === value)
   const activeTextColor =
-    variant === 'apricot' ? '#E08B80' : variant === 'charcoal' ? '#1F2933' : '#3B82F6'
+    variant === 'apricot'
+      ? 'hsl(var(--role-student))'
+      : variant === 'charcoal'
+        ? 'hsl(var(--foreground))'
+        : 'hsl(var(--role-tutor))'
 
   const updatePillPosition = useCallback(() => {
     const list = listRef.current
@@ -141,10 +145,10 @@ export function SessionCalendarPanel({
               className={cn(
                 'relative flex gap-1.5 rounded-xl p-1.5',
                 variant === 'apricot'
-                  ? 'bg-gradient-to-r from-[#F4A9A0] to-[#E08B80]'
+                  ? 'from-role-student to-role-student-strong bg-gradient-to-r'
                   : variant === 'charcoal'
                     ? 'bg-[#1F2933]'
-                    : 'bg-gradient-to-r from-[#3B82F6] to-[#3B82F6]'
+                    : 'from-role-tutor to-role-tutor-strong bg-gradient-to-r'
               )}
             >
               {tabs.map(tab => (
@@ -154,7 +158,7 @@ export function SessionCalendarPanel({
                   className={cn(
                     'relative z-10 flex-1 rounded-lg text-white/80 transition-colors hover:text-white data-[state=active]:bg-transparent data-[state=active]:shadow-none',
                     variant === 'apricot'
-                      ? '!text-white/90 hover:!text-white data-[state=active]:!text-[#E08B80]'
+                      ? 'data-[state=active]:!text-role-student !text-white/90 hover:!text-white'
                       : variant === 'charcoal'
                         ? 'data-[state=active]:!text-[#1F2933]'
                         : 'data-[state=active]:!text-[#3B82F6]'

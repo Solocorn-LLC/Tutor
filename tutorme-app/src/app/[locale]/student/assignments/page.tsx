@@ -384,9 +384,9 @@ export default function StudentAssignmentsPage() {
             <div className="mt-5 space-y-3">
               <button
                 onClick={() => setStudyMode('practice')}
-                className="w-full rounded-xl border border-[#F17623] bg-[#FFF4EC] p-4 text-left transition-colors hover:bg-[#ffe9d8]"
+                className="border-role-student bg-role-student-soft hover:bg-role-student/15 w-full rounded-xl border p-4 text-left transition-colors"
               >
-                <p className="font-semibold text-[#9a4a12]">Practice</p>
+                <p className="text-role-student-strong font-semibold">Practice</p>
                 <p className="text-sm text-gray-600">
                   See the correct answer as you go — great for learning.
                 </p>

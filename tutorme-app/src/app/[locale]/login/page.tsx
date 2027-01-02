@@ -260,7 +260,7 @@ function LoginForm() {
 
             <Button
               type="submit"
-              className="h-10 w-full rounded-xl bg-[#f97316] text-base font-semibold text-white shadow-none transition-colors duration-200 hover:translate-y-0 hover:bg-white hover:text-[#f97316]"
+              className="text-primary hover:bg-primary-50 hover:text-primary h-10 w-full rounded-xl bg-white text-base font-semibold shadow-none transition-colors duration-200 hover:translate-y-0"
               disabled={isLoading}
             >
               {isLoading ? (

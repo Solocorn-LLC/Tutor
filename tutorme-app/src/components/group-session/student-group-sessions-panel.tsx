@@ -115,7 +115,7 @@ export function StudentGroupSessionsPanel({ embedded = false }: StudentGroupSess
     >
       {/* Hero — only outside the dashboard tab (the dashboard has its own header). */}
       {!embedded && (
-        <section className="rounded-[20px] bg-gradient-to-br from-[#F97316] to-[#EA580C] p-5 shadow-[0_12px_40px_-4px_rgba(0,0,0,0.22)] ring-1 ring-white/20">
+        <section className="from-role-student to-role-student-strong rounded-[20px] bg-gradient-to-br p-5 shadow-[0_12px_40px_-4px_rgba(0,0,0,0.22)] ring-1 ring-white/20">
           <div className="flex items-center gap-3">
             <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-sm">
               <Users className="h-5 w-5 text-white" />

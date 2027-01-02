@@ -279,7 +279,7 @@ function WrittenAnswer({
               type="button"
               onClick={convertHandwriting}
               disabled={converting}
-              className="inline-flex items-center gap-1 rounded-full border border-[#F17623] bg-[#FFF4EC] px-3 py-1 text-xs font-semibold text-[#9a4a12] transition-colors hover:bg-[#ffe9d8] disabled:opacity-60"
+              className="border-role-student bg-role-student-soft text-role-student-strong hover:bg-role-student/15 inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-semibold transition-colors disabled:opacity-60"
             >
               {converting ? <Loader2 className="h-3 w-3 animate-spin" /> : null}
               {converting ? 'Converting…' : 'Convert handwriting → text'}
@@ -290,7 +290,7 @@ function WrittenAnswer({
         <button
           type="button"
           onClick={() => setShowDraw(true)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#F17623] bg-[#FFF4EC] px-3 py-1 text-xs font-semibold text-[#9a4a12] transition-colors hover:bg-[#ffe9d8]"
+          className="border-role-student bg-role-student-soft text-role-student-strong hover:bg-role-student/15 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-colors"
         >
           <NotebookPen className="h-3.5 w-3.5" />
           Write or draw
@@ -319,7 +319,7 @@ export function DmiAnswerField({
         ? ['True', 'False']
         : []
   const baseField =
-    'w-full rounded-md border border-gray-200 bg-white p-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#F17623] focus:outline-none'
+    'w-full rounded-md border border-gray-200 bg-white p-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-role-student focus:outline-none'
   const [dragSelected, setDragSelected] = useState<string | null>(null)
 
   if (type === 'mcq' && options.length > 0) {
@@ -339,8 +339,8 @@ export function DmiAnswerField({
               className={cn(
                 'flex h-9 w-9 items-center justify-center rounded-full border text-sm font-semibold transition-colors',
                 selected
-                  ? 'border-[#F17623] bg-[#F17623] text-white'
-                  : 'border-gray-300 text-gray-700 hover:border-[#F17623] hover:text-[#F17623]'
+                  ? 'border-role-student bg-role-student text-white'
+                  : 'hover:border-role-student hover:text-role-student border-gray-300 text-gray-700'
               )}
             >
               {letter}
@@ -364,7 +364,7 @@ export function DmiAnswerField({
                 onInteract()
                 onValueChange(opt)
               }}
-              className="h-4 w-4 accent-[#F17623]"
+              className="accent-role-student h-4 w-4"
             />
             <span>{opt}</span>
           </label>
@@ -394,7 +394,7 @@ export function DmiAnswerField({
               type="checkbox"
               checked={selected.includes(opt)}
               onChange={() => toggle(opt)}
-              className="h-4 w-4 accent-[#F17623]"
+              className="accent-role-student h-4 w-4"
             />
             <span>{opt}</span>
           </label>
@@ -464,7 +464,7 @@ export function DmiAnswerField({
             />
             {point && (
               <span
-                className="pointer-events-none absolute z-10 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#F17623] shadow"
+                className="bg-role-student pointer-events-none absolute z-10 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow"
                 style={{ left: `${point.x * 100}%`, top: `${point.y * 100}%` }}
               />
             )}
@@ -521,7 +521,7 @@ export function DmiAnswerField({
                 className={cn(
                   chip,
                   dragSelected === it
-                    ? 'border-[#F17623] bg-[#F17623]/10 text-[#9a4a12]'
+                    ? 'border-role-student bg-role-student/10 text-role-student-strong'
                     : 'border-gray-200 bg-gray-50 text-gray-700'
                 )}
               >
@@ -545,7 +545,7 @@ export function DmiAnswerField({
               className={cn(
                 'min-h-[56px] rounded-md border p-2',
                 dragSelected
-                  ? 'cursor-pointer border-[#F17623]/50 bg-[#F17623]/5'
+                  ? 'border-role-student/50 bg-role-student/5 cursor-pointer'
                   : 'border-gray-200'
               )}
             >
@@ -563,7 +563,10 @@ export function DmiAnswerField({
                         e.stopPropagation()
                         unplace(it)
                       }}
-                      className={cn(chip, 'border-[#F17623]/40 bg-[#F17623]/10 text-[#9a4a12]')}
+                      className={cn(
+                        chip,
+                        'border-role-student/40 bg-role-student/10 text-role-student-strong'
+                      )}
                       title="Remove"
                     >
                       {it} ✕
@@ -728,7 +731,7 @@ export function DmiAnswerField({
                       value={matrix[ri][ci]}
                       onChange={e => updateCell(ri, ci, e.target.value)}
                       onFocus={onInteract}
-                      className="w-full min-w-[80px] rounded border-0 bg-white p-2 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#F17623]"
+                      className="focus:ring-role-student w-full min-w-[80px] rounded border-0 bg-white p-2 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-inset"
                       placeholder=""
                     />
                   </td>

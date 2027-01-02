@@ -177,7 +177,7 @@ export function ChatMessageBubble({
               isStudent
                 ? 'rounded-tl-sm border border-slate-200 bg-white text-slate-800 shadow-sm'
                 : isClassroom
-                  ? 'rounded-br-sm bg-[#F17623] text-white'
+                  ? 'bg-role-student rounded-br-sm text-white'
                   : 'rounded-br-sm bg-violet-600 text-white'
             )}
           >

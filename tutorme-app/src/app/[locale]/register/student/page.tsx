@@ -61,7 +61,7 @@ function Stepper({ currentStep }: { currentStep: number }) {
         <div className="absolute left-0 right-0 top-[18px] h-[2px]">
           <div className="h-full w-full bg-gray-200" />
           <div
-            className="absolute left-0 top-0 h-full bg-gradient-to-r from-[#F97316] to-[#EA580C] transition-all duration-300"
+            className="from-role-student to-role-student-strong absolute left-0 top-0 h-full bg-gradient-to-r transition-all duration-300"
             style={{ width: `${((currentStep - 1) / (STEPS.length - 1)) * 100}%` }}
           />
         </div>
@@ -70,7 +70,7 @@ function Stepper({ currentStep }: { currentStep: number }) {
             <span
               className={cn(
                 'mb-2 text-[11px] font-medium',
-                currentStep >= s.number ? 'text-[#F97316]' : 'text-gray-400'
+                currentStep >= s.number ? 'text-role-student' : 'text-gray-400'
               )}
             >
               {s.title}
@@ -79,7 +79,7 @@ function Stepper({ currentStep }: { currentStep: number }) {
               className={cn(
                 'flex h-9 w-9 items-center justify-center rounded-full text-xs font-semibold text-white transition-all duration-200',
                 currentStep >= s.number
-                  ? 'bg-gradient-to-r from-[#F97316] to-[#EA580C] shadow-[0_0_16px_rgba(249,115,22,0.45)]'
+                  ? 'from-role-student to-role-student-strong bg-gradient-to-r shadow-[0_0_16px_rgba(249,115,22,0.45)]'
                   : 'bg-gray-200 text-gray-500'
               )}
             >
@@ -243,7 +243,7 @@ export default function StudentRegistrationPage() {
 
         <Stepper currentStep={step} />
 
-        <Card className="overflow-hidden rounded-[20px] border border-white/20 bg-gradient-to-br from-[#F97316] to-[#EA580C] shadow-[0_20px_50px_rgba(0,0,0,0.18),0_8px_20px_rgba(0,0,0,0.12)]">
+        <Card className="from-role-student to-role-student-strong overflow-hidden rounded-[20px] border border-white/20 bg-gradient-to-br shadow-[0_20px_50px_rgba(0,0,0,0.18),0_8px_20px_rgba(0,0,0,0.12)]">
           <CardContent className="space-y-5 px-5 py-5">
             {step === 1 && (
               // method="post" keeps the password out of the URL if the form is submitted
@@ -450,7 +450,7 @@ export default function StudentRegistrationPage() {
                           <SelectTrigger
                             aria-invalid={!!errors.region}
                             className={cn(
-                              'h-8 w-full rounded-md border border-white/10 bg-white px-3 py-2 text-sm text-[#1F2933] shadow-sm transition-all duration-200 hover:border-slate-400/50 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#F97316]/40',
+                              'focus:ring-role-student/40 h-8 w-full rounded-md border border-white/10 bg-white px-3 py-2 text-sm text-[#1F2933] shadow-sm transition-all duration-200 hover:border-slate-400/50 hover:bg-slate-50 focus:outline-none focus:ring-2',
                               errors.region && 'border-red-500 focus:ring-red-500/40'
                             )}
                           >
@@ -492,7 +492,7 @@ export default function StudentRegistrationPage() {
                           <SelectTrigger
                             aria-invalid={!!errors.countryCode}
                             className={cn(
-                              'h-8 w-full rounded-md border border-white/10 bg-white px-3 py-2 text-sm text-[#1F2933] shadow-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#F97316]/40 disabled:text-white disabled:opacity-100',
+                              'focus:ring-role-student/40 h-8 w-full rounded-md border border-white/10 bg-white px-3 py-2 text-sm text-[#1F2933] shadow-sm transition-all duration-200 focus:outline-none focus:ring-2 disabled:text-white disabled:opacity-100',
                               !formData.region && 'border-slate-400/20 bg-slate-100/50',
                               errors.countryCode && 'border-red-500 focus:ring-red-500/40'
                             )}
@@ -553,7 +553,7 @@ export default function StudentRegistrationPage() {
                     }}
                     aria-invalid={!!errors.isSixteen}
                     className={cn(
-                      'border-white bg-white text-[#F97316] data-[state=checked]:border-white data-[state=checked]:bg-white data-[state=checked]:text-[#F97316]',
+                      'text-role-student data-[state=checked]:text-role-student border-white bg-white data-[state=checked]:border-white data-[state=checked]:bg-white',
                       errors.isSixteen && 'border-red-500 ring-2 ring-red-500/40'
                     )}
                   />
@@ -656,8 +656,8 @@ export default function StudentRegistrationPage() {
                           key={a.url}
                           type="button"
                           onClick={() => setFormData(prev => ({ ...prev, avatarUrl: a.url }))}
-                          className={`group relative aspect-square overflow-hidden rounded-full border-2 transition-all hover:border-[#F97316] focus:border-[#F97316] focus:outline-none ${
-                            selected ? 'border-[#F97316]' : 'border-gray-200'
+                          className={`hover:border-role-student focus:border-role-student group relative aspect-square overflow-hidden rounded-full border-2 transition-all focus:outline-none ${
+                            selected ? 'border-role-student' : 'border-gray-200'
                           }`}
                           aria-label={`Select ${a.name}`}
                         >
@@ -733,7 +733,7 @@ export default function StudentRegistrationPage() {
                     }}
                     aria-invalid={!!errors.tosAccepted}
                     className={cn(
-                      'border-white/40 data-[state=checked]:border-[#F97316] data-[state=checked]:bg-[#F97316] data-[state=checked]:text-white',
+                      'data-[state=checked]:text-role-student border-white/60 data-[state=checked]:border-white data-[state=checked]:bg-white',
                       errors.tosAccepted && 'border-red-500 ring-2 ring-red-500/40'
                     )}
                   />

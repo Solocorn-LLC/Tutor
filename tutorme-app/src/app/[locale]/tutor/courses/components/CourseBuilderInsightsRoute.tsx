@@ -532,7 +532,7 @@ function TutorControlsPanel({
                           'absolute bottom-1 top-1 rounded-lg shadow-sm transition-all duration-300 ease-out',
                           mode === 'edit' && 'bg-[#3B82F6]',
                           mode === 'test' && 'bg-[#8B5CF6]',
-                          mode === 'classroom' && 'bg-[#F4A9A0]'
+                          mode === 'classroom' && 'bg-role-student'
                         )}
                         style={{
                           left: modePill.left,

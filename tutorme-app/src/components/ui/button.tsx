@@ -227,10 +227,10 @@ const buttonVariants = cva(
         ],
 
         'solocorn-follow': [
-          'bg-[#E87D2A] text-white',
+          'bg-role-student text-white',
           'border border-white',
-          'hover:bg-white hover:text-[#E87D2A]',
-          'hover:border-[#E87D2A]',
+          'hover:text-role-student hover:bg-white',
+          'hover:border-role-student',
           'hover:shadow-elevation-1',
         ],
       },

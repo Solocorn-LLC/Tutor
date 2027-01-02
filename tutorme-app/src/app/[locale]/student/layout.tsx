@@ -180,7 +180,7 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
                             className={cn(
                               'flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors',
                               isActive
-                                ? 'bg-blue-50 font-medium text-blue-700'
+                                ? 'bg-role-student-soft text-role-student font-medium'
                                 : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
                             )}
                           >
@@ -203,7 +203,7 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
                         className={cn(
                           'flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors',
                           isActive
-                            ? 'bg-blue-50 font-medium text-blue-700'
+                            ? 'bg-role-student-soft text-role-student font-medium'
                             : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
                         )}
                       >
@@ -227,7 +227,7 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
                       className={cn(
                         'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors',
                         isActive
-                          ? 'bg-blue-50 font-medium text-blue-700'
+                          ? 'bg-role-student-soft text-role-student font-medium'
                           : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
                       )}
                     >
@@ -260,7 +260,7 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
             desktopNavOpen ? 'left-64' : 'left-0',
             desktopNavOpen
               ? 'border-[#E5E7EB] bg-white'
-              : 'border-white/20 bg-gradient-to-br from-[#F97316] to-[#EA580C]',
+              : 'from-role-student to-role-student-strong border-white/20 bg-gradient-to-br',
             isPeeking ? 'w-10' : 'w-8'
           )}
           onClick={() => setDesktopNavOpen(!desktopNavOpen)}
@@ -321,7 +321,7 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
                         className={cn(
                           'flex items-center gap-3 rounded-lg px-3 py-3 transition-colors',
                           isActive
-                            ? 'bg-blue-50 font-medium text-blue-700'
+                            ? 'bg-role-student-soft text-role-student font-medium'
                             : 'text-gray-600 hover:bg-gray-100'
                         )}
                       >
@@ -345,7 +345,7 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
                       className={cn(
                         'flex items-center gap-3 rounded-lg px-3 py-3 transition-colors',
                         isActive
-                          ? 'bg-blue-50 font-medium text-blue-700'
+                          ? 'bg-role-student-soft text-role-student font-medium'
                           : 'text-gray-600 hover:bg-gray-100'
                       )}
                     >
@@ -366,7 +366,7 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
                         className={cn(
                           'flex items-center gap-3 rounded-lg px-3 py-3 transition-colors',
                           isActive
-                            ? 'bg-blue-50 font-medium text-blue-700'
+                            ? 'bg-role-student-soft text-role-student font-medium'
                             : 'text-gray-600 hover:bg-gray-100'
                         )}
                       >

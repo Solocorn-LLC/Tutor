@@ -202,7 +202,7 @@ export function TaskChatPanel({
   return (
     <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-[rgba(241,118,35,0.4)] bg-white">
       <div className="flex items-center gap-2 border-b border-orange-100 bg-orange-50/60 px-4 py-2">
-        <Sparkles className="h-4 w-4 text-[#F17623]" />
+        <Sparkles className="text-role-student h-4 w-4" />
         <span className="text-sm font-semibold text-gray-800">
           {completed ? 'Ask about this task' : 'Answer by chat'}
         </span>
@@ -237,14 +237,15 @@ export function TaskChatPanel({
             {previewMode ? (
               <>
                 This is how the student answers this task — by chat. They send each answer, click{' '}
-                <span className="font-medium text-[#9a4a12]">Task complete</span>, and the AI
-                responds to each per your marking policy.
+                <span className="text-role-student-strong font-medium">Task complete</span>, and the
+                AI responds to each per your marking policy.
               </>
             ) : (
               <>
                 Chat your answer(s) below — send each one, then click{' '}
-                <span className="font-medium text-[#9a4a12]">Task complete</span>. Your tutor’s AI
-                will respond to each answer, and then you can ask about anything you got wrong.
+                <span className="text-role-student-strong font-medium">Task complete</span>. Your
+                tutor’s AI will respond to each answer, and then you can ask about anything you got
+                wrong.
               </>
             )}
           </p>
@@ -252,7 +253,7 @@ export function TaskChatPanel({
         {messages.map((m, i) =>
           m.role === 'student' ? (
             <div key={i} className="flex justify-end">
-              <span className="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-sm bg-[#F17623] px-3 py-2 text-sm text-white">
+              <span className="bg-role-student max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-sm px-3 py-2 text-sm text-white">
                 {m.content}
               </span>
             </div>
@@ -291,7 +292,7 @@ export function TaskChatPanel({
             disabled={busy}
             rows={1}
             placeholder={completed ? 'Ask about this task or your answers…' : 'Type your answer…'}
-            className="max-h-28 min-h-[40px] flex-1 resize-none rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-1 focus:ring-[#F17623]"
+            className="focus:ring-role-student max-h-28 min-h-[40px] flex-1 resize-none rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-1"
           />
           <button
             type="button"
@@ -308,7 +309,7 @@ export function TaskChatPanel({
             type="button"
             onClick={complete}
             disabled={busy || (studentAnswers.length === 0 && !draft.trim())}
-            className="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#F17623] px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#d9631a] disabled:opacity-50"
+            className="bg-role-student mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#d9631a] disabled:opacity-50"
           >
             {busy ? (
               <Loader2 className="h-4 w-4 animate-spin" />

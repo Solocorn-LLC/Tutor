@@ -278,7 +278,7 @@ export default function StudentTutorDirectoryPage() {
   return (
     <div className="flex h-full min-h-full flex-col bg-white px-3 pb-0 lg:px-4">
       {/* Hero */}
-      <section className="relative mb-4 flex-shrink-0 overflow-hidden rounded-[20px] border border-white/10 bg-gradient-to-br from-[#F4A9A0] to-[#E08B80] p-5 shadow-[0_12px_40px_-4px_rgba(0,0,0,0.22)] ring-1 ring-white/20">
+      <section className="from-role-student to-role-student-strong relative mb-4 flex-shrink-0 overflow-hidden rounded-[20px] border border-white/10 bg-gradient-to-br p-5 shadow-[0_12px_40px_-4px_rgba(0,0,0,0.22)] ring-1 ring-white/20">
         <div className="relative flex flex-wrap items-center justify-center gap-3">
           <div className="text-center">
             <h2 className="text-xl font-bold text-white">Solocorn Tutors</h2>
@@ -432,7 +432,7 @@ export default function StudentTutorDirectoryPage() {
                   Array.from({ length: 8 }).map((_, index) => (
                     <Card
                       key={`loading-${index}`}
-                      className="animate-pulse overflow-hidden rounded-[20px] border border-white/10 bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] shadow-[0_12px_30px_rgba(0,0,0,0.25)]"
+                      className="from-role-tutor to-role-tutor-strong animate-pulse overflow-hidden rounded-[20px] border border-white/10 bg-gradient-to-br shadow-[0_12px_30px_rgba(0,0,0,0.25)]"
                     >
                       <CardHeader className="space-y-2 p-4">
                         <div className="h-5 w-2/3 rounded bg-white/10" />

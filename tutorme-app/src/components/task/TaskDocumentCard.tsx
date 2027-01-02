@@ -39,7 +39,11 @@ export interface TaskDocumentSource {
 }
 
 const ACCENTS = {
-  orange: { border: 'border-orange-100', hover: 'hover:bg-orange-50/50', icon: 'text-[#F17623]' },
+  orange: {
+    border: 'border-orange-100',
+    hover: 'hover:bg-orange-50/50',
+    icon: 'text-role-student',
+  },
   violet: { border: 'border-violet-100', hover: 'hover:bg-violet-50/50', icon: 'text-violet-600' },
 } as const
 

@@ -16,20 +16,35 @@
 
 ### Color Palette
 
-| Role | Hex | CSS Variable |
-|------|-----|--------------|
-| Primary | `#7C3AED` | `--color-primary` |
-| On Primary | `#FFFFFF` | `--color-on-primary` |
-| Secondary | `#A78BFA` | `--color-secondary` |
-| Accent/CTA | `#0891B2` | `--color-accent` |
-| Background | `#FAF5FF` | `--color-background` |
-| Foreground | `#1E1B4B` | `--color-foreground` |
-| Muted | `#ECEEF9` | `--color-muted` |
-| Border | `#DDD6FE` | `--color-border` |
-| Destructive | `#DC2626` | `--color-destructive` |
-| Ring | `#7C3AED` | `--color-ring` |
+Blue is the main action color everywhere. Each role has one accent. Red is for errors only.
 
-**Color Notes:** AI purple + cyan interactions [Accent adjusted from #06B6D4 for WCAG 3:1]
+| Use | Hex | Tailwind class |
+|------|-----|--------------|
+| Main action | `#1D4ED8` | `primary` |
+| Page background | `#F9FAFB` | `background` |
+| Card | `#FFFFFF` | `card` |
+| Quiet panel | `#F3F4F6` | `muted` |
+| Text | `#1F2933` | `foreground` |
+| Secondary text | `#475569` | `muted-foreground` |
+| Border | `#E5E7EB` | `border` |
+| Error | `#DC2626` | `destructive` |
+| Success | `#047857` | `success` |
+
+| Role accent | Hex | Tailwind class |
+|------|-----|--------------|
+| Student | `#C2410C` | `role-student` |
+| Tutor | `#2563EB` | `role-tutor` |
+| Parent | `#047857` | `role-parent` |
+| Admin | `#334155` | `role-admin` |
+
+Each role also has a `-strong` shade (gradient end, hover) and a `-soft` tint (menu highlight).
+
+**Rules**
+
+- Use these classes instead of hex codes or `gray-*`, `slate-*` and `blue-*`.
+- Use the accent for sign-up forms, page headers and the menu highlight. Buttons stay blue.
+- Text needs a contrast of at least 4.5:1. White text needs a 600 or 700 shade behind it; green, orange and amber need 700.
+- The values live in `tutorme-app/src/app/globals.css`. Dark mode is off; see `theme-provider.tsx`.
 
 ### Typography
 
@@ -73,7 +88,7 @@
 ```css
 /* Primary Button */
 .btn-primary {
-  background: #0891B2;
+  background: #1D4ED8;
   color: white;
   padding: 12px 24px;
   border-radius: 8px;
@@ -90,8 +105,8 @@
 /* Secondary Button */
 .btn-secondary {
   background: transparent;
-  color: #7C3AED;
-  border: 2px solid #7C3AED;
+  color: #1D4ED8;
+  border: 2px solid #1D4ED8;
   padding: 12px 24px;
   border-radius: 8px;
   font-weight: 600;
@@ -104,7 +119,7 @@
 
 ```css
 .card {
-  background: #FAF5FF;
+  background: #F9FAFB;
   border-radius: 12px;
   padding: 24px;
   box-shadow: var(--shadow-md);
@@ -123,16 +138,16 @@
 ```css
 .input {
   padding: 12px 16px;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #CBD5E1;
   border-radius: 8px;
   font-size: 16px;
   transition: border-color 200ms ease;
 }
 
 .input:focus {
-  border-color: #7C3AED;
+  border-color: #1D4ED8;
   outline: none;
-  box-shadow: 0 0 0 3px #7C3AED20;
+  box-shadow: 0 0 0 3px #1D4ED820;
 }
 ```
 

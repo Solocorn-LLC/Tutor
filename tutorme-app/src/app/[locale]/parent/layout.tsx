@@ -77,7 +77,7 @@ function SidebarContent({
     <>
       {/* Logo */}
       <div className="border-b p-4">
-        <Link href="/parent/dashboard" className="text-xl font-bold text-blue-600">
+        <Link href="/parent/dashboard" className="text-role-parent text-xl font-bold">
           Solocorn Parent
         </Link>
       </div>
@@ -100,7 +100,7 @@ function SidebarContent({
                       className={cn(
                         'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
                         isActive
-                          ? 'bg-blue-50 text-blue-700'
+                          ? 'bg-role-parent-soft text-role-parent'
                           : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
                       )}
                     >
@@ -144,7 +144,7 @@ export default function ParentLayout({ children }: { children: React.ReactNode }
     <div className="min-h-screen bg-gray-50">
       {/* Mobile Header */}
       <header className="sticky top-0 z-50 flex h-16 items-center justify-between border-b bg-white px-4 lg:hidden">
-        <Link href="/parent/dashboard" className="text-lg font-bold text-blue-600">
+        <Link href="/parent/dashboard" className="text-role-parent text-lg font-bold">
           Solocorn Parent
         </Link>
         <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>

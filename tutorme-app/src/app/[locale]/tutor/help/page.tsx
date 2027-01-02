@@ -99,7 +99,7 @@ export default function TutorHelpPage() {
   return (
     <SupportPage
       subtitle="Find answers, tutorials, and get support"
-      heroGradient="bg-gradient-to-br from-[#3B82F6] to-[#3B82F6]"
+      heroGradient="bg-gradient-to-br from-role-tutor to-role-tutor-strong"
       topics={topics}
       role="tutor"
     />

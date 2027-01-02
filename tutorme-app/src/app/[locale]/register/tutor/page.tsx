@@ -747,7 +747,7 @@ export default function TutorRegistrationPage() {
     'h-8 w-full rounded-md border border-white/10 bg-white px-3 py-2 text-sm text-[#1F2933] shadow-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]/40'
 
   const primaryBtnClass =
-    'flex-1 bg-white text-sm font-semibold text-[#1F2933] shadow-[0_4px_14px_rgba(0,0,0,0.15)] transition-all duration-200 hover:bg-[#F97316] hover:text-white hover:shadow-[0_6px_20px_rgba(0,0,0,0.2)] hover:!translate-y-0 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 active:scale-[0.98]'
+    'flex-1 bg-white text-sm font-semibold text-[#1F2933] shadow-[0_4px_14px_rgba(0,0,0,0.15)] transition-all duration-200 hover:bg-foreground hover:text-white hover:shadow-[0_6px_20px_rgba(0,0,0,0.2)] hover:!translate-y-0 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 active:scale-[0.98]'
   const secondaryBtnClass =
     'flex-1 bg-white text-sm font-semibold text-[#1F2933] shadow-[0_4px_14px_rgba(0,0,0,0.15)] transition-all duration-200 hover:bg-[#1F2933] hover:text-white hover:shadow-[0_6px_20px_rgba(0,0,0,0.2)] hover:!translate-y-0 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 active:scale-[0.98]'
 
@@ -774,7 +774,7 @@ export default function TutorRegistrationPage() {
                   {s.title}
                 </span>
                 <div
-                  className={`flex h-9 w-9 items-center justify-center rounded-full text-xs font-semibold text-white transition-all duration-200 ${step >= s.number ? 'bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] shadow-[0_0_16px_rgba(37,99,235,0.45)]' : 'bg-gray-200 text-gray-500'}`}
+                  className={`flex h-9 w-9 items-center justify-center rounded-full text-xs font-semibold text-white transition-all duration-200 ${step >= s.number ? 'from-role-tutor to-role-tutor-strong bg-gradient-to-r shadow-[0_0_16px_rgba(37,99,235,0.45)]' : 'bg-gray-200 text-gray-500'}`}
                 >
                   {s.number}
                 </div>
@@ -783,7 +783,7 @@ export default function TutorRegistrationPage() {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-[20px] bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] shadow-[0_20px_50px_rgba(0,0,0,0.18),0_8px_20px_rgba(0,0,0,0.12)]">
+        <div className="from-role-tutor to-role-tutor-strong overflow-hidden rounded-[20px] bg-gradient-to-br shadow-[0_20px_50px_rgba(0,0,0,0.18),0_8px_20px_rgba(0,0,0,0.12)]">
           {step >= 3 && (
             <div className="border-b border-white/10 px-5 pb-3 pt-5">
               <h2 className="text-lg font-semibold text-white/90">
@@ -1291,7 +1291,7 @@ export default function TutorRegistrationPage() {
                         setFormData(prev => ({ ...prev, hasTeachingCertificate: checked === true }))
                         clearError('certificateName')
                       }}
-                      className="border-white/40 data-[state=checked]:border-[#F17623] data-[state=checked]:bg-[#F17623] data-[state=checked]:text-white"
+                      className="data-[state=checked]:text-role-tutor border-white/60 data-[state=checked]:border-white data-[state=checked]:bg-white"
                     />
                     <Label htmlFor="hasTeachingCertificate" className="text-sm text-white/80">
                       I have a teaching certificate
@@ -1465,7 +1465,7 @@ export default function TutorRegistrationPage() {
                       onCheckedChange={checked =>
                         setFormData({ ...formData, agreeToTerms: checked as boolean })
                       }
-                      className="border-white/40 data-[state=checked]:border-[#F17623] data-[state=checked]:bg-[#F17623] data-[state=checked]:text-white"
+                      className="data-[state=checked]:text-role-tutor border-white/60 data-[state=checked]:border-white data-[state=checked]:bg-white"
                     />
                     <Label htmlFor="terms" className="text-sm text-white/80">
                       I agree to the Terms and Agreements and confirm that the information provided
@@ -1496,7 +1496,7 @@ export default function TutorRegistrationPage() {
           <DialogContent className="sm:max-w-md">
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
-                <Loader2 className="h-5 w-5 animate-spin text-[#F17623]" />
+                <Loader2 className="text-role-student h-5 w-5 animate-spin" />
                 Checking Username Availability
               </DialogTitle>
               <DialogDescription>

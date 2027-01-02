@@ -40,7 +40,7 @@ const VARIANT_STYLES = {
     list: 'bg-white',
     trigger:
       'text-gray-700 hover:bg-gray-100 data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:!text-white',
-    pill: 'bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] shadow-sm',
+    pill: 'bg-gradient-to-br from-role-tutor to-role-tutor-strong shadow-sm',
   },
 }
 

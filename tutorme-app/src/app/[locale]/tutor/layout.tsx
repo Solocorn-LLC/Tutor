@@ -47,7 +47,12 @@ const navItems: NavItem[] = [
     iconColor: 'text-[#3B82F6]',
   },
   { href: '/tutor/my-page', label: 'My Page', icon: Globe, iconColor: 'text-[#7C3AED]' },
-  { href: '/tutor/insights', label: 'Course Builder', icon: Wrench, iconColor: 'text-[#EA580C]' },
+  {
+    href: '/tutor/insights',
+    label: 'Course Builder',
+    icon: Wrench,
+    iconColor: 'text-role-student',
+  },
   {
     href: '/tutor/communications',
     label: 'Communications',
@@ -248,7 +253,7 @@ export default function TutorLayout({ children }: { children: React.ReactNode })
                       'flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors',
                       item.inactive && 'pointer-events-none opacity-50',
                       isActive
-                        ? 'bg-blue-50 font-medium text-blue-600'
+                        ? 'bg-role-tutor-soft text-role-tutor-strong font-medium'
                         : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
                     )}
                   >
@@ -271,7 +276,7 @@ export default function TutorLayout({ children }: { children: React.ReactNode })
                     className={cn(
                       'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors',
                       isActive
-                        ? 'bg-blue-50 font-medium text-blue-600'
+                        ? 'bg-role-tutor-soft text-role-tutor-strong font-medium'
                         : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
                     )}
                   >
@@ -354,7 +359,7 @@ export default function TutorLayout({ children }: { children: React.ReactNode })
                   className={cn(
                     'flex items-center gap-3 rounded-lg px-3 py-3 transition-colors',
                     isActive
-                      ? 'bg-blue-50 font-medium text-blue-600'
+                      ? 'bg-role-tutor-soft text-role-tutor-strong font-medium'
                       : 'text-gray-600 hover:bg-gray-100'
                   )}
                 >

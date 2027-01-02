@@ -146,6 +146,7 @@ export default function CreateCoursePage() {
                         if (categoryError) setCategoryError(null)
                       }}
                       storageUserId={session?.user?.id}
+                      tone="light"
                     />
                   </div>
                   {categoryError && (

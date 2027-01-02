@@ -528,7 +528,7 @@ export const TestTaskChat = forwardRef<TestTaskChatRef, TestTaskChatProps>(funct
               'max-h-28 min-h-[72px] w-full resize-none rounded-xl border bg-white py-2.5 pl-3 pr-11 text-sm text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-1',
               accent === 'violet'
                 ? 'border-[#8B5CF6] focus:ring-[#8B5CF6]'
-                : 'border-[#F4A9A0] focus:ring-[#F4A9A0]'
+                : 'border-role-student focus:ring-role-student'
             )}
           />
           <button

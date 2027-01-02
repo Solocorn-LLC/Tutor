@@ -1063,7 +1063,7 @@ export default function TutorMyPage() {
                     >
                       <Button
                         size="lg"
-                        className="w-full border border-white bg-[#F17623] text-white shadow-[0_4px_14px_rgba(0,0,0,0.2)] hover:translate-y-0 hover:border-[#F17623] hover:bg-white hover:text-[#F17623] sm:w-auto"
+                        className="bg-role-student hover:border-role-student hover:text-role-student w-full border border-white text-white shadow-[0_4px_14px_rgba(0,0,0,0.2)] hover:translate-y-0 hover:bg-white sm:w-auto"
                       >
                         Preview Public Page
                       </Button>
@@ -1072,7 +1072,7 @@ export default function TutorMyPage() {
                     <Button
                       size="lg"
                       disabled
-                      className="w-full border border-white/50 bg-[#F17623]/50 text-white/70 hover:translate-y-0 sm:w-auto"
+                      className="bg-role-student/50 w-full border border-white/50 text-white/70 hover:translate-y-0 sm:w-auto"
                     >
                       Preview My Public Page
                     </Button>

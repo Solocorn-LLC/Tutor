@@ -462,7 +462,7 @@ export function CourseSelectorDialog({
             <div className="flex flex-1">
               <div
                 ref={selectorListRef}
-                className="relative flex h-10 w-full flex-1 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] p-1.5 shadow-sm"
+                className="from-role-tutor to-role-tutor-strong relative flex h-10 w-full flex-1 items-center gap-1.5 rounded-full bg-gradient-to-r p-1.5 shadow-sm"
               >
                 {SELECTOR_MODES.map(mode => (
                   <button

@@ -408,7 +408,7 @@ export default function TutorOnboarding() {
                       {/* Country Selection */}
                       <div className="space-y-2">
                         <Label className="flex items-center gap-2 text-sm font-medium">
-                          <MapPin className="h-4 w-4 text-[#F17623]" />
+                          <MapPin className="text-role-student h-4 w-4" />
                           Countries
                         </Label>
                         <div className="scrollbar-no-arrows max-h-[150px] overflow-y-auto rounded-md border p-2">

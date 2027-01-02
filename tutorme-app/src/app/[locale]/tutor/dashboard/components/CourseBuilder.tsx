@@ -1718,7 +1718,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
               className={cn(
                 'max-h-28 min-h-[44px] flex-1 resize-none rounded-xl border bg-white px-3 py-2.5 text-sm text-gray-900 focus:outline-none',
                 mainTab === 'live' && !isTestMode
-                  ? 'border-[#F4A9A0] focus:ring-1 focus:ring-[#F4A9A0]'
+                  ? 'border-role-student focus:ring-role-student focus:ring-1'
                   : 'border-[#8B5CF6]'
               )}
             />
@@ -2026,7 +2026,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
               <Button
                 onClick={onComplete}
                 disabled={items.length === 0}
-                className="rounded-xl bg-[#F17623] px-5 text-sm font-semibold text-white hover:bg-[#d9651a]"
+                className="bg-role-student hover:bg-role-student-strong rounded-xl px-5 text-sm font-semibold text-white"
               >
                 Assessment Complete
               </Button>
@@ -11096,7 +11096,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                   elevation="none"
                   className="flex h-full min-h-0 flex-1 flex-col overflow-hidden rounded-[20px] rounded-b-[20px] border border-[rgba(0,0,0,0.04)] bg-[#FFFFFF]"
                 >
-                  <div className="sticky top-0 z-10 flex h-9 items-center justify-center rounded-t-[20px] bg-gradient-to-br from-[#3B82F6] to-[#3B82F6] px-4 text-sm font-semibold text-white">
+                  <div className="from-role-tutor to-role-tutor-strong sticky top-0 z-10 flex h-9 items-center justify-center rounded-t-[20px] bg-gradient-to-br px-4 text-sm font-semibold text-white">
                     Curriculum
                   </div>
                   <CardContent className="flex min-h-0 flex-1 flex-col overflow-hidden px-4 pb-4 pt-5">
@@ -13151,7 +13151,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                       className={cn(
                         'flex h-9 shrink-0 items-center justify-center rounded-t-[20px] px-4 text-sm font-semibold text-white',
                         mainTab === 'live'
-                          ? 'bg-gradient-to-br from-[#F4A9A0] to-[#E19990]'
+                          ? 'from-role-student to-role-student-strong bg-gradient-to-br'
                           : 'bg-[#8B5CF6]'
                       )}
                     >
@@ -13211,7 +13211,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                         className={cn(
                                           'relative flex w-full items-center justify-center truncate rounded-xl border border-[#E5E7EB] bg-white px-2 py-2.5 text-[11px] font-medium text-[#667085] transition-all data-[state=inactive]:hover:bg-slate-50 sm:text-xs',
                                           mainTab === 'live'
-                                            ? 'data-[state=active]:border-[#F4A9A0] data-[state=active]:bg-[#FFF5F4] data-[state=active]:text-[#F4A9A0]'
+                                            ? 'data-[state=active]:border-role-student data-[state=active]:bg-role-student-soft data-[state=active]:text-role-student'
                                             : 'data-[state=active]:border-[#8B5CF6] data-[state=active]:bg-[#F5F3FF] data-[state=active]:text-[#8B5CF6]'
                                         )}
                                         onDoubleClick={() => setEditingTabId(tab.id)}
@@ -13649,7 +13649,9 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                     <div
                                       className={cn(
                                         'flex h-full min-h-0 w-full min-w-0 flex-1 flex-col overflow-hidden rounded-2xl border bg-white p-0',
-                                        mainTab === 'live' ? 'border-[#F4A9A0]' : 'border-[#8B5CF6]'
+                                        mainTab === 'live'
+                                          ? 'border-role-student'
+                                          : 'border-[#8B5CF6]'
                                       )}
                                     >
                                       <PanelErrorBoundary
@@ -14822,7 +14824,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                 <div
                                   className={cn(
                                     'mt-1 w-full rounded-2xl border bg-white transition-all duration-300',
-                                    mainTab === 'live' ? 'border-[#F4A9A0]' : 'border-[#8B5CF6]'
+                                    mainTab === 'live' ? 'border-role-student' : 'border-[#8B5CF6]'
                                   )}
                                 >
                                   <div className="relative flex w-full flex-col p-px">
@@ -14989,7 +14991,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                             <Button
                                               variant="outline"
                                               size="sm"
-                                              className="h-8 gap-1 rounded-lg border-[#F17623] px-2 text-xs text-[#F17623] shadow-sm hover:bg-[#FFF4EC]"
+                                              className="border-role-student text-role-student hover:bg-role-student-soft h-8 gap-1 rounded-lg px-2 text-xs shadow-sm"
                                               title="View the loaded DMI"
                                               onClick={() => setShowLiveDmiModal(true)}
                                             >
@@ -15035,7 +15037,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                           'sticky top-0 z-10 flex h-9 shrink-0 items-center justify-center rounded-t-[20px] px-4 text-sm font-semibold text-white transition-colors duration-300',
                           mainBuilderTab === 'assessment'
                             ? 'bg-gradient-to-br from-[#EC4899] to-[#DB2777]'
-                            : 'bg-gradient-to-br from-[#3B82F6] to-[#3B82F6]'
+                            : 'from-role-tutor to-role-tutor-strong bg-gradient-to-br'
                         )}
                       >
                         <div className="flex items-center gap-2">
@@ -16066,7 +16068,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                   className={`flex items-end gap-2 ${isUser ? 'justify-end' : 'justify-start'}`}
                                                 >
                                                   {!isUser && (
-                                                    <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#3B82F6] to-[#3B82F6] text-white">
+                                                    <div className="from-role-tutor to-role-tutor-strong flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-white">
                                                       <Bot className="h-4 w-4" />
                                                     </div>
                                                   )}
@@ -16103,7 +16105,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                             {(assessmentPciLoadingMap[loadedAssessmentId || ''] ||
                                               false) && (
                                               <div className="flex items-end gap-2">
-                                                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#3B82F6] to-[#3B82F6] text-white">
+                                                <div className="from-role-tutor to-role-tutor-strong flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-white">
                                                   <Bot className="h-4 w-4" />
                                                 </div>
                                                 <div className="flex items-center gap-2 rounded-2xl bg-gray-100 px-4 py-2.5 text-sm">
@@ -16236,7 +16238,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                           variant="ghost"
                                                           size="sm"
                                                           data-pci-anchor="edit-marks"
-                                                          className="h-7 rounded-full border border-gray-200 bg-white px-2.5 text-xs font-medium text-[#F17623] hover:bg-[#FFF4EC] hover:text-[#d9651a]"
+                                                          className="text-role-student hover:bg-role-student-soft hover:text-role-student-strong h-7 rounded-full border border-gray-200 bg-white px-2.5 text-xs font-medium"
                                                           disabled={!canEdit}
                                                           title="Set marks per question and review the AI answers"
                                                           onClick={() =>
@@ -16348,7 +16350,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                         elevation="none"
                         className="flex h-full min-h-0 flex-1 flex-col overflow-hidden rounded-[20px] rounded-b-[20px] border border-[rgba(0,0,0,0.04)] bg-[#FFFFFF]"
                       >
-                        <div className="sticky top-0 z-10 flex h-9 items-center justify-center rounded-t-[20px] bg-gradient-to-br from-[#3B82F6] to-[#3B82F6] px-4 text-sm font-semibold text-white">
+                        <div className="from-role-tutor to-role-tutor-strong sticky top-0 z-10 flex h-9 items-center justify-center rounded-t-[20px] bg-gradient-to-br px-4 text-sm font-semibold text-white">
                           Desk
                         </div>
                         <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
@@ -16376,7 +16378,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                   },
                                 ]}
                                 triggerClassName="h-8 rounded-md px-3"
-                                pillClassName="bg-gradient-to-br from-[#3B82F6] to-[#3B82F6]"
+                                pillClassName="bg-gradient-to-br from-role-tutor to-role-tutor-strong"
                               />
                             </Tabs>
                           </div>
@@ -17580,7 +17582,7 @@ export const CourseBuilder = forwardRef<CourseBuilderRef, CourseBuilderProps>(
                                                   value={matrix[ri][ci]}
                                                   disabled={!canEdit}
                                                   onChange={e => updateCell(ri, ci, e.target.value)}
-                                                  className="w-full min-w-[80px] rounded border-0 bg-white p-2 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#F17623] disabled:bg-gray-50"
+                                                  className="focus:ring-role-student w-full min-w-[80px] rounded border-0 bg-white p-2 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-inset disabled:bg-gray-50"
                                                   placeholder=""
                                                 />
                                               </td>

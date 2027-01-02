@@ -319,7 +319,7 @@ export default function CategoriesPage() {
                   {/* Country Dropdown */}
                   <div className="space-y-2">
                     <Label className="flex items-center gap-2 text-sm font-medium">
-                      <MapPin className="h-4 w-4 text-[#F17623]" />
+                      <MapPin className="text-role-student h-4 w-4" />
                       Country
                     </Label>
                     <Select
@@ -592,7 +592,7 @@ export default function CategoriesPage() {
                   Create an account and start sharing your expertise.
                 </p>
                 <Button
-                  className="w-full bg-[#F17623] hover:bg-[#e06613]"
+                  className="bg-role-student hover:bg-role-student w-full"
                   onClick={() => setTutorModalOpen(true)}
                 >
                   Become a Tutor
