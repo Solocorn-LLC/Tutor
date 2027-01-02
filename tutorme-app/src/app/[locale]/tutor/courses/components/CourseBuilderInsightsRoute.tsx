@@ -40,6 +40,7 @@ import {
 import {
   AnimatedControlButton,
   actionButtonBase,
+  controlLabelAlign,
 } from '@/components/controls/AnimatedControlButton'
 import { CourseCategoryPicker, TAB_COLORS } from './CourseCategoryPicker'
 import { getCategoryBoard } from '@/lib/data/category-board'
@@ -502,7 +503,7 @@ function TutorControlsPanel({
                       )}
                     >
                       <Wrench className="h-3.5 w-3.5" />
-                      Edit
+                      <span className={controlLabelAlign}>Edit</span>
                     </TabsTrigger>
                     <TabsTrigger
                       value="test"
@@ -513,7 +514,7 @@ function TutorControlsPanel({
                       )}
                     >
                       <ClipboardCheck className="h-3.5 w-3.5" />
-                      Test
+                      <span className={controlLabelAlign}>Test</span>
                     </TabsTrigger>
                     <TabsTrigger
                       value="classroom"
@@ -524,7 +525,7 @@ function TutorControlsPanel({
                       )}
                     >
                       <MonitorPlay className="h-3.5 w-3.5" />
-                      Classroom
+                      <span className={controlLabelAlign}>Classroom</span>
                     </TabsTrigger>
                     {modePill && (
                       <div
@@ -623,7 +624,9 @@ function TutorControlsPanel({
                       ) : (
                         <PhoneOff className="h-4 w-4" />
                       )}
-                      <span>{leavingSession ? 'Leaving…' : 'Leave classroom'}</span>
+                      <span className={controlLabelAlign}>
+                        {leavingSession ? 'Leaving…' : 'Leave classroom'}
+                      </span>
                     </button>
                   ) : hasSession && onEndSession ? (
                     <button
@@ -640,7 +643,7 @@ function TutorControlsPanel({
                       ) : (
                         <PhoneOff className="h-4 w-4" />
                       )}
-                      <span>
+                      <span className={controlLabelAlign}>
                         {endingSession ? 'Ending…' : isDemoSession ? 'Exit' : 'End Session'}
                       </span>
                     </button>
@@ -658,7 +661,7 @@ function TutorControlsPanel({
                             )}
                           >
                             <Calendar className="h-4 w-4" />
-                            <span>{createTemplateButtonLabel}</span>
+                            <span className={controlLabelAlign}>{createTemplateButtonLabel}</span>
                           </button>
                         </TooltipTrigger>
                       </Tooltip>
@@ -677,7 +680,7 @@ function TutorControlsPanel({
                             )}
                           >
                             <Calendar className="h-4 w-4" />
-                            <span>Schedule & Publish</span>
+                            <span className={controlLabelAlign}>Schedule & Publish</span>
                           </button>
                         </TooltipTrigger>
                       </Tooltip>
