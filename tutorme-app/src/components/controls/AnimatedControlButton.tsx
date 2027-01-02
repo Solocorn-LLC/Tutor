@@ -7,6 +7,13 @@ import { cn } from '@/lib/utils'
 export const actionButtonBase =
   'flex h-8 w-full items-center justify-center gap-2 rounded-lg bg-white/10 px-3 text-xs font-semibold leading-none text-white transition-colors focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:ring-offset-0 disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-white disabled:hover:bg-white/10'
 
+/**
+ * On standard-resolution screens the browser rounds 12px Fira Sans up to 1px above
+ * the middle of its line, so a label looks high next to its icon. Nudge it down there
+ * only: on scaled / high-resolution screens the same nudge would leave it too low.
+ */
+export const controlLabelAlign = 'relative [@media(max-resolution:1.2dppx)]:top-px'
+
 interface AnimatedControlButtonProps {
   icon: React.ReactNode
   label: string
@@ -58,7 +65,7 @@ export function AnimatedControlButton({
       <span className="flex items-center justify-center gap-2">
         {icon}
         <motion.span
-          className="overflow-hidden whitespace-nowrap"
+          className={cn(controlLabelAlign, 'overflow-hidden whitespace-nowrap')}
           initial={{ opacity: 0, width: 0 }}
           animate={{
             opacity: hovered && !buttonDisabled ? 1 : 0,
