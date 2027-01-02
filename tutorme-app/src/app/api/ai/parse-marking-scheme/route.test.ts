@@ -37,6 +37,7 @@ vi.mock('@/lib/ai/guardrails', () => ({
   runAssessmentGuardrails: mocks.runAssessmentGuardrails,
 }))
 
+import { clampPciText } from '@/lib/assessment/pci-spec'
 import { POST } from './route'
 
 function makeReq(body: unknown): NextRequest {
@@ -96,6 +97,16 @@ describe('POST /api/ai/parse-marking-scheme', () => {
     const prompt = mocks.generateWithKimi.mock.calls[0][0] as string
     expect(prompt).toContain('IB')
     expect(prompt).toContain('award method marks')
+  })
+
+  it.each([5_000, 60_000])('accepts a marking scheme when the PCI is %i characters', async n => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {})
+    mocks.generateWithKimi.mockResolvedValue(JSON.stringify({ matches: [] }))
+    const pci = 'award method marks '.repeat(Math.ceil(n / 19))
+    const res = await POST(makeReq({ ...baseBody, pci }))
+    expect(res.status).toBe(200)
+    const prompt = mocks.generateWithKimi.mock.calls[0][0] as string
+    expect(prompt).toContain(clampPciText(pci))
   })
 
   it('rejects an invalid body (no questions) with 400', async () => {

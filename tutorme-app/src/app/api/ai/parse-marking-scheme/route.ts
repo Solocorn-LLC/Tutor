@@ -15,6 +15,7 @@ import { withRateLimitPreset, handleApiError } from '@/lib/api/middleware'
 import { AISecurityManager } from '@/lib/security/ai-sanitization'
 import { generateWithKimi, generateWithKimiVision } from '@/lib/ai/kimi'
 import { refKey } from '@/lib/assessment/marking-scheme'
+import { clampPciText } from '@/lib/assessment/pci-spec'
 import { parseMatches, parseDetection } from '@/lib/assessment/scheme-response'
 import {
   GUARDRAILED_TEMPERATURE,
@@ -33,7 +34,9 @@ const RequestSchema = z.object({
   subject: z.string().max(120).optional(),
   // The tutor's PCI instructions for this task — how they want it marked. Steers
   // which answers/variants/award rules to favour when the scheme is ambiguous.
-  pci: z.string().max(4000).optional(),
+  // No length check here: a long policy must not block the upload. It is held to
+  // the shared PCI ceiling (clampPciText) where it is used.
+  pci: z.string().optional(),
   questions: z
     // `ref` is the paper's real question reference (e.g. "1(a)", "3b", "12"),
     // preserved from the source rather than a re-serialized 1..N index, so a
@@ -153,7 +156,7 @@ export async function POST(request: NextRequest) {
         : ''
     // The tutor's own marking instructions (PCI) — favour answer forms / award
     // rules consistent with them, but never invent anything not in the scheme.
-    const pciText = String(pci ?? '').trim()
+    const pciText = clampPciText(pci)
     const pciHint = pciText
       ? `The tutor's marking instructions for this task: ${pciText}\n` +
         `Honour these when choosing which accepted forms and award rules to capture, but never add an ` +
