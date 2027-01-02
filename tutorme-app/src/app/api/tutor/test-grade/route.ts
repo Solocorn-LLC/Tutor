@@ -17,6 +17,7 @@ import { ASK_SYSTEM_PROMPT } from '@/lib/ai/task-chat-prompts'
 import { generateWithKimi } from '@/lib/ai/kimi'
 import { runTaskGuardrails } from '@/lib/ai/guardrails'
 import { gradeAnswerAgainstBasis, renderGradingSpec } from '@/lib/grading/pci-grader'
+import { clampPciText } from '@/lib/assessment/pci-spec'
 import { AISecurityManager } from '@/lib/security/ai-sanitization'
 import { NO_POLICY_SET_MESSAGE } from '@/lib/classroom/sai/guardrails'
 
@@ -135,7 +136,7 @@ export async function POST(request: NextRequest) {
         ? `The student's answers to this task:\n${priorAnswers.map((a, i) => `${i + 1}. ${a}`).join('\n')}\n\n`
         : ''
       const specBlock = specText ? `Structured marking guidance (PCI):\n${specText}\n\n` : ''
-      const prompt = `Tutor's marking policy (PCI):\n${(pci ?? '').slice(0, 2000)}\n\n${specBlock}Task:\n${(questionText ?? '(not provided)').slice(0, 4000)}\n\n${answersBlock}${historyBlock}The student's follow-up:\n${question}`
+      const prompt = `Tutor's marking policy (PCI):\n${clampPciText(pci)}\n\n${specBlock}Task:\n${(questionText ?? '(not provided)').slice(0, 4000)}\n\n${answersBlock}${historyBlock}The student's follow-up:\n${question}`
       let answer: string
       try {
         answer = await generateWithKimi(prompt, {

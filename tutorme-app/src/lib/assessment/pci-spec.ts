@@ -57,6 +57,23 @@ export const PCI_SPEC_FIELDS: { key: keyof PciSpec; label: string }[] = [
   { key: 'timeLimit', label: 'Time limit' },
 ]
 
+/**
+ * Longest PCI text stored at deploy or sent to the model. Matches what the PCI
+ * builder accepts, so any policy a tutor can author reaches grading and
+ * follow-ups whole. It is only a safety ceiling against runaway input: do not
+ * use a smaller per-call limit, because tone / reveal / follow-up rules come
+ * last in the text and would be the first to be silently dropped.
+ */
+export const MAX_PCI_LENGTH = 50_000
+
+/** Trim PCI text and apply the shared safety ceiling, logging if it ever bites. */
+export function clampPciText(text: string | null | undefined): string {
+  const trimmed = (text ?? '').trim()
+  if (trimmed.length <= MAX_PCI_LENGTH) return trimmed
+  console.warn(`[pci] policy of ${trimmed.length} characters clipped to ${MAX_PCI_LENGTH}`)
+  return trimmed.slice(0, MAX_PCI_LENGTH)
+}
+
 /** Values that mean "the tutor didn't define this" — dropped, not fabricated. */
 const UNSPECIFIED_RE = /^(unspecified|n\/?a|none|not (defined|specified|provided|applicable))$/i
 

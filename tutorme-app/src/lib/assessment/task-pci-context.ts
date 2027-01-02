@@ -12,7 +12,7 @@
  * an assessment is in progress the tutor still must not solve it.
  */
 
-import { pciSpecToText, type PciSpec } from './pci-spec'
+import { clampPciText, pciSpecToText, type PciSpec } from './pci-spec'
 
 /**
  * Build the task-PCI directive block from the free-text `pci` and/or structured
@@ -20,7 +20,7 @@ import { pciSpecToText, type PciSpec } from './pci-spec'
  */
 export function buildTaskPciDirective(pci?: string | null, spec?: PciSpec | null): string {
   const specText = pciSpecToText(spec)
-  const freeText = typeof pci === 'string' ? pci.trim() : ''
+  const freeText = clampPciText(pci)
   if (!specText && !freeText) return ''
 
   const parts: string[] = [
@@ -28,7 +28,7 @@ export function buildTaskPciDirective(pci?: string | null, spec?: PciSpec | null
     'The tutor who set this task defined how a student should be guided on it. Apply this instructional approach when helping with THIS task — it governs your teaching behaviour (how to respond to correct, incorrect, partial, or no answer; tone; whether to explain reasoning; retry policy). It does NOT override the academic-integrity rule above: never solve an in-progress assessment.',
   ]
   if (specText) parts.push(`Structured guidance:\n${specText}`)
-  if (freeText) parts.push(`Tutor's notes:\n${freeText.slice(0, 4000)}`)
+  if (freeText) parts.push(`Tutor's notes:\n${freeText}`)
   return parts.join('\n\n')
 }
 

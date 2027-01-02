@@ -36,7 +36,7 @@ import {
   user,
 } from '@/lib/db/schema'
 import { autoGradeDmi } from '@/lib/grading/auto-grade'
-import { normalizePciSpec } from '@/lib/assessment/pci-spec'
+import { clampPciText, normalizePciSpec } from '@/lib/assessment/pci-spec'
 import { initFeedbackHandlers, initPollHandlers } from './socket-server'
 import { activePolls, sessionPolls, cleanupStaleSocketState } from '@/lib/socket'
 import type { PollState, TaskChatMessagePayload } from '@/lib/socket'
@@ -2096,7 +2096,7 @@ export async function initEnhancedSocketServer(server: NetServer) {
                 // the student broadcast). Refreshed on each deploy so the live
                 // tutor + grader see the latest PCI; only these columns are
                 // updated on conflict, so a saved task's title/content is kept.
-                const taskPci = typeof task.pci === 'string' ? task.pci.slice(0, 20000) : ''
+                const taskPci = typeof task.pci === 'string' ? clampPciText(task.pci) : ''
                 const taskPciSpec = normalizePciSpec(task.pciSpec)
                 await drizzleDb
                   .insert(builderTask)
@@ -2590,7 +2590,7 @@ export async function initEnhancedSocketServer(server: NetServer) {
             // 2) builderTask — FK target for taskSubmission; read by the Grading page.
             //    Carry the tutor's PCI + structured spec (deploy-only; never
             //    broadcast). Refreshed on conflict without clobbering title/content.
-            const completedPci = typeof task.pci === 'string' ? task.pci.slice(0, 20000) : ''
+            const completedPci = typeof task.pci === 'string' ? clampPciText(task.pci) : ''
             const completedPciSpec = normalizePciSpec(task.pciSpec)
             await drizzleDb
               .insert(builderTask)

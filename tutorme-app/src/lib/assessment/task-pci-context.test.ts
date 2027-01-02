@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+import { MAX_PCI_LENGTH } from './pci-spec'
 import { buildTaskPciDirective, withTaskPci } from './task-pci-context'
 
 describe('buildTaskPciDirective (TASK-6)', () => {
@@ -29,11 +30,12 @@ describe('buildTaskPciDirective (TASK-6)', () => {
     )
   })
 
-  it('caps very long free-text notes', () => {
+  it('keeps long notes whole, up to the shared safety ceiling', () => {
     const long = 'x'.repeat(9000)
-    const out = buildTaskPciDirective(long, null)
-    // 4000-char cap on the notes body (plus the surrounding directive text).
-    expect(out.length).toBeLessThan(5000)
+    expect(buildTaskPciDirective(long, null)).toContain(long)
+
+    const runaway = buildTaskPciDirective('x'.repeat(MAX_PCI_LENGTH + 5000), null)
+    expect(runaway.length).toBeLessThan(MAX_PCI_LENGTH + 1000)
   })
 })
 

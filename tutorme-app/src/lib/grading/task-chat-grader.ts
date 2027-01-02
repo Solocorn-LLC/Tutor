@@ -13,6 +13,7 @@ import { ASK_SYSTEM_PROMPT } from '@/lib/ai/task-chat-prompts'
 import { generateWithKimi } from '@/lib/ai/kimi'
 import { runTaskGuardrails } from '@/lib/ai/guardrails'
 import { gradeAnswerAgainstBasis, renderGradingSpec } from '@/lib/grading/pci-grader'
+import { clampPciText } from '@/lib/assessment/pci-spec'
 import { AISecurityManager } from '@/lib/security/ai-sanitization'
 
 const MAX_ANSWERS = 12
@@ -148,7 +149,7 @@ export async function gradeTaskChatAsk(input: TaskChatAskInput): Promise<TaskCha
 
   const specText = renderGradingSpec(task.pciSpec)
   const taskContext = buildTaskContext(task)
-  const pci = (task.pci ?? '').trim()
+  const pci = clampPciText(task.pci)
 
   if (!pci && !specText) {
     return {
@@ -176,7 +177,7 @@ export async function gradeTaskChatAsk(input: TaskChatAskInput): Promise<TaskCha
     ? `The student's answers to this task:\n${safePriorAnswers.map((a, i) => `${i + 1}. ${a}`).join('\n')}\n\n`
     : ''
   const specBlock = specText ? `Structured marking guidance (PCI):\n${specText}\n\n` : ''
-  const prompt = `Tutor's marking policy (PCI):\n${pci.slice(0, 2000)}\n\n${specBlock}Task:\n${taskContext}\n\n${answersBlock}${historyBlock}The student's follow-up:\n${q}`
+  const prompt = `Tutor's marking policy (PCI):\n${pci}\n\n${specBlock}Task:\n${taskContext}\n\n${answersBlock}${historyBlock}The student's follow-up:\n${q}`
 
   let answer: string
   try {
